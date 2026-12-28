@@ -21,11 +21,11 @@ export const NAV_ITEMS: readonly { id: RouteId; en: string; vi: string }[] = [
 
 export const COPY = {
   en: {
-    editionTag: "EDITION 1.0 · REACT 19 + TAILWIND V4 + BASE UI",
+    editionTag: "EDITION 2.0 · REACT 19 + TAILWIND V4 + BASE UI",
     heroTitle: "Tactile print, paper craft & editorial UI for the modern web.",
     heroSubtitle:
       "One unified non-pixel React component API transforming across 5 physical paper & print materials — Risograph, Broadsheet, Notebook, Blueprint, and Zine — in Light & Dark modes.",
-    ctaCatalog: "Explore 58 Registry Items",
+    ctaCatalog: "Explore 105 Live Items",
     ctaStudios: "Open Print Studios",
     ctaTemplates: "Live Full-App Templates",
     materialsTitle: "Five Physical Materials, One Unified API",
@@ -41,11 +41,11 @@ export const COPY = {
       "Typeset in Fraunces, Source Serif 4, Be Vietnam Pro & IBM Plex Mono · Open-source MIT · trungtien-org/folio-ui",
   },
   vi: {
-    editionTag: "ẤN BẢN 1.0 · REACT 19 + TAILWIND V4 + BASE UI",
+    editionTag: "ẤN BẢN 2.0 · REACT 19 + TAILWIND V4 + BASE UI",
     heroTitle: "Thư viện UI chất liệu giấy, in ấn & biên tập thủ công cho web hiện đại.",
     heroSubtitle:
       "Một API React thống nhất — tuyệt đối không pixel art — chuyển đổi mượt qua 5 chất liệu giấy và in ấn: In Lụa Riso, Báo In Broadsheet, Sổ Tay Nhật Bản, Bản Vẽ Cyanotype và Tạp Chí Zine ở cả chế độ Sáng & Tối.",
-    ctaCatalog: "Khám Phá 58 Registry Items",
+    ctaCatalog: "Khám Phá 105 Thành Phần Sống",
     ctaStudios: "Mở Xưởng In Tương Tác",
     ctaTemplates: "Xem 3 Mẫu Ứng Dụng",
     materialsTitle: "Năm Chất Liệu Giấy, Một API Thống Nhất",

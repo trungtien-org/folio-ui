@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-group",
+  "type": "registry:ui",
+  "title": "Input Group",
+  "description": "Stationery input wrapper with prefix/suffix addons for currency, GSM paper weights, ISSN codes, or inline actions.",
+  "dependencies": [],
+  "registryDependencies": [
+    "folio-provider"
+  ],
+  "files": [
+    {
+      "path": "folio-ui/components/input-group.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"input-group\"\n * type=\"ui\"\n * title=\"Input Group\"\n * description=\"Stationery input wrapper with prefix/suffix addons for currency, GSM paper weights, ISSN codes, or inline actions.\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface InputGroupProps\n  extends Omit<React.HTMLAttributes<HTMLDivElement>, \"prefix\"> {\n  prefix?: React.ReactNode;\n  suffix?: React.ReactNode;\n}\n\nexport function InputGroup({\n  prefix,\n  suffix,\n  children,\n  className,\n  ...props\n}: InputGroupProps) {\n  return (\n    <div\n      className={cn(\n        \"flex w-full items-stretch border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface)] overflow-hidden focus-within:ring-2 focus-within:ring-[var(--folio-accent)] focus-within:ring-offset-1\",\n        className,\n      )}\n      {...props}\n    >\n      {prefix !== undefined && (\n        <span className=\"inline-flex items-center px-3 bg-[var(--folio-surface-alt)] border-r border-[var(--folio-rule)] folio-font-mono text-xs text-[var(--folio-muted)] select-none shrink-0\">\n          {prefix}\n        </span>\n      )}\n      <div className=\"flex-1 min-w-0 [&_input]:border-0 [&_input]:rounded-none [&_input]:shadow-none [&_input]:focus-visible:outline-none\">\n        {children}\n      </div>\n      {suffix !== undefined && (\n        <span className=\"inline-flex items-center px-3 bg-[var(--folio-surface-alt)] border-l border-[var(--folio-rule)] folio-font-mono text-xs text-[var(--folio-muted)] select-none shrink-0\">\n          {suffix}\n        </span>\n      )}\n    </div>\n  );\n}\n\nexport function InputAddon({\n  className,\n  ...props\n}: React.HTMLAttributes<HTMLSpanElement>) {\n  return (\n    <span\n      className={cn(\n        \"inline-flex items-center px-2.5 bg-[var(--folio-surface-alt)] folio-font-mono text-xs text-[var(--folio-muted)] select-none\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

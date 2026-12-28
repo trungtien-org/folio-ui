@@ -120,6 +120,23 @@
       ]
     },
     {
+      "name": "action-button",
+      "type": "registry:ui",
+      "title": "Action Button",
+      "description": "Stateful tactile button supporting idle, loading, success, and error states with async action handling and ink-stamp confirmation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "spinner",
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/action-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "Alert Dialog",
@@ -151,6 +168,39 @@
       "files": [
         {
           "path": "folio-ui/components/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "animated-number",
+      "type": "registry:ui",
+      "title": "Animated Number",
+      "description": "Smooth interpolated tabular editorial numeral for issue numbers, print runs, and KPI metrics.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/animated-number.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "announcement-bar",
+      "type": "registry:ui",
+      "title": "Announcement Bar",
+      "description": "Special-edition editorial ribbon banner with kicker badge, optional live countdown, CTA, and tear-off dismiss.",
+      "dependencies": [],
+      "registryDependencies": [
+        "countdown",
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/announcement-bar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -224,6 +274,22 @@
       ]
     },
     {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Tear-off archival press & Midori monthly calendar sheet with date selection and issue highlights.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
@@ -235,6 +301,22 @@
       "files": [
         {
           "path": "folio-ui/components/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Editorial magazine spread and print plate carousel with folio page index (01 / 04), keyboard controls, and page-turn audio.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/carousel.tsx",
           "type": "registry:ui"
         }
       ]
@@ -292,6 +374,22 @@
       ]
     },
     {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Searchable archival index-card combobox with live filtering, keyboard navigation, and clearable selection.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "command-menu",
       "type": "registry:ui",
       "title": "Command Menu",
@@ -305,6 +403,55 @@
       "files": [
         {
           "path": "folio-ui/components/command-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "Right-click index-card context menu with editorial shortcuts, separators, and destructive press ink items.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "countdown",
+      "type": "registry:ui",
+      "title": "Countdown",
+      "description": "Tear-off press calendar countdown displaying days, hours, minutes, and seconds with horizontal fold hairline.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/countdown.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "Archival publication date selector pairing a tactile ruled trigger with the tear-off Calendar sheet.",
+      "dependencies": [],
+      "registryDependencies": [
+        "calendar",
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/date-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -328,6 +475,22 @@
       ]
     },
     {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Tactile archival filing drawer sliding from the bottom or side with paper pull-handle and keyboard ESC dismissal.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "dropdown-menu",
       "type": "registry:ui",
       "title": "Dropdown Menu",
@@ -346,6 +509,54 @@
       ]
     },
     {
+      "name": "file-dropzone",
+      "type": "registry:ui",
+      "title": "File Dropzone",
+      "description": "Manuscript & press plate drop tray with architectural crop-mark corners, drag highlight, and uploaded proof list.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/file-dropzone.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "form-field",
+      "type": "registry:ui",
+      "title": "Form Field",
+      "description": "Editorial form field wrapper with label, optional catalog code, required indicator, margin hint, and errata validation text.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/form-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:ui",
+      "title": "Hold Button",
+      "description": "Press-and-hold confirmation button with rising soy-ink fill progress and rubber-stamp audio thud on completion.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/hold-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "hover-card",
       "type": "registry:ui",
       "title": "Hover Card",
@@ -359,6 +570,22 @@
       "files": [
         {
           "path": "folio-ui/components/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "Stationery input wrapper with prefix/suffix addons for currency, GSM paper weights, ISSN codes, or inline actions.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/input-group.tsx",
           "type": "registry:ui"
         }
       ]
@@ -391,6 +618,22 @@
       "files": [
         {
           "path": "folio-ui/components/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:ui",
+      "title": "OTP Input",
+      "description": "Six-cell publication verification and press code input with paste support, auto-advance, and backspace navigation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/otp-input.tsx",
           "type": "registry:ui"
         }
       ]
@@ -466,6 +709,22 @@
       ]
     },
     {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Pointer-draggable editorial column split divider with hairline grip rule and live proportion ratio indicator.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/resizable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "scroll-area",
       "type": "registry:ui",
       "title": "Scroll Area",
@@ -479,6 +738,22 @@
       "files": [
         {
           "path": "folio-ui/components/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "secret-field",
+      "type": "registry:ui",
+      "title": "Secret Field",
+      "description": "Archival press key & API secret field with redacted ink masking, show/hide toggle, and one-click copy.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/secret-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -640,6 +915,22 @@
       ]
     },
     {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "Tag Input",
+      "description": "Library classification tag input supporting Enter/comma entry, Backspace removal, and quick catalog suggestions.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/tag-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
@@ -708,6 +999,70 @@
       ]
     },
     {
+      "name": "ai-agent-card",
+      "type": "registry:block",
+      "title": "AI Agent Card",
+      "description": "Editorial AI assistant desk card displaying live researching/citing/drafting status, verified source citations, and press controls.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/ai-agent-card.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:block",
+      "title": "App Shell",
+      "description": "Editorial publishing workspace frame combining a collapsible index sidebar, masthead header, paper stage, and colophon status bar.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/app-shell.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "audio-article-player",
+      "type": "registry:block",
+      "title": "Audio Article Player",
+      "description": "Narrated editorial article & podcast player with interactive ink-bar waveform scrub, playback speed control, and chapters.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/audio-article-player.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "auth-card",
+      "type": "registry:block",
+      "title": "Auth Card",
+      "description": "Archival reader library card & sign-in/register form with card number stamp, mode switch, and submission feedback.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/auth-card.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "blueprint-frame",
       "type": "registry:block",
       "title": "Blueprint Frame & Title Block",
@@ -740,6 +1095,54 @@
       ]
     },
     {
+      "name": "control-center",
+      "type": "registry:block",
+      "title": "Control Center",
+      "description": "Tactile press control panel wired to live FolioProvider state for switching materials, mode, grain, ink bleed, audio, and motion.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/control-center.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "data-flow",
+      "type": "registry:block",
+      "title": "Data Flow",
+      "description": "Editorial & press workflow node diagram with ink-drawn connectors, clickable stage inspection, and status stamps.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/data-flow.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:block",
+      "title": "Data Table",
+      "description": "Editorial ledger data table with live search, column sorting, row selection checkboxes, status stamps, and pagination.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/data-table.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "drop-cap-article",
       "type": "registry:block",
       "title": "Drop Cap Article, Pull Quote & Colophon",
@@ -751,6 +1154,38 @@
       "files": [
         {
           "path": "folio-ui/blocks/drop-cap-article.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "editorial-404",
+      "type": "registry:block",
+      "title": "Editorial 404",
+      "description": "Interactive 'Missing Folio Page' 404 specimen with torn-sheet styling, archive drawer flip, and interactive missing-page rubber stamp.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/editorial-404.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "editorial-chart",
+      "type": "registry:block",
+      "title": "Editorial Chart",
+      "description": "New York Times / The Economist / Tufte-inspired SVG chart supporting bar, line, and sparkline views with direct ink labels.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/editorial-chart.tsx",
           "type": "registry:block"
         }
       ]
@@ -772,6 +1207,38 @@
       ]
     },
     {
+      "name": "execution-trace",
+      "type": "registry:block",
+      "title": "Execution Trace",
+      "description": "Step-by-step editorial & AI execution ledger with timestamps, token counts, expandable tool transcripts, and pass stamps.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/execution-trace.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "export-panel",
+      "type": "registry:block",
+      "title": "Export Panel",
+      "description": "Print & code export slip supporting PDF, PNG, JSX, and JSON outputs with paper size, DPI, bleed toggle, and instant download/copy.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/export-panel.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "field-notebook-entry",
       "type": "registry:block",
       "title": "Field Notebook Entry",
@@ -783,6 +1250,54 @@
       "files": [
         {
           "path": "folio-ui/blocks/field-notebook-entry.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "floating-dock",
+      "type": "registry:block",
+      "title": "Floating Dock",
+      "description": "Tactile stationery floating toolbar dock with editorial tools (pen, ruler, stamp, loupe, swatches), active ink dot, and press audio.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/floating-dock.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "focus-timer",
+      "type": "registry:block",
+      "title": "Focus Timer",
+      "description": "Editorial writing & typesetting Pomodoro timer with Focus/Break presets, live countdown, and session logbook.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/focus-timer.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "folder-deck",
+      "type": "registry:block",
+      "title": "Folder Deck",
+      "description": "Stacked Manila archival dossier folders with staggered clickable index tabs, file counts, and open sheet contents.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/folder-deck.tsx",
           "type": "registry:block"
         }
       ]
@@ -804,6 +1319,22 @@
       ]
     },
     {
+      "name": "full-chat",
+      "type": "registry:block",
+      "title": "Full Chat",
+      "description": "Multi-channel newsroom & editorial AI desk chat workspace with channel index, cited replies, and live message composer.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/full-chat.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "index-card",
       "type": "registry:block",
       "title": "Index Card",
@@ -815,6 +1346,38 @@
       "files": [
         {
           "path": "folio-ui/blocks/index-card.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "kanban-board",
+      "type": "registry:block",
+      "title": "Kanban Board",
+      "description": "Newsroom & editorial desk Kanban board (Ideas → Editing → Typesetting → Press Ready) with interactive stage movement and quick card entry.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/kanban-board.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "leaderboard",
+      "type": "registry:block",
+      "title": "Leaderboard",
+      "description": "Ranked editorial bestseller and issue leaderboard with Roman ordinal badges, ink coverage bars, and edition metadata.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/leaderboard.tsx",
           "type": "registry:block"
         }
       ]
@@ -836,6 +1399,54 @@
       ]
     },
     {
+      "name": "marketing-showcase",
+      "type": "registry:block",
+      "title": "Marketing Showcase",
+      "description": "Broadsheet editorial feature spread with numbered feature columns, pull quote, specimen metrics, and press CTA bar.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/marketing-showcase.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "notification-center",
+      "type": "registry:block",
+      "title": "Notification Center",
+      "description": "Editorial correspondence & press alerts tray with All/Unread filters, per-item mark-read, and bulk clear.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/notification-center.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "palette-picker",
+      "type": "registry:block",
+      "title": "Palette Picker",
+      "description": "Risograph soy-ink swatch book & paper stock picker with live duotone multiply overprint preview and CSS token copy.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/palette-picker.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "perforated-ticket",
       "type": "registry:block",
       "title": "Perforated Ticket",
@@ -847,6 +1458,86 @@
       "files": [
         {
           "path": "folio-ui/blocks/perforated-ticket.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "press-terminal",
+      "type": "registry:block",
+      "title": "Press Terminal",
+      "description": "Interactive publishing & print-shop command console supporting built-in commands (help, status, proof, inks, clear).",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/press-terminal.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "pricing-table",
+      "type": "registry:block",
+      "title": "Pricing Table",
+      "description": "Print & SaaS subscription tiers with Monthly/Annual billing toggle, savings stamp, editorial feature list, and highlighted patron tier.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/pricing-table.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "project-checklist",
+      "type": "registry:block",
+      "title": "Project Checklist",
+      "description": "Pre-press proofing & QA checklist with pencil strikethrough marks, completion meter, and interactive PASS rubber stamp.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/project-checklist.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "prompt-library",
+      "type": "registry:block",
+      "title": "Prompt Library",
+      "description": "Archival index-card drawer of reusable editorial & AI prompts with category tabs, live search, and instant copy.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/prompt-library.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:block",
+      "title": "Questionnaire",
+      "description": "Multi-step reader survey and editorial intake slip with step pagination, selectable options, and stamped completion receipt.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/questionnaire.tsx",
           "type": "registry:block"
         }
       ]
@@ -895,6 +1586,22 @@
       "files": [
         {
           "path": "folio-ui/blocks/stamp-button.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "stat-bar",
+      "type": "registry:block",
+      "title": "Stat Bar",
+      "description": "Broadsheet editorial KPI ticker strip with hairline column dividers, tabular numerals, and delta badges.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/stat-bar.tsx",
           "type": "registry:block"
         }
       ]
@@ -1026,6 +1733,38 @@
       ]
     },
     {
+      "name": "timeline",
+      "type": "registry:block",
+      "title": "Timeline",
+      "description": "Archival publication chronicle & edition timeline with hairline vertical spine, edition markers, and expandable colophon notes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/timeline.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "uptime-heatmap",
+      "type": "registry:block",
+      "title": "Uptime Heatmap",
+      "description": "90-day Risograph halftone dot-screen activity & press uptime heatmap with interactive day inspection and intensity legend.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/uptime-heatmap.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "washi-note",
       "type": "registry:block",
       "title": "Washi Note",
@@ -1053,6 +1792,22 @@
       "files": [
         {
           "path": "folio-ui/blocks/wax-seal.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "weather-almanac",
+      "type": "registry:block",
+      "title": "Weather Almanac",
+      "description": "Classical newspaper almanac weather & barometric report with custom ink glyphs, city switcher, and 5-day forecast ledger.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/weather-almanac.tsx",
           "type": "registry:block"
         }
       ]
