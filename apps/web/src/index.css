@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@source "../../../packages/ui/src";
+
+@import "../../../packages/ui/src/styles/tokens.css";
+@import "../../../packages/ui/src/styles/themes/risograph.css";
+@import "../../../packages/ui/src/styles/themes/broadsheet.css";
+@import "../../../packages/ui/src/styles/themes/notebook.css";
+@import "../../../packages/ui/src/styles/themes/blueprint.css";
+@import "../../../packages/ui/src/styles/themes/zine.css";
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--folio-bg);
+  color: var(--folio-fg);
+  font-family: var(--folio-font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table",
+  "type": "registry:ui",
+  "title": "Table",
+  "description": "Financial broadsheet and archival ledger table with hairline rules and tabular numerals.",
+  "dependencies": [],
+  "registryDependencies": [
+    "folio-provider"
+  ],
+  "files": [
+    {
+      "path": "folio-ui/components/table.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"table\"\n * type=\"ui\"\n * title=\"Table\"\n * description=\"Financial broadsheet and archival ledger table with hairline rules and tabular numerals.\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport function Table({ className, ...props }: React.TableHTMLAttributes<HTMLTableElement>) {\n  return (\n    <div className=\"w-full overflow-x-auto folio-sheet\">\n      <table\n        className={cn(\"w-full border-collapse text-sm text-left tabular-nums\", className)}\n        {...props}\n      />\n    </div>\n  );\n}\n\nexport function TableHeader({\n  className,\n  ...props\n}: React.HTMLAttributes<HTMLTableSectionElement>) {\n  return (\n    <thead\n      className={cn(\n        \"border-b-2 border-[var(--folio-border)] bg-[var(--folio-surface-alt)]/70 folio-font-mono text-[11px] uppercase tracking-wider text-[var(--folio-muted)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function TableBody({\n  className,\n  ...props\n}: React.HTMLAttributes<HTMLTableSectionElement>) {\n  return <tbody className={cn(\"divide-y divide-[var(--folio-rule)]\", className)} {...props} />;\n}\n\nexport function TableRow({ className, ...props }: React.HTMLAttributes<HTMLTableRowElement>) {\n  return (\n    <tr\n      className={cn(\"transition-colors hover:bg-[var(--folio-surface-alt)]/45\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function TableHead({ className, ...props }: React.ThHTMLAttributes<HTMLTableCellElement>) {\n  return <th className={cn(\"px-4 py-2.5 font-semibold\", className)} {...props} />;\n}\n\nexport function TableCell({ className, ...props }: React.TdHTMLAttributes<HTMLTableCellElement>) {\n  return <td className={cn(\"px-4 py-3 text-[var(--folio-fg)]\", className)} {...props} />;\n}\n"
+    }
+  ]
+}

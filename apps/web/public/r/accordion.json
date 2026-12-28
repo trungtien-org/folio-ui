@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion",
+  "type": "registry:ui",
+  "title": "Accordion",
+  "description": "Accessible Base UI ruled editorial accordion for colophons, FAQs, and footnotes.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "folio-provider"
+  ],
+  "files": [
+    {
+      "path": "folio-ui/components/accordion.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"accordion\"\n * type=\"ui\"\n * title=\"Accordion\"\n * description=\"Accessible Base UI ruled editorial accordion for colophons, FAQs, and footnotes.\"\n * dependencies=\"@base-ui/react\"\n */\nimport * as React from \"react\";\nimport { Accordion as BaseAccordion } from \"@base-ui/react/accordion\";\nimport { cn } from \"../lib/cn\";\n\nexport function Accordion({\n  className,\n  ...props\n}: Omit<React.ComponentPropsWithoutRef<typeof BaseAccordion.Root>, \"className\"> & {\n  className?: string;\n}) {\n  return (\n    <BaseAccordion.Root\n      className={cn(\"w-full border-t border-[var(--folio-border)]\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function AccordionItem({\n  className,\n  ...props\n}: Omit<React.ComponentPropsWithoutRef<typeof BaseAccordion.Item>, \"className\"> & {\n  className?: string;\n}) {\n  return (\n    <BaseAccordion.Item\n      className={cn(\"border-b border-[var(--folio-rule)]\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function AccordionTrigger({\n  className,\n  children,\n  ...props\n}: Omit<React.ComponentPropsWithoutRef<typeof BaseAccordion.Trigger>, \"className\"> & {\n  className?: string;\n}) {\n  return (\n    <BaseAccordion.Header>\n      <BaseAccordion.Trigger\n        className={cn(\n          \"folio-focus group flex w-full items-center justify-between py-3.5 text-left font-medium text-sm text-[var(--folio-fg)] cursor-pointer hover:text-[var(--folio-accent)] transition-colors\",\n          className,\n        )}\n        {...props}\n      >\n        <span>{children}</span>\n        <span\n          aria-hidden=\"true\"\n          className=\"folio-font-mono text-base leading-none text-[var(--folio-muted)] transition-transform group-data-[panel-open]:rotate-45\"\n        >\n          +\n        </span>\n      </BaseAccordion.Trigger>\n    </BaseAccordion.Header>\n  );\n}\n\nexport function AccordionContent({\n  className,\n  children,\n  ...props\n}: Omit<React.ComponentPropsWithoutRef<typeof BaseAccordion.Panel>, \"className\"> & {\n  className?: string;\n}) {\n  return (\n    <BaseAccordion.Panel\n      className={cn(\"pb-4 text-sm leading-relaxed text-[var(--folio-muted)]\", className)}\n      {...props}\n    >\n      {children}\n    </BaseAccordion.Panel>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@source "../";
+
+@import "./tokens.css";
+@import "./themes/risograph.css";
+@import "./themes/broadsheet.css";
+@import "./themes/notebook.css";
+@import "./themes/blueprint.css";
+@import "./themes/zine.css";

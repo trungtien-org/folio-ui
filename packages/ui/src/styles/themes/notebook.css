@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Material 3: NOTEBOOK — Japanese Stationery (Midori MD / Hobonichi Techo)
+   Cream paper stock (#F5F2EB), subtle cross-dot grid, fountain pen ink & washi
+   ========================================================================== */
+
+[data-folio-theme="notebook"][data-folio-mode="light"],
+[data-folio-theme="notebook"]:not([data-folio-mode="dark"]) {
+  --folio-bg: #f5f2eb;
+  --folio-surface: #fbf9f5;
+  --folio-surface-alt: #ece7dc;
+  --folio-fg: #1e2a38;
+  --folio-muted: #5a6470;
+  --folio-border: #8b95a2;
+  --folio-rule: rgba(114, 132, 152, 0.28);
+
+  --folio-accent: #b84432;
+  --folio-accent-fg: #fbf9f5;
+  --folio-accent-2: #366454;
+  --folio-accent-3: #c78b1e;
+  --folio-highlight: rgba(252, 224, 98, 0.5);
+
+  --folio-danger: #b84432;
+  --folio-success: #366454;
+  --folio-warning: #b3730e;
+  --folio-info: #2d557d;
+
+  --folio-radius: 4px;
+  --folio-radius-sm: 3px;
+  --folio-radius-lg: 7px;
+  --folio-border-width: 1px;
+  --folio-shadow: 0 2px 8px rgba(30, 42, 56, 0.07), inset 3px 0 0 rgba(184, 68, 50, 0.22);
+  --folio-shadow-elevated: 0 10px 24px rgba(30, 42, 56, 0.13);
+  --folio-grain-opacity: 0.045;
+  --folio-paper-pattern:
+    linear-gradient(to right, rgba(164, 178, 194, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(164, 178, 194, 0.24) 1px, transparent 1px);
+  --folio-paper-pattern-size: 20px 20px;
+}
+
+[data-folio-theme="notebook"][data-folio-mode="dark"] {
+  --folio-bg: #171a1f;
+  --folio-surface: #1f242b;
+  --folio-surface-alt: #282e37;
+  --folio-fg: #eceae2;
+  --folio-muted: #9da6b3;
+  --folio-border: #4a5564;
+  --folio-rule: rgba(157, 166, 179, 0.2);
+
+  --folio-accent: #e5735e;
+  --folio-accent-fg: #18100e;
+  --folio-accent-2: #6eb59b;
+  --folio-accent-3: #e7b84c;
+  --folio-highlight: rgba(231, 184, 76, 0.26);
+
+  --folio-danger: #ee7466;
+  --folio-success: #6eb59b;
+  --folio-warning: #e7b84c;
+  --folio-info: #78a9d6;
+
+  --folio-radius: 4px;
+  --folio-radius-sm: 3px;
+  --folio-radius-lg: 7px;
+  --folio-border-width: 1px;
+  --folio-shadow: 0 2px 10px rgba(0, 0, 0, 0.35), inset 3px 0 0 rgba(229, 115, 94, 0.35);
+  --folio-shadow-elevated: 0 12px 30px rgba(0, 0, 0, 0.5);
+  --folio-grain-opacity: 0.04;
+  --folio-paper-pattern:
+    linear-gradient(to right, rgba(157, 166, 179, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(157, 166, 179, 0.1) 1px, transparent 1px);
+  --folio-paper-pattern-size: 20px 20px;
+}

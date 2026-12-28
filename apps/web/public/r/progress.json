@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress",
+  "type": "registry:ui",
+  "title": "Progress",
+  "description": "Accessible Base UI press-run progress bar with halftone track texture.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "folio-provider"
+  ],
+  "files": [
+    {
+      "path": "folio-ui/components/progress.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"progress\"\n * type=\"ui\"\n * title=\"Progress\"\n * description=\"Accessible Base UI press-run progress bar with halftone track texture.\"\n * dependencies=\"@base-ui/react\"\n */\nimport { Progress as BaseProgress } from \"@base-ui/react/progress\";\nimport { cn } from \"../lib/cn\";\n\nexport interface ProgressProps {\n  value: number;\n  max?: number;\n  label?: string;\n  showValue?: boolean;\n  className?: string;\n}\n\nexport function Progress({\n  value,\n  max = 100,\n  label,\n  showValue = false,\n  className,\n}: ProgressProps) {\n  const pct = Math.max(0, Math.min(100, Math.round((value / max) * 100)));\n  return (\n    <BaseProgress.Root value={value} max={max} className={cn(\"w-full\", className)}>\n      {(label || showValue) && (\n        <div className=\"flex items-center justify-between text-xs mb-1.5\">\n          {label && <span className=\"font-medium text-[var(--folio-fg)]\">{label}</span>}\n          {showValue && (\n            <span className=\"folio-font-mono text-[var(--folio-muted)]\">{pct}%</span>\n          )}\n        </div>\n      )}\n      <BaseProgress.Track className=\"h-2.5 w-full overflow-hidden rounded-[var(--folio-radius-sm)] border border-[var(--folio-border)] bg-[var(--folio-surface-alt)]\">\n        <BaseProgress.Indicator\n          className=\"h-full bg-[var(--folio-accent)] transition-[width] duration-300\"\n          style={{ width: `${pct}%` }}\n        />\n      </BaseProgress.Track>\n    </BaseProgress.Root>\n  );\n}\n"
+    }
+  ]
+}

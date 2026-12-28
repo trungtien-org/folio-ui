@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd",
+  "type": "registry:ui",
+  "title": "Kbd",
+  "description": "Mechanical typewriter keycap badge for keyboard shortcuts.",
+  "dependencies": [],
+  "registryDependencies": [
+    "folio-provider"
+  ],
+  "files": [
+    {
+      "path": "folio-ui/components/kbd.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"kbd\"\n * type=\"ui\"\n * title=\"Kbd\"\n * description=\"Mechanical typewriter keycap badge for keyboard shortcuts.\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport function Kbd({ className, ...props }: React.HTMLAttributes<HTMLElement>) {\n  return (\n    <kbd\n      className={cn(\n        \"folio-font-mono inline-flex items-center justify-center min-w-[1.5rem] h-6 px-1.5 text-[11px] font-medium text-[var(--folio-fg)] bg-[var(--folio-surface)] border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] shadow-[0_2px_0_var(--folio-border)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

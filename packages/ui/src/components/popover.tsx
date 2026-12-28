@@ -1,0 +1,40 @@
+/**
+ * @registry
+ * name="popover"
+ * type="ui"
+ * title="Popover"
+ * description="Accessible Base UI floating paper note popover."
+ * dependencies="@base-ui/react"
+ */
+import * as React from "react";
+import { Popover as BasePopover } from "@base-ui/react/popover";
+import { cn } from "../lib/cn";
+
+export const Popover = BasePopover.Root;
+export const PopoverTrigger = BasePopover.Trigger;
+
+export function PopoverContent({
+  className,
+  sideOffset = 8,
+  children,
+  ...props
+}: Omit<React.ComponentPropsWithoutRef<typeof BasePopover.Popup>, "className"> & {
+  className?: string;
+  sideOffset?: number;
+}) {
+  return (
+    <BasePopover.Portal>
+      <BasePopover.Positioner sideOffset={sideOffset} className="z-50">
+        <BasePopover.Popup
+          className={cn(
+            "folio-sheet-elevated w-72 p-4 text-sm text-[var(--folio-fg)] outline-none",
+            className,
+          )}
+          {...props}
+        >
+          {children}
+        </BasePopover.Popup>
+      </BasePopover.Positioner>
+    </BasePopover.Portal>
+  );
+}

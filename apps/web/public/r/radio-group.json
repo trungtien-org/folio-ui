@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-group",
+  "type": "registry:ui",
+  "title": "Radio Group",
+  "description": "Accessible Base UI radio group styled like archival catalog checkboxes.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "folio-provider"
+  ],
+  "files": [
+    {
+      "path": "folio-ui/components/radio-group.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"radio-group\"\n * type=\"ui\"\n * title=\"Radio Group\"\n * description=\"Accessible Base UI radio group styled like archival catalog checkboxes.\"\n * dependencies=\"@base-ui/react\"\n */\nimport * as React from \"react\";\nimport { RadioGroup as BaseRadioGroup } from \"@base-ui/react/radio-group\";\nimport { Radio as BaseRadio } from \"@base-ui/react/radio\";\nimport { cn } from \"../lib/cn\";\nimport { useFolio } from \"../provider/FolioProvider\";\n\nexport interface RadioGroupProps\n  extends Omit<React.ComponentPropsWithoutRef<typeof BaseRadioGroup>, \"className\"> {\n  className?: string;\n}\n\nexport function RadioGroup({ className, onValueChange, ...props }: RadioGroupProps) {\n  const { playSound } = useFolio();\n  return (\n    <BaseRadioGroup\n      onValueChange={(val, details) => {\n        playSound(\"pencil-tick\");\n        onValueChange?.(val, details);\n      }}\n      className={cn(\"flex flex-col gap-2.5\", className)}\n      {...props}\n    />\n  );\n}\n\nexport interface RadioItemProps\n  extends Omit<React.ComponentPropsWithoutRef<typeof BaseRadio.Root>, \"className\"> {\n  label: React.ReactNode;\n  description?: React.ReactNode;\n  className?: string;\n}\n\nexport function RadioItem({ label, description, className, ...props }: RadioItemProps) {\n  return (\n    <label\n      className={cn(\n        \"inline-flex items-start gap-2.5 cursor-pointer select-none text-sm text-[var(--folio-fg)]\",\n        className,\n      )}\n    >\n      <BaseRadio.Root\n        className=\"folio-focus mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-[var(--folio-border)] bg-[var(--folio-surface)] data-[checked]:border-[var(--folio-accent)]\"\n        {...props}\n      >\n        <BaseRadio.Indicator className=\"h-2 w-2 rounded-full bg-[var(--folio-accent)]\" />\n      </BaseRadio.Root>\n      <span className=\"flex flex-col\">\n        <span className=\"font-medium leading-tight\">{label}</span>\n        {description && (\n          <span className=\"text-xs text-[var(--folio-muted)] mt-0.5\">{description}</span>\n        )}\n      </span>\n    </label>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sheet",
+  "type": "registry:ui",
+  "title": "Sheet",
+  "description": "Slide-out editorial folio drawer powered by Base UI Dialog.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "folio-provider"
+  ],
+  "files": [
+    {
+      "path": "folio-ui/components/sheet.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"sheet\"\n * type=\"ui\"\n * title=\"Sheet\"\n * description=\"Slide-out editorial folio drawer powered by Base UI Dialog.\"\n * dependencies=\"@base-ui/react\"\n */\nimport * as React from \"react\";\nimport { Dialog as BaseDialog } from \"@base-ui/react/dialog\";\nimport { cn } from \"../lib/cn\";\n\nexport const Sheet = BaseDialog.Root;\nexport const SheetTrigger = BaseDialog.Trigger;\nexport const SheetClose = BaseDialog.Close;\n\nexport function SheetContent({\n  side = \"right\",\n  title,\n  description,\n  className,\n  children,\n}: {\n  side?: \"left\" | \"right\";\n  title?: React.ReactNode;\n  description?: React.ReactNode;\n  className?: string;\n  children: React.ReactNode;\n}) {\n  return (\n    <BaseDialog.Portal>\n      <BaseDialog.Backdrop className=\"fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px]\" />\n      <BaseDialog.Popup\n        className={cn(\n          \"folio-sheet-elevated fixed top-0 bottom-0 z-50 w-[min(92vw,380px)] p-6 overflow-y-auto outline-none rounded-none\",\n          side === \"right\" ? \"right-0 border-l\" : \"left-0 border-r\",\n          className,\n        )}\n      >\n        <div className=\"flex items-start justify-between gap-4 pb-4 mb-4 border-b border-[var(--folio-rule)]\">\n          <div>\n            {title && (\n              <BaseDialog.Title className=\"folio-font-display text-lg font-semibold text-[var(--folio-fg)]\">\n                {title}\n              </BaseDialog.Title>\n            )}\n            {description && (\n              <BaseDialog.Description className=\"text-xs text-[var(--folio-muted)] mt-1\">\n                {description}\n              </BaseDialog.Description>\n            )}\n          </div>\n          <BaseDialog.Close\n            aria-label=\"Close\"\n            className=\"folio-focus h-8 w-8 inline-flex items-center justify-center border border-[var(--folio-rule)] rounded-[var(--folio-radius-sm)] text-[var(--folio-muted)] hover:text-[var(--folio-fg)] cursor-pointer\"\n          >\n            ✕\n          </BaseDialog.Close>\n        </div>\n        {children}\n      </BaseDialog.Popup>\n    </BaseDialog.Portal>\n  );\n}\n"
+    }
+  ]
+}

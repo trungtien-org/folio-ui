@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Material 5: ZINE — Independent Cut-and-Paste Collage Press
+   Recycled warm kraft stock, stark photocopy ink, vermilion rubber stamp red
+   ========================================================================== */
+
+[data-folio-theme="zine"][data-folio-mode="light"],
+[data-folio-theme="zine"]:not([data-folio-mode="dark"]) {
+  --folio-bg: #ebe1ce;
+  --folio-surface: #faf4e6;
+  --folio-surface-alt: #dfd3bc;
+  --folio-fg: #181410;
+  --folio-muted: #564c40;
+  --folio-border: #181410;
+  --folio-rule: rgba(24, 20, 16, 0.28);
+
+  --folio-accent: #b2251d;
+  --folio-accent-fg: #faf4e6;
+  --folio-accent-2: #1f5c4e;
+  --folio-accent-3: #c78312;
+  --folio-highlight: rgba(239, 196, 67, 0.52);
+
+  --folio-danger: #c42f26;
+  --folio-success: #1f5c4e;
+  --folio-warning: #b37007;
+  --folio-info: #294c7a;
+
+  --folio-radius: 2px;
+  --folio-radius-sm: 1px;
+  --folio-radius-lg: 4px;
+  --folio-border-width: 2px;
+  --folio-shadow: 4px 4px 0 rgba(24, 20, 16, 0.88);
+  --folio-shadow-elevated: 6px 6px 0 rgba(24, 20, 16, 0.92);
+  --folio-grain-opacity: 0.085;
+  --folio-paper-pattern: radial-gradient(rgba(24, 20, 16, 0.07) 1px, transparent 1px);
+  --folio-paper-pattern-size: 12px 12px;
+}
+
+[data-folio-theme="zine"][data-folio-mode="dark"] {
+  --folio-bg: #1c1814;
+  --folio-surface: #27221c;
+  --folio-surface-alt: #322c24;
+  --folio-fg: #f4ebd8;
+  --folio-muted: #baae9a;
+  --folio-border: #d9ccb4;
+  --folio-rule: rgba(244, 235, 216, 0.24);
+
+  --folio-accent: #f0564a;
+  --folio-accent-fg: #1a0d0b;
+  --folio-accent-2: #58b89f;
+  --folio-accent-3: #f2bc4b;
+  --folio-highlight: rgba(242, 188, 75, 0.28);
+
+  --folio-danger: #f56358;
+  --folio-success: #58b89f;
+  --folio-warning: #f2bc4b;
+  --folio-info: #78aae8;
+
+  --folio-radius: 2px;
+  --folio-radius-sm: 1px;
+  --folio-radius-lg: 4px;
+  --folio-border-width: 2px;
+  --folio-shadow: 4px 4px 0 rgba(0, 0, 0, 0.72);
+  --folio-shadow-elevated: 6px 6px 0 rgba(0, 0, 0, 0.82);
+  --folio-grain-opacity: 0.075;
+  --folio-paper-pattern: radial-gradient(rgba(244, 235, 216, 0.06) 1px, transparent 1px);
+  --folio-paper-pattern-size: 12px 12px;
+}

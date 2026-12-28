@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-dialog",
+  "type": "registry:ui",
+  "title": "Alert Dialog",
+  "description": "Accessible Base UI confirmation sheet for high-consequence actions.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "folio-provider"
+  ],
+  "files": [
+    {
+      "path": "folio-ui/components/alert-dialog.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"alert-dialog\"\n * type=\"ui\"\n * title=\"Alert Dialog\"\n * description=\"Accessible Base UI confirmation sheet for high-consequence actions.\"\n * dependencies=\"@base-ui/react\"\n */\nimport * as React from \"react\";\nimport { AlertDialog as BaseAlertDialog } from \"@base-ui/react/alert-dialog\";\nimport { cn } from \"../lib/cn\";\n\nexport const AlertDialog = BaseAlertDialog.Root;\nexport const AlertDialogTrigger = BaseAlertDialog.Trigger;\nexport const AlertDialogClose = BaseAlertDialog.Close;\n\nexport function AlertDialogContent({\n  className,\n  title,\n  description,\n  children,\n  ...props\n}: Omit<React.ComponentPropsWithoutRef<typeof BaseAlertDialog.Popup>, \"className\"> & {\n  className?: string;\n  title: React.ReactNode;\n  description?: React.ReactNode;\n}) {\n  return (\n    <BaseAlertDialog.Portal>\n      <BaseAlertDialog.Backdrop className=\"fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px]\" />\n      <BaseAlertDialog.Popup\n        className={cn(\n          \"folio-sheet-elevated fixed left-1/2 top-1/2 z-50 w-[min(92vw,440px)] -translate-x-1/2 -translate-y-1/2 p-6 outline-none\",\n          className,\n        )}\n        {...props}\n      >\n        <BaseAlertDialog.Title className=\"folio-font-display text-lg font-semibold text-[var(--folio-fg)]\">\n          {title}\n        </BaseAlertDialog.Title>\n        {description && (\n          <BaseAlertDialog.Description className=\"text-sm text-[var(--folio-muted)] mt-2 leading-relaxed\">\n            {description}\n          </BaseAlertDialog.Description>\n        )}\n        <div className=\"mt-5 flex items-center justify-end gap-2.5\">{children}</div>\n      </BaseAlertDialog.Popup>\n    </BaseAlertDialog.Portal>\n  );\n}\n"
+    }
+  ]
+}

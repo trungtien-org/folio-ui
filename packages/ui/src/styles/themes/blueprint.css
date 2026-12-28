@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Material 4: BLUEPRINT — Cyanotype & Architectural Technical Drafting
+   Light: Diazo drafting vellum (#EDF3F7) with Prussian ink (#003153)
+   Dark: Authentic Potassium Ferricyanide Prussian Blue (#09223A) & chalk ink
+   ========================================================================== */
+
+[data-folio-theme="blueprint"][data-folio-mode="light"],
+[data-folio-theme="blueprint"]:not([data-folio-mode="dark"]) {
+  --folio-bg: #ebf2f7;
+  --folio-surface: #f7fafd;
+  --folio-surface-alt: #dfeaf2;
+  --folio-fg: #07263f;
+  --folio-muted: #39607f;
+  --folio-border: #175480;
+  --folio-rule: rgba(23, 84, 128, 0.26);
+
+  --folio-accent: #0f4c7a;
+  --folio-accent-fg: #f7fafd;
+  --folio-accent-2: #1f74a8;
+  --folio-accent-3: #b86a12;
+  --folio-highlight: rgba(31, 116, 168, 0.2);
+
+  --folio-danger: #b43138;
+  --folio-success: #1b6b58;
+  --folio-warning: #b86a12;
+  --folio-info: #0f4c7a;
+
+  --folio-radius: 0px;
+  --folio-radius-sm: 0px;
+  --folio-radius-lg: 0px;
+  --folio-border-width: 1px;
+  --folio-shadow: 0 0 0 1px rgba(23, 84, 128, 0.08);
+  --folio-shadow-elevated: 0 10px 26px rgba(7, 38, 63, 0.16);
+  --folio-grain-opacity: 0.035;
+  --folio-paper-pattern:
+    linear-gradient(to right, rgba(23, 84, 128, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 84, 128, 0.12) 1px, transparent 1px),
+    linear-gradient(to right, rgba(23, 84, 128, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 84, 128, 0.24) 1px, transparent 1px);
+  --folio-paper-pattern-size: 16px 16px, 16px 16px, 80px 80px, 80px 80px;
+}
+
+[data-folio-theme="blueprint"][data-folio-mode="dark"] {
+  --folio-bg: #082038;
+  --folio-surface: #0e2c4a;
+  --folio-surface-alt: #14385c;
+  --folio-fg: #eaf3fa;
+  --folio-muted: #9bc0dc;
+  --folio-border: #6cb4e4;
+  --folio-rule: rgba(155, 192, 220, 0.25);
+
+  --folio-accent: #68ccf8;
+  --folio-accent-fg: #05182b;
+  --folio-accent-2: #a8d8f8;
+  --folio-accent-3: #f5be4f;
+  --folio-highlight: rgba(104, 204, 248, 0.22);
+
+  --folio-danger: #ff7c82;
+  --folio-success: #5ed4b3;
+  --folio-warning: #f5be4f;
+  --folio-info: #68ccf8;
+
+  --folio-radius: 0px;
+  --folio-radius-sm: 0px;
+  --folio-radius-lg: 0px;
+  --folio-border-width: 1px;
+  --folio-shadow: 0 0 0 1px rgba(108, 180, 228, 0.16);
+  --folio-shadow-elevated: 0 14px 36px rgba(2, 12, 24, 0.55);
+  --folio-grain-opacity: 0.05;
+  --folio-paper-pattern:
+    linear-gradient(to right, rgba(155, 192, 220, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(155, 192, 220, 0.08) 1px, transparent 1px),
+    linear-gradient(to right, rgba(155, 192, 220, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(155, 192, 220, 0.18) 1px, transparent 1px);
+  --folio-paper-pattern-size: 16px 16px, 16px 16px, 80px 80px, 80px 80px;
+}
