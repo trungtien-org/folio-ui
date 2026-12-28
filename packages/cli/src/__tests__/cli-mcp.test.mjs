@@ -63,17 +63,31 @@ describe("@folio-ui/cli & built-in MCP server", () => {
     });
 
     await new Promise((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error("MCP timeout")), 5000);
+      const cleanup = () => {
+        clearInterval(poll);
+        clearTimeout(timer);
+      };
+      const timer = setTimeout(() => {
+        cleanup();
+        child.kill("SIGKILL");
+        reject(new Error("MCP timeout"));
+      }, 5000);
       const poll = setInterval(() => {
         if (responses.length >= 4) {
-          clearInterval(poll);
-          clearTimeout(timer);
+          cleanup();
           resolve();
         }
       }, 25);
+      child.on("exit", (code) => {
+        if (responses.length < 4) {
+          cleanup();
+          reject(new Error(`MCP server exited early with code ${code}`));
+        }
+      });
     });
 
-    child.kill();
+    child.stdin.end();
+    child.kill("SIGTERM");
 
     assert.equal(responses[0].result.serverInfo.name, "folio-ui-mcp");
     assert.ok(responses[1].result.tools.length >= 8);
