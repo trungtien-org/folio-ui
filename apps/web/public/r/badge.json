@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "type": "registry:ui",
+  "title": "Badge",
+  "description": "Editorial press stamp, catalog tag, and ink-spot badge across 5 materials.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "folio-provider"
+  ],
+  "files": [
+    {
+      "path": "folio-ui/components/badge.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"badge\"\n * type=\"ui\"\n * title=\"Badge\"\n * description=\"Editorial press stamp, catalog tag, and ink-spot badge across 5 materials.\"\n * dependencies=\"class-variance-authority\"\n */\nimport * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"../lib/cn\";\n\nexport const badgeVariants = cva(\n  \"inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] leading-none px-2.5 py-1 border rounded-[var(--folio-radius-sm)] select-none whitespace-nowrap\",\n  {\n    variants: {\n      variant: {\n        default:\n          \"bg-[var(--folio-surface-alt)] text-[var(--folio-fg)] border-[var(--folio-border)]\",\n        accent:\n          \"bg-[var(--folio-accent)] text-[var(--folio-accent-fg)] border-[var(--folio-border)]\",\n        outline:\n          \"bg-transparent text-[var(--folio-fg)] border-[var(--folio-border)]\",\n        ink2:\n          \"bg-[var(--folio-accent-2)] text-white border-[var(--folio-border)]\",\n        success:\n          \"bg-[var(--folio-success)]/15 text-[var(--folio-success)] border-[var(--folio-success)]/50\",\n        warning:\n          \"bg-[var(--folio-warning)]/15 text-[var(--folio-warning)] border-[var(--folio-warning)]/50\",\n        danger:\n          \"bg-[var(--folio-danger)]/15 text-[var(--folio-danger)] border-[var(--folio-danger)]/50\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n    },\n  },\n);\n\nexport interface BadgeProps\n  extends React.HTMLAttributes<HTMLSpanElement>,\n    VariantProps<typeof badgeVariants> {}\n\nexport function Badge({ className, variant, ...props }: BadgeProps) {\n  return <span className={cn(badgeVariants({ variant }), className)} {...props} />;\n}\n"
+    }
+  ]
+}

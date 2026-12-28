@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Material 2: BROADSHEET — Fine Editorial Publishing (NYT / Monocle / Kinfolk)
+   Hairline 1px ink rules, restrained vermilion accent, literary serif rhythm
+   ========================================================================== */
+
+[data-folio-theme="broadsheet"][data-folio-mode="light"],
+[data-folio-theme="broadsheet"]:not([data-folio-mode="dark"]) {
+  --folio-bg: #fbf9f4;
+  --folio-surface: #ffffff;
+  --folio-surface-alt: #f3efe6;
+  --folio-fg: #141311;
+  --folio-muted: #575249;
+  --folio-border: #1e1c19;
+  --folio-rule: rgba(20, 19, 17, 0.2);
+
+  --folio-accent: #a6262c;
+  --folio-accent-fg: #ffffff;
+  --folio-accent-2: #243b55;
+  --folio-accent-3: #8c6626;
+  --folio-highlight: rgba(166, 38, 44, 0.14);
+
+  --folio-danger: #a6262c;
+  --folio-success: #245c43;
+  --folio-warning: #9a5d0c;
+  --folio-info: #243b55;
+
+  --folio-radius: 0px;
+  --folio-radius-sm: 0px;
+  --folio-radius-lg: 0px;
+  --folio-border-width: 1px;
+  --folio-shadow: 0 1px 0 rgba(20, 19, 17, 0.06);
+  --folio-shadow-elevated: 0 14px 36px rgba(20, 19, 17, 0.12);
+  --folio-grain-opacity: 0.04;
+  --folio-paper-pattern: none;
+  --folio-paper-pattern-size: 24px 24px;
+}
+
+[data-folio-theme="broadsheet"][data-folio-mode="dark"] {
+  --folio-bg: #121110;
+  --folio-surface: #1b1917;
+  --folio-surface-alt: #24211e;
+  --folio-fg: #f0ece2;
+  --folio-muted: #aba498;
+  --folio-border: #4a453e;
+  --folio-rule: rgba(240, 236, 226, 0.16);
+
+  --folio-accent: #e05a5f;
+  --folio-accent-fg: #140c0c;
+  --folio-accent-2: #8aaad0;
+  --folio-accent-3: #d9ad5b;
+  --folio-highlight: rgba(224, 90, 95, 0.22);
+
+  --folio-danger: #e86b70;
+  --folio-success: #5fb88e;
+  --folio-warning: #e2a94d;
+  --folio-info: #8aaad0;
+
+  --folio-radius: 0px;
+  --folio-radius-sm: 0px;
+  --folio-radius-lg: 0px;
+  --folio-border-width: 1px;
+  --folio-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+  --folio-shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.5);
+  --folio-grain-opacity: 0.035;
+  --folio-paper-pattern: none;
+  --folio-paper-pattern-size: 24px 24px;
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "type": "registry:ui",
+  "title": "Separator",
+  "description": "Accessible editorial rule separator: hairline, double-press, or perforated.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "folio-provider"
+  ],
+  "files": [
+    {
+      "path": "folio-ui/components/separator.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"separator\"\n * type=\"ui\"\n * title=\"Separator\"\n * description=\"Accessible editorial rule separator: hairline, double-press, or perforated.\"\n * dependencies=\"@base-ui/react\"\n */\nimport { Separator as BaseSeparator } from \"@base-ui/react/separator\";\nimport { cn } from \"../lib/cn\";\n\nexport interface SeparatorProps {\n  orientation?: \"horizontal\" | \"vertical\";\n  variant?: \"hairline\" | \"double\" | \"perforated\";\n  className?: string;\n}\n\nexport function Separator({\n  orientation = \"horizontal\",\n  variant = \"hairline\",\n  className,\n}: SeparatorProps) {\n  if (orientation === \"vertical\") {\n    return (\n      <BaseSeparator\n        orientation=\"vertical\"\n        className={cn(\"inline-block w-px self-stretch bg-[var(--folio-rule)]\", className)}\n      />\n    );\n  }\n\n  if (variant === \"double\") {\n    return (\n      <BaseSeparator\n        orientation=\"horizontal\"\n        className={cn(\n          \"w-full h-[5px] border-t border-b border-[var(--folio-border)] my-3\",\n          className,\n        )}\n      />\n    );\n  }\n\n  if (variant === \"perforated\") {\n    return (\n      <BaseSeparator\n        orientation=\"horizontal\"\n        className={cn(\"w-full folio-perforated-line my-3\", className)}\n      />\n    );\n  }\n\n  return (\n    <BaseSeparator\n      orientation=\"horizontal\"\n      className={cn(\"w-full h-px bg-[var(--folio-rule)] my-3\", className)}\n    />\n  );\n}\n"
+    }
+  ]
+}

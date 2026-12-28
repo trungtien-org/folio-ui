@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "type": "registry:ui",
+  "title": "Tooltip",
+  "description": "Accessible Base UI marginalia tooltip on hover or focus.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "folio-provider"
+  ],
+  "files": [
+    {
+      "path": "folio-ui/components/tooltip.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"tooltip\"\n * type=\"ui\"\n * title=\"Tooltip\"\n * description=\"Accessible Base UI marginalia tooltip on hover or focus.\"\n * dependencies=\"@base-ui/react\"\n */\nimport * as React from \"react\";\nimport { Tooltip as BaseTooltip } from \"@base-ui/react/tooltip\";\nimport { cn } from \"../lib/cn\";\n\nexport const TooltipProvider = BaseTooltip.Provider;\nexport const Tooltip = BaseTooltip.Root;\nexport const TooltipTrigger = BaseTooltip.Trigger;\n\nexport function TooltipContent({\n  className,\n  sideOffset = 6,\n  children,\n  ...props\n}: Omit<React.ComponentPropsWithoutRef<typeof BaseTooltip.Popup>, \"className\"> & {\n  className?: string;\n  sideOffset?: number;\n}) {\n  return (\n    <BaseTooltip.Portal>\n      <BaseTooltip.Positioner sideOffset={sideOffset} className=\"z-50\">\n        <BaseTooltip.Popup\n          className={cn(\n            \"px-2.5 py-1.5 text-xs folio-font-mono bg-[var(--folio-fg)] text-[var(--folio-bg)] rounded-[var(--folio-radius-sm)] shadow-md\",\n            className,\n          )}\n          {...props}\n        >\n          {children}\n        </BaseTooltip.Popup>\n      </BaseTooltip.Positioner>\n    </BaseTooltip.Portal>\n  );\n}\n"
+    }
+  ]
+}

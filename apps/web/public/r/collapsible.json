@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "collapsible",
+  "type": "registry:ui",
+  "title": "Collapsible",
+  "description": "Accessible Base UI expandable archival foldout section.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "folio-provider"
+  ],
+  "files": [
+    {
+      "path": "folio-ui/components/collapsible.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"collapsible\"\n * type=\"ui\"\n * title=\"Collapsible\"\n * description=\"Accessible Base UI expandable archival foldout section.\"\n * dependencies=\"@base-ui/react\"\n */\nimport * as React from \"react\";\nimport { Collapsible as BaseCollapsible } from \"@base-ui/react/collapsible\";\nimport { cn } from \"../lib/cn\";\n\nexport const Collapsible = BaseCollapsible.Root;\n\nexport function CollapsibleTrigger({\n  className,\n  ...props\n}: Omit<React.ComponentPropsWithoutRef<typeof BaseCollapsible.Trigger>, \"className\"> & {\n  className?: string;\n}) {\n  return (\n    <BaseCollapsible.Trigger\n      className={cn(\n        \"folio-focus inline-flex items-center gap-2 text-sm font-medium text-[var(--folio-fg)] hover:text-[var(--folio-accent)] cursor-pointer\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function CollapsibleContent({\n  className,\n  ...props\n}: Omit<React.ComponentPropsWithoutRef<typeof BaseCollapsible.Panel>, \"className\"> & {\n  className?: string;\n}) {\n  return <BaseCollapsible.Panel className={cn(\"mt-2\", className)} {...props} />;\n}\n"
+    }
+  ]
+}

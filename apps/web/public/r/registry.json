@@ -1,0 +1,1061 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "folio-ui",
+  "homepage": "https://trungtien-org.github.io/folio-ui",
+  "items": [
+    {
+      "name": "folio-styles",
+      "type": "registry:style",
+      "title": "Folio Styles & 5 Print Materials",
+      "description": "Core --folio-* CSS tokens, GPU-safe tiled SVG feTurbulence paper grain, print primitives (.folio-paper, .folio-sheet, .folio-overprint, .folio-drop-cap, .folio-highlight), and 5 materials (risograph, broadsheet, notebook, blueprint, zine) in Light & Dark modes.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "folio-ui/styles/tokens.css",
+          "type": "registry:file",
+          "target": "src/styles/tokens.css"
+        },
+        {
+          "path": "folio-ui/styles/themes/risograph.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/risograph.css"
+        },
+        {
+          "path": "folio-ui/styles/themes/broadsheet.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/broadsheet.css"
+        },
+        {
+          "path": "folio-ui/styles/themes/notebook.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/notebook.css"
+        },
+        {
+          "path": "folio-ui/styles/themes/blueprint.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/blueprint.css"
+        },
+        {
+          "path": "folio-ui/styles/themes/zine.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/zine.css"
+        },
+        {
+          "path": "folio-ui/styles/index.css",
+          "type": "registry:file",
+          "target": "src/styles/index.css"
+        }
+      ]
+    },
+    {
+      "name": "folio-provider",
+      "type": "registry:ui",
+      "title": "FolioProvider, Paper Audio & Halftone Engine",
+      "description": "Context provider for switching 5 print materials, light/dark modes, paper grain, ink bleed, reduced motion, SSR-safe tactile paper/stamp Web Audio synth, and deterministic Risograph halftone canvas engine.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "folio-styles"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/lib/types.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "folio-ui/lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "folio-ui/lib/sound.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "folio-ui/lib/halftone.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "folio-ui/provider/FolioProvider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "folio-icons",
+      "type": "registry:ui",
+      "title": "Folio Editorial Ink Icons (52 × 24×24)",
+      "description": "52 custom hand-crafted 24x24 editorial, printmaking, stationery & drafting SVG icons with FOLIO_ICONS map and category metadata.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "folio-ui/icons/FolioIcon.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "folio-ui/icons/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Accessible Base UI ruled editorial accordion for colophons, FAQs, and footnotes.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "Accessible Base UI confirmation sheet for high-consequence actions.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Editorial notice callout and press errata banner with semantic ink accents.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Editorial author portrait medallion with monogram fallback.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Editorial press stamp, catalog tag, and ink-spot badge across 5 materials.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Editorial section path breadcrumb with hairline slash dividers.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Tactile paper-press button with primary, outline, ghost, editorial, ink, and destructive variants.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Tactile printed sheet card with header, folio number, title, description, content, and footer.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Accessible Base UI checkbox with crisp hand-checked ink stroke.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "Archival press specimen code block with filename header and one-click copy.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/code-block.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Accessible Base UI expandable archival foldout section.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command-menu",
+      "type": "registry:ui",
+      "title": "Command Menu",
+      "description": "Keyboard-first editorial catalog search & command palette (Cmd/Ctrl+K).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/command-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Accessible Base UI printed-sheet modal dialog with archival backdrop.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Accessible Base UI press-index dropdown menu with keyboard navigation.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "Accessible Base UI citation/glossary preview card on hover.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Paper-form text input with standard recessed or stationery ruled-line style.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Mechanical typewriter keycap badge for keyboard shortcuts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Folio page-number pagination bar styled like archival journal folios.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Accessible Base UI floating paper note popover.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Accessible Base UI press-run progress bar with halftone track texture.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Accessible Base UI radio group styled like archival catalog checkboxes.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "Accessible Base UI archival scrollable viewport with slim hairline scrollbar.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Accessible Base UI editorial dropdown select with crisp ink items.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Accessible editorial rule separator: hairline, double-press, or perforated.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Slide-out editorial folio drawer powered by Base UI Dialog.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Quiet uncoated-paper loading placeholder block.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Accessible Base UI drafting ruler slider with tick markings and live value label.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Rotating print-registration target spinner for pending operations.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Accessible Base UI mechanical press switch with paper-tab thumb.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Financial broadsheet and archival ledger table with hairline rules and tabular numerals.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Accessible Base UI editorial index-folder tabs with crisp ink underline.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Multi-line editorial manuscript or ruled notebook textarea.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Tactile paper-slip toast notification queue with useFolioToast hook.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "Accessible Base UI press-plate segmented toggle group.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Accessible Base UI marginalia tooltip on hover or focus.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/components/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "blueprint-frame",
+      "type": "registry:block",
+      "title": "Blueprint Frame & Title Block",
+      "description": "Architectural cyanotype drafting frame with corner crop marks and engineering title block.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/blueprint-frame.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "bookmark-ribbon",
+      "type": "registry:block",
+      "title": "Bookmark Ribbon",
+      "description": "Satin/linen swallowtail bookmark ribbon with chapter index and reading progress indicator.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/bookmark-ribbon.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "drop-cap-article",
+      "type": "registry:block",
+      "title": "Drop Cap Article, Pull Quote & Colophon",
+      "description": "Long-form literary article container with ornamental drop cap, pull quotes, and book colophon.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/drop-cap-article.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "editorial-grid",
+      "type": "registry:block",
+      "title": "Editorial Grid & Masthead",
+      "description": "Broadsheet and magazine multi-column layout with hairline column dividers and dateline masthead.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/editorial-grid.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "field-notebook-entry",
+      "type": "registry:block",
+      "title": "Field Notebook Entry",
+      "description": "Midori/Hobonichi-inspired dated field journal entry with stitched spine, dot-grid surface, and tags.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/field-notebook-entry.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "folio-theme-switcher",
+      "type": "registry:block",
+      "title": "Folio Theme Switcher",
+      "description": "Interactive paper-swatch selector for switching all 5 print materials, Light/Dark, Paper Grain, and Sound FX.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/folio-theme-switcher.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "index-card",
+      "type": "registry:block",
+      "title": "Index Card",
+      "description": "Archival library index card and tabbed IndexCardDeck with catalog rules and red header line.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/index-card.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "margin-note",
+      "type": "registry:block",
+      "title": "Margin Note (Tufte Sidenote)",
+      "description": "Edward Tufte-inspired sidenote anchored in the desktop margin with graceful inline disclosure on mobile.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/margin-note.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "perforated-ticket",
+      "type": "registry:block",
+      "title": "Perforated Ticket",
+      "description": "Tactile event or press admission ticket with semicircular punch notches and interactive tear-off stub.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/perforated-ticket.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "receipt-slip",
+      "type": "registry:block",
+      "title": "Receipt Slip",
+      "description": "Tactile bookstore and print-shop receipt slip with serrated paper edges, ledger rows, and paid stamp.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/receipt-slip.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "risograph-duotone-canvas",
+      "type": "registry:block",
+      "title": "Risograph Duotone Canvas",
+      "description": "Real HTML5 Canvas 2-to-3 soy ink halftone separation engine with registration offset and PNG export.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/risograph-duotone-canvas.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "stamp-button",
+      "type": "registry:block",
+      "title": "Stamp Button",
+      "description": "Tactile rubber-stamp button that thuds down with press audio and leaves a weathered ink imprint.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/stamp-button.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "studio-layout-composer",
+      "type": "registry:block",
+      "title": "Zine & Broadsheet Layout Composer",
+      "description": "Interactive editorial spread composer switching between Broadsheet 3-column, Tufte Margin-Note Essay, and Zine Collage with copyable JSX.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider",
+        "editorial-grid",
+        "drop-cap-article",
+        "margin-note",
+        "washi-note",
+        "stamp-button",
+        "code-block"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/studio-layout-composer.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "studio-risograph",
+      "type": "registry:block",
+      "title": "Risograph Layer & Halftone Studio",
+      "description": "Interactive 2-to-3 drum Risograph print studio with official soy inks, halftone screen controls, registration shift, image upload, and PNG/JSX export.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider",
+        "risograph-duotone-canvas",
+        "button",
+        "code-block"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/studio-risograph.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "studio-stamp-seal",
+      "type": "registry:block",
+      "title": "Stamp & Wax Seal Maker",
+      "description": "Interactive studio to design custom rubber ink stamps and embossed wax seals, test-stamp onto a live paper sheet, and copy JSX.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider",
+        "wax-seal",
+        "button",
+        "code-block"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/studio-stamp-seal.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "template-digital-magazine",
+      "type": "registry:block",
+      "title": "Template: Digital Magazine",
+      "description": "Full-app interactive bilingual digital broadsheet & literary magazine with issue selector, drop caps, Tufte margin notes, bookmark ribbon, and reader colophon.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider",
+        "editorial-grid",
+        "drop-cap-article",
+        "margin-note",
+        "bookmark-ribbon",
+        "risograph-duotone-canvas",
+        "washi-note",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/template-digital-magazine.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "template-field-notebook",
+      "type": "registry:block",
+      "title": "Template: Research Field-Notebook & AI Reader",
+      "description": "Interactive research notebook and AI reading companion with archival index card deck, dated field entries, washi highlights, and interactive citation synthesis.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider",
+        "field-notebook-entry",
+        "index-card",
+        "washi-note",
+        "button",
+        "badge",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/template-field-notebook.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "template-indie-bookstore",
+      "type": "registry:block",
+      "title": "Template: Indie Bookstore & Publishing House",
+      "description": "Interactive independent publishing house & bookstore with edition filters, live cart generating a serrated ReceiptSlip, perforated launch ticket, and stamp-to-checkout.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider",
+        "receipt-slip",
+        "perforated-ticket",
+        "stamp-button",
+        "badge",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/template-indie-bookstore.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "washi-note",
+      "type": "registry:block",
+      "title": "Washi Note",
+      "description": "Tactile stationery note pinned with translucent patterned Japanese washi tape strips.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/washi-note.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "wax-seal",
+      "type": "registry:block",
+      "title": "Wax Seal",
+      "description": "Embossed scalloped wax seal medallion with monogram, pigment variants, and press-to-seal SFX.",
+      "dependencies": [],
+      "registryDependencies": [
+        "folio-provider"
+      ],
+      "files": [
+        {
+          "path": "folio-ui/blocks/wax-seal.tsx",
+          "type": "registry:block"
+        }
+      ]
+    }
+  ]
+}
