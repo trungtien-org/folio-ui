@@ -47,7 +47,7 @@ export function HomePage({
           <div className="lg:col-span-7 space-y-6">
             <div className="flex flex-wrap gap-2">
               <Badge variant="accent">ZERO PIXEL ART</Badge>
-              <Badge variant="outline">58 REGISTRY ITEMS</Badge>
+              <Badge variant="outline">105 LIVE ITEMS</Badge>
               <Badge variant="ink2">CLI + STDIO MCP</Badge>
               <Badge variant="default">52 INK ICONS</Badge>
             </div>
@@ -86,7 +86,7 @@ export function HomePage({
                 <StampButton stampText={isVi ? "ĐÃ DUYỆT BẢN IN" : "PRESS APPROVED"}>
                   {isVi ? "Đóng dấu mộc thử" : "Press Rubber Stamp"}
                 </StampButton>
-                <WaxSeal monogram="FP" subtitle="EDITION 1.0" pigment="vermilion" size={68} />
+                <WaxSeal monogram="FP" subtitle="EDITION 2.0" pigment="vermilion" size={68} />
               </div>
               <PerforatedTicket
                 edition={isVi ? "VÉ XƯỞNG IN · XÉ THỬ CUỐNG VÉ" : "PRESS PASS · INTERACTIVE TEAR"}

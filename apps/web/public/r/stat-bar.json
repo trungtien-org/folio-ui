@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat-bar",
+  "type": "registry:block",
+  "title": "Stat Bar",
+  "description": "Broadsheet editorial KPI ticker strip with hairline column dividers, tabular numerals, and delta badges.",
+  "dependencies": [],
+  "registryDependencies": [
+    "folio-provider"
+  ],
+  "files": [
+    {
+      "path": "folio-ui/blocks/stat-bar.tsx",
+      "type": "registry:block",
+      "content": "/**\n * @registry\n * name=\"stat-bar\"\n * type=\"block\"\n * title=\"Stat Bar\"\n * description=\"Broadsheet editorial KPI ticker strip with hairline column dividers, tabular numerals, and delta badges.\"\n */\nimport { cn } from \"../lib/cn\";\n\nexport interface StatBarItem {\n  id: string;\n  label: string;\n  value: string;\n  delta?: string;\n  trend?: \"up\" | \"down\" | \"flat\";\n  note?: string;\n}\n\nexport interface StatBarProps {\n  items?: StatBarItem[];\n  className?: string;\n}\n\nconst DEFAULT_STATS: StatBarItem[] = [\n  { id: \"s1\", label: \"PRINT RUN\", value: \"12,400\", delta: \"+14.2%\", trend: \"up\", note: \"140gsm cotton\" },\n  { id: \"s2\", label: \"SUBSCRIBERS\", value: \"8,920\", delta: \"+6.8%\", trend: \"up\", note: \"92% renewal\" },\n  { id: \"s3\", label: \"AVG READ TIME\", value: \"7m 42s\", delta: \"+1m 10s\", trend: \"up\", note: \"65ch measure\" },\n  { id: \"s4\", label: \"PRESS DEFECTS\", value: \"0.3%\", delta: \"-0.4%\", trend: \"down\", note: \"Riso drum OK\" },\n];\n\nexport function StatBar({ items = DEFAULT_STATS, className }: StatBarProps) {\n  return (\n    <div\n      className={cn(\n        \"folio-sheet grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--folio-rule)]\",\n        className,\n      )}\n    >\n      {items.map((item) => (\n        <div key={item.id} className=\"p-4 space-y-1.5\">\n          <div className=\"flex items-center justify-between gap-2\">\n            <span className=\"folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-muted)] font-semibold\">\n              {item.label}\n            </span>\n            {item.delta && (\n              <span\n                className={cn(\n                  \"folio-font-mono text-[10px] font-bold px-1.5 py-0.5 rounded-[2px]\",\n                  item.trend === \"down\"\n                    ? \"text-[var(--folio-accent-2)] bg-[var(--folio-surface-alt)]\"\n                    : item.trend === \"flat\"\n                      ? \"text-[var(--folio-muted)] bg-[var(--folio-surface-alt)]\"\n                      : \"text-[var(--folio-success)] bg-[var(--folio-surface-alt)]\",\n                )}\n              >\n                {item.delta}\n              </span>\n            )}\n          </div>\n          <div className=\"folio-font-display text-2xl font-bold tabular-nums text-[var(--folio-fg)] leading-tight\">\n            {item.value}\n          </div>\n          {item.note && (\n            <div className=\"folio-font-mono text-[10px] text-[var(--folio-muted)]\">\n              {item.note}\n            </div>\n          )}\n        </div>\n      ))}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

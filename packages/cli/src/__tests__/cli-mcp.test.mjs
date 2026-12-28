@@ -18,7 +18,7 @@ describe("@folio-ui/cli & built-in MCP server", () => {
     assert.match(out, /editorial-typography/);
   });
 
-  it("lists registry components via CLI", () => {
+  it("lists >= 100 registry components via CLI including v2 blocks", () => {
     const out = execFileSync(process.execPath, [CLI_BIN, "list"], {
       cwd: REPO_ROOT,
       encoding: "utf8",
@@ -26,6 +26,11 @@ describe("@folio-ui/cli & built-in MCP server", () => {
     assert.match(out, /stamp-button/);
     assert.match(out, /perforated-ticket/);
     assert.match(out, /risograph-duotone-canvas/);
+    assert.match(out, /action-button/);
+    assert.match(out, /data-table/);
+    assert.match(out, /kanban-board/);
+    assert.match(out, /editorial-404/);
+    assert.match(out, /weather-almanac/);
   });
 
   it("responds to MCP initialize, tools/list, and tools/call over stdio NDJSON", async () => {
@@ -61,6 +66,12 @@ describe("@folio-ui/cli & built-in MCP server", () => {
       method: "tools/call",
       params: { name: "list_skills", arguments: {} },
     });
+    send({
+      jsonrpc: "2.0",
+      id: 5,
+      method: "tools/call",
+      params: { name: "list_components", arguments: { type: "all" } },
+    });
 
     await new Promise((resolve, reject) => {
       const cleanup = () => {
@@ -73,13 +84,13 @@ describe("@folio-ui/cli & built-in MCP server", () => {
         reject(new Error("MCP timeout"));
       }, 5000);
       const poll = setInterval(() => {
-        if (responses.length >= 4) {
+        if (responses.length >= 5) {
           cleanup();
           resolve();
         }
       }, 25);
       child.on("exit", (code) => {
-        if (responses.length < 4) {
+        if (responses.length < 5) {
           cleanup();
           reject(new Error(`MCP server exited early with code ${code}`));
         }
@@ -93,5 +104,7 @@ describe("@folio-ui/cli & built-in MCP server", () => {
     assert.ok(responses[1].result.tools.length >= 8);
     assert.match(responses[2].result.content[0].text, /RisographDuotoneCanvas/);
     assert.match(responses[3].result.content[0].text, /folio-risograph-halftone/);
+    const listed = JSON.parse(responses[4].result.content[0].text);
+    assert.ok(listed.total >= 100, `Expected >= 100 MCP registry items, got ${listed.total}`);
   });
 });

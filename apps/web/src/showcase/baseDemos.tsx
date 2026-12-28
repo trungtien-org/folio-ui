@@ -1,0 +1,1328 @@
+import * as React from "react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  ActionButton,
+  Alert,
+  AlertDialog,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogTrigger,
+  AnimatedNumber,
+  AnnouncementBar,
+  Avatar,
+  Badge,
+  Breadcrumb,
+  Button,
+  Calendar,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  Carousel,
+  Checkbox,
+  CodeBlock,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+  Combobox,
+  CommandMenu,
+  ContextMenu,
+  Countdown,
+  DatePicker,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogTrigger,
+  Drawer,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+  FOLIO_ICONS,
+  FOLIO_THEMES,
+  FileDropzone,
+  FolioProvider,
+  FormField,
+  HoldButton,
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+  Input,
+  InputGroup,
+  Kbd,
+  OtpInput,
+  Pagination,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  Progress,
+  RadioGroup,
+  RadioItem,
+  Resizable,
+  ScrollArea,
+  SecretField,
+  Select,
+  Separator,
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetTrigger,
+  Skeleton,
+  Slider,
+  Spinner,
+  Switch,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  TagInput,
+  Textarea,
+  ToggleGroup,
+  ToggleGroupItem,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+  useFolioToast,
+} from "folio-ui";
+import type { ShowcaseEntry } from "./types";
+
+function AnimatedNumberDemo() {
+  const [val, setVal] = React.useState(1420);
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="folio-font-display text-3xl font-bold text-[var(--folio-fg)]">
+        <AnimatedNumber value={val} prefix="No. " suffix=" ed." />
+      </div>
+      <div className="flex gap-1.5">
+        <Button size="sm" variant="outline" onClick={() => setVal((v) => v + 250)}>
+          +250
+        </Button>
+        <Button size="sm" variant="secondary" onClick={() => setVal(1420)}>
+          Reset
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+function CommandMenuDemo() {
+  const [open, setOpen] = React.useState(false);
+  const [picked, setPicked] = React.useState<string | null>(null);
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button size="sm" variant="outline" onClick={() => setOpen(true)}>
+        Open Command Palette <Kbd className="ml-1">⌘K</Kbd>
+      </Button>
+      {picked && (
+        <span className="folio-font-mono text-xs text-[var(--folio-accent)]">Selected: {picked}</span>
+      )}
+      <CommandMenu
+        open={open}
+        onOpenChange={setOpen}
+        items={[
+          { id: "1", group: "Print", label: "Run Risograph Proof", shortcut: "⌘P", onSelect: () => setPicked("Run Risograph Proof") },
+          { id: "2", group: "Theme", label: "Switch to Blueprint Dark", shortcut: "⌘B", onSelect: () => setPicked("Switch to Blueprint Dark") },
+          { id: "3", group: "Export", label: "Export PDF/X-4 Sheet", shortcut: "⌘E", onSelect: () => setPicked("Export PDF/X-4 Sheet") },
+        ]}
+      />
+    </div>
+  );
+}
+
+function DrawerDemo() {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <div className="flex items-center gap-3">
+      <Button size="sm" variant="outline" onClick={() => setOpen(true)}>
+        Open Archival Drawer
+      </Button>
+      <Drawer
+        open={open}
+        onOpenChange={setOpen}
+        side="bottom"
+        title="Archival Press Drawer"
+        description="Slide-up filing cabinet for proof notes and export settings."
+        footer={
+          <Button size="sm" onClick={() => setOpen(false)}>
+            Close Drawer
+          </Button>
+        }
+      >
+        <p className="text-sm text-[var(--folio-muted)] leading-relaxed">
+          Drawers inherit active paper stock, hairline rules, and keyboard ESC dismissal.
+        </p>
+      </Drawer>
+    </div>
+  );
+}
+
+function PaginationDemo() {
+  const [page, setPage] = React.useState(2);
+  return <Pagination page={page} totalPages={6} onPageChange={setPage} />;
+}
+
+function SelectDemo() {
+  const [stock, setStock] = React.useState("cotton");
+  return (
+    <Select
+      value={stock}
+      onValueChange={setStock}
+      options={[
+        { value: "cotton", label: "Uncoated Cotton 140gsm" },
+        { value: "midori", label: "Midori MD Cream 80gsm" },
+        { value: "kraft", label: "Recycled Kraft 160gsm" },
+      ]}
+    />
+  );
+}
+
+function SliderDemo() {
+  const [val, setVal] = React.useState(68);
+  return (
+    <Slider
+      value={val}
+      onValueChange={(v) => setVal(Array.isArray(v) ? v[0] : v)}
+      label="Soy Ink Coverage"
+      valueDisplay={`${val}%`}
+    />
+  );
+}
+
+function ToastDemo() {
+  const { toast } = useFolioToast();
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Button
+        size="sm"
+        onClick={() =>
+          toast({
+            title: "Press Proof Saved",
+            description: "Folio #14 queued for Risograph separation.",
+            tone: "success",
+          })
+        }
+      >
+        Success Toast
+      </Button>
+      <Button
+        size="sm"
+        variant="outline"
+        onClick={() =>
+          toast({
+            title: "Paper Stock Notice",
+            description: "Switched tray to 140gsm warm uncoated cotton.",
+            tone: "default",
+          })
+        }
+      >
+        Info Toast
+      </Button>
+    </div>
+  );
+}
+
+function ContextMenuDemo() {
+  const [last, setLast] = React.useState("Right-click card below");
+  return (
+    <ContextMenu
+      items={[
+        { id: "proof", label: "Open Press Proof", shortcut: "⌘P", onSelect: () => setLast("Opened Press Proof") },
+        { id: "copy", label: "Copy Colophon Spec", shortcut: "⌘C", onSelect: () => setLast("Copied Colophon Spec") },
+        { id: "sep", separator: true },
+        { id: "archive", label: "Move to Errata", tone: "danger", onSelect: () => setLast("Moved to Errata") },
+      ]}
+    >
+      <div className="folio-inset p-4 text-center space-y-1 cursor-context-menu">
+        <div className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
+          RIGHT-CLICK ZONE
+        </div>
+        <div className="text-xs text-[var(--folio-fg)]">{last}</div>
+      </div>
+    </ContextMenu>
+  );
+}
+
+function OtpDemo() {
+  const [code, setCode] = React.useState("202");
+  return (
+    <div className="space-y-2">
+      <OtpInput value={code} onValueChange={setCode} />
+      <div className="folio-font-mono text-[10px] text-[var(--folio-muted)]">
+        Value: {code || "—"}
+      </div>
+    </div>
+  );
+}
+
+export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
+  // ================= FOUNDATION (3) =================
+  {
+    slug: "folio-styles",
+    title: "Folio Styles & Tokens",
+    titleVi: "Hệ Token & 5 Chất Liệu Giấy",
+    category: "foundation",
+    description: "Core --folio-* CSS variables, GPU-safe 180×180 tiled SVG paper grain, and 5 materials × Light/Dark.",
+    descriptionVi: "Biến CSS --folio-*, hạt giấy SVG tile 180×180 siêu nhẹ và 5 chất liệu giấy Sáng/Tối.",
+    code: `import "folio-ui/styles.css";\n\n<div className="folio-paper">\n  <div className="folio-sheet p-4">Printed Cotton Sheet</div>\n</div>`,
+    render: () => (
+      <div className="space-y-3">
+        <div className="grid grid-cols-5 gap-1.5">
+          {FOLIO_THEMES.map((m) => (
+            <div key={m.id} className="folio-inset p-2 text-center space-y-1">
+              <div className="flex justify-center gap-0.5">
+                {m.swatches.map((hex) => (
+                  <span
+                    key={hex}
+                    className="h-3 w-3 rounded-full border border-black/20"
+                    style={{ backgroundColor: hex }}
+                  />
+                ))}
+              </div>
+              <div className="folio-font-mono text-[9px] truncate">{m.id}</div>
+            </div>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-2 text-xs">
+          <span className="folio-highlight">Stationery highlighter</span>
+          <span className="folio-font-display font-bold">Fraunces Display</span>
+          <span className="folio-font-serif">Source Serif 4</span>
+          <span className="folio-font-mono text-[11px]">IBM Plex Mono</span>
+        </div>
+      </div>
+    ),
+  },
+  {
+    slug: "folio-provider",
+    title: "FolioProvider",
+    titleVi: "FolioProvider (Cô Lập Chất Liệu)",
+    category: "foundation",
+    description: "Context provider supporting root or scoped target='self' stages, paper grain, ink bleed, and audio synth.",
+    descriptionVi: "Provider chuyển đổi 5 chất liệu giấy, hỗ trợ sân khấu cô lập target='self' và âm thanh giấy.",
+    code: `<FolioProvider target="self" defaultTheme="blueprint" defaultMode="dark">\n  <div className="folio-paper p-4">Scoped Cyanotype Stage</div>\n</FolioProvider>`,
+    render: () => (
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <FolioProvider
+          target="self"
+          defaultTheme="blueprint"
+          defaultMode="dark"
+          defaultSound={false}
+          className="folio-paper p-3 rounded-[var(--folio-radius)] border border-[var(--folio-border)]"
+        >
+          <div className="folio-font-mono text-[10px] text-[var(--folio-accent)]">target=&quot;self&quot;</div>
+          <div className="folio-font-display text-sm font-bold text-[var(--folio-fg)]">Blueprint Dark</div>
+        </FolioProvider>
+        <FolioProvider
+          target="self"
+          defaultTheme="zine"
+          defaultMode="light"
+          defaultSound={false}
+          className="folio-paper p-3 rounded-[var(--folio-radius)] border border-[var(--folio-border)]"
+        >
+          <div className="folio-font-mono text-[10px] text-[var(--folio-accent)]">target=&quot;self&quot;</div>
+          <div className="folio-font-display text-sm font-bold text-[var(--folio-fg)]">Zine Kraft Light</div>
+        </FolioProvider>
+      </div>
+    ),
+  },
+  {
+    slug: "folio-icons",
+    title: "Folio Editorial Icons",
+    titleVi: "Bộ 52 Biểu Tượng Mực In",
+    category: "foundation",
+    description: "52 custom 24×24 editorial, printmaking, stationery & drafting SVG ink icons.",
+    descriptionVi: "52 biểu tượng nét mực 24×24 thiết kế riêng cho in ấn, văn phòng phẩm và bản vẽ.",
+    code: `import { RubberStampIcon, FountainPenIcon } from "folio-ui/icons";\n\n<RubberStampIcon size={20} />`,
+    render: () => (
+      <div className="flex flex-wrap items-center gap-2.5">
+        {(["RubberStampIcon", "FountainPenIcon", "WaxSealIcon", "PrintingPressIcon", "HalftoneDotsIcon", "BookOpenIcon", "DraftingCompassIcon", "ScissorsIcon"] as const).map(
+          (name) => {
+            const IconComp = FOLIO_ICONS[name];
+            return (
+              <div
+                key={name}
+                title={name}
+                className="folio-inset h-10 w-10 inline-flex items-center justify-center text-[var(--folio-fg)] hover:text-[var(--folio-accent)]"
+              >
+                <IconComp size={18} />
+              </div>
+            );
+          },
+        )}
+      </div>
+    ),
+  },
+
+  // ================= BASE UI (53) =================
+  {
+    slug: "accordion",
+    title: "Accordion",
+    titleVi: "Accordion (Mục Lục Gấp)",
+    category: "base",
+    description: "Accessible Base UI editorial disclosure accordion with hairline dividers.",
+    descriptionVi: "Khối đóng/mở mục lục biên tập chuẩn truy cập Base UI.",
+    code: `<Accordion>\n  <AccordionItem value="a">\n    <AccordionTrigger>Paper Specification</AccordionTrigger>\n    <AccordionContent>140gsm uncoated warm cotton.</AccordionContent>\n  </AccordionItem>\n</Accordion>`,
+    render: () => (
+      <Accordion>
+        <AccordionItem value="q1">
+          <AccordionTrigger>Why tiled SVG paper grain?</AccordionTrigger>
+          <AccordionContent>
+            A 180×180 data-URI fractalNoise tile keeps scrolling smooth at 60fps.
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="q2">
+          <AccordionTrigger>Are all 5 materials WCAG AAA?</AccordionTrigger>
+          <AccordionContent>
+            Yes — all 10 Light/Dark palettes verify body contrast above 13:1.
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    ),
+  },
+  {
+    slug: "action-button",
+    title: "Action Button",
+    titleVi: "Nút Trạng Thái (ActionButton)",
+    category: "base",
+    description: "Stateful tactile button cycling idle → loading → stamped success/error.",
+    descriptionVi: "Nút tương tác có chu trình chờ → tải → đóng dấu thành công/lỗi.",
+    code: `<ActionButton loadingLabel="Pressing..." successLabel="Stamped">\n  Approve Galley Proof\n</ActionButton>`,
+    render: () => (
+      <div className="flex flex-wrap gap-2">
+        <ActionButton loadingLabel="Pressing..." successLabel="Proof Stamped">
+          Approve Galley Proof
+        </ActionButton>
+        <ActionButton variant="outline" status="error" errorLabel="Errata Found">
+          Error State
+        </ActionButton>
+      </div>
+    ),
+  },
+  {
+    slug: "alert",
+    title: "Alert",
+    titleVi: "Thông Báo (Alert)",
+    category: "base",
+    description: "Editorial notice & errata banner with info, success, warning, and danger ink tones.",
+    descriptionVi: "Khung ghi chú tòa soạn với các sắc mực thông tin, thành công và cảnh báo.",
+    code: `<Alert tone="info" title="Press Notice">Issue #14 ships on 140gsm cotton stock.</Alert>`,
+    render: () => (
+      <div className="space-y-2">
+        <Alert tone="info" title="Editorial Notice">
+          Every component adapts across 5 paper materials automatically.
+        </Alert>
+        <Alert tone="success" title="Proof Passed">
+          Soy ink registration aligned within 0.2mm tolerance.
+        </Alert>
+      </div>
+    ),
+  },
+  {
+    slug: "alert-dialog",
+    title: "Alert Dialog",
+    titleVi: "Hộp Xác Nhận (AlertDialog)",
+    category: "base",
+    description: "Accessible Base UI high-consequence confirmation modal.",
+    descriptionVi: "Hộp thoại xác nhận hành động quan trọng có bẫy tiêu điểm.",
+    code: `<AlertDialog>\n  <AlertDialogTrigger>Discard Galley</AlertDialogTrigger>\n  <AlertDialogContent title="Discard draft?">...</AlertDialogContent>\n</AlertDialog>`,
+    render: () => (
+      <AlertDialog>
+        <AlertDialogTrigger className="folio-focus folio-press inline-flex h-9 items-center px-3.5 text-xs font-semibold bg-[var(--folio-danger)] text-white border border-[var(--folio-border)] rounded-[var(--folio-radius)] cursor-pointer">
+          Discard Press Plate
+        </AlertDialogTrigger>
+        <AlertDialogContent
+          title="Discard Risograph Master?"
+          description="This removes the unsaved halftone separation drum configuration."
+        >
+          <AlertDialogClose className="px-3 py-1.5 text-xs border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] cursor-pointer">
+            Cancel
+          </AlertDialogClose>
+          <AlertDialogClose className="px-3 py-1.5 text-xs bg-[var(--folio-danger)] text-white border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] cursor-pointer">
+            Confirm Discard
+          </AlertDialogClose>
+        </AlertDialogContent>
+      </AlertDialog>
+    ),
+  },
+  {
+    slug: "animated-number",
+    title: "Animated Number",
+    titleVi: "Số Ấn Bản Chuyển Động",
+    category: "base",
+    description: "Smooth tabular numeral interpolation respecting reduced motion.",
+    descriptionVi: "Số thứ tự ấn bản chạy mượt với căn lề tabular-nums.",
+    code: `<AnimatedNumber value={1420} prefix="No. " suffix=" ed." />`,
+    render: () => <AnimatedNumberDemo />,
+  },
+  {
+    slug: "announcement-bar",
+    title: "Announcement Bar",
+    titleVi: "Dải Thông Báo Ấn Phẩm",
+    category: "base",
+    description: "Special-edition editorial ribbon with inline countdown, CTA, and tear-off dismiss.",
+    descriptionVi: "Băng rôn số báo đặc biệt có đếm ngược, nút hành động và xé đóng.",
+    wide: true,
+    code: `<AnnouncementBar badge="ISSUE 14" message="Folio UI v2.0 ships with 105 print items." countdownSeconds={92400} ctaLabel="Read Colophon" />`,
+    render: () => (
+      <AnnouncementBar
+        badge="EDITION 2.0"
+        message="Limited Risograph print run closes soon — 105 live components inside."
+        countdownSeconds={92420}
+        ctaLabel="View Manifesto"
+        dismissible={false}
+      />
+    ),
+  },
+  {
+    slug: "avatar",
+    title: "Avatar",
+    titleVi: "Ảnh Đại Diện (Avatar)",
+    category: "base",
+    description: "Editorial author & press contributor monogram avatar in sm, md, lg sizes.",
+    descriptionVi: "Ảnh đại diện tác giả với chữ lồng cổ điển.",
+    code: `<Avatar fallback="MA" size="md" />`,
+    render: () => (
+      <div className="flex items-center gap-3">
+        <Avatar fallback="MA" size="sm" />
+        <Avatar fallback="FP" size="md" />
+        <Avatar fallback="VN" size="lg" />
+      </div>
+    ),
+  },
+  {
+    slug: "badge",
+    title: "Badge",
+    titleVi: "Nhãn Ấn Phẩm (Badge)",
+    category: "base",
+    description: "Catalog & ink-spot metadata pill with semantic editorial variants.",
+    descriptionVi: "Thẻ phân loại danh mục với các biến thể màu mực.",
+    code: `<Badge variant="accent">FIRST EDITION</Badge>`,
+    render: () => (
+      <div className="flex flex-wrap gap-2">
+        <Badge>Default</Badge>
+        <Badge variant="accent">Accent</Badge>
+        <Badge variant="ink2">Ink 2</Badge>
+        <Badge variant="outline">Outline</Badge>
+        <Badge variant="success">Verified</Badge>
+        <Badge variant="warning">Draft</Badge>
+        <Badge variant="danger">Errata</Badge>
+      </div>
+    ),
+  },
+  {
+    slug: "breadcrumb",
+    title: "Breadcrumb",
+    titleVi: "Đường Dẫn Mục Lục",
+    category: "base",
+    description: "Archival publication path navigation trail.",
+    descriptionVi: "Thanh điều hướng phân cấp theo mục lục ấn phẩm.",
+    code: `<Breadcrumb items={[{ label: "Press" }, { label: "Archive" }, { label: "Issue 14" }]} />`,
+    render: () => (
+      <Breadcrumb items={[{ label: "Meridian Press" }, { label: "Archive" }, { label: "Issue 14" }]} />
+    ),
+  },
+  {
+    slug: "button",
+    title: "Button",
+    titleVi: "Nút Bấm Giấy (Button)",
+    category: "base",
+    description: "Tactile mechanical paper-press button with primary, secondary, outline, ghost, editorial, and destructive variants.",
+    descriptionVi: "Nút bấm có lực nhấn cơ học và âm thanh chấm mực.",
+    code: `<Button variant="primary">Approve Proof</Button>`,
+    render: () => (
+      <div className="flex flex-wrap gap-2">
+        <Button size="sm" variant="primary">Primary</Button>
+        <Button size="sm" variant="secondary">Secondary</Button>
+        <Button size="sm" variant="outline">Outline</Button>
+        <Button size="sm" variant="ghost">Ghost</Button>
+        <Button size="sm" variant="editorial">Editorial</Button>
+        <Button size="sm" variant="destructive">Destructive</Button>
+      </div>
+    ),
+  },
+  {
+    slug: "calendar",
+    title: "Calendar",
+    titleVi: "Lịch Tờ Xé (Calendar)",
+    category: "base",
+    description: "Tear-off monthly calendar sheet with navigation, today ink ring, and highlighted issue dates.",
+    descriptionVi: "Lịch sổ tay Midori / lịch tờ xé chọn ngày trực quan.",
+    code: `<Calendar defaultValue={new Date()} />`,
+    render: (locale) => <Calendar locale={locale} defaultValue={new Date(2026, 11, 28)} />,
+  },
+  {
+    slug: "card",
+    title: "Card",
+    titleVi: "Thẻ Giấy (Card)",
+    category: "base",
+    description: "Printed paper sheet container with Header, Title, Description, Content, and Footer slots.",
+    descriptionVi: "Khung thẻ giấy in có đầu mục, nội dung và chân trang.",
+    code: `<Card><CardHeader><CardTitle>Colophon</CardTitle></CardHeader><CardContent>140gsm stock.</CardContent></Card>`,
+    render: () => (
+      <Card>
+        <CardHeader>
+          <CardTitle>Issue Colophon</CardTitle>
+          <CardDescription>Printed in Saigon · 500 numbered copies</CardDescription>
+        </CardHeader>
+        <CardContent className="text-xs text-[var(--folio-muted)]">
+          Set in Fraunces, Source Serif 4, Be Vietnam Pro, and IBM Plex Mono.
+        </CardContent>
+        <CardFooter className="folio-font-mono text-[10px] text-[var(--folio-muted)]">
+          STOCK: COTTON 140GSM
+        </CardFooter>
+      </Card>
+    ),
+  },
+  {
+    slug: "carousel",
+    title: "Carousel",
+    titleVi: "Trình Chiếu Trang Báo",
+    category: "base",
+    description: "Magazine spread & print plate carousel with 01 / 04 folio indicator and keyboard arrow support.",
+    descriptionVi: "Trình chiếu bản in tạp chí có chỉ số trang 01 / 04 và âm thanh lật trang.",
+    code: `<Carousel slides={[{ id: "1", kicker: "PLATE 01", content: <div>Spread</div> }]} />`,
+    render: () => (
+      <Carousel
+        slides={[
+          {
+            id: "s1",
+            kicker: "PLATE 01 · RISOGRAPH",
+            caption: "Fluorescent Pink × Medium Blue overprint specimen",
+            content: (
+              <div className="space-y-1">
+                <h4 className="folio-font-display text-xl font-bold">Soy-Ink Overprint</h4>
+                <p className="folio-font-serif text-sm text-[var(--folio-muted)]">
+                  Translucent vegetable inks blend optically when layered on uncoated stock.
+                </p>
+              </div>
+            ),
+          },
+          {
+            id: "s2",
+            kicker: "PLATE 02 · BROADSHEET",
+            caption: "Six-column archival newsprint grid",
+            content: (
+              <div className="space-y-1">
+                <h4 className="folio-font-display text-xl font-bold">Hairline Typography</h4>
+                <p className="folio-font-serif text-sm text-[var(--folio-muted)]">
+                  Optical serif display headlines paired with crisp Tufte margin annotations.
+                </p>
+              </div>
+            ),
+          },
+          {
+            id: "s3",
+            kicker: "PLATE 03 · CYANOTYPE",
+            caption: "Prussian blue architectural blueprint sheet",
+            content: (
+              <div className="space-y-1">
+                <h4 className="folio-font-display text-xl font-bold">Drafting Precision</h4>
+                <p className="folio-font-serif text-sm text-[var(--folio-muted)]">
+                  Technical scale rules, corner crop marks, and luminous chalk-white linework.
+                </p>
+              </div>
+            ),
+          },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: "checkbox",
+    title: "Checkbox",
+    titleVi: "Hộp Kiểm (Checkbox)",
+    category: "base",
+    description: "Accessible Base UI paper checkbox with tactile check mark.",
+    descriptionVi: "Ô đánh dấu bút chì có nhãn truy cập chuẩn Base UI.",
+    code: `<Checkbox defaultChecked label="Enable 180×180 Paper Grain" />`,
+    render: () => (
+      <div className="flex flex-wrap gap-4">
+        <Checkbox defaultChecked label="Paper Grain Tile" />
+        <Checkbox label="3mm Press Bleed" />
+      </div>
+    ),
+  },
+  {
+    slug: "code-block",
+    title: "Code Block",
+    titleVi: "Khối Mã (CodeBlock)",
+    category: "base",
+    description: "Typeset monospace code specimen with filename header and one-click copy.",
+    descriptionVi: "Khung hiển thị mã nguồn chuẩn IBM Plex Mono có nút sao chép.",
+    code: `<CodeBlock filename="install.sh" code="npx @folio-ui/cli add stamp-button" />`,
+    render: () => (
+      <CodeBlock
+        filename="press.sh"
+        code={`npx @folio-ui/cli init\nnpx @folio-ui/cli add stamp-button data-table`}
+      />
+    ),
+  },
+  {
+    slug: "collapsible",
+    title: "Collapsible",
+    titleVi: "Khối Thu Gọn (Collapsible)",
+    category: "base",
+    description: "Accessible Base UI single-section disclosure note.",
+    descriptionVi: "Vùng đóng/mở chú thích phụ lục.",
+    code: `<Collapsible><CollapsibleTrigger>Show Colophon</CollapsibleTrigger><CollapsibleContent>...</CollapsibleContent></Collapsible>`,
+    render: () => (
+      <Collapsible>
+        <CollapsibleTrigger>Toggle Press Colophon Details</CollapsibleTrigger>
+        <CollapsibleContent>
+          <p className="text-xs text-[var(--folio-muted)] pt-2">
+            Saddle-stitched with red cotton thread on 140gsm acid-free archival paper.
+          </p>
+        </CollapsibleContent>
+      </Collapsible>
+    ),
+  },
+  {
+    slug: "combobox",
+    title: "Combobox",
+    titleVi: "Ô Chọn Có Tìm Kiếm",
+    category: "base",
+    description: "Searchable archival index-card dropdown with keyboard navigation.",
+    descriptionVi: "Hộp chọn phiếu mục lục lọc nhanh bằng từ khóa và bàn phím.",
+    code: `<Combobox options={[{ value: "riso", label: "Risograph 140gsm" }]} />`,
+    render: () => (
+      <Combobox
+        defaultValue="risograph"
+        options={[
+          { value: "risograph", label: "Risograph Cotton", meta: "140gsm" },
+          { value: "broadsheet", label: "Archival Newsprint", meta: "90gsm" },
+          { value: "notebook", label: "Midori MD Cream", meta: "80gsm" },
+          { value: "blueprint", label: "Diazo Cyanotype", meta: "120gsm" },
+          { value: "zine", label: "Recycled Kraft", meta: "160gsm" },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: "command-menu",
+    title: "Command Menu",
+    titleVi: "Bảng Lệnh (CommandMenu)",
+    category: "base",
+    description: "Keyboard-first editorial search & command palette (Cmd/Ctrl+K).",
+    descriptionVi: "Bảng lệnh tìm kiếm nhanh theo phím tắt.",
+    code: `<CommandMenu open={open} onOpenChange={setOpen} items={items} />`,
+    render: () => <CommandMenuDemo />,
+  },
+  {
+    slug: "context-menu",
+    title: "Context Menu",
+    titleVi: "Menu Chuột Phải",
+    category: "base",
+    description: "Right-click library catalog card menu with shortcuts and destructive ink actions.",
+    descriptionVi: "Menu ngữ cảnh chuột phải kiểu phiếu thư viện.",
+    code: `<ContextMenu items={[{ id: "1", label: "Open Proof", shortcut: "⌘P" }]}><div>Right-click me</div></ContextMenu>`,
+    render: () => <ContextMenuDemo />,
+  },
+  {
+    slug: "countdown",
+    title: "Countdown",
+    titleVi: "Đếm Ngược Lịch Lật",
+    category: "base",
+    description: "Tear-off calendar countdown with fold hairline and compact ticker mode.",
+    descriptionVi: "Đồng hồ đếm ngược kiểu lịch tờ xé có rãnh gập giữa.",
+    code: `<Countdown initialSeconds={172845} />`,
+    render: () => <Countdown initialSeconds={2 * 86400 + 5 * 3600 + 18 * 60 + 42} />,
+  },
+  {
+    slug: "date-picker",
+    title: "Date Picker",
+    titleVi: "Bộ Chọn Ngày Xuất Bản",
+    category: "base",
+    description: "Tactile trigger pairing formatted publication dates with the tear-off Calendar sheet.",
+    descriptionVi: "Ô chọn ngày xuất bản tích hợp lịch tờ xé.",
+    code: `<DatePicker defaultValue={new Date(2026, 11, 28)} />`,
+    render: (locale) => <DatePicker locale={locale} defaultValue={new Date(2026, 11, 28)} />,
+  },
+  {
+    slug: "dialog",
+    title: "Dialog",
+    titleVi: "Hộp Thoại (Dialog)",
+    category: "base",
+    description: "Accessible Base UI editorial modal sheet with focus trap and ESC close.",
+    descriptionVi: "Hộp thoại chuẩn Base UI kế thừa chất liệu giấy hiện tại.",
+    code: `<Dialog><DialogTrigger>Open Dialog</DialogTrigger><DialogContent title="Press Proof">...</DialogContent></Dialog>`,
+    render: () => (
+      <Dialog>
+        <DialogTrigger className="folio-focus folio-press inline-flex h-9 items-center px-3.5 text-xs font-medium bg-[var(--folio-surface-alt)] border border-[var(--folio-border)] rounded-[var(--folio-radius)] cursor-pointer">
+          Open Print Dialog
+        </DialogTrigger>
+        <DialogContent
+          title="Confirm Press Proof"
+          description="Accessible modal sheet inheriting active material tokens."
+        >
+          <p className="text-sm text-[var(--folio-muted)] mb-4">
+            Ready to dispatch Issue #14 to the Risograph press room.
+          </p>
+          <div className="flex justify-end">
+            <DialogClose className="px-3 py-1.5 text-xs border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] cursor-pointer">
+              Close
+            </DialogClose>
+          </div>
+        </DialogContent>
+      </Dialog>
+    ),
+  },
+  {
+    slug: "drawer",
+    title: "Drawer",
+    titleVi: "Ngăn Kéo Tài Liệu (Drawer)",
+    category: "base",
+    description: "Slide-out archival filing drawer from bottom, right, or left with ESC close.",
+    descriptionVi: "Ngăn kéo hồ sơ trượt lên từ cạnh dưới hoặc cạnh bên.",
+    code: `<Drawer open={open} onOpenChange={setOpen} title="Archival Drawer">...</Drawer>`,
+    render: () => <DrawerDemo />,
+  },
+  {
+    slug: "dropdown-menu",
+    title: "Dropdown Menu",
+    titleVi: "Trình Đơn Thả Xuống",
+    category: "base",
+    description: "Accessible Base UI press action dropdown menu.",
+    descriptionVi: "Menu thao tác thả xuống chuẩn truy cập Base UI.",
+    code: `<DropdownMenu><DropdownMenuTrigger>Actions</DropdownMenuTrigger><DropdownMenuContent>...</DropdownMenuContent></DropdownMenu>`,
+    render: () => (
+      <DropdownMenu>
+        <DropdownMenuTrigger className="folio-focus folio-press inline-flex h-9 items-center px-3.5 text-xs font-medium bg-[var(--folio-surface)] border border-[var(--folio-border)] rounded-[var(--folio-radius)] cursor-pointer">
+          Edition Actions ▾
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem>Duplicate Proof</DropdownMenuItem>
+          <DropdownMenuItem>Export PDF/X-4</DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem>Archive Issue</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    ),
+  },
+  {
+    slug: "file-dropzone",
+    title: "File Dropzone",
+    titleVi: "Khay Nạp Bản Thảo",
+    category: "base",
+    description: "Manuscript & plate dropzone with printer crop-mark corners and file list.",
+    descriptionVi: "Khay kéo-thả bản thảo có dấu cắt xén crop-marks ở 4 góc.",
+    code: `<FileDropzone accept=".pdf,.png,.md" />`,
+    render: () => (
+      <FileDropzone
+        initialFiles={[
+          { id: "f1", name: "meridian-issue-14-cover.pdf", size: 2480000 },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: "form-field",
+    title: "Form Field",
+    titleVi: "Trường Biểu Mẫu (FormField)",
+    category: "base",
+    description: "Editorial field wrapper with label, catalog code, margin hint, and errata error state.",
+    descriptionVi: "Khung nhãn biểu mẫu kèm mã danh mục, ghi chú và cảnh báo lỗi.",
+    code: `<FormField label="Publication ISSN" catalogTag="FIELD-01" required hint="Format: 1234-567X"><Input /></FormField>`,
+    render: () => (
+      <FormField
+        label="Publication ISSN"
+        catalogTag="CAT-01"
+        required
+        hint="Printed on the lower colophon rule of every broadsheet."
+      >
+        <Input defaultValue="2984-140X" />
+      </FormField>
+    ),
+  },
+  {
+    slug: "hold-button",
+    title: "Hold Button",
+    titleVi: "Nút Giữ Đóng Mộc (HoldButton)",
+    category: "base",
+    description: "Press-and-hold confirmation button with rising soy-ink fill bar and stamp thud.",
+    descriptionVi: "Nút giữ-để-xác-nhận với vệt mực dâng đầy dần và tiếng đóng mộc.",
+    code: `<HoldButton durationMs={1000} completedLabel="SIGNED OFF">Hold to Lock Press</HoldButton>`,
+    render: () => (
+      <div className="flex flex-wrap gap-2.5">
+        <HoldButton durationMs={900} completedLabel="PRESS LOCKED">
+          Hold to Lock Press
+        </HoldButton>
+        <HoldButton tone="danger" durationMs={900} completedLabel="PURGED">
+          Hold to Purge Plate
+        </HoldButton>
+      </div>
+    ),
+  },
+  {
+    slug: "hover-card",
+    title: "Hover Card",
+    titleVi: "Thẻ Chú Giải Di Chuột",
+    category: "base",
+    description: "Accessible Base UI glossary & citation preview card on hover.",
+    descriptionVi: "Thẻ xem nhanh trích dẫn hoặc thuật ngữ khi di chuột.",
+    code: `<HoverCard><HoverCardTrigger>Risograph</HoverCardTrigger><HoverCardContent>...</HoverCardContent></HoverCard>`,
+    render: () => (
+      <HoverCard>
+        <HoverCardTrigger className="folio-font-serif text-sm underline decoration-dashed underline-offset-4 text-[var(--folio-accent)] cursor-help">
+          Hover &ldquo;Soy-Ink Overprint&rdquo; for glossary note
+        </HoverCardTrigger>
+        <HoverCardContent>
+          <div className="space-y-1">
+            <div className="folio-font-mono text-[10px] uppercase text-[var(--folio-accent)] font-bold">
+              GLOSSARY · RISO
+            </div>
+            <p className="text-xs text-[var(--folio-muted)] leading-relaxed">
+              Layered semi-transparent vegetable inks create rich third tones via multiply blending.
+            </p>
+          </div>
+        </HoverCardContent>
+      </HoverCard>
+    ),
+  },
+  {
+    slug: "input",
+    title: "Input",
+    titleVi: "Ô Nhập Giấy Kẻ (Input)",
+    category: "base",
+    description: "Paper & ruled-notebook text input field.",
+    descriptionVi: "Ô nhập liệu tiêu chuẩn và kiểu dòng kẻ sổ tay Midori.",
+    code: `<Input variant="ruled" placeholder="Headline..." />`,
+    render: () => (
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <Input placeholder="Standard archival input..." />
+        <Input variant="ruled" placeholder="Ruled notebook line..." />
+      </div>
+    ),
+  },
+  {
+    slug: "input-group",
+    title: "Input Group",
+    titleVi: "Nhóm Ô Nhập Có Đơn Vị",
+    category: "base",
+    description: "Stationery input wrapped with monospace prefix/suffix unit addons.",
+    descriptionVi: "Ô nhập kèm tiền tố/hậu tố đơn vị giấy in hoặc tiền tệ.",
+    code: `<InputGroup prefix="GSM" suffix="uncoated"><Input defaultValue="140" /></InputGroup>`,
+    render: () => (
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <InputGroup prefix="GSM" suffix="cotton">
+          <Input defaultValue="140" />
+        </InputGroup>
+        <InputGroup prefix="ISSN">
+          <Input defaultValue="2026-0014" />
+        </InputGroup>
+      </div>
+    ),
+  },
+  {
+    slug: "kbd",
+    title: "Kbd",
+    titleVi: "Phím Tắt (Kbd)",
+    category: "base",
+    description: "Engraved mechanical keycap indicator for keyboard shortcuts.",
+    descriptionVi: "Ký hiệu phím tắt kiểu chữ khắc cơ học.",
+    code: `<Kbd>⌘</Kbd> <Kbd>K</Kbd>`,
+    render: () => (
+      <div className="flex items-center gap-1.5 text-xs text-[var(--folio-muted)]">
+        <Kbd>⌘</Kbd>
+        <Kbd>K</Kbd>
+        <span className="mx-1">·</span>
+        <Kbd>Shift</Kbd>
+        <Kbd>P</Kbd>
+        <span className="mx-1">·</span>
+        <Kbd>Esc</Kbd>
+      </div>
+    ),
+  },
+  {
+    slug: "otp-input",
+    title: "OTP Input",
+    titleVi: "Ô Mã Xác Thực 6 Ký Tự",
+    category: "base",
+    description: "Six-cell press verification & publication code input with paste and arrow navigation.",
+    descriptionVi: "6 ô nhập mã xuất bản hỗ trợ dán nhanh và tự chuyển ô.",
+    code: `<OtpInput length={6} onComplete={(code) => console.log(code)} />`,
+    render: () => <OtpDemo />,
+  },
+  {
+    slug: "pagination",
+    title: "Pagination",
+    titleVi: "Phân Trang Ấn Phẩm",
+    category: "base",
+    description: "Folio page number navigation strip.",
+    descriptionVi: "Thanh điều hướng chuyển trang số tạp chí.",
+    code: `<Pagination page={page} totalPages={6} onPageChange={setPage} />`,
+    render: () => <PaginationDemo />,
+  },
+  {
+    slug: "popover",
+    title: "Popover",
+    titleVi: "Ghi Chú Nổi (Popover)",
+    category: "base",
+    description: "Accessible Base UI floating paper note popover.",
+    descriptionVi: "Thẻ ghi chú bật nổi chuẩn Base UI.",
+    code: `<Popover><PopoverTrigger>Inspect Ink</PopoverTrigger><PopoverContent>...</PopoverContent></Popover>`,
+    render: () => (
+      <Popover>
+        <PopoverTrigger className="folio-focus folio-press inline-flex h-9 items-center px-3.5 text-xs font-medium bg-[var(--folio-surface)] border border-[var(--folio-border)] rounded-[var(--folio-radius)] cursor-pointer">
+          Open Ink Spec Popover
+        </PopoverTrigger>
+        <PopoverContent>
+          <div className="space-y-1.5">
+            <div className="folio-font-mono text-[10px] uppercase text-[var(--folio-accent)] font-bold">
+              DRUM SPECIFICATION
+            </div>
+            <p className="text-xs text-[var(--folio-muted)]">
+              Fluorescent Pink (#FF48B0) at 15° angle, 7px halftone pitch.
+            </p>
+          </div>
+        </PopoverContent>
+      </Popover>
+    ),
+  },
+  {
+    slug: "progress",
+    title: "Progress",
+    titleVi: "Thanh Tiến Độ In",
+    category: "base",
+    description: "Editorial progress rule with optional label and tabular readout.",
+    descriptionVi: "Thanh tiến trình xuất bản kèm nhãn tỷ lệ phần trăm.",
+    code: `<Progress value={76} label="Press Run Progress" showValue />`,
+    render: () => <Progress value={76} label="Press Run Progress" showValue />,
+  },
+  {
+    slug: "radio-group",
+    title: "Radio Group",
+    titleVi: "Nhóm Chọn Đơn (Radio)",
+    category: "base",
+    description: "Accessible Base UI editorial option selector.",
+    descriptionVi: "Nhóm lựa chọn đơn kiểu phiếu đăng ký báo in.",
+    code: `<RadioGroup defaultValue="first"><RadioItem value="first" label="First Edition" /></RadioGroup>`,
+    render: () => (
+      <RadioGroup defaultValue="first">
+        <RadioItem value="first" label="First Edition (Numbered)" description="Signed & wax-sealed" />
+        <RadioItem value="open" label="Open Print Run" />
+      </RadioGroup>
+    ),
+  },
+  {
+    slug: "resizable",
+    title: "Resizable",
+    titleVi: "Khung Chia Cột Kéo Giãn",
+    category: "base",
+    description: "Pointer-draggable editorial column split divider with live proportion readout.",
+    descriptionVi: "Thanh chia cột biên tập kéo thả tỷ lệ trực tiếp.",
+    wide: true,
+    code: `<Resizable first={<div>Manuscript</div>} second={<div>Proof Preview</div>} />`,
+    render: () => (
+      <Resizable
+        defaultRatio={54}
+        first={
+          <div className="space-y-1">
+            <div className="folio-font-mono text-[10px] uppercase text-[var(--folio-accent)] font-semibold">
+              MANUSCRIPT COLUMN
+            </div>
+            <p className="folio-font-serif text-sm text-[var(--folio-fg)]">
+              Drag the center hairline rule to adjust the editorial reading measure in real time.
+            </p>
+          </div>
+        }
+        second={
+          <div className="space-y-1">
+            <div className="folio-font-mono text-[10px] uppercase text-[var(--folio-accent-2)] font-semibold">
+              MARGIN NOTES
+            </div>
+            <p className="text-xs text-[var(--folio-muted)]">
+              Tufte margin annotations reflow gracefully as column proportions shift.
+            </p>
+          </div>
+        }
+      />
+    ),
+  },
+  {
+    slug: "scroll-area",
+    title: "Scroll Area",
+    titleVi: "Vùng Cuộn Giấy (ScrollArea)",
+    category: "base",
+    description: "Styled editorial scroll container for long archival lists.",
+    descriptionVi: "Khung cuộn mượt cho danh sách lưu trữ dài.",
+    code: `<ScrollArea className="h-28">...</ScrollArea>`,
+    render: () => (
+      <ScrollArea className="h-28 folio-inset p-3">
+        <ul className="space-y-1.5 folio-font-mono text-xs text-[var(--folio-fg)]">
+          {Array.from({ length: 8 }, (_, i) => (
+            <li key={i} className="flex justify-between border-b border-dashed border-[var(--folio-rule)] pb-1">
+              <span>Folio Sheet #{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-[var(--folio-muted)]">140gsm</span>
+            </li>
+          ))}
+        </ul>
+      </ScrollArea>
+    ),
+  },
+  {
+    slug: "secret-field",
+    title: "Secret Field",
+    titleVi: "Ô Mã Bí Mật (SecretField)",
+    category: "base",
+    description: "Masked archival API/press key field with Show/Hide reveal and Copy button.",
+    descriptionVi: "Ô hiển thị mã bí mật có nút ẩn/hiện và sao chép nhanh.",
+    code: `<SecretField label="Press Registry Key" defaultValue="folio_live_9f4a2c8e" />`,
+    render: () => (
+      <SecretField
+        label="Archival Press Token"
+        defaultValue="folio_live_press_9f4a2c8e1d"
+      />
+    ),
+  },
+  {
+    slug: "select",
+    title: "Select",
+    titleVi: "Ô Chọn (Select)",
+    category: "base",
+    description: "Accessible paper-stock dropdown select control.",
+    descriptionVi: "Danh sách chọn chất liệu giấy truy cập đầy đủ.",
+    code: `<Select value={stock} onValueChange={setStock} options={options} />`,
+    render: () => <SelectDemo />,
+  },
+  {
+    slug: "separator",
+    title: "Separator",
+    titleVi: "Đường Kẻ Mảnh (Separator)",
+    category: "base",
+    description: "Hairline editorial rule separator in horizontal or vertical orientation.",
+    descriptionVi: "Đường kẻ mảnh phân tách cột và đoạn văn chuẩn báo in.",
+    code: `<Separator />`,
+    render: () => (
+      <div className="space-y-2.5 text-xs">
+        <div className="folio-font-display font-bold">Section I · Press Manifesto</div>
+        <Separator />
+        <div className="text-[var(--folio-muted)]">Section II · Paper Specifications</div>
+      </div>
+    ),
+  },
+  {
+    slug: "sheet",
+    title: "Sheet",
+    titleVi: "Tờ Trượt Cạnh (Sheet)",
+    category: "base",
+    description: "Slide-out editorial folio panel powered by Base UI Dialog.",
+    descriptionVi: "Bảng trượt từ cạnh màn hình dùng Base UI Dialog.",
+    code: `<Sheet><SheetTrigger>Open Sheet</SheetTrigger><SheetContent title="Notes">...</SheetContent></Sheet>`,
+    render: () => (
+      <Sheet>
+        <SheetTrigger className="folio-focus folio-press inline-flex h-9 items-center px-3.5 text-xs font-medium bg-[var(--folio-surface)] border border-[var(--folio-border)] rounded-[var(--folio-radius)] cursor-pointer">
+          Open Editorial Sheet →
+        </SheetTrigger>
+        <SheetContent
+          title="Issue #14 Press Notes"
+          description="Slide-over reference sheet with accessible focus management."
+        >
+          <p className="text-sm text-[var(--folio-muted)] mb-4">
+            Inspect ink densities, paper stocks, and bibliography notes without leaving your spread.
+          </p>
+          <SheetClose className="px-3 py-1.5 text-xs border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] cursor-pointer">
+            Done
+          </SheetClose>
+        </SheetContent>
+      </Sheet>
+    ),
+  },
+  {
+    slug: "skeleton",
+    title: "Skeleton",
+    titleVi: "Khung Chờ (Skeleton)",
+    category: "base",
+    description: "Subtle paper-toned loading placeholder lines.",
+    descriptionVi: "Khối giữ chỗ tải trang màu giấy êm mắt.",
+    code: `<Skeleton className="h-4 w-3/4" />`,
+    render: () => (
+      <div className="space-y-2">
+        <Skeleton className="h-5 w-2/5" />
+        <Skeleton className="h-3.5 w-full" />
+        <Skeleton className="h-3.5 w-4/5" />
+      </div>
+    ),
+  },
+  {
+    slug: "slider",
+    title: "Slider",
+    titleVi: "Thanh Trượt (Slider)",
+    category: "base",
+    description: "Accessible Base UI continuous range control for ink density and paper settings.",
+    descriptionVi: "Thanh trượt điều chỉnh mật độ mực hoặc thông số in ấn.",
+    code: `<Slider value={68} label="Ink Coverage" valueDisplay="68%" />`,
+    render: () => <SliderDemo />,
+  },
+  {
+    slug: "spinner",
+    title: "Spinner",
+    titleVi: "Con Quay Tải (Spinner)",
+    category: "base",
+    description: "Minimal ink-ring loading indicator.",
+    descriptionVi: "Biểu tượng vòng mực xoay khi đang xử lý.",
+    code: `<Spinner size={20} />`,
+    render: () => (
+      <div className="flex items-center gap-4">
+        <Spinner size={16} />
+        <Spinner size={22} />
+        <Spinner size={28} />
+        <span className="folio-font-mono text-xs text-[var(--folio-muted)]">Typesetting...</span>
+      </div>
+    ),
+  },
+  {
+    slug: "switch",
+    title: "Switch",
+    titleVi: "Công Tắc (Switch)",
+    category: "base",
+    description: "Accessible Base UI binary toggle switch.",
+    descriptionVi: "Công tắc bật/tắt hiệu ứng in ấn.",
+    code: `<Switch defaultChecked label="Soy Overprint" />`,
+    render: () => (
+      <div className="flex flex-wrap gap-4">
+        <Switch defaultChecked label="Soy Overprint" />
+        <Switch label="Draft Watermark" />
+      </div>
+    ),
+  },
+  {
+    slug: "table",
+    title: "Table",
+    titleVi: "Bảng Số Liệu (Table)",
+    category: "base",
+    description: "Clean editorial table with hairline row rules and tabular typography.",
+    descriptionVi: "Bảng biên tập đường kẻ mảnh tối ưu đọc số liệu.",
+    code: `<Table><TableHeader>...</TableHeader><TableBody>...</TableBody></Table>`,
+    render: () => (
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Material</TableHead>
+            <TableHead>Paper</TableHead>
+            <TableHead>WCAG</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell className="font-medium">Risograph</TableCell>
+            <TableCell>Cotton 140gsm</TableCell>
+            <TableCell>AAA</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell className="font-medium">Broadsheet</TableCell>
+            <TableCell>Newsprint 90gsm</TableCell>
+            <TableCell>AAA</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    ),
+  },
+  {
+    slug: "tabs",
+    title: "Tabs",
+    titleVi: "Thẻ Chuyển Tab (Tabs)",
+    category: "base",
+    description: "Accessible Base UI index-tabbed section switcher.",
+    descriptionVi: "Thanh chuyển mục lục chuẩn truy cập Base UI.",
+    code: `<Tabs defaultValue="a"><TabsList><TabsTrigger value="a">Colophon</TabsTrigger></TabsList><TabsContent value="a">...</TabsContent></Tabs>`,
+    render: () => (
+      <Tabs defaultValue="t1">
+        <TabsList>
+          <TabsTrigger value="t1">Colophon</TabsTrigger>
+          <TabsTrigger value="t2">Paper</TabsTrigger>
+          <TabsTrigger value="t3">Inks</TabsTrigger>
+        </TabsList>
+        <TabsContent value="t1" className="text-xs text-[var(--folio-muted)]">
+          Set in Fraunces, Source Serif 4, Be Vietnam Pro &amp; IBM Plex Mono.
+        </TabsContent>
+        <TabsContent value="t2" className="text-xs text-[var(--folio-muted)]">
+          140gsm acid-free warm cotton with 180×180 SVG grain tile.
+        </TabsContent>
+        <TabsContent value="t3" className="text-xs text-[var(--folio-muted)]">
+          Fluorescent Pink, Medium Blue &amp; Sunflower soy inks.
+        </TabsContent>
+      </Tabs>
+    ),
+  },
+  {
+    slug: "tag-input",
+    title: "Tag Input",
+    titleVi: "Ô Nhập Thẻ Phân Loại",
+    category: "base",
+    description: "Library classification tag input with Enter/comma commit, removal, and catalog suggestions.",
+    descriptionVi: "Ô gõ thẻ phân loại thư viện có gợi ý nhấn thêm nhanh.",
+    code: `<TagInput defaultValue={["risograph", "140gsm"]} suggestions={["editorial", "tufte"]} />`,
+    render: () => (
+      <TagInput
+        defaultValue={["risograph", "140gsm"]}
+        suggestions={["editorial", "tufte", "cyanotype"]}
+      />
+    ),
+  },
+  {
+    slug: "textarea",
+    title: "Textarea",
+    titleVi: "Khung Soạn Thảo Kẻ Ngang",
+    category: "base",
+    description: "Multi-line manuscript draft input with optional Midori ruled lines.",
+    descriptionVi: "Khung nhập bản thảo nhiều dòng hỗ trợ dòng kẻ sổ tay.",
+    code: `<Textarea ruled placeholder="Draft manuscript..." />`,
+    render: () => (
+      <Textarea ruled rows={3} placeholder="Write editorial lead paragraph on ruled stock..." />
+    ),
+  },
+  {
+    slug: "toast",
+    title: "Toast",
+    titleVi: "Thông Báo Trượt (Toast)",
+    category: "base",
+    description: "Non-blocking paper slip notifications via useFolioToast().",
+    descriptionVi: "Phiếu thông báo nổi kích hoạt qua useFolioToast().",
+    code: `const { toast } = useFolioToast();\ntoast({ title: "Saved", tone: "success" });`,
+    render: () => <ToastDemo />,
+  },
+  {
+    slug: "toggle-group",
+    title: "Toggle Group",
+    titleVi: "Nhóm Nút Bật Tắt",
+    category: "base",
+    description: "Accessible Base UI typography & layout toggle group.",
+    descriptionVi: "Nhóm nút chọn kiểu chữ hoặc chế độ trình bày.",
+    code: `<ToggleGroup defaultValue={["serif"]}><ToggleGroupItem value="serif">Serif</ToggleGroupItem></ToggleGroup>`,
+    render: () => (
+      <ToggleGroup defaultValue={["serif"]}>
+        <ToggleGroupItem value="serif">Serif</ToggleGroupItem>
+        <ToggleGroupItem value="sans">Sans</ToggleGroupItem>
+        <ToggleGroupItem value="mono">Mono</ToggleGroupItem>
+      </ToggleGroup>
+    ),
+  },
+  {
+    slug: "tooltip",
+    title: "Tooltip",
+    titleVi: "Chú Thích Nổi (Tooltip)",
+    category: "base",
+    description: "Accessible Base UI marginalia tooltip on hover or keyboard focus.",
+    descriptionVi: "Chú giải nhỏ hiện ra khi di chuột hoặc chọn bàn phím.",
+    code: `<Tooltip><TooltipTrigger>Hover me</TooltipTrigger><TooltipContent>Press note</TooltipContent></Tooltip>`,
+    render: () => (
+      <Tooltip>
+        <TooltipTrigger className="folio-focus inline-flex h-9 items-center px-3.5 text-xs font-medium bg-[var(--folio-surface-alt)] border border-[var(--folio-border)] rounded-[var(--folio-radius)] cursor-pointer">
+          Hover for Marginalia Tooltip
+        </TooltipTrigger>
+        <TooltipContent>140gsm Uncoated Cotton · WCAG AAA</TooltipContent>
+      </Tooltip>
+    ),
+  },
+];

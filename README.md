@@ -50,8 +50,10 @@ Digital interfaces do not have to feel like sterile glass—and nostalgic design
 
 | Pillar | Included in `folio-ui` |
 |---|---|
-| **Base UI Components** | 35 accessible `@base-ui/react` & paper-styled primitives (`Button`, `Dialog`, `Tabs`, `Accordion`, `Select`, `Slider`, `Switch`, `Checkbox`, `RadioGroup`, `Popover`, `Tooltip`, `DropdownMenu`, `Sheet`, `Toast`, `Table`, `CommandMenu`, `CodeBlock`, …) |
-| **Signature Print Blocks** | 14 original tactile blocks: `StampButton`, `PerforatedTicket`, `IndexCard` & `IndexCardDeck`, `WashiNote`, `EditorialMasthead` & `EditorialGrid`, `DropCapArticle`, `PullQuote`, `Colophon`, `MarginNote` (Tufte sidenote), `RisographDuotoneCanvas`, `BookmarkRibbon`, `ReceiptSlip`, `BlueprintFrame`, `WaxSeal`, `FieldNotebookEntry`, `FolioThemeSwitcher` |
+| **Base UI Components** | 53 accessible `@base-ui/react` & paper-styled primitives (`Button`, `ActionButton`, `HoldButton`, `AnimatedNumber`, `Countdown`, `AnnouncementBar`, `Calendar`, `DatePicker`, `Carousel`, `Combobox`, `ContextMenu`, `Drawer`, `FileDropzone`, `FormField`, `InputGroup`, `OtpInput`, `SecretField`, `TagInput`, `Resizable`, `Dialog`, `Tabs`, `Accordion`, `Select`, `Slider`, `Switch`, `Toast`, `Table`, `CommandMenu`, `CodeBlock`, …) |
+| **Signature Print Blocks** | 14 original tactile blocks: `StampButton`, `PerforatedTicket`, `IndexCard` & `IndexCardDeck`, `WashiNote`, `EditorialMasthead` & `EditorialGrid`, `DropCapArticle`, `MarginNote`, `RisographDuotoneCanvas`, `BookmarkRibbon`, `ReceiptSlip`, `BlueprintFrame`, `WaxSeal`, `FieldNotebookEntry`, `FolioThemeSwitcher` |
+| **App, Data, AI & SaaS Blocks** | 29 print & editorial blocks: `DataTable`, `DataFlow`, `KanbanBoard`, `Timeline`, `UptimeHeatmap`, `EditorialChart`, `StatBar`, `Leaderboard`, `AiAgentCard`, `ExecutionTrace`, `FullChat`, `PromptLibrary`, `PressTerminal`, `NotificationCenter`, `AppShell`, `ControlCenter`, `FocusTimer`, `ProjectChecklist`, `ExportPanel`, `PalettePicker`, `AudioArticlePlayer`, `Questionnaire`, `PricingTable`, `AuthCard`, `MarketingShowcase`, `Editorial404`, `WeatherAlmanac`, `FolderDeck`, `FloatingDock` |
+| **100% Live Showcase** | All **105 registry items** render live & interactive in `apps/web` — enforced automatically by `npm run verify:showcase` |
 | **Interactive Studios** | 3 live creative studios: `RisographStudio`, `EditorialLayoutComposer`, `StampAndSealStudio` |
 | **Full-App Templates** | 3 bilingual interactive templates: `TemplateDigitalMagazine`, `TemplateFieldNotebook` (AI Reader), `TemplateIndieBookstore` |
 | **Custom Ink Icons** | 52 hand-crafted 24×24 editorial, printmaking, stationery & drafting SVG icons (`folio-ui/icons`) |
@@ -144,9 +146,9 @@ npx @folio-ui/cli skill add all
 npm install
 npm run dev              # Launch bilingual EN/VI showcase (apps/web)
 npm run typecheck        # Strict TypeScript check across all workspaces
-npm test                 # Vitest UI suite + CLI & MCP server tests
+npm test                 # Vitest UI suite + CLI & MCP server tests + 100% showcase coverage check
 npm run build            # Build packages/ui, packages/cli, registry JSON, and apps/web
-npm run build:registry   # Regenerate apps/web/public/r/*.json and llms.txt
+npm run build:registry   # Regenerate apps/web/public/r/*.json, llms.txt & verify 100% live coverage
 ```
 
 Read the full research notes and design philosophy in [docs/research-and-manifesto.md](./docs/research-and-manifesto.md).

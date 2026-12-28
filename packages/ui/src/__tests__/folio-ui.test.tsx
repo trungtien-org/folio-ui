@@ -6,6 +6,25 @@ import {
   FOLIO_ICON_NAMES,
   FolioThemeSwitcher,
   Button,
+  ActionButton,
+  HoldButton,
+  AnimatedNumber,
+  Countdown,
+  AnnouncementBar,
+  Calendar,
+  DatePicker,
+  Carousel,
+  Combobox,
+  ContextMenu,
+  Drawer,
+  FileDropzone,
+  FormField,
+  Input,
+  InputGroup,
+  OtpInput,
+  SecretField,
+  TagInput,
+  Resizable,
   StampButton,
   PerforatedTicket,
   IndexCardDeck,
@@ -15,6 +34,35 @@ import {
   BlueprintFrame,
   WashiNote,
   DropCapArticle,
+  DataTable,
+  DataFlow,
+  KanbanBoard,
+  Timeline,
+  UptimeHeatmap,
+  EditorialChart,
+  StatBar,
+  Leaderboard,
+  AiAgentCard,
+  ExecutionTrace,
+  FullChat,
+  PromptLibrary,
+  PressTerminal,
+  NotificationCenter,
+  AppShell,
+  ControlCenter,
+  FocusTimer,
+  ProjectChecklist,
+  ExportPanel,
+  PalettePicker,
+  AudioArticlePlayer,
+  Questionnaire,
+  PricingTable,
+  AuthCard,
+  MarketingShowcase,
+  Editorial404,
+  WeatherAlmanac,
+  FolderDeck,
+  FloatingDock,
   TemplateDigitalMagazine,
   TemplateFieldNotebook,
   TemplateIndieBookstore,
@@ -135,6 +183,124 @@ describe("signature tactile print & editorial blocks", () => {
     expect(trigger).toHaveAttribute("aria-expanded", "true");
     expect(screen.getByText("Margin reference detail.")).toBeInTheDocument();
     expect(screen.getByText("PAID")).toBeInTheDocument();
+  });
+});
+
+describe("v2.0 Base UI primitives", () => {
+  it("renders all 18 new Base UI primitives and handles core interactions", () => {
+    render(
+      <FolioProvider defaultSound={false}>
+        <ActionButton>Run Proof</ActionButton>
+        <HoldButton>Hold Press</HoldButton>
+        <AnimatedNumber value={105} prefix="#" />
+        <Countdown initialSeconds={3600} />
+        <AnnouncementBar message="Special v2.0 edition" />
+        <Calendar defaultValue={new Date(2026, 11, 28)} />
+        <DatePicker defaultValue={new Date(2026, 11, 28)} />
+        <Carousel
+          slides={[
+            { id: "1", kicker: "PLATE 01", content: <div>Slide One</div> },
+            { id: "2", kicker: "PLATE 02", content: <div>Slide Two</div> },
+          ]}
+        />
+        <Combobox options={[{ value: "cotton", label: "Cotton 140gsm" }]} defaultValue="cotton" />
+        <ContextMenu items={[{ id: "a", label: "Inspect" }]}>
+          <div>Context Zone</div>
+        </ContextMenu>
+        <Drawer open={false} onOpenChange={() => {}} title="Hidden Drawer">
+          Body
+        </Drawer>
+        <FileDropzone />
+        <FormField label="ISSN">
+          <InputGroup prefix="ISSN">
+            <Input defaultValue="2026-14" />
+          </InputGroup>
+        </FormField>
+        <OtpInput defaultValue="123456" />
+        <SecretField defaultValue="folio_secret_123" />
+        <TagInput defaultValue={["riso"]} suggestions={["tufte"]} />
+        <Resizable first={<div>Col A</div>} second={<div>Col B</div>} />
+      </FolioProvider>,
+    );
+
+    expect(screen.getByText("#105")).toBeInTheDocument();
+    expect(screen.getByText("Slide One")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Next slide" }));
+    expect(screen.getByText("Slide Two")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "+ tufte" }));
+    expect(screen.getByText("#tufte")).toBeInTheDocument();
+
+    const secretToggle = screen.getByRole("button", { name: "Reveal secret" });
+    fireEvent.click(secretToggle);
+    expect(screen.getByRole("button", { name: "Hide secret" })).toBeInTheDocument();
+  });
+});
+
+describe("v2.0 App, Data, AI, Workspace & SaaS Print Blocks", () => {
+  it("renders Data & Ops blocks and filters DataTable", () => {
+    render(
+      <FolioProvider defaultSound={false}>
+        <DataTable
+          columns={[
+            { key: "title", header: "Issue" },
+            { key: "copies", header: "Copies", align: "right" },
+          ]}
+          data={[
+            { id: "1", title: "Saigon Risograph", copies: 500 },
+            { id: "2", title: "Broadsheet Annual", copies: 1200 },
+          ]}
+        />
+        <DataFlow />
+        <KanbanBoard />
+        <Timeline />
+        <UptimeHeatmap />
+        <EditorialChart />
+        <StatBar />
+        <Leaderboard />
+      </FolioProvider>,
+    );
+
+    const search = screen.getByPlaceholderText("Search ledger...");
+    fireEvent.change(search, { target: { value: "Broadsheet" } });
+    expect(screen.getByText("Broadsheet Annual")).toBeInTheDocument();
+    expect(screen.queryByText("Saigon Risograph")).not.toBeInTheDocument();
+  });
+
+  it("renders AI, Workspace & SaaS Delight blocks interactively", () => {
+    render(
+      <FolioProvider defaultSound={false}>
+        <AiAgentCard />
+        <ExecutionTrace />
+        <FullChat />
+        <PromptLibrary />
+        <PressTerminal />
+        <NotificationCenter />
+        <AppShell />
+        <ControlCenter />
+        <FocusTimer />
+        <ProjectChecklist />
+        <ExportPanel />
+        <PalettePicker />
+        <AudioArticlePlayer />
+        <Questionnaire />
+        <PricingTable />
+        <AuthCard />
+        <MarketingShowcase />
+        <Editorial404 />
+        <WeatherAlmanac />
+        <FolderDeck />
+        <FloatingDock />
+      </FolioProvider>,
+    );
+
+    // Stamp Editorial404 errata slip
+    fireEvent.click(screen.getByRole("button", { name: /Stamp Errata Slip/i }));
+    expect(screen.getByText(/ERRATA FILED/i)).toBeInTheDocument();
+
+    // Switch FolderDeck tab
+    fireEvent.click(screen.getByRole("tab", { name: /02 · TYPE/i }));
+    expect(screen.getByText(/Bilingual Editorial Type Specimen/i)).toBeInTheDocument();
   });
 });
 
