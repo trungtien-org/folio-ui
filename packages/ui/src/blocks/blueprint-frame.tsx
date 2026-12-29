@@ -29,7 +29,7 @@ export function BlueprintFrame({
   return (
     <div
       className={cn(
-        "folio-sheet relative p-4 sm:p-6 border-2 border-[var(--folio-border)]",
+        "folio-frame folio-sheet relative p-4 sm:p-6 border-2 border-[var(--folio-border)]",
         className,
       )}
       {...props}

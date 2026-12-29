@@ -1194,7 +1194,7 @@
       "name": "editorial-grid",
       "type": "registry:block",
       "title": "Editorial Grid & Masthead",
-      "description": "Broadsheet and magazine multi-column layout with hairline column dividers and dateline masthead.",
+      "description": "Broadsheet and magazine multi-column layout with hairline column dividers and material-adaptive dateline masthead.",
       "dependencies": [],
       "registryDependencies": [
         "folio-provider"

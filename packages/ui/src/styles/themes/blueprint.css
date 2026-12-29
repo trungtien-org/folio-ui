@@ -1,76 +1,190 @@
 /* ==========================================================================
-   Material 4: BLUEPRINT — Cyanotype & Architectural Technical Drafting
-   Light: Diazo drafting vellum (#EDF3F7) with Prussian ink (#003153)
-   Dark: Authentic Potassium Ferricyanide Prussian Blue (#09223A) & chalk ink
+   Material 4: BLUEPRINT — Prussian Cyanotype & Diazo Architectural Drafting
+   Dark (Signature): Authentic Deep Prussian Blue (#0A3666) + Chalk White Ink
+   Light (Diazo): Diazo Drafting Paper (#E5F0FA) + Prussian Blue Ink (#0A3666)
+   2-Tier Coordinate Grid (16px + 80px), 4 L-Shaped Corner Crop Marks,
+   Title Block Borders, 100% Technical Monospace, 0px Corners
    ========================================================================== */
 
 [data-folio-theme="blueprint"][data-folio-mode="light"],
 [data-folio-theme="blueprint"]:not([data-folio-mode="dark"]) {
-  --folio-bg: #ebf2f7;
-  --folio-surface: #f7fafd;
-  --folio-surface-alt: #dfeaf2;
-  --folio-fg: #07263f;
-  --folio-muted: #39607f;
-  --folio-border: #175480;
-  --folio-rule: rgba(23, 84, 128, 0.26);
+  --folio-bg: #e5f0fa;
+  --folio-surface: #f2f8fe;
+  --folio-surface-alt: #d5e7f7;
+  --folio-fg: #07284c;
+  --folio-muted: #285785;
+  --folio-border: #0a3666;
+  --folio-rule: rgba(10, 54, 102, 0.3);
 
-  --folio-accent: #0f4c7a;
-  --folio-accent-fg: #f7fafd;
-  --folio-accent-2: #1f74a8;
-  --folio-accent-3: #b86a12;
-  --folio-highlight: rgba(31, 116, 168, 0.2);
+  --folio-accent: #0a3666;
+  --folio-accent-fg: #f2f8fe;
+  --folio-accent-2: #1766a3;
+  --folio-accent-3: #c26d10;
+  --folio-crop-color: #0a3666;
+  --folio-highlight: rgba(23, 102, 163, 0.2);
 
   --folio-danger: #b43138;
-  --folio-success: #1b6b58;
+  --folio-success: #166654;
   --folio-warning: #b86a12;
-  --folio-info: #0f4c7a;
+  --folio-info: #0a3666;
 
   --folio-radius: 0px;
   --folio-radius-sm: 0px;
   --folio-radius-lg: 0px;
   --folio-border-width: 1px;
-  --folio-shadow: 0 0 0 1px rgba(23, 84, 128, 0.08);
-  --folio-shadow-elevated: 0 10px 26px rgba(7, 38, 63, 0.16);
+  --folio-shadow: none;
+  --folio-shadow-elevated: 0 0 0 1px rgba(10, 54, 102, 0.35);
   --folio-grain-opacity: 0.035;
+
+  /* 100% Technical Monospace Drafting Voice */
+  --folio-font-display: var(--folio-font-mono);
+  --folio-font-sans: var(--folio-font-mono);
+  --folio-font-body: var(--folio-font-mono);
+
+  /* 2-Tier Architectural Coordinate Grid: 16px fine + 80px major */
   --folio-paper-pattern:
-    linear-gradient(to right, rgba(23, 84, 128, 0.12) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(23, 84, 128, 0.12) 1px, transparent 1px),
-    linear-gradient(to right, rgba(23, 84, 128, 0.24) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(23, 84, 128, 0.24) 1px, transparent 1px);
+    linear-gradient(to right, rgba(10, 54, 102, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 54, 102, 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(10, 54, 102, 0.32) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 54, 102, 0.32) 1px, transparent 1px);
   --folio-paper-pattern-size: 16px 16px, 16px 16px, 80px 80px, 80px 80px;
+
+  --folio-card-pattern:
+    linear-gradient(to right, rgba(10, 54, 102, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 54, 102, 0.06) 1px, transparent 1px);
+  --folio-card-pattern-size: 16px 16px, 16px 16px;
 }
 
 [data-folio-theme="blueprint"][data-folio-mode="dark"] {
-  --folio-bg: #082038;
-  --folio-surface: #0e2c4a;
-  --folio-surface-alt: #14385c;
-  --folio-fg: #eaf3fa;
-  --folio-muted: #9bc0dc;
-  --folio-border: #6cb4e4;
-  --folio-rule: rgba(155, 192, 220, 0.25);
+  --folio-bg: #0a3666;
+  --folio-surface: #0e4078;
+  --folio-surface-alt: #134d8e;
+  --folio-fg: #f2f8ff;
+  --folio-muted: #a6d1f7;
+  --folio-border: rgba(224, 241, 255, 0.82);
+  --folio-rule: rgba(166, 209, 247, 0.34);
 
-  --folio-accent: #68ccf8;
-  --folio-accent-fg: #05182b;
-  --folio-accent-2: #a8d8f8;
-  --folio-accent-3: #f5be4f;
-  --folio-highlight: rgba(104, 204, 248, 0.22);
+  --folio-accent: #7de2ff;
+  --folio-accent-fg: #062140;
+  --folio-accent-2: #1c6ab0;
+  --folio-accent-2-fg: #f2f8ff;
+  --folio-accent-3: #ffd061;
+  --folio-crop-color: #ffffff;
+  --folio-highlight: rgba(125, 226, 255, 0.24);
 
-  --folio-danger: #ff7c82;
-  --folio-success: #5ed4b3;
-  --folio-warning: #f5be4f;
-  --folio-info: #68ccf8;
+  --folio-danger: #ff858b;
+  --folio-success: #66e0be;
+  --folio-warning: #ffd061;
+  --folio-info: #7de2ff;
 
   --folio-radius: 0px;
   --folio-radius-sm: 0px;
   --folio-radius-lg: 0px;
   --folio-border-width: 1px;
-  --folio-shadow: 0 0 0 1px rgba(108, 180, 228, 0.16);
-  --folio-shadow-elevated: 0 14px 36px rgba(2, 12, 24, 0.55);
+  --folio-shadow: none;
+  --folio-shadow-elevated: 0 0 0 1px rgba(224, 241, 255, 0.45);
   --folio-grain-opacity: 0.05;
+
+  --folio-font-display: var(--folio-font-mono);
+  --folio-font-sans: var(--folio-font-mono);
+  --folio-font-body: var(--folio-font-mono);
+
+  /* Authentic White Cyanotype 2-Tier Coordinate Grid: 16px fine + 80px major */
   --folio-paper-pattern:
-    linear-gradient(to right, rgba(155, 192, 220, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(155, 192, 220, 0.08) 1px, transparent 1px),
-    linear-gradient(to right, rgba(155, 192, 220, 0.18) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(155, 192, 220, 0.18) 1px, transparent 1px);
+    linear-gradient(to right, rgba(224, 241, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(224, 241, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(to right, rgba(224, 241, 255, 0.32) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(224, 241, 255, 0.32) 1px, transparent 1px);
   --folio-paper-pattern-size: 16px 16px, 16px 16px, 80px 80px, 80px 80px;
+
+  --folio-card-pattern:
+    linear-gradient(to right, rgba(224, 241, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(224, 241, 255, 0.07) 1px, transparent 1px);
+  --folio-card-pattern-size: 16px 16px, 16px 16px;
+}
+
+/* --- Blueprint Architectural Chrome (4 L-Shaped Corner Crop Marks + Title Block) --- */
+[data-folio-theme="blueprint"] .folio-sheet,
+[data-folio-theme="blueprint"] .folio-card,
+[data-folio-theme="blueprint"] .folio-sheet-elevated,
+[data-folio-theme="blueprint"].folio-sheet,
+[data-folio-theme="blueprint"].folio-card {
+  border-radius: 0px;
+  border: 1px solid var(--folio-border);
+  box-shadow: inset 0 0 0 3px transparent;
+}
+
+/* Pure CSS 4 L-Shaped Technical Crop Marks on every Blueprint Card/Sheet/Masthead */
+[data-folio-theme="blueprint"] .folio-sheet:not(.folio-frame)::after,
+[data-folio-theme="blueprint"] .folio-card:not(.folio-frame)::after,
+[data-folio-theme="blueprint"] .folio-masthead::after,
+[data-folio-theme="blueprint"] .folio-blueprint-crops::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  pointer-events: none;
+  z-index: 4;
+  background-repeat: no-repeat;
+  background-image:
+    linear-gradient(var(--folio-crop-color), var(--folio-crop-color)),
+    linear-gradient(var(--folio-crop-color), var(--folio-crop-color)),
+    linear-gradient(var(--folio-crop-color), var(--folio-crop-color)),
+    linear-gradient(var(--folio-crop-color), var(--folio-crop-color)),
+    linear-gradient(var(--folio-crop-color), var(--folio-crop-color)),
+    linear-gradient(var(--folio-crop-color), var(--folio-crop-color)),
+    linear-gradient(var(--folio-crop-color), var(--folio-crop-color)),
+    linear-gradient(var(--folio-crop-color), var(--folio-crop-color));
+  background-size:
+    10px 2px, 2px 10px,
+    10px 2px, 2px 10px,
+    10px 2px, 2px 10px,
+    10px 2px, 2px 10px;
+  background-position:
+    top left, top left,
+    top right, top right,
+    bottom left, bottom left,
+    bottom right, bottom right;
+}
+
+[data-folio-theme="blueprint"] .folio-btn {
+  border-radius: 0px;
+  font-family: var(--folio-font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--folio-border);
+  box-shadow: none;
+}
+
+[data-folio-theme="blueprint"] .folio-badge {
+  border-radius: 0px;
+  font-family: var(--folio-font-mono);
+  border: 1px solid var(--folio-border);
+  letter-spacing: 0.12em;
+}
+
+[data-folio-theme="blueprint"] .folio-input {
+  border-radius: 0px;
+  font-family: var(--folio-font-mono);
+  border: 1px solid var(--folio-border);
+  box-shadow: none;
+}
+
+[data-folio-theme="blueprint"] .folio-masthead {
+  border: 1.5px solid var(--folio-border);
+  background-color: var(--folio-surface);
+  background-image: var(--folio-card-pattern);
+  background-size: var(--folio-card-pattern-size);
+  padding-inline: 1.5rem;
+  box-shadow: none;
+}
+
+[data-folio-theme="blueprint"] .folio-masthead h2 {
+  font-family: var(--folio-font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+[data-folio-theme="blueprint"] .folio-navbar {
+  border-bottom: 1.5px solid var(--folio-border);
 }

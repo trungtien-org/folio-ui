@@ -19,7 +19,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         ref={ref}
         type={type}
         className={cn(
-          "folio-focus w-full text-sm text-[var(--folio-fg)] placeholder:text-[var(--folio-muted)]/75 transition-colors disabled:opacity-50 disabled:cursor-not-allowed",
+          "folio-input folio-focus w-full text-sm text-[var(--folio-fg)] placeholder:text-[var(--folio-muted)]/75 transition-colors disabled:opacity-50 disabled:cursor-not-allowed",
           variant === "sheet"
             ? "h-10 px-3 bg-[var(--folio-surface)] border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] focus:border-[var(--folio-accent)]"
             : "h-10 px-1 bg-transparent border-0 border-b border-[var(--folio-border)] rounded-none focus:border-[var(--folio-accent)]",

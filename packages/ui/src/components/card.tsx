@@ -16,7 +16,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
   ({ className, elevated = false, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn(elevated ? "folio-sheet-elevated" : "folio-sheet", className)}
+      className={cn("folio-card", elevated ? "folio-sheet-elevated" : "folio-sheet", className)}
       {...props}
     />
   ),
