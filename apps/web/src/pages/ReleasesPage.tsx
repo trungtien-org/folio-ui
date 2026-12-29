@@ -17,9 +17,33 @@ interface ReleaseEntry {
 
 const RELEASES: readonly ReleaseEntry[] = [
   {
-    version: "v2.2.0",
+    version: "v2.3.0",
     date: "2026-12-29",
     tag: "LATEST",
+    titleEn: "Live Competitor Field Study, Stationery/Blueprint/Risograph Craft Polish & Flagship README",
+    titleVi: "Khảo Sát Đối Thủ Trực Tiếp, Tinh Chỉnh Chất Liệu Giấy/In & Viết Lại README Đẳng Cấp",
+    summaryEn:
+      "Wave 5 craft & documentation milestone: direct visual study of Looseleaf, Fabricator Blueprint, Paper & Ink, and Dotdrum (docs/competitor-study.md), distilled into tactile stationery, CAD reticle, and 2-drum Risograph overprint upgrades plus a complete flagship README overhaul.",
+    summaryVi:
+      "Cột mốc Wave 5: khảo sát trực tiếp bằng ảnh chụp thật các web đối thủ (Looseleaf, Fabricator Blueprint, Paper & Ink, Dotdrum) tại docs/competitor-study.md, chắt lọc tinh chỉnh chất liệu Sổ Tay / Zine / Blueprint / Xưởng In Riso 2 trục và viết lại toàn diện README.md chuẩn mực.",
+    highlightsEn: [
+      "Notebook & Zine craft (from Looseleaf study): added flush Hobonichi-style right-edge color index tabs on Notebook cards, optional metallic paperclip & folio page numbering (pageNo) on FieldNotebookEntry / WashiNote, and photocopy corner tape strips on Zine cards.",
+      "Blueprint drafting precision (from Fabricator Blueprint study): upgraded BlueprintFrame with inner dotted datum guide, axis coordinate ticks (A · B · C · D), datum reticle marker (⊕), and dimensions/datumLabel props.",
+      "Risograph 2-drum overprint craft (from Dotdrum & Paper & Ink study): added layerMode (overprint | drum-a | drum-b) and corner registration crosshair marks to the Canvas 2D halftone engine; upgraded TemplatePrintStudioPortfolio with live Drum Pass Inspector, screen pitch (85/65/45 LPI), 3-tile Press Dossier strip, and 300gsm Kraft Folded Card stock.",
+      "Flagship README overhaul: new v2.3.0 showcase screenshots, categorized 106-item catalog with direct /docs/<slug> links, AI-Native CLI/MCP/Skills guide, WCAG AAA 10/10 benchmarks, and Sister Libraries table across all 7 trungtien-org libraries.",
+    ],
+    highlightsVi: [
+      "Chất liệu Notebook & Zine (chắt lọc từ Looseleaf): bổ sung nhãn lề màu kiểu sổ Hobonichi gọn mép phải trên thẻ Notebook, ghim giấy kim loại & đánh số trang (pageNo) cho FieldNotebookEntry / WashiNote, và miếng băng keo cắt dán góc trên thẻ Zine.",
+      "Độ sắc kỹ thuật Blueprint (chắt lọc từ Fabricator Blueprint): nâng cấp BlueprintFrame với khung datum nét đứt, trục tọa độ A · B · C · D, dấu tâm ngắm ⊕ và thuộc tính dimensions/datumLabel.",
+      "Độ đắt xưởng in Riso 2 trục (chắt lọc từ Dotdrum & Paper & Ink): bổ sung layerMode (overprint | drum-a | drum-b) và dấu đăng ký góc ⊕ trong bộ dựng halftone Canvas; nâng cấp TemplatePrintStudioPortfolio với bộ tách trục mực trực tiếp, chọn mật độ chấm (85/65/45 LPI), cụm 3 ô thông số xưởng và giấy Kraft 300gsm.",
+      "Viết lại toàn diện README.md và packages/*/README.md với ảnh chụp v2.3.0 thật, danh mục đủ 106 thành phần có link /docs/<slug>, hướng dẫn AI-Native (CLI/MCP/Skills) và bảng 7 thư viện trong hệ sinh thái trungtien-org.",
+    ],
+    featuredSlugs: ["template-print-studio", "risograph-duotone-canvas", "blueprint-frame", "field-notebook-entry"],
+  },
+  {
+    version: "v2.2.0",
+    date: "2026-12-29",
+    tag: "OVERHAUL",
     titleEn: "Production Distribution, 106 Detail Docs, Print Studio Template & Knowns UI Strict Audit",
     titleVi: "Chuẩn Hóa Phân Phối, 106 Trang Chi Tiết, Mẫu Xưởng In Riso & Đạt Chuẩn Knowns UI",
     summaryEn:
@@ -130,8 +154,8 @@ export function ReleasesPage({
           </h1>
           <p className="text-sm text-[var(--folio-muted)] mt-1.5 max-w-2xl">
             {isVi
-              ? "Đồng bộ phiên bản v2.2.0 xuyên suốt @trungtien-org/folio-ui, @trungtien-org/folio-ui-cli, máy chủ MCP, registry.json và CHANGELOG.md."
-              : "Synchronized v2.2.0 versioning across @trungtien-org/folio-ui, @trungtien-org/folio-ui-cli, MCP server, registry.json, and CHANGELOG.md."}
+              ? "Đồng bộ phiên bản v2.3.0 xuyên suốt @trungtien-org/folio-ui, @trungtien-org/folio-ui-cli, máy chủ MCP, registry.json và CHANGELOG.md."
+              : "Synchronized v2.3.0 versioning across @trungtien-org/folio-ui, @trungtien-org/folio-ui-cli, MCP server, registry.json, and CHANGELOG.md."}
           </p>
         </div>
         <a

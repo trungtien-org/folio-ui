@@ -26,8 +26,8 @@ export function NotFoundPage({
         headline={isVi ? "Trang ấn phẩm bị thất lạc khỏi kho lưu trữ" : "Proof Sheet Missing From the Archive"}
         message={
           isVi
-            ? `Đường dẫn "${attemptedPath}" không tồn tại trong ấn bản Folio UI v2.2. Bạn có thể quay về Trang Nhất hoặc duyệt toàn bộ 106 thành phần sống.`
-            : `The path "${attemptedPath}" does not exist in Folio UI v2.2. Return to the Press Front or browse all 106 live components and blocks.`
+            ? `Đường dẫn "${attemptedPath}" không tồn tại trong ấn bản Folio UI v2.3. Bạn có thể quay về Trang Nhất hoặc duyệt toàn bộ 106 thành phần sống.`
+            : `The path "${attemptedPath}" does not exist in Folio UI v2.3. Return to the Press Front or browse all 106 live components and blocks.`
         }
         clues={
           isVi
@@ -58,7 +58,7 @@ export function NotFoundPage({
         </a>
         <a href={hrefForPath("/releases")} onClick={go("/releases")} className="folio-focus">
           <Button variant="outline" size="sm" type="button" tabIndex={-1}>
-            {isVi ? "Xem Phát Hành v2.2" : "View v2.2 Releases"}
+            {isVi ? "Xem Phát Hành v2.3" : "View v2.3 Releases"}
           </Button>
         </a>
       </div>

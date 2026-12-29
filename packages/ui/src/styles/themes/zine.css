@@ -130,6 +130,27 @@
   border-top: 2px dashed var(--folio-border);
 }
 
+/* DIY Cut-and-Paste Translucent Masking Corner Strip (straddles top border cleanly, never crowds title) */
+[data-folio-theme="zine"] .folio-catalog-card::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  right: 16px;
+  width: 48px;
+  height: 13px;
+  pointer-events: none;
+  z-index: 4;
+  transform: rotate(5deg);
+  background-color: var(--folio-highlight);
+  border: 1px dashed var(--folio-border);
+  opacity: 0.9;
+}
+
+[data-folio-theme="zine"] .folio-catalog-card:nth-child(even)::before {
+  right: 24px;
+  transform: rotate(-5deg);
+}
+
 [data-folio-theme="zine"] .folio-btn {
   border: 2px solid var(--folio-border);
   border-radius: var(--folio-radius);

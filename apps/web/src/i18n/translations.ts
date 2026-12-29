@@ -35,8 +35,8 @@ export const PAGE_TITLES: Record<
   { en: string; vi: string }
 > = {
   home: {
-    en: "Folio UI v2.2 — Tactile Print, Paper & Editorial UI",
-    vi: "Folio UI v2.2 — Thư Viện UI Chất Liệu Giấy & In Ấn",
+    en: "Folio UI v2.3 — Tactile Print, Paper & Editorial UI",
+    vi: "Folio UI v2.3 — Thư Viện UI Chất Liệu Giấy & In Ấn",
   },
   components: {
     en: "All 106 Live Components · Folio UI",
@@ -67,8 +67,8 @@ export const PAGE_TITLES: Record<
     vi: "Tài Liệu Kỹ Thuật & Hướng Dẫn · Folio UI",
   },
   releases: {
-    en: "Releases & Changelog (v2.2.0) · Folio UI",
-    vi: "Lịch Sử Phát Hành (v2.2.0) · Folio UI",
+    en: "Releases & Changelog (v2.3.0) · Folio UI",
+    vi: "Lịch Sử Phát Hành (v2.3.0) · Folio UI",
   },
   "not-found": {
     en: "404 Page Not Found · Folio UI",
@@ -78,7 +78,7 @@ export const PAGE_TITLES: Record<
 
 export const COPY = {
   en: {
-    editionTag: "EDITION 2.2 · 5 DISTINCT PHYSICAL PRINT MATERIALS",
+    editionTag: "EDITION 2.3 · 5 DISTINCT PHYSICAL PRINT MATERIALS",
     heroTitle: "Tactile print, paper craft & editorial UI for the modern web.",
     heroSubtitle:
       "One unified non-pixel React 19 component API transforming across 5 truly distinct paper & print artifacts — Risograph soy-ink overprint, Broadsheet newspaper press, Japanese Midori Notebook, Prussian Cyanotype Blueprint, and DIY Kraft Zine.",
@@ -95,11 +95,11 @@ export const COPY = {
     distributionSubtitle:
       "Install copy-owned components today via shadcn Registry JSON (zero relative import issues), or build the scoped @trungtien-org/folio-ui package & standalone MCP server from GitHub/tarball.",
     footerNote:
-      "Folio UI v2.2.0 · Typeset in Fraunces, Newsreader, Source Serif 4, Be Vietnam Pro & IBM Plex Mono · MIT · trungtien-org/folio-ui",
+      "Folio UI v2.3.0 · Typeset in Fraunces, Newsreader, Source Serif 4, Be Vietnam Pro & IBM Plex Mono · MIT · trungtien-org/folio-ui",
     skipToContent: "Skip to main content",
   },
   vi: {
-    editionTag: "ẤN BẢN 2.2 · 5 ẤN PHẨM GIẤY & KỸ THUẬT IN TÁCH BIỆT",
+    editionTag: "ẤN BẢN 2.3 · 5 ẤN PHẨM GIẤY & KỸ THUẬT IN TÁCH BIỆT",
     heroTitle: "Thư viện UI chất liệu giấy, in ấn & biên tập thủ công cho web hiện đại.",
     heroSubtitle:
       "Một API React 19 thống nhất — tuyệt đối không pixel art — biến hóa toàn diện thành 5 ấn phẩm vật lý khác hẳn nhau: In Lụa Riso lệch bản in, Báo In Broadsheet kẻ đôi, Sổ Tay Midori băng keo washi, Bản Vẽ Cyanotype xanh Phổ và Tạp Chí Kraft Zine cắt dán.",
@@ -116,7 +116,7 @@ export const COPY = {
     distributionSubtitle:
       "Kéo mã nguồn component chạy thật ngay hôm nay bằng npx shadcn@latest add, hoặc dùng gói có scope @trungtien-org/folio-ui cùng CLI/MCP chạy độc lập từ GitHub/tarball.",
     footerNote:
-      "Folio UI v2.2.0 · Sắp chữ bằng Fraunces, Newsreader, Source Serif 4, Be Vietnam Pro & IBM Plex Mono · MIT · trungtien-org/folio-ui",
+      "Folio UI v2.3.0 · Sắp chữ bằng Fraunces, Newsreader, Source Serif 4, Be Vietnam Pro & IBM Plex Mono · MIT · trungtien-org/folio-ui",
     skipToContent: "Bỏ qua tới nội dung chính",
   },
 } as const;

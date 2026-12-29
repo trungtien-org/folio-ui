@@ -14,6 +14,9 @@ export interface BlueprintFrameProps extends React.HTMLAttributes<HTMLDivElement
   scale?: string;
   revision?: string;
   architect?: string;
+  dimensions?: string;
+  datumLabel?: string;
+  showReticle?: boolean;
 }
 
 export function BlueprintFrame({
@@ -22,6 +25,9 @@ export function BlueprintFrame({
   scale = "1:20",
   revision = "REV. B",
   architect = "FOLIO ATELIER",
+  dimensions = "GRID 16/80PX",
+  datumLabel = "DATUM A1—D4",
+  showReticle = true,
   className,
   children,
   ...props
@@ -52,17 +58,42 @@ export function BlueprintFrame({
         className="pointer-events-none absolute bottom-1.5 right-1.5 h-3 w-3 border-b-2 border-r-2 border-[var(--folio-accent)]"
       />
 
-      {/* Coordinate Margin Header */}
-      <div className="flex items-center justify-between folio-font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--folio-muted)] pb-3 mb-4 border-b border-[var(--folio-rule)]">
-        <span>GRID A1 — D4</span>
-        <span>{drawingNo}</span>
-        <span>{revision}</span>
+      {/* Inner Dotted Coordinate Frame + Midpoint Reticle Ticks */}
+      {showReticle && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-3 border border-dashed border-[var(--folio-rule)]"
+        />
+      )}
+
+      {/* Coordinate Margin Header with Axis Witness Ticks */}
+      <div className="relative flex flex-wrap items-center justify-between gap-2 folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-muted)] pb-2.5 mb-4 border-b border-[var(--folio-rule)]">
+        <span className="inline-flex items-center gap-1.5">
+          {showReticle && (
+            <span aria-hidden="true" className="text-[var(--folio-accent)] font-bold">
+              ⊕
+            </span>
+          )}
+          <span>{datumLabel}</span>
+        </span>
+        <span className="hidden sm:inline-flex items-center gap-3 text-[var(--folio-muted)]/85">
+          <span>A</span>
+          <span>·</span>
+          <span>B</span>
+          <span>·</span>
+          <span>C</span>
+          <span>·</span>
+          <span>D</span>
+        </span>
+        <span className="tabular-nums">
+          {drawingNo} · {revision}
+        </span>
       </div>
 
-      <div>{children}</div>
+      <div className="relative">{children}</div>
 
       {/* Engineering Title Block */}
-      <div className="mt-5 pt-3 border-t-2 border-[var(--folio-border)] grid grid-cols-2 sm:grid-cols-4 gap-3 folio-font-mono text-[11px]">
+      <div className="relative mt-5 pt-3 border-t-2 border-[var(--folio-border)] grid grid-cols-2 sm:grid-cols-4 gap-3 folio-font-mono text-[11px]">
         <div className="col-span-2">
           <div className="text-[11px] uppercase tracking-widest text-[var(--folio-muted)]">
             SHEET TITLE
@@ -71,9 +102,11 @@ export function BlueprintFrame({
         </div>
         <div>
           <div className="text-[11px] uppercase tracking-widest text-[var(--folio-muted)]">
-            SCALE
+            SCALE / SPEC
           </div>
-          <div className="font-semibold text-[var(--folio-fg)] mt-0.5">{scale}</div>
+          <div className="font-semibold text-[var(--folio-fg)] mt-0.5 tabular-nums">
+            {scale} · {dimensions}
+          </div>
         </div>
         <div>
           <div className="text-[11px] uppercase tracking-widest text-[var(--folio-muted)]">

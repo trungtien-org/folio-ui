@@ -168,6 +168,34 @@
   );
 }
 
+/* Flush Hobonichi-style Right-Edge Sticky Index Flag Tab (zero horizontal overflow) */
+[data-folio-theme="notebook"] .folio-catalog-card::after,
+[data-folio-theme="notebook"] .folio-notebook-tabbed::after {
+  content: "";
+  position: absolute;
+  top: 28px;
+  right: 0;
+  width: 8px;
+  height: 30px;
+  pointer-events: none;
+  z-index: 3;
+  border-radius: 3px 0 0 3px;
+  background-color: var(--folio-accent-2);
+  opacity: 0.78;
+  border: 1px solid rgba(30, 42, 56, 0.18);
+  border-right: 0;
+}
+
+[data-folio-theme="notebook"] .folio-catalog-card:nth-child(3n + 2)::after {
+  top: 52px;
+  background-color: var(--folio-accent);
+}
+
+[data-folio-theme="notebook"] .folio-catalog-card:nth-child(3n)::after {
+  top: 76px;
+  background-color: var(--folio-accent-3);
+}
+
 [data-folio-theme="notebook"] .folio-btn {
   border-radius: var(--folio-radius);
   border-style: solid;

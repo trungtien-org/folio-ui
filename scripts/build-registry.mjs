@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Folio UI Registry, llms.txt, llms-full.txt, skills mirror & sitemap.xml Generator (v2.2)
+ * Folio UI Registry, llms.txt, llms-full.txt, skills mirror & sitemap.xml Generator (v2.3)
  *
  * Scans packages/ui/src/components/*.tsx and packages/ui/src/blocks/*.tsx for @registry
  * JSDoc pragmas, rewrites all relative imports to @/lib/folio/* and @/components/ui/folio/*,
@@ -24,7 +24,7 @@ const PUBLIC_SKILLS_DIR = path.join(PUBLIC_DIR, "skills");
 const GENERATED_WEB_META = path.join(ROOT, "apps", "web", "src", "generated", "registry-meta.json");
 
 const ROOT_PKG = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
-const VERSION = ROOT_PKG.version || "2.2.0";
+const VERSION = ROOT_PKG.version || "2.3.0";
 
 const ITEM_SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
 const REGISTRY_SCHEMA = "https://ui.shadcn.com/schema/registry.json";

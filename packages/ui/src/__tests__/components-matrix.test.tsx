@@ -9,6 +9,9 @@ import {
   PerforatedTicket,
   EditorialMasthead,
   TemplatePrintStudioPortfolio,
+  BlueprintFrame,
+  FieldNotebookEntry,
+  WashiNote,
   Accordion,
   AccordionItem,
   AccordionTrigger,
@@ -139,8 +142,8 @@ describe("CodeBlock v2.2 wrap & localization", () => {
   });
 });
 
-describe("TemplatePrintStudioPortfolio (v2.2)", () => {
-  it("switches print editions, updates quantity/stock estimate, and approves proof stamp", () => {
+describe("TemplatePrintStudioPortfolio & v2.3 print/stationery craft", () => {
+  it("switches print editions, drum passes, screen pitch, stock estimate, and approves proof stamp", () => {
     render(
       <FolioProvider defaultSound={false}>
         <TemplatePrintStudioPortfolio locale="en" />
@@ -153,14 +156,47 @@ describe("TemplatePrintStudioPortfolio (v2.2)", () => {
     fireEvent.click(screen.getByRole("button", { name: /Solstice Press Exhibition Poster/i }));
     expect(screen.getAllByText(/A3 Poster · Munken Pure 150gsm/i).length).toBeGreaterThanOrEqual(2);
 
-    // Switch quantity tier
+    // Switch 2-drum pass inspector & halftone pitch
+    const pass1Btn = screen.getByRole("button", { name: /Pass 1 · Sunflower/i });
+    fireEvent.click(pass1Btn);
+    expect(pass1Btn).toHaveAttribute("aria-pressed", "true");
+    const posterPitchBtn = screen.getByRole("button", { name: "Poster" });
+    fireEvent.click(posterPitchBtn);
+    expect(posterPitchBtn).toHaveAttribute("aria-pressed", "true");
+
+    // Switch quantity tier & 300gsm kraft stock
     fireEvent.click(screen.getByRole("button", { name: "250" }));
-    expect(screen.getByText(/250 · 240gsm/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /300gsm/i }));
+    expect(screen.getByText(/250 · 300gsm/i)).toBeInTheDocument();
 
     // Approve press run stamp
     fireEvent.click(screen.getByRole("button", { name: /Approve & Queue Press Run/i }));
     expect(screen.getByText(/PROOF APPROVED/i)).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent(/#RISO-250/i);
+  });
+
+  it("renders BlueprintFrame datum reticle, FieldNotebookEntry pageNo, and WashiNote paperclip", () => {
+    render(
+      <FolioProvider defaultSound={false}>
+        <BlueprintFrame
+          title="Press Elevation"
+          dimensions="312 × 165 MM"
+          datumLabel="DATUM A1—D4"
+        >
+          <span>Drafting body</span>
+        </BlueprintFrame>
+        <FieldNotebookEntry date="29 DEC" title="Stationery Log" pageNo="no. 0029 · p. 1">
+          <p>Field notes</p>
+        </FieldNotebookEntry>
+        <WashiNote pinStyle="paperclip" label="PINNED">
+          Clipped note
+        </WashiNote>
+      </FolioProvider>,
+    );
+    expect(screen.getByText("DATUM A1—D4")).toBeInTheDocument();
+    expect(screen.getByText(/312 × 165 MM/)).toBeInTheDocument();
+    expect(screen.getByText("no. 0029 · p. 1")).toBeInTheDocument();
+    expect(screen.getByText("Clipped note")).toBeInTheDocument();
   });
 
   it("renders Vietnamese copy cleanly", () => {

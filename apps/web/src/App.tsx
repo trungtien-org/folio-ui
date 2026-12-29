@@ -251,7 +251,7 @@ export default function App() {
                     onClick={footerLink("/releases")}
                     className="folio-focus hover:text-[var(--folio-accent)]"
                   >
-                    {locale === "vi" ? "Phát hành v2.2" : "Releases v2.2"}
+                    {locale === "vi" ? "Phát hành v2.3" : "Releases v2.3"}
                   </a>
                 </div>
               </div>

@@ -2192,6 +2192,24 @@
         "name": "architect",
         "required": false,
         "type": "string"
+      },
+      {
+        "interfaceName": "BlueprintFrameProps",
+        "name": "dimensions",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "BlueprintFrameProps",
+        "name": "datumLabel",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "BlueprintFrameProps",
+        "name": "showReticle",
+        "required": false,
+        "type": "boolean"
       }
     ]
   },
@@ -2705,6 +2723,18 @@
         "name": "location",
         "required": false,
         "type": "string"
+      },
+      {
+        "interfaceName": "FieldNotebookEntryProps",
+        "name": "pageNo",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "FieldNotebookEntryProps",
+        "name": "showPaperclip",
+        "required": false,
+        "type": "boolean"
       },
       {
         "interfaceName": "FieldNotebookEntryProps",
@@ -3608,6 +3638,18 @@
       },
       {
         "interfaceName": "RisographDuotoneCanvasProps",
+        "name": "layerMode",
+        "required": false,
+        "type": "RisoLayerMode"
+      },
+      {
+        "interfaceName": "RisographDuotoneCanvasProps",
+        "name": "showRegistrationMarks",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "interfaceName": "RisographDuotoneCanvasProps",
         "name": "sourceImage",
         "required": false,
         "type": "HTMLImageElement | null"
@@ -3915,6 +3957,12 @@
       "src/components/ui/folio/washi-note.tsx"
     ],
     "props": [
+      {
+        "interfaceName": "WashiNoteProps",
+        "name": "pinStyle",
+        "required": false,
+        "type": "\"washi\" | \"paperclip\""
+      },
       {
         "interfaceName": "WashiNoteProps",
         "name": "tapePattern",

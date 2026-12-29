@@ -75,7 +75,7 @@ describe("shadcn registry & distribution integrity", () => {
     };
 
     expect(index.name).toBe("@trungtien-org/folio-ui");
-    expect(index.version).toBe("2.2.0");
+    expect(index.version).toBe("2.3.0");
     expect(index.items.length).toBeGreaterThanOrEqual(106);
 
     for (const meta of index.items) {

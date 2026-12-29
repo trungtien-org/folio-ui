@@ -67,6 +67,7 @@ function HeroMaterialPlate({ locale }: { locale: Locale }) {
           date="29 DEC"
           weekday="TUE"
           location="MIDORI MD · 24PX GRID"
+          pageNo="no. 0029 · p. 1"
           title={isVi ? "Ghi chép xưởng giấy Nhật Bản" : "Japanese Stationery Field Entry"}
           highlight={isVi ? "Lưới chấm 24px · Lề đỏ dọc · Gáy khâu chỉ" : "24px Dot-Grid · Red Margin Rule · Stitched Spine"}
           tags={["dot-grid", "washi", "margin-rule"]}
@@ -97,7 +98,7 @@ function HeroMaterialPlate({ locale }: { locale: Locale }) {
         drawingNo="DWG-001"
         title={isVi ? "BẢN VẼ KỸ THUẬT FOLIO SYSTEM" : "FOLIO COMPONENT ARCHITECTURE SHEET"}
         scale="1:1"
-        revision="REV 2.2"
+        revision="REV 2.3"
         architect="CYANOTYPE LAB"
       >
         <div className="space-y-4">
@@ -132,7 +133,7 @@ function HeroMaterialPlate({ locale }: { locale: Locale }) {
               </text>
 
               <text x="24" y="156" fill="currentColor" fillOpacity="0.7" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">
-                PROJ: FOLIO-UI V2.2
+                PROJ: FOLIO-UI V2.3
               </text>
               <text x="336" y="156" textAnchor="end" fill="var(--folio-accent)" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">
                 PRUSSIAN CYANOTYPE #0A3666
@@ -350,7 +351,7 @@ export function HomePage({
                 <StampButton stampText={isVi ? "ĐÃ DUYỆT BẢN IN" : "PRESS APPROVED"}>
                   {isVi ? "Đóng dấu mộc thử" : "Press Rubber Stamp"}
                 </StampButton>
-                <WaxSeal monogram="FP" subtitle="EDITION 2.2" pigment="vermilion" size={68} />
+                <WaxSeal monogram="FP" subtitle="EDITION 2.3" pigment="vermilion" size={68} />
               </div>
               <PerforatedTicket
                 edition={isVi ? "VÉ XƯỞNG IN · XÉ THỬ CUỐNG VÉ" : "PRESS PASS · INTERACTIVE TEAR"}
@@ -667,7 +668,7 @@ export function HomePage({
                   </div>
                   <div className="py-1 px-1">
                     <div className="text-[var(--folio-muted)]">REV</div>
-                    <div className="font-bold text-[var(--folio-fg)]">2.2</div>
+                    <div className="font-bold text-[var(--folio-fg)]">2.3</div>
                   </div>
                 </div>
 

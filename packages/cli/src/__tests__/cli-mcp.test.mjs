@@ -71,12 +71,12 @@ describe("@trungtien-org/folio-ui-cli & built-in MCP server", () => {
     assert.match(out, /editorial-typography/);
   });
 
-  it("lists >= 106 registry components via CLI including v2.2 print studio template", () => {
+  it("lists >= 106 registry components via CLI including v2.3 print studio template", () => {
     const out = execFileSync(process.execPath, [CLI_BIN, "list"], {
       cwd: REPO_ROOT,
       encoding: "utf8",
     });
-    assert.match(out, /v2\.2\.0/);
+    assert.match(out, /v2\.3\.0/);
     assert.match(out, /stamp-button/);
     assert.match(out, /perforated-ticket/);
     assert.match(out, /template-print-studio/);
@@ -134,7 +134,7 @@ describe("@trungtien-org/folio-ui-cli & built-in MCP server", () => {
     ]);
 
     assert.equal(responses[0].result.serverInfo.name, "folio-ui-mcp");
-    assert.equal(responses[0].result.serverInfo.version, "2.2.0");
+    assert.equal(responses[0].result.serverInfo.version, "2.3.0");
     assert.ok(responses[1].result.tools.length >= 8);
 
     const listed = JSON.parse(responses[2].result.content[0].text);
