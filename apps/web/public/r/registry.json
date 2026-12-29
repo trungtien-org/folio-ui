@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "folio-ui",
+  "name": "@trungtien-org/folio-ui",
+  "version": "2.2.0",
   "homepage": "https://trungtien-org.github.io/folio-ui",
   "items": [
     {
@@ -12,39 +13,39 @@
       "registryDependencies": [],
       "files": [
         {
-          "path": "folio-ui/styles/tokens.css",
+          "path": "styles/folio/tokens.css",
           "type": "registry:file",
-          "target": "src/styles/tokens.css"
+          "target": "src/styles/folio/tokens.css"
         },
         {
-          "path": "folio-ui/styles/themes/risograph.css",
+          "path": "styles/folio/themes/risograph.css",
           "type": "registry:file",
-          "target": "src/styles/themes/risograph.css"
+          "target": "src/styles/folio/themes/risograph.css"
         },
         {
-          "path": "folio-ui/styles/themes/broadsheet.css",
+          "path": "styles/folio/themes/broadsheet.css",
           "type": "registry:file",
-          "target": "src/styles/themes/broadsheet.css"
+          "target": "src/styles/folio/themes/broadsheet.css"
         },
         {
-          "path": "folio-ui/styles/themes/notebook.css",
+          "path": "styles/folio/themes/notebook.css",
           "type": "registry:file",
-          "target": "src/styles/themes/notebook.css"
+          "target": "src/styles/folio/themes/notebook.css"
         },
         {
-          "path": "folio-ui/styles/themes/blueprint.css",
+          "path": "styles/folio/themes/blueprint.css",
           "type": "registry:file",
-          "target": "src/styles/themes/blueprint.css"
+          "target": "src/styles/folio/themes/blueprint.css"
         },
         {
-          "path": "folio-ui/styles/themes/zine.css",
+          "path": "styles/folio/themes/zine.css",
           "type": "registry:file",
-          "target": "src/styles/themes/zine.css"
+          "target": "src/styles/folio/themes/zine.css"
         },
         {
-          "path": "folio-ui/styles/index.css",
+          "path": "styles/folio/index.css",
           "type": "registry:file",
-          "target": "src/styles/index.css"
+          "target": "src/styles/folio/index.css"
         }
       ]
     },
@@ -52,34 +53,39 @@
       "name": "folio-provider",
       "type": "registry:ui",
       "title": "FolioProvider, Paper Audio & Halftone Engine",
-      "description": "Context provider for switching 5 print materials, light/dark modes, paper grain, ink bleed, reduced motion, SSR-safe tactile paper/stamp Web Audio synth, and deterministic Risograph halftone canvas engine.",
+      "description": "Context provider for switching 5 print materials, light/dark modes, paper grain, ink bleed, prefers-reduced-motion & prefers-color-scheme, SSR-safe tactile paper/stamp Web Audio synth, and deterministic Risograph halftone canvas engine.",
       "dependencies": [
         "clsx",
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "folio-styles"
+        "https://trungtien-org.github.io/folio-ui/r/folio-styles.json"
       ],
       "files": [
         {
-          "path": "folio-ui/lib/types.ts",
-          "type": "registry:lib"
+          "path": "lib/folio/types.ts",
+          "type": "registry:lib",
+          "target": "src/lib/folio/types.ts"
         },
         {
-          "path": "folio-ui/lib/cn.ts",
-          "type": "registry:lib"
+          "path": "lib/folio/cn.ts",
+          "type": "registry:lib",
+          "target": "src/lib/folio/cn.ts"
         },
         {
-          "path": "folio-ui/lib/sound.ts",
-          "type": "registry:lib"
+          "path": "lib/folio/sound.ts",
+          "type": "registry:lib",
+          "target": "src/lib/folio/sound.ts"
         },
         {
-          "path": "folio-ui/lib/halftone.ts",
-          "type": "registry:lib"
+          "path": "lib/folio/halftone.ts",
+          "type": "registry:lib",
+          "target": "src/lib/folio/halftone.ts"
         },
         {
-          "path": "folio-ui/provider/FolioProvider.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/folio-provider.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/folio-provider.tsx"
         }
       ]
     },
@@ -92,12 +98,9 @@
       "registryDependencies": [],
       "files": [
         {
-          "path": "folio-ui/icons/FolioIcon.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "folio-ui/icons/index.ts",
-          "type": "registry:ui"
+          "path": "components/ui/folio/folio-icons.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/folio-icons.tsx"
         }
       ]
     },
@@ -110,12 +113,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/accordion.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/accordion.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/accordion.tsx"
         }
       ]
     },
@@ -126,13 +130,14 @@
       "description": "Stateful tactile button supporting idle, loading, success, and error states with async action handling and ink-stamp confirmation.",
       "dependencies": [],
       "registryDependencies": [
-        "spinner",
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json",
+        "https://trungtien-org.github.io/folio-ui/r/spinner.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/action-button.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/action-button.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/action-button.tsx"
         }
       ]
     },
@@ -145,12 +150,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/alert-dialog.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/alert-dialog.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/alert-dialog.tsx"
         }
       ]
     },
@@ -163,12 +169,13 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/alert.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/alert.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/alert.tsx"
         }
       ]
     },
@@ -179,12 +186,13 @@
       "description": "Smooth interpolated tabular editorial numeral for issue numbers, print runs, and KPI metrics.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/animated-number.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/animated-number.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/animated-number.tsx"
         }
       ]
     },
@@ -195,13 +203,14 @@
       "description": "Special-edition editorial ribbon banner with kicker badge, optional live countdown, CTA, and tear-off dismiss.",
       "dependencies": [],
       "registryDependencies": [
-        "countdown",
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/countdown.json",
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/announcement-bar.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/announcement-bar.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/announcement-bar.tsx"
         }
       ]
     },
@@ -212,12 +221,13 @@
       "description": "Editorial author portrait medallion with monogram fallback.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/avatar.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/avatar.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/avatar.tsx"
         }
       ]
     },
@@ -230,12 +240,13 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/badge.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/badge.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/badge.tsx"
         }
       ]
     },
@@ -246,12 +257,13 @@
       "description": "Editorial section path breadcrumb with hairline slash dividers.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/breadcrumb.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/breadcrumb.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/breadcrumb.tsx"
         }
       ]
     },
@@ -264,12 +276,13 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/button.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/button.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/button.tsx"
         }
       ]
     },
@@ -280,12 +293,13 @@
       "description": "Tear-off archival press & Midori monthly calendar sheet with date selection and issue highlights.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/calendar.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/calendar.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/calendar.tsx"
         }
       ]
     },
@@ -296,12 +310,13 @@
       "description": "Tactile printed sheet card with header, folio number, title, description, content, and footer.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/card.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/card.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/card.tsx"
         }
       ]
     },
@@ -312,12 +327,13 @@
       "description": "Editorial magazine spread and print plate carousel with folio page index (01 / 04), keyboard controls, and page-turn audio.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/carousel.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/carousel.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/carousel.tsx"
         }
       ]
     },
@@ -330,12 +346,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/checkbox.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/checkbox.tsx"
         }
       ]
     },
@@ -343,15 +360,16 @@
       "name": "code-block",
       "type": "registry:ui",
       "title": "Code Block",
-      "description": "Archival press specimen code block with filename header and one-click copy.",
+      "description": "Archival press specimen code block with filename header, wrap/scroll toggle, and one-click copy.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/code-block.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/code-block.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/code-block.tsx"
         }
       ]
     },
@@ -364,12 +382,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/collapsible.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/collapsible.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/collapsible.tsx"
         }
       ]
     },
@@ -380,12 +399,13 @@
       "description": "Searchable archival index-card combobox with live filtering, keyboard navigation, and clearable selection.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/combobox.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/combobox.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/combobox.tsx"
         }
       ]
     },
@@ -398,12 +418,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/command-menu.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/command-menu.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/command-menu.tsx"
         }
       ]
     },
@@ -414,12 +435,13 @@
       "description": "Right-click index-card context menu with editorial shortcuts, separators, and destructive press ink items.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/context-menu.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/context-menu.tsx"
         }
       ]
     },
@@ -430,12 +452,13 @@
       "description": "Tear-off press calendar countdown displaying days, hours, minutes, and seconds with horizontal fold hairline.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/countdown.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/countdown.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/countdown.tsx"
         }
       ]
     },
@@ -446,13 +469,14 @@
       "description": "Archival publication date selector pairing a tactile ruled trigger with the tear-off Calendar sheet.",
       "dependencies": [],
       "registryDependencies": [
-        "calendar",
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/calendar.json",
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/date-picker.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/date-picker.tsx"
         }
       ]
     },
@@ -465,12 +489,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/dialog.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/dialog.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/dialog.tsx"
         }
       ]
     },
@@ -481,12 +506,13 @@
       "description": "Tactile archival filing drawer sliding from the bottom or side with paper pull-handle and keyboard ESC dismissal.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/drawer.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/drawer.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/drawer.tsx"
         }
       ]
     },
@@ -499,12 +525,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/dropdown-menu.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/dropdown-menu.tsx"
         }
       ]
     },
@@ -515,12 +542,13 @@
       "description": "Manuscript & press plate drop tray with architectural crop-mark corners, drag highlight, and uploaded proof list.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/file-dropzone.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/file-dropzone.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/file-dropzone.tsx"
         }
       ]
     },
@@ -531,12 +559,13 @@
       "description": "Editorial form field wrapper with label, optional catalog code, required indicator, margin hint, and errata validation text.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/form-field.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/form-field.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/form-field.tsx"
         }
       ]
     },
@@ -547,12 +576,13 @@
       "description": "Press-and-hold confirmation button with rising soy-ink fill progress and rubber-stamp audio thud on completion.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/hold-button.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/hold-button.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/hold-button.tsx"
         }
       ]
     },
@@ -565,12 +595,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/hover-card.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/hover-card.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/hover-card.tsx"
         }
       ]
     },
@@ -581,12 +612,13 @@
       "description": "Stationery input wrapper with prefix/suffix addons for currency, GSM paper weights, ISSN codes, or inline actions.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/input-group.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/input-group.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/input-group.tsx"
         }
       ]
     },
@@ -597,12 +629,13 @@
       "description": "Paper-form text input with standard recessed or stationery ruled-line style.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/input.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/input.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/input.tsx"
         }
       ]
     },
@@ -613,12 +646,13 @@
       "description": "Mechanical typewriter keycap badge for keyboard shortcuts.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/kbd.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/kbd.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/kbd.tsx"
         }
       ]
     },
@@ -629,12 +663,13 @@
       "description": "Six-cell publication verification and press code input with paste support, auto-advance, and backspace navigation.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/otp-input.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/otp-input.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/otp-input.tsx"
         }
       ]
     },
@@ -645,12 +680,13 @@
       "description": "Folio page-number pagination bar styled like archival journal folios.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/pagination.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/pagination.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/pagination.tsx"
         }
       ]
     },
@@ -663,12 +699,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/popover.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/popover.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/popover.tsx"
         }
       ]
     },
@@ -681,12 +718,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/progress.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/progress.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/progress.tsx"
         }
       ]
     },
@@ -699,12 +737,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/radio-group.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/radio-group.tsx"
         }
       ]
     },
@@ -715,12 +754,13 @@
       "description": "Pointer-draggable editorial column split divider with hairline grip rule and live proportion ratio indicator.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/resizable.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/resizable.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/resizable.tsx"
         }
       ]
     },
@@ -733,12 +773,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/scroll-area.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/scroll-area.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/scroll-area.tsx"
         }
       ]
     },
@@ -749,12 +790,13 @@
       "description": "Archival press key & API secret field with redacted ink masking, show/hide toggle, and one-click copy.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/secret-field.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/secret-field.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/secret-field.tsx"
         }
       ]
     },
@@ -767,12 +809,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/select.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/select.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/select.tsx"
         }
       ]
     },
@@ -785,12 +828,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/separator.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/separator.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/separator.tsx"
         }
       ]
     },
@@ -803,12 +847,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/sheet.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/sheet.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/sheet.tsx"
         }
       ]
     },
@@ -819,12 +864,13 @@
       "description": "Quiet uncoated-paper loading placeholder block.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/skeleton.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/skeleton.tsx"
         }
       ]
     },
@@ -837,12 +883,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/slider.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/slider.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/slider.tsx"
         }
       ]
     },
@@ -853,12 +900,13 @@
       "description": "Rotating print-registration target spinner for pending operations.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/spinner.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/spinner.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/spinner.tsx"
         }
       ]
     },
@@ -871,12 +919,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/switch.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/switch.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/switch.tsx"
         }
       ]
     },
@@ -887,12 +936,13 @@
       "description": "Financial broadsheet and archival ledger table with hairline rules and tabular numerals.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/table.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/table.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/table.tsx"
         }
       ]
     },
@@ -905,12 +955,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/tabs.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/tabs.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/tabs.tsx"
         }
       ]
     },
@@ -921,12 +972,13 @@
       "description": "Library classification tag input supporting Enter/comma entry, Backspace removal, and quick catalog suggestions.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/tag-input.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/tag-input.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/tag-input.tsx"
         }
       ]
     },
@@ -937,12 +989,13 @@
       "description": "Multi-line editorial manuscript or ruled notebook textarea.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/textarea.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/textarea.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/textarea.tsx"
         }
       ]
     },
@@ -953,12 +1006,13 @@
       "description": "Tactile paper-slip toast notification queue with useFolioToast hook.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/toast.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/toast.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/toast.tsx"
         }
       ]
     },
@@ -971,12 +1025,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/toggle-group.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/toggle-group.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/toggle-group.tsx"
         }
       ]
     },
@@ -989,12 +1044,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/components/tooltip.tsx",
-          "type": "registry:ui"
+          "path": "components/ui/folio/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/tooltip.tsx"
         }
       ]
     },
@@ -1005,12 +1061,13 @@
       "description": "Editorial AI assistant desk card displaying live researching/citing/drafting status, verified source citations, and press controls.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/ai-agent-card.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/ai-agent-card.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/ai-agent-card.tsx"
         }
       ]
     },
@@ -1021,12 +1078,13 @@
       "description": "Editorial publishing workspace frame combining a collapsible index sidebar, masthead header, paper stage, and colophon status bar.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/app-shell.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/app-shell.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/app-shell.tsx"
         }
       ]
     },
@@ -1037,12 +1095,13 @@
       "description": "Narrated editorial article & podcast player with interactive ink-bar waveform scrub, playback speed control, and chapters.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/audio-article-player.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/audio-article-player.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/audio-article-player.tsx"
         }
       ]
     },
@@ -1053,12 +1112,13 @@
       "description": "Archival reader library card & sign-in/register form with card number stamp, mode switch, and submission feedback.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/auth-card.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/auth-card.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/auth-card.tsx"
         }
       ]
     },
@@ -1069,12 +1129,13 @@
       "description": "Architectural cyanotype drafting frame with corner crop marks and engineering title block.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/blueprint-frame.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/blueprint-frame.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/blueprint-frame.tsx"
         }
       ]
     },
@@ -1085,12 +1146,13 @@
       "description": "Satin/linen swallowtail bookmark ribbon with chapter index and reading progress indicator.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/bookmark-ribbon.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/bookmark-ribbon.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/bookmark-ribbon.tsx"
         }
       ]
     },
@@ -1101,12 +1163,13 @@
       "description": "Tactile press control panel wired to live FolioProvider state for switching materials, mode, grain, ink bleed, audio, and motion.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/control-center.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/control-center.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/control-center.tsx"
         }
       ]
     },
@@ -1117,12 +1180,13 @@
       "description": "Editorial & press workflow node diagram with ink-drawn connectors, clickable stage inspection, and status stamps.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/data-flow.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/data-flow.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/data-flow.tsx"
         }
       ]
     },
@@ -1133,12 +1197,13 @@
       "description": "Editorial ledger data table with live search, column sorting, row selection checkboxes, status stamps, and pagination.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/data-table.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/data-table.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/data-table.tsx"
         }
       ]
     },
@@ -1149,12 +1214,13 @@
       "description": "Long-form literary article container with ornamental drop cap, pull quotes, and book colophon.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/drop-cap-article.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/drop-cap-article.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/drop-cap-article.tsx"
         }
       ]
     },
@@ -1165,12 +1231,13 @@
       "description": "Interactive 'Missing Folio Page' 404 specimen with torn-sheet styling, archive drawer flip, and interactive missing-page rubber stamp.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/editorial-404.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/editorial-404.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/editorial-404.tsx"
         }
       ]
     },
@@ -1181,12 +1248,13 @@
       "description": "New York Times / The Economist / Tufte-inspired SVG chart supporting bar, line, and sparkline views with direct ink labels.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/editorial-chart.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/editorial-chart.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/editorial-chart.tsx"
         }
       ]
     },
@@ -1197,12 +1265,13 @@
       "description": "Broadsheet and magazine multi-column layout with hairline column dividers and material-adaptive dateline masthead.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/editorial-grid.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/editorial-grid.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/editorial-grid.tsx"
         }
       ]
     },
@@ -1213,12 +1282,13 @@
       "description": "Step-by-step editorial & AI execution ledger with timestamps, token counts, expandable tool transcripts, and pass stamps.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/execution-trace.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/execution-trace.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/execution-trace.tsx"
         }
       ]
     },
@@ -1229,12 +1299,13 @@
       "description": "Print & code export slip supporting PDF, PNG, JSX, and JSON outputs with paper size, DPI, bleed toggle, and instant download/copy.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/export-panel.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/export-panel.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/export-panel.tsx"
         }
       ]
     },
@@ -1245,12 +1316,13 @@
       "description": "Midori/Hobonichi-inspired dated field journal entry with stitched spine, dot-grid surface, and tags.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/field-notebook-entry.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/field-notebook-entry.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/field-notebook-entry.tsx"
         }
       ]
     },
@@ -1261,12 +1333,13 @@
       "description": "Tactile stationery floating toolbar dock with editorial tools (pen, ruler, stamp, loupe, swatches), active ink dot, and press audio.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/floating-dock.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/floating-dock.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/floating-dock.tsx"
         }
       ]
     },
@@ -1277,12 +1350,13 @@
       "description": "Editorial writing & typesetting Pomodoro timer with Focus/Break presets, live countdown, and session logbook.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/focus-timer.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/focus-timer.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/focus-timer.tsx"
         }
       ]
     },
@@ -1293,12 +1367,13 @@
       "description": "Stacked Manila archival dossier folders with staggered clickable index tabs, file counts, and open sheet contents.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/folder-deck.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/folder-deck.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/folder-deck.tsx"
         }
       ]
     },
@@ -1309,12 +1384,13 @@
       "description": "Interactive paper-swatch selector for switching all 5 print materials, Light/Dark, Paper Grain, and Sound FX.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/folio-theme-switcher.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/folio-theme-switcher.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/folio-theme-switcher.tsx"
         }
       ]
     },
@@ -1325,12 +1401,13 @@
       "description": "Multi-channel newsroom & editorial AI desk chat workspace with channel index, cited replies, and live message composer.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/full-chat.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/full-chat.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/full-chat.tsx"
         }
       ]
     },
@@ -1341,12 +1418,13 @@
       "description": "Archival library index card and tabbed IndexCardDeck with catalog rules and red header line.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/index-card.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/index-card.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/index-card.tsx"
         }
       ]
     },
@@ -1357,12 +1435,13 @@
       "description": "Newsroom & editorial desk Kanban board (Ideas → Editing → Typesetting → Press Ready) with interactive stage movement and quick card entry.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/kanban-board.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/kanban-board.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/kanban-board.tsx"
         }
       ]
     },
@@ -1373,12 +1452,13 @@
       "description": "Ranked editorial bestseller and issue leaderboard with Roman ordinal badges, ink coverage bars, and edition metadata.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/leaderboard.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/leaderboard.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/leaderboard.tsx"
         }
       ]
     },
@@ -1389,12 +1469,13 @@
       "description": "Edward Tufte-inspired sidenote anchored in the desktop margin with graceful inline disclosure on mobile.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/margin-note.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/margin-note.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/margin-note.tsx"
         }
       ]
     },
@@ -1405,12 +1486,13 @@
       "description": "Broadsheet editorial feature spread with numbered feature columns, pull quote, specimen metrics, and press CTA bar.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/marketing-showcase.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/marketing-showcase.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/marketing-showcase.tsx"
         }
       ]
     },
@@ -1421,12 +1503,13 @@
       "description": "Editorial correspondence & press alerts tray with All/Unread filters, per-item mark-read, and bulk clear.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/notification-center.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/notification-center.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/notification-center.tsx"
         }
       ]
     },
@@ -1437,12 +1520,13 @@
       "description": "Risograph soy-ink swatch book & paper stock picker with live duotone multiply overprint preview and CSS token copy.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/palette-picker.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/palette-picker.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/palette-picker.tsx"
         }
       ]
     },
@@ -1453,12 +1537,13 @@
       "description": "Tactile event or press admission ticket with semicircular punch notches and interactive tear-off stub.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/perforated-ticket.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/perforated-ticket.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/perforated-ticket.tsx"
         }
       ]
     },
@@ -1469,12 +1554,13 @@
       "description": "Interactive publishing & print-shop command console supporting built-in commands (help, status, proof, inks, clear).",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/press-terminal.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/press-terminal.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/press-terminal.tsx"
         }
       ]
     },
@@ -1485,12 +1571,13 @@
       "description": "Print & SaaS subscription tiers with Monthly/Annual billing toggle, savings stamp, editorial feature list, and highlighted patron tier.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/pricing-table.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/pricing-table.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/pricing-table.tsx"
         }
       ]
     },
@@ -1501,12 +1588,13 @@
       "description": "Pre-press proofing & QA checklist with pencil strikethrough marks, completion meter, and interactive PASS rubber stamp.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/project-checklist.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/project-checklist.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/project-checklist.tsx"
         }
       ]
     },
@@ -1517,12 +1605,13 @@
       "description": "Archival index-card drawer of reusable editorial & AI prompts with category tabs, live search, and instant copy.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/prompt-library.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/prompt-library.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/prompt-library.tsx"
         }
       ]
     },
@@ -1533,12 +1622,13 @@
       "description": "Multi-step reader survey and editorial intake slip with step pagination, selectable options, and stamped completion receipt.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/questionnaire.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/questionnaire.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/questionnaire.tsx"
         }
       ]
     },
@@ -1549,12 +1639,13 @@
       "description": "Tactile bookstore and print-shop receipt slip with serrated paper edges, ledger rows, and paid stamp.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/receipt-slip.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/receipt-slip.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/receipt-slip.tsx"
         }
       ]
     },
@@ -1565,12 +1656,13 @@
       "description": "Real HTML5 Canvas 2-to-3 soy ink halftone separation engine with registration offset and PNG export.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/risograph-duotone-canvas.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/risograph-duotone-canvas.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/risograph-duotone-canvas.tsx"
         }
       ]
     },
@@ -1581,12 +1673,13 @@
       "description": "Tactile rubber-stamp button that thuds down with press audio and leaves a weathered ink imprint.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/stamp-button.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/stamp-button.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/stamp-button.tsx"
         }
       ]
     },
@@ -1597,12 +1690,13 @@
       "description": "Broadsheet editorial KPI ticker strip with hairline column dividers, tabular numerals, and delta badges.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/stat-bar.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/stat-bar.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/stat-bar.tsx"
         }
       ]
     },
@@ -1613,18 +1707,19 @@
       "description": "Interactive editorial spread composer switching between Broadsheet 3-column, Tufte Margin-Note Essay, and Zine Collage with copyable JSX.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider",
-        "editorial-grid",
-        "drop-cap-article",
-        "margin-note",
-        "washi-note",
-        "stamp-button",
-        "code-block"
+        "https://trungtien-org.github.io/folio-ui/r/code-block.json",
+        "https://trungtien-org.github.io/folio-ui/r/drop-cap-article.json",
+        "https://trungtien-org.github.io/folio-ui/r/editorial-grid.json",
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json",
+        "https://trungtien-org.github.io/folio-ui/r/margin-note.json",
+        "https://trungtien-org.github.io/folio-ui/r/stamp-button.json",
+        "https://trungtien-org.github.io/folio-ui/r/washi-note.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/studio-layout-composer.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/studio-layout-composer.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/studio-layout-composer.tsx"
         }
       ]
     },
@@ -1635,15 +1730,16 @@
       "description": "Interactive 2-to-3 drum Risograph print studio with official soy inks, halftone screen controls, registration shift, image upload, and PNG/JSX export.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider",
-        "risograph-duotone-canvas",
-        "button",
-        "code-block"
+        "https://trungtien-org.github.io/folio-ui/r/button.json",
+        "https://trungtien-org.github.io/folio-ui/r/code-block.json",
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json",
+        "https://trungtien-org.github.io/folio-ui/r/risograph-duotone-canvas.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/studio-risograph.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/studio-risograph.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/studio-risograph.tsx"
         }
       ]
     },
@@ -1654,15 +1750,16 @@
       "description": "Interactive studio to design custom rubber ink stamps and embossed wax seals, test-stamp onto a live paper sheet, and copy JSX.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider",
-        "wax-seal",
-        "button",
-        "code-block"
+        "https://trungtien-org.github.io/folio-ui/r/button.json",
+        "https://trungtien-org.github.io/folio-ui/r/code-block.json",
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json",
+        "https://trungtien-org.github.io/folio-ui/r/wax-seal.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/studio-stamp-seal.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/studio-stamp-seal.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/studio-stamp-seal.tsx"
         }
       ]
     },
@@ -1673,19 +1770,20 @@
       "description": "Full-app interactive bilingual digital broadsheet & literary magazine with issue selector, drop caps, Tufte margin notes, bookmark ribbon, and reader colophon.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider",
-        "editorial-grid",
-        "drop-cap-article",
-        "margin-note",
-        "bookmark-ribbon",
-        "risograph-duotone-canvas",
-        "washi-note",
-        "badge"
+        "https://trungtien-org.github.io/folio-ui/r/badge.json",
+        "https://trungtien-org.github.io/folio-ui/r/bookmark-ribbon.json",
+        "https://trungtien-org.github.io/folio-ui/r/drop-cap-article.json",
+        "https://trungtien-org.github.io/folio-ui/r/editorial-grid.json",
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json",
+        "https://trungtien-org.github.io/folio-ui/r/margin-note.json",
+        "https://trungtien-org.github.io/folio-ui/r/risograph-duotone-canvas.json",
+        "https://trungtien-org.github.io/folio-ui/r/washi-note.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/template-digital-magazine.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/template-digital-magazine.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/template-digital-magazine.tsx"
         }
       ]
     },
@@ -1696,18 +1794,19 @@
       "description": "Interactive research notebook and AI reading companion with archival index card deck, dated field entries, washi highlights, and interactive citation synthesis.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider",
-        "field-notebook-entry",
-        "index-card",
-        "washi-note",
-        "button",
-        "badge",
-        "input"
+        "https://trungtien-org.github.io/folio-ui/r/badge.json",
+        "https://trungtien-org.github.io/folio-ui/r/button.json",
+        "https://trungtien-org.github.io/folio-ui/r/field-notebook-entry.json",
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json",
+        "https://trungtien-org.github.io/folio-ui/r/index-card.json",
+        "https://trungtien-org.github.io/folio-ui/r/input.json",
+        "https://trungtien-org.github.io/folio-ui/r/washi-note.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/template-field-notebook.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/template-field-notebook.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/template-field-notebook.tsx"
         }
       ]
     },
@@ -1718,17 +1817,39 @@
       "description": "Interactive independent publishing house & bookstore with edition filters, live cart generating a serrated ReceiptSlip, perforated launch ticket, and stamp-to-checkout.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider",
-        "receipt-slip",
-        "perforated-ticket",
-        "stamp-button",
-        "badge",
-        "button"
+        "https://trungtien-org.github.io/folio-ui/r/badge.json",
+        "https://trungtien-org.github.io/folio-ui/r/button.json",
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json",
+        "https://trungtien-org.github.io/folio-ui/r/perforated-ticket.json",
+        "https://trungtien-org.github.io/folio-ui/r/receipt-slip.json",
+        "https://trungtien-org.github.io/folio-ui/r/stamp-button.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/template-indie-bookstore.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/template-indie-bookstore.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/template-indie-bookstore.tsx"
+        }
+      ]
+    },
+    {
+      "name": "template-print-studio",
+      "type": "registry:block",
+      "title": "Template: Print Studio & Risograph Portfolio",
+      "description": "Full Risograph print studio portfolio & greeting card press room with live 2-color halftone separation preview, print edition archive, and interactive commission order estimator.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/badge.json",
+        "https://trungtien-org.github.io/folio-ui/r/button.json",
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json",
+        "https://trungtien-org.github.io/folio-ui/r/risograph-duotone-canvas.json",
+        "https://trungtien-org.github.io/folio-ui/r/stamp-button.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/folio/template-print-studio.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/template-print-studio.tsx"
         }
       ]
     },
@@ -1739,12 +1860,13 @@
       "description": "Archival publication chronicle & edition timeline with hairline vertical spine, edition markers, and expandable colophon notes.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/timeline.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/timeline.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/timeline.tsx"
         }
       ]
     },
@@ -1755,12 +1877,13 @@
       "description": "90-day Risograph halftone dot-screen activity & press uptime heatmap with interactive day inspection and intensity legend.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/uptime-heatmap.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/uptime-heatmap.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/uptime-heatmap.tsx"
         }
       ]
     },
@@ -1771,12 +1894,13 @@
       "description": "Tactile stationery note pinned with translucent patterned Japanese washi tape strips.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/washi-note.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/washi-note.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/washi-note.tsx"
         }
       ]
     },
@@ -1787,12 +1911,13 @@
       "description": "Embossed scalloped wax seal medallion with monogram, pigment variants, and press-to-seal SFX.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/wax-seal.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/wax-seal.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/wax-seal.tsx"
         }
       ]
     },
@@ -1803,12 +1928,13 @@
       "description": "Classical newspaper almanac weather & barometric report with custom ink glyphs, city switcher, and 5-day forecast ledger.",
       "dependencies": [],
       "registryDependencies": [
-        "folio-provider"
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
       ],
       "files": [
         {
-          "path": "folio-ui/blocks/weather-almanac.tsx",
-          "type": "registry:block"
+          "path": "components/ui/folio/weather-almanac.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/weather-almanac.tsx"
         }
       ]
     }

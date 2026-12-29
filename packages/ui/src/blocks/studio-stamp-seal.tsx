@@ -191,7 +191,7 @@ export function StampAndSealStudio({
             }}
             className="folio-sheet relative h-72 w-full overflow-hidden bg-[var(--folio-bg)] cursor-crosshair select-none border-dashed"
           >
-            <div className="pointer-events-none absolute inset-4 border border-[var(--folio-rule)] flex items-end justify-between p-3 folio-font-mono text-[10px] uppercase tracking-widest text-[var(--folio-muted)]/70">
+            <div className="pointer-events-none absolute inset-4 border border-[var(--folio-rule)] flex items-end justify-between p-3 folio-font-mono text-[11px] uppercase tracking-widest text-[var(--folio-muted)]/70">
               <span>ARCHIVE SPECIMEN SHEET</span>
               <span>{imprints.length} IMPRINTS</span>
             </div>
@@ -200,11 +200,11 @@ export function StampAndSealStudio({
               <div
                 key={imp.id}
                 style={{
-                  left: `${imp.x}%`,
-                  top: `${imp.y}%`,
+                  left: `calc(${imp.x}% - 44px)`,
+                  top: `calc(${imp.y}% - 44px)`,
                   ["--folio-stamp-rot" as string]: `${imp.rot}deg`,
                 }}
-                className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 folio-animate-stamp"
+                className="pointer-events-none absolute flex min-h-22 min-w-22 items-center justify-center folio-animate-stamp"
               >
                 {imp.kind === "wax" ? (
                   <WaxSeal
@@ -217,7 +217,7 @@ export function StampAndSealStudio({
                 ) : imp.shape === "round" ? (
                   <div
                     style={{ color: imp.color, borderColor: imp.color }}
-                    className="folio-overprint h-20 w-20 rounded-full border-2 border-dashed flex items-center justify-center text-center p-2 folio-font-mono text-[10px] font-bold uppercase tracking-widest leading-tight"
+                    className="folio-overprint h-20 w-20 rounded-full border-2 border-dashed flex items-center justify-center text-center p-2 folio-font-mono text-[11px] font-bold uppercase tracking-widest leading-tight"
                   >
                     {imp.text}
                   </div>

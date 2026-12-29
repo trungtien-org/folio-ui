@@ -43,7 +43,7 @@ export function FormField({
           )}
         </label>
         {catalogTag && (
-          <span className="folio-font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--folio-muted)]">
+          <span className="folio-font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--folio-muted)]">
             {catalogTag}
           </span>
         )}

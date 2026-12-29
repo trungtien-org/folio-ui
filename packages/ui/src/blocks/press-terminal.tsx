@@ -88,7 +88,7 @@ export function PressTerminal({
               key={quick}
               type="button"
               onClick={() => runCommand(quick)}
-              className="folio-focus folio-font-mono text-[10px] px-2 py-0.5 border border-[var(--folio-rule)] rounded-[2px] bg-[var(--folio-surface)] hover:border-[var(--folio-accent)] cursor-pointer"
+              className="folio-focus folio-font-mono text-[11px] px-2 py-0.5 border border-[var(--folio-rule)] rounded-[2px] bg-[var(--folio-surface)] hover:border-[var(--folio-accent)] cursor-pointer"
             >
               {quick}
             </button>
@@ -127,11 +127,11 @@ export function PressTerminal({
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Type `proof`, `inks`, `status`, or `help`..."
-          className="flex-1 bg-transparent folio-font-mono text-xs text-[var(--folio-fg)] placeholder:text-[var(--folio-muted)] focus:outline-none"
+          className="flex-1 bg-transparent folio-font-mono text-xs text-[var(--folio-fg)] placeholder:text-[var(--folio-muted)] focus:outline-none focus-visible:outline-2 focus-visible:outline-[var(--folio-accent)]"
         />
         <button
           type="submit"
-          className="folio-focus px-2.5 py-1 folio-font-mono text-[10px] font-semibold uppercase border border-[var(--folio-border)] rounded-[2px] bg-[var(--folio-surface)] hover:bg-[var(--folio-accent)] hover:text-[var(--folio-accent-fg)] cursor-pointer"
+          className="folio-focus px-2.5 py-1 folio-font-mono text-[11px] font-semibold uppercase border border-[var(--folio-border)] rounded-[2px] bg-[var(--folio-surface)] hover:bg-[var(--folio-accent)] hover:text-[var(--folio-accent-fg)] cursor-pointer"
         >
           Run
         </button>

@@ -55,7 +55,7 @@ export function FolioThemeSwitcher({
               onClick={() => selectMaterial(item.id)}
               aria-pressed={active}
               className={cn(
-                "folio-focus inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-[var(--folio-radius-sm)] cursor-pointer transition-all",
+                "folio-focus inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-[var(--folio-radius-sm)] cursor-pointer transition-[transform,box-shadow,border-color,background-color,color]",
                 active
                   ? "bg-[var(--folio-surface)] text-[var(--folio-fg)] font-semibold border border-[var(--folio-border)] shadow-xs"
                   : "text-[var(--folio-muted)] hover:text-[var(--folio-fg)] border border-transparent",

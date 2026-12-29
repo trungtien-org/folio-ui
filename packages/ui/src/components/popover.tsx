@@ -27,7 +27,7 @@ export function PopoverContent({
       <BasePopover.Positioner sideOffset={sideOffset} className="z-50">
         <BasePopover.Popup
           className={cn(
-            "folio-sheet-elevated w-72 p-4 text-sm text-[var(--folio-fg)] outline-none",
+            "folio-sheet-elevated w-72 p-4 text-sm text-[var(--folio-fg)] outline-none focus-visible:outline-2 focus-visible:outline-[var(--folio-accent)]",
             className,
           )}
           {...props}

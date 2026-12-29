@@ -8,13 +8,14 @@
     "@base-ui/react"
   ],
   "registryDependencies": [
-    "folio-provider"
+    "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
   ],
   "files": [
     {
-      "path": "folio-ui/components/toggle-group.tsx",
+      "path": "components/ui/folio/toggle-group.tsx",
       "type": "registry:ui",
-      "content": "/**\n * @registry\n * name=\"toggle-group\"\n * type=\"ui\"\n * title=\"Toggle Group\"\n * description=\"Accessible Base UI press-plate segmented toggle group.\"\n * dependencies=\"@base-ui/react\"\n */\nimport * as React from \"react\";\nimport { Toggle as BaseToggle } from \"@base-ui/react/toggle\";\nimport { ToggleGroup as BaseToggleGroup } from \"@base-ui/react/toggle-group\";\nimport { cn } from \"../lib/cn\";\n\nexport function ToggleGroup({\n  className,\n  ...props\n}: Omit<React.ComponentPropsWithoutRef<typeof BaseToggleGroup>, \"className\"> & {\n  className?: string;\n}) {\n  return (\n    <BaseToggleGroup\n      className={cn(\n        \"inline-flex items-center border border-[var(--folio-border)] rounded-[var(--folio-radius)] bg-[var(--folio-surface-alt)] p-0.5 gap-0.5\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function ToggleGroupItem({\n  className,\n  ...props\n}: Omit<React.ComponentPropsWithoutRef<typeof BaseToggle>, \"className\"> & {\n  className?: string;\n}) {\n  return (\n    <BaseToggle\n      className={cn(\n        \"folio-focus px-3 py-1.5 text-xs folio-font-mono rounded-[var(--folio-radius-sm)] text-[var(--folio-muted)] cursor-pointer transition-colors hover:text-[var(--folio-fg)] data-[pressed]:bg-[var(--folio-surface)] data-[pressed]:text-[var(--folio-fg)] data-[pressed]:font-semibold data-[pressed]:shadow-xs\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+      "target": "src/components/ui/folio/toggle-group.tsx",
+      "content": "/**\n * @registry\n * name=\"toggle-group\"\n * type=\"ui\"\n * title=\"Toggle Group\"\n * description=\"Accessible Base UI press-plate segmented toggle group.\"\n * dependencies=\"@base-ui/react\"\n */\nimport * as React from \"react\";\nimport { Toggle as BaseToggle } from \"@base-ui/react/toggle\";\nimport { ToggleGroup as BaseToggleGroup } from \"@base-ui/react/toggle-group\";\nimport { cn } from \"@/lib/folio/cn\";\n\nexport function ToggleGroup({\n  className,\n  ...props\n}: Omit<React.ComponentPropsWithoutRef<typeof BaseToggleGroup>, \"className\"> & {\n  className?: string;\n}) {\n  return (\n    <BaseToggleGroup\n      className={cn(\n        \"inline-flex items-center border border-[var(--folio-border)] rounded-[var(--folio-radius)] bg-[var(--folio-surface-alt)] p-0.5 gap-0.5\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function ToggleGroupItem({\n  className,\n  ...props\n}: Omit<React.ComponentPropsWithoutRef<typeof BaseToggle>, \"className\"> & {\n  className?: string;\n}) {\n  return (\n    <BaseToggle\n      className={cn(\n        \"folio-focus px-3 py-1.5 text-xs folio-font-mono rounded-[var(--folio-radius-sm)] text-[var(--folio-muted)] cursor-pointer transition-colors hover:text-[var(--folio-fg)] data-[pressed]:bg-[var(--folio-surface)] data-[pressed]:text-[var(--folio-fg)] data-[pressed]:font-semibold data-[pressed]:shadow-xs\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
     }
   ]
 }

@@ -103,7 +103,7 @@ export function Countdown({
           <React.Fragment key={u.key}>
             <span className="px-1.5 py-0.5 rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface-alt)] border border-[var(--folio-border)] text-[var(--folio-fg)]">
               {u.value}
-              <span className="text-[10px] text-[var(--folio-muted)] ml-0.5">{u.key}</span>
+              <span className="text-[11px] text-[var(--folio-muted)] ml-0.5">{u.key}</span>
             </span>
             {idx < units.length - 1 && <span className="text-[var(--folio-muted)]">:</span>}
           </React.Fragment>
@@ -141,7 +141,7 @@ export function Countdown({
           <span className="relative z-10 folio-font-display text-2xl sm:text-3xl font-bold tabular-nums leading-none text-[var(--folio-fg)] mt-1">
             {u.value}
           </span>
-          <span className="relative z-10 folio-font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--folio-muted)] mt-1.5">
+          <span className="relative z-10 folio-font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--folio-muted)] mt-1.5">
             {u.label}
           </span>
         </div>

@@ -95,7 +95,7 @@ import {
   TooltipContent,
   TooltipTrigger,
   useFolioToast,
-} from "folio-ui";
+} from "@trungtien-org/folio-ui";
 import type { ShowcaseEntry } from "./types";
 
 function AnimatedNumberDemo() {
@@ -245,7 +245,7 @@ function ContextMenuDemo() {
       ]}
     >
       <div className="folio-inset p-4 text-center space-y-1 cursor-context-menu">
-        <div className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
+        <div className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
           RIGHT-CLICK ZONE
         </div>
         <div className="text-xs text-[var(--folio-fg)]">{last}</div>
@@ -259,7 +259,7 @@ function OtpDemo() {
   return (
     <div className="space-y-2">
       <OtpInput value={code} onValueChange={setCode} />
-      <div className="folio-font-mono text-[10px] text-[var(--folio-muted)]">
+      <div className="folio-font-mono text-[11px] text-[var(--folio-muted)]">
         Value: {code || "—"}
       </div>
     </div>
@@ -290,7 +290,7 @@ export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
                   />
                 ))}
               </div>
-              <div className="folio-font-mono text-[9px] truncate">{m.id}</div>
+              <div className="folio-font-mono text-[11px] truncate">{m.id}</div>
             </div>
           ))}
         </div>
@@ -320,7 +320,7 @@ export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
           defaultSound={false}
           className="folio-paper p-3 rounded-[var(--folio-radius)] border border-[var(--folio-border)]"
         >
-          <div className="folio-font-mono text-[10px] text-[var(--folio-accent)]">target=&quot;self&quot;</div>
+          <div className="folio-font-mono text-[11px] text-[var(--folio-accent)]">target=&quot;self&quot;</div>
           <div className="folio-font-display text-sm font-bold text-[var(--folio-fg)]">Blueprint Dark</div>
         </FolioProvider>
         <FolioProvider
@@ -330,7 +330,7 @@ export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
           defaultSound={false}
           className="folio-paper p-3 rounded-[var(--folio-radius)] border border-[var(--folio-border)]"
         >
-          <div className="folio-font-mono text-[10px] text-[var(--folio-accent)]">target=&quot;self&quot;</div>
+          <div className="folio-font-mono text-[11px] text-[var(--folio-accent)]">target=&quot;self&quot;</div>
           <div className="folio-font-display text-sm font-bold text-[var(--folio-fg)]">Zine Kraft Light</div>
         </FolioProvider>
       </div>
@@ -343,7 +343,7 @@ export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
     category: "foundation",
     description: "52 custom 24×24 editorial, printmaking, stationery & drafting SVG ink icons.",
     descriptionVi: "52 biểu tượng nét mực 24×24 thiết kế riêng cho in ấn, văn phòng phẩm và bản vẽ.",
-    code: `import { RubberStampIcon, FountainPenIcon } from "folio-ui/icons";\n\n<RubberStampIcon size={20} />`,
+    code: `import { RubberStampIcon, FountainPenIcon } from "@trungtien-org/folio-ui/icons";\n\n<RubberStampIcon size={20} />`,
     render: () => (
       <div className="flex flex-wrap items-center gap-2.5">
         {(["RubberStampIcon", "FountainPenIcon", "WaxSealIcon", "PrintingPressIcon", "HalftoneDotsIcon", "BookOpenIcon", "DraftingCompassIcon", "ScissorsIcon"] as const).map(
@@ -373,18 +373,26 @@ export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
     description: "Accessible Base UI editorial disclosure accordion with hairline dividers.",
     descriptionVi: "Khối đóng/mở mục lục biên tập chuẩn truy cập Base UI.",
     code: `<Accordion>\n  <AccordionItem value="a">\n    <AccordionTrigger>Paper Specification</AccordionTrigger>\n    <AccordionContent>140gsm uncoated warm cotton.</AccordionContent>\n  </AccordionItem>\n</Accordion>`,
-    render: () => (
+    render: (locale) => (
       <Accordion>
         <AccordionItem value="q1">
-          <AccordionTrigger>Why tiled SVG paper grain?</AccordionTrigger>
+          <AccordionTrigger>
+            {locale === "vi" ? "Vì sao dùng hạt giấy SVG dạng gạch lát (tile)?" : "Why tiled SVG paper grain?"}
+          </AccordionTrigger>
           <AccordionContent>
-            A 180×180 data-URI fractalNoise tile keeps scrolling smooth at 60fps.
+            {locale === "vi"
+              ? "Tấm gạch 180×180 fractalNoise mã hóa Data URI giúp cuộn trang mượt 60fps mà không gây nghẽn GPU."
+              : "A 180×180 data-URI fractalNoise tile keeps scrolling smooth at 60fps without GPU stalls."}
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="q2">
-          <AccordionTrigger>Are all 5 materials WCAG AAA?</AccordionTrigger>
+          <AccordionTrigger>
+            {locale === "vi" ? "Cả 10 bảng màu có đạt chuẩn tương phản WCAG không?" : "Do all 10 material palettes pass WCAG contrast?"}
+          </AccordionTrigger>
           <AccordionContent>
-            Yes — all 10 Light/Dark palettes verify body contrast above 13:1.
+            {locale === "vi"
+              ? "Có — toàn bộ 10 bảng màu (5 chất liệu × Sáng/Tối) được kiểm tra tự động đạt AAA cho cả chữ chính (≥9.7:1) lẫn chữ phụ (≥7.9:1)."
+              : "Yes — all 10 Light/Dark palettes are verified by automated tests at WCAG AAA for primary text (≥9.7:1) and muted text (≥7.9:1)."}
           </AccordionContent>
         </AccordionItem>
       </Accordion>
@@ -578,7 +586,7 @@ export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
         <CardContent className="text-xs text-[var(--folio-muted)]">
           Set in Fraunces, Source Serif 4, Be Vietnam Pro, and IBM Plex Mono.
         </CardContent>
-        <CardFooter className="folio-font-mono text-[10px] text-[var(--folio-muted)]">
+        <CardFooter className="folio-font-mono text-[11px] text-[var(--folio-muted)]">
           STOCK: COTTON 140GSM
         </CardFooter>
       </Card>
@@ -660,11 +668,14 @@ export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
     category: "base",
     description: "Typeset monospace code specimen with filename header and one-click copy.",
     descriptionVi: "Khung hiển thị mã nguồn chuẩn IBM Plex Mono có nút sao chép.",
-    code: `<CodeBlock filename="install.sh" code="npx @folio-ui/cli add stamp-button" />`,
-    render: () => (
+    code: `<CodeBlock filename="install.sh" code="npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/stamp-button.json" />`,
+    render: (locale) => (
       <CodeBlock
-        filename="press.sh"
-        code={`npx @folio-ui/cli init\nnpx @folio-ui/cli add stamp-button data-table`}
+        filename="install.sh"
+        copyLabel={locale === "vi" ? "Sao chép" : "Copy"}
+        copiedLabel={locale === "vi" ? "Đã chép ✓" : "Copied ✓"}
+        wrapLabel={locale === "vi" ? "Xuống dòng" : "Wrap"}
+        code={`npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/folio-provider.json\nnpx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/stamp-button.json`}
       />
     ),
   },
@@ -878,7 +889,7 @@ export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
         </HoverCardTrigger>
         <HoverCardContent>
           <div className="space-y-1">
-            <div className="folio-font-mono text-[10px] uppercase text-[var(--folio-accent)] font-bold">
+            <div className="folio-font-mono text-[11px] uppercase text-[var(--folio-accent)] font-bold">
               GLOSSARY · RISO
             </div>
             <p className="text-xs text-[var(--folio-muted)] leading-relaxed">
@@ -978,7 +989,7 @@ export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
         </PopoverTrigger>
         <PopoverContent>
           <div className="space-y-1.5">
-            <div className="folio-font-mono text-[10px] uppercase text-[var(--folio-accent)] font-bold">
+            <div className="folio-font-mono text-[11px] uppercase text-[var(--folio-accent)] font-bold">
               DRUM SPECIFICATION
             </div>
             <p className="text-xs text-[var(--folio-muted)]">
@@ -1028,7 +1039,7 @@ export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
         defaultRatio={54}
         first={
           <div className="space-y-1">
-            <div className="folio-font-mono text-[10px] uppercase text-[var(--folio-accent)] font-semibold">
+            <div className="folio-font-mono text-[11px] uppercase text-[var(--folio-accent)] font-semibold">
               MANUSCRIPT COLUMN
             </div>
             <p className="folio-font-serif text-sm text-[var(--folio-fg)]">
@@ -1038,7 +1049,7 @@ export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
         }
         second={
           <div className="space-y-1">
-            <div className="folio-font-mono text-[10px] uppercase text-[var(--folio-accent-2)] font-semibold">
+            <div className="folio-font-mono text-[11px] uppercase text-[var(--folio-accent-2)] font-semibold">
               MARGIN NOTES
             </div>
             <p className="text-xs text-[var(--folio-muted)]">

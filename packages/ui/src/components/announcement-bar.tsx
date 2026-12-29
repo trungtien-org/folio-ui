@@ -69,7 +69,7 @@ export function AnnouncementBar({
         {badge && (
           <span
             className={cn(
-              "folio-font-mono text-[10px] font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded-[var(--folio-radius-sm)] border",
+              "folio-font-mono text-[11px] font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded-[var(--folio-radius-sm)] border",
               tone === "paper"
                 ? "bg-[var(--folio-accent)] text-[var(--folio-accent-fg)] border-[var(--folio-border)]"
                 : "bg-black/15 text-current border-current/40",

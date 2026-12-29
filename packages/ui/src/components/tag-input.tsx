@@ -88,13 +88,13 @@ export function TagInput({
           }}
           placeholder={tags.length >= maxTags ? "Tag limit reached" : placeholder}
           disabled={tags.length >= maxTags}
-          className="flex-1 min-w-[130px] bg-transparent text-xs text-[var(--folio-fg)] placeholder:text-[var(--folio-muted)] focus:outline-none"
+          className="flex-1 min-w-[130px] bg-transparent text-xs text-[var(--folio-fg)] placeholder:text-[var(--folio-muted)] focus:outline-none focus-visible:outline-2 focus-visible:outline-[var(--folio-accent)]"
         />
       </div>
 
       {availableSuggestions.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="folio-font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--folio-muted)]">
+          <span className="folio-font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--folio-muted)]">
             Index:
           </span>
           {availableSuggestions.map((sug) => (

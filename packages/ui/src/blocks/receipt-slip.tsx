@@ -67,8 +67,8 @@ export function ReceiptSlip({
       <div className="relative bg-[var(--folio-surface)] border-x border-[var(--folio-rule)] px-5 py-4 space-y-3">
         <div className="text-center pb-3 border-b border-dashed border-[var(--folio-border)]">
           <div className="font-bold tracking-[0.12em] text-sm">{storeName}</div>
-          <div className="text-[10px] text-[var(--folio-muted)] mt-0.5">{subtitle}</div>
-          <div className="flex items-center justify-between text-[10px] text-[var(--folio-muted)] mt-2">
+          <div className="text-[11px] text-[var(--folio-muted)] mt-0.5">{subtitle}</div>
+          <div className="flex items-center justify-between text-[11px] text-[var(--folio-muted)] mt-2">
             <span>{orderNo}</span>
             <span>{date}</span>
           </div>
@@ -127,7 +127,7 @@ export function ReceiptSlip({
           ))}
         </div>
 
-        <p className="text-center text-[10px] text-[var(--folio-muted)] tracking-wider">
+        <p className="text-center text-[11px] text-[var(--folio-muted)] tracking-wider">
           {footerNote}
         </p>
       </div>

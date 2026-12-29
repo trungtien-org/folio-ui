@@ -54,7 +54,7 @@ export function ProjectChecklist({
     <div className={cn("folio-sheet p-5 space-y-4 relative overflow-hidden", className)}>
       <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--folio-rule)] pb-3">
         <div>
-          <span className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
+          <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
             {code}
           </span>
           <h3 className="folio-font-display text-lg font-bold text-[var(--folio-fg)]">{title}</h3>
@@ -65,7 +65,7 @@ export function ProjectChecklist({
             {doneCount}/{items.length} ({pct}%)
           </span>
           {stamped && (
-            <span className="folio-animate-stamp folio-font-mono text-[10px] font-bold uppercase tracking-[0.16em] px-2 py-0.5 border-2 border-dashed border-[var(--folio-success)] text-[var(--folio-success)] rounded-[2px]">
+            <span className="folio-animate-stamp folio-font-mono text-[11px] font-bold uppercase tracking-[0.16em] px-2 py-0.5 border-2 border-dashed border-[var(--folio-success)] text-[var(--folio-success)] rounded-[2px]">
               PASS · OK
             </span>
           )}
@@ -74,7 +74,7 @@ export function ProjectChecklist({
 
       <div className="h-1.5 w-full rounded-full bg-[var(--folio-surface-alt)] border border-[var(--folio-rule)] overflow-hidden">
         <div
-          className="h-full bg-[var(--folio-success)] transition-all duration-300"
+          className="h-full bg-[var(--folio-success)] transition-[transform,box-shadow,border-color,background-color,color] duration-300"
           style={{ width: `${pct}%` }}
         />
       </div>
@@ -101,7 +101,7 @@ export function ProjectChecklist({
               </span>
             </label>
             {item.spec && (
-              <span className="folio-font-mono text-[10px] text-[var(--folio-muted)] shrink-0">
+              <span className="folio-font-mono text-[11px] text-[var(--folio-muted)] shrink-0">
                 {item.spec}
               </span>
             )}
@@ -110,7 +110,7 @@ export function ProjectChecklist({
       </ul>
 
       <div className="flex items-center justify-between pt-2 border-t border-[var(--folio-rule)]">
-        <span className="folio-font-mono text-[10px] text-[var(--folio-muted)]">
+        <span className="folio-font-mono text-[11px] text-[var(--folio-muted)]">
           {allDone ? "All checks verified — ready to stamp" : "Complete all checks to unlock PASS stamp"}
         </span>
         <button

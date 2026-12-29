@@ -6,13 +6,14 @@
   "description": "Editorial author portrait medallion with monogram fallback.",
   "dependencies": [],
   "registryDependencies": [
-    "folio-provider"
+    "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
   ],
   "files": [
     {
-      "path": "folio-ui/components/avatar.tsx",
+      "path": "components/ui/folio/avatar.tsx",
       "type": "registry:ui",
-      "content": "/**\n * @registry\n * name=\"avatar\"\n * type=\"ui\"\n * title=\"Avatar\"\n * description=\"Editorial author portrait medallion with monogram fallback.\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface AvatarProps extends React.HTMLAttributes<HTMLDivElement> {\n  src?: string;\n  alt?: string;\n  fallback: string;\n  size?: \"sm\" | \"md\" | \"lg\";\n}\n\nexport function Avatar({ src, alt, fallback, size = \"md\", className, ...props }: AvatarProps) {\n  const [failed, setFailed] = React.useState(false);\n  const dims =\n    size === \"sm\" ? \"h-8 w-8 text-xs\" : size === \"lg\" ? \"h-14 w-14 text-lg\" : \"h-10 w-10 text-sm\";\n\n  return (\n    <div\n      className={cn(\n        \"relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--folio-border)] bg-[var(--folio-surface-alt)] text-[var(--folio-fg)] folio-font-display font-semibold select-none\",\n        dims,\n        className,\n      )}\n      {...props}\n    >\n      {src && !failed ? (\n        <img\n          src={src}\n          alt={alt ?? fallback}\n          onError={() => setFailed(true)}\n          className=\"h-full w-full object-cover\"\n        />\n      ) : (\n        <span>{fallback.slice(0, 2).toUpperCase()}</span>\n      )}\n    </div>\n  );\n}\n"
+      "target": "src/components/ui/folio/avatar.tsx",
+      "content": "/**\n * @registry\n * name=\"avatar\"\n * type=\"ui\"\n * title=\"Avatar\"\n * description=\"Editorial author portrait medallion with monogram fallback.\"\n */\nimport * as React from \"react\";\nimport { cn } from \"@/lib/folio/cn\";\n\nexport interface AvatarProps extends React.HTMLAttributes<HTMLDivElement> {\n  src?: string;\n  alt?: string;\n  fallback: string;\n  size?: \"sm\" | \"md\" | \"lg\";\n}\n\nexport function Avatar({ src, alt, fallback, size = \"md\", className, ...props }: AvatarProps) {\n  const [failed, setFailed] = React.useState(false);\n  const dims =\n    size === \"sm\" ? \"h-8 w-8 text-xs\" : size === \"lg\" ? \"h-14 w-14 text-lg\" : \"h-10 w-10 text-sm\";\n\n  return (\n    <div\n      className={cn(\n        \"relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--folio-border)] bg-[var(--folio-surface-alt)] text-[var(--folio-fg)] folio-font-display font-semibold select-none\",\n        dims,\n        className,\n      )}\n      {...props}\n    >\n      {src && !failed ? (\n        <img\n          src={src}\n          alt={alt ?? fallback}\n          onError={() => setFailed(true)}\n          className=\"h-full w-full object-cover\"\n        />\n      ) : (\n        <span>{fallback.slice(0, 2).toUpperCase()}</span>\n      )}\n    </div>\n  );\n}\n"
     }
   ]
 }

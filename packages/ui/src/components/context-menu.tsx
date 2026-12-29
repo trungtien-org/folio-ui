@@ -69,7 +69,7 @@ export function ContextMenu({ items, children, className }: ContextMenuProps) {
           style={{ left: pos.x, top: pos.y }}
           className="folio-sheet-elevated fixed z-50 min-w-[205px] p-1.5 text-xs"
         >
-          <div className="px-2 py-1 mb-1 border-b border-[var(--folio-rule)] folio-font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--folio-muted)]">
+          <div className="px-2 py-1 mb-1 border-b border-[var(--folio-rule)] folio-font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--folio-muted)]">
             Catalog Actions
           </div>
           {items.map((item) => {
@@ -102,7 +102,7 @@ export function ContextMenu({ items, children, className }: ContextMenuProps) {
               >
                 <span>{item.label}</span>
                 {item.shortcut && (
-                  <span className="folio-font-mono text-[10px] text-[var(--folio-muted)]">
+                  <span className="folio-font-mono text-[11px] text-[var(--folio-muted)]">
                     {item.shortcut}
                   </span>
                 )}

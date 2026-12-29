@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Folio UI — Core Tokens & Tactile Print Primitives (v2.1)
+   Folio UI — Core Tokens & Tactile Print Primitives (v2.2)
    5 Distinct Physical Paper & Print Materials × Light/Dark Modes
    ========================================================================== */
 
@@ -10,28 +10,29 @@
   --folio-surface: #fffdf8;
   --folio-surface-alt: #f3ead6;
   --folio-fg: #1d1824;
-  --folio-muted: #5a4e61;
+  --folio-muted: #473c4f;
   --folio-border: #3255a4;
   --folio-rule: rgba(50, 85, 164, 0.24);
 
   /* Editorial & Spot Ink Accents */
-  --folio-accent: #d61f82;
+  --folio-accent: #c41874;
   --folio-accent-fg: #fffdf8;
   --folio-accent-2: #3255a4;
   --folio-accent-3: #ffb511;
+  --folio-accent-3-fg: #1a1408;
   --folio-highlight: rgba(255, 207, 72, 0.48);
 
   /* Semantic Press Inks */
   --folio-danger: #c72c35;
-  --folio-success: #2a6f54;
-  --folio-warning: #b86f09;
+  --folio-success: #24634b;
+  --folio-warning: #9e5f08;
   --folio-info: #255a8c;
 
   /* Tactile Geometry & Shadows */
   --folio-radius: 2px;
   --folio-radius-sm: 2px;
   --folio-radius-lg: 4px;
-  --folio-border-width: 1.5px;
+  --folio-border-width: 2px;
   --folio-shadow: 4px 4px 0 rgba(50, 85, 164, 0.72), -2px -2px 0 rgba(255, 72, 176, 0.6);
   --folio-shadow-elevated: 6px 6px 0 rgba(50, 85, 164, 0.8), -3px -3px 0 rgba(255, 72, 176, 0.68);
   --folio-reg-x: 3px;
@@ -61,7 +62,12 @@
   --folio-grain-uri: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
+[data-folio-mode="light"] {
+  color-scheme: light;
+}
+
 [data-folio-mode="dark"] {
+  color-scheme: dark;
   --folio-overprint-blend: screen;
 }
 
@@ -170,26 +176,11 @@
   box-shadow: var(--folio-shadow-elevated);
 }
 
-.folio-frame {
-  position: relative;
-}
-
-.folio-btn {
-  position: relative;
-}
-
-.folio-input {
-  position: relative;
-}
-
-.folio-badge {
-  position: relative;
-}
-
-.folio-masthead {
-  position: relative;
-}
-
+.folio-frame,
+.folio-btn,
+.folio-input,
+.folio-badge,
+.folio-masthead,
 .folio-navbar {
   position: relative;
 }
@@ -231,7 +222,7 @@
 
 /* Ink Bleed subtle text softening when enabled */
 [data-folio-bleed="true"] .folio-ink-text {
-  text-shadow: 0 0 0.45px currentColor;
+  text-shadow: 0 0 1px currentColor;
 }
 
 /* Risograph Overprint Blend */
@@ -241,7 +232,7 @@
 
 /* Subtle Halftone Dot Screen Utility */
 .folio-halftone {
-  background-image: radial-gradient(currentColor 1.25px, transparent 1.25px);
+  background-image: radial-gradient(currentColor 1px, transparent 1px);
   background-size: 6px 6px;
 }
 
@@ -253,8 +244,8 @@
     rgba(47, 110, 87, 0.38) 0 5px,
     rgba(255, 250, 236, 0.65) 5px 10px
   );
-  border-left: 1.5px dashed rgba(30, 42, 56, 0.25);
-  border-right: 1.5px dashed rgba(30, 42, 56, 0.25);
+  border-left: 2px dashed rgba(30, 42, 56, 0.25);
+  border-right: 2px dashed rgba(30, 42, 56, 0.25);
   box-shadow: 0 1px 3px rgba(30, 42, 56, 0.14);
 }
 
@@ -311,9 +302,39 @@
   opacity: 0.72;
 }
 
-/* Accessible Focus Ring */
-.folio-focus:focus-visible {
+/* Accessible Focus Ring across all 10 material × mode palettes */
+.folio-focus:focus-visible,
+[data-folio-theme] a:focus-visible,
+[data-folio-theme] button:focus-visible,
+[data-folio-theme] input:focus-visible,
+[data-folio-theme] select:focus-visible,
+[data-folio-theme] textarea:focus-visible,
+[data-folio-theme] [role="button"]:focus-visible,
+[data-folio-theme] [role="tab"]:focus-visible,
+[data-folio-theme] [tabindex]:focus-visible {
   outline: 2px solid var(--folio-accent);
+  outline-offset: 2px;
+}
+
+/* Skip Link */
+.folio-skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 60;
+  padding: 8px 16px;
+  background-color: var(--folio-accent);
+  color: var(--folio-accent-fg);
+  border: 2px solid var(--folio-border);
+  font-family: var(--folio-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.folio-skip-link:focus-visible {
+  top: 12px;
+  outline: 2px solid var(--folio-fg);
   outline-offset: 2px;
 }
 
@@ -337,21 +358,23 @@
   animation: folio-stamp-impact 240ms cubic-bezier(0.2, 0.85, 0.32, 1.15) forwards;
 }
 
-/* Reduced Motion Guarantee */
+/* Reduced Motion Guarantee (both attribute and OS preference) */
 [data-folio-reduced-motion="true"] *,
 [data-folio-reduced-motion="true"] *::before,
 [data-folio-reduced-motion="true"] *::after {
   animation-duration: 0.01ms !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .folio-press,
-  .folio-sheet,
-  .folio-card,
-  .folio-animate-stamp {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

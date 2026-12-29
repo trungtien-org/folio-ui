@@ -79,7 +79,7 @@ export function FolderDeck({
                 setActiveId(folder.id);
               }}
               className={cn(
-                "folio-focus px-3.5 py-2 folio-font-mono text-[11px] uppercase tracking-[0.1em] border border-b-0 rounded-t-[var(--folio-radius)] transition-all shrink-0 cursor-pointer",
+                "folio-focus px-3.5 py-2 folio-font-mono text-[11px] uppercase tracking-[0.1em] border border-b-0 rounded-t-[var(--folio-radius)] transition-[transform,box-shadow,border-color,background-color,color] shrink-0 cursor-pointer",
                 isActive
                   ? "bg-[var(--folio-surface)] text-[var(--folio-fg)] border-[var(--folio-border)] font-bold -mb-px pb-2.5 z-10"
                   : "bg-[var(--folio-surface-alt)] text-[var(--folio-muted)] border-[var(--folio-rule)] hover:text-[var(--folio-fg)]",
@@ -99,14 +99,14 @@ export function FolderDeck({
         >
           <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--folio-rule)] pb-3">
             <div>
-              <span className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
+              <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
                 {active.code} · {active.count} ENCLOSURES
               </span>
               <h3 className="folio-font-display text-lg font-bold text-[var(--folio-fg)]">
                 {active.title}
               </h3>
             </div>
-            <span className="folio-font-mono text-[10px] px-2 py-0.5 border border-[var(--folio-border)] rounded-[2px] bg-[var(--folio-surface-alt)]">
+            <span className="folio-font-mono text-[11px] px-2 py-0.5 border border-[var(--folio-border)] rounded-[2px] bg-[var(--folio-surface-alt)]">
               MANILA FOLIO
             </span>
           </div>

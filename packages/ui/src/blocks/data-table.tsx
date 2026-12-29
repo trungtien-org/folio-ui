@@ -119,7 +119,7 @@ export function DataTable<T extends { id: string }>({
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {selected.size > 0 && (
-            <span className="px-2 py-1 rounded-[var(--folio-radius-sm)] bg-[var(--folio-accent)] text-[var(--folio-accent-fg)] folio-font-mono text-[10px] font-semibold">
+            <span className="px-2 py-1 rounded-[var(--folio-radius-sm)] bg-[var(--folio-accent)] text-[var(--folio-accent-fg)] folio-font-mono text-[11px] font-semibold">
               {selected.size} selected
             </span>
           )}
@@ -158,7 +158,7 @@ export function DataTable<T extends { id: string }>({
                 <th
                   key={col.key}
                   className={cn(
-                    "px-3 py-2.5 folio-font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--folio-muted)] font-semibold select-none",
+                    "px-3 py-2.5 folio-font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--folio-muted)] font-semibold select-none",
                     col.align === "right" ? "text-right" : "text-left",
                   )}
                 >
@@ -169,7 +169,7 @@ export function DataTable<T extends { id: string }>({
                       className="inline-flex items-center gap-1 hover:text-[var(--folio-fg)] cursor-pointer"
                     >
                       <span>{col.header}</span>
-                      <span className="text-[9px]">
+                      <span className="text-[11px]">
                         {sortKey === col.key ? (sortDir === "asc" ? "▲" : "▼") : "⇅"}
                       </span>
                     </button>

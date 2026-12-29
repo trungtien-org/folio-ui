@@ -74,7 +74,7 @@ export function AppShell({
           </span>
         </div>
 
-        <span className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-muted)]">
+        <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-muted)]">
           {issueTag}
         </span>
       </header>
@@ -83,7 +83,7 @@ export function AppShell({
       <div className="flex flex-1 min-h-0">
         {sidebarOpen && (
           <aside className="w-44 sm:w-52 shrink-0 border-r border-[var(--folio-rule)] bg-[var(--folio-surface-alt)]/55 p-3 space-y-1">
-            <div className="px-2 pb-1.5 folio-font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--folio-muted)]">
+            <div className="px-2 pb-1.5 folio-font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--folio-muted)]">
               Index
             </div>
             {navItems.map((item) => {
@@ -102,7 +102,7 @@ export function AppShell({
                 >
                   <span className="truncate">{item.label}</span>
                   {item.badge && (
-                    <span className="folio-font-mono text-[10px] opacity-80">{item.badge}</span>
+                    <span className="folio-font-mono text-[11px] opacity-80">{item.badge}</span>
                   )}
                 </button>
               );
@@ -113,7 +113,7 @@ export function AppShell({
         <main className="flex-1 p-4 sm:p-5 bg-[var(--folio-surface)] min-w-0">
           {children ?? (
             <div className="space-y-2">
-              <span className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
+              <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
                 ACTIVE SECTION · {active.toUpperCase()}
               </span>
               <h4 className="folio-font-display text-xl font-bold text-[var(--folio-fg)]">
@@ -129,7 +129,7 @@ export function AppShell({
       </div>
 
       {/* Colophon Status Bar */}
-      <footer className="flex items-center justify-between px-4 py-1.5 border-t border-[var(--folio-rule)] bg-[var(--folio-surface-alt)] folio-font-mono text-[10px] text-[var(--folio-muted)]">
+      <footer className="flex items-center justify-between px-4 py-1.5 border-t border-[var(--folio-rule)] bg-[var(--folio-surface-alt)] folio-font-mono text-[11px] text-[var(--folio-muted)]">
         <span>STOCK: {theme.toUpperCase()} ({mode})</span>
         <span>PRESS STATUS: READY</span>
       </footer>

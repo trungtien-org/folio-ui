@@ -112,7 +112,7 @@ export function Colophon({
       <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
         {entries.map((entry) => (
           <div key={entry.label} className="flex flex-col border-b border-[var(--folio-rule)] pb-1.5">
-            <dt className="folio-font-mono text-[10px] uppercase tracking-wider text-[var(--folio-muted)]">
+            <dt className="folio-font-mono text-[11px] uppercase tracking-wider text-[var(--folio-muted)]">
               {entry.label}
             </dt>
             <dd className="text-[var(--folio-fg)] font-medium mt-0.5">{entry.value}</dd>

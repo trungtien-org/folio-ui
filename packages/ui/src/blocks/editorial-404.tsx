@@ -13,6 +13,11 @@ export interface Editorial404Props {
   folioCode?: string;
   headline?: string;
   message?: string;
+  clues?: readonly string[];
+  stampLabel?: string;
+  stampedLabel?: string;
+  flipLabel?: string;
+  returnLabel?: string;
   onReturnHome?: () => void;
   className?: string;
 }
@@ -27,6 +32,11 @@ export function Editorial404({
   folioCode = "FOLIO NO. 404 · MISSING LEAF",
   headline = "This page was detached from the archive.",
   message = "The requested leaf could not be located in the press ledger. Stamp an errata slip or return to the front edition.",
+  clues = ARCHIVE_CLUES,
+  stampLabel = "Stamp Errata Slip",
+  stampedLabel = "ERRATA FILED · ARCHIVE DESK NOTIFIED",
+  flipLabel = "Flip Archive Drawer ↻",
+  returnLabel = "Return to Front Page →",
   onReturnHome,
   className,
 }: Editorial404Props) {
@@ -48,7 +58,7 @@ export function Editorial404({
       />
 
       <div className="space-y-2 max-w-lg mx-auto">
-        <span className="folio-font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--folio-accent)] font-bold">
+        <span className="folio-font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--folio-accent)] font-bold">
           {folioCode}
         </span>
 
@@ -67,13 +77,13 @@ export function Editorial404({
       {stamped && (
         <div className="flex justify-center">
           <span className="folio-animate-stamp folio-font-mono text-xs font-bold uppercase tracking-[0.18em] px-3 py-1 border-2 border-dashed border-[var(--folio-danger)] text-[var(--folio-danger)] rounded-[2px]">
-            ERRATA FILED · ARCHIVE DESK NOTIFIED
+            {stampedLabel}
           </span>
         </div>
       )}
 
       <div className="folio-inset max-w-md mx-auto px-3.5 py-2.5 folio-font-mono text-[11px] text-[var(--folio-muted)]">
-        {ARCHIVE_CLUES[clueIdx]}
+        {clues[clueIdx % clues.length]}
       </div>
 
       <div className="flex flex-wrap items-center justify-center gap-2.5">
@@ -85,18 +95,18 @@ export function Editorial404({
           }}
           className="folio-focus folio-press px-4 py-2 text-xs font-semibold bg-[var(--folio-accent)] text-[var(--folio-accent-fg)] border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] cursor-pointer"
         >
-          Stamp Errata Slip
+          {stampLabel}
         </button>
 
         <button
           type="button"
           onClick={() => {
             playSound("page-turn", 0.25);
-            setClueIdx((i) => (i + 1) % ARCHIVE_CLUES.length);
+            setClueIdx((i) => (i + 1) % clues.length);
           }}
           className="folio-focus folio-press px-4 py-2 text-xs font-medium bg-[var(--folio-surface-alt)] text-[var(--folio-fg)] border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] cursor-pointer"
         >
-          Flip Archive Drawer ↻
+          {flipLabel}
         </button>
 
         {onReturnHome && (
@@ -105,7 +115,7 @@ export function Editorial404({
             onClick={onReturnHome}
             className="folio-focus px-4 py-2 text-xs folio-font-mono underline underline-offset-4 text-[var(--folio-fg)] hover:text-[var(--folio-accent)] cursor-pointer"
           >
-            Return to Front Page →
+            {returnLabel}
           </button>
         )}
       </div>

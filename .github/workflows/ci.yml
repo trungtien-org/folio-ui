@@ -28,14 +28,18 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
-      - name: Test
-        run: npm test
-
-      - name: Build workspaces
+      - name: Build workspaces & registry
         run: npm run build
 
-      - name: Rebuild registry
-        run: npm run build:registry
+      - name: Test UI, contrast, registry integrity, standalone CLI/MCP & showcase coverage
+        run: npm test
 
-      - name: Check generated registry is up to date
-        run: git diff --exit-code apps/web/public/
+      - name: Rebuild registry & verify committed artifacts are up to date
+        run: npm run build:registry && git diff --exit-code apps/web/public/ apps/web/src/generated/
+
+      - name: Verify npm pack integrity (LICENSE & bundled CLI assets)
+        run: |
+          npm pack --dry-run --workspace=packages/ui | grep -q "LICENSE"
+          npm pack --dry-run --workspace=packages/cli | grep -q "LICENSE"
+          npm pack --dry-run --workspace=packages/cli | grep -q "dist/assets/r/registry.json"
+          npm pack --dry-run --workspace=packages/cli | grep -q "dist/assets/skills/catalog.json"

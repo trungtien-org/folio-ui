@@ -29,7 +29,7 @@ import {
   Timeline,
   UptimeHeatmap,
   WeatherAlmanac,
-} from "folio-ui";
+} from "@trungtien-org/folio-ui";
 import type { ShowcaseEntry } from "./types";
 
 interface PressLedgerRow {

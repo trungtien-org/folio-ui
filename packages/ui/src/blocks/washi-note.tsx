@@ -39,7 +39,7 @@ export function WashiNote({
       : tapePattern === "dots"
         ? {
             backgroundColor: tapeTone,
-            backgroundImage: "radial-gradient(rgba(255,255,255,0.48) 1.5px, transparent 1.5px)",
+            backgroundImage: "radial-gradient(rgba(255,255,255,0.48) 1px, transparent 1px)",
             backgroundSize: "8px 8px",
           }
         : { backgroundColor: tapeTone };
@@ -62,7 +62,7 @@ export function WashiNote({
       />
       <div className="folio-sheet p-4 pt-5 text-sm leading-relaxed">
         {label && (
-          <div className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-muted)] mb-1.5">
+          <div className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-muted)] mb-1.5">
             {label}
           </div>
         )}

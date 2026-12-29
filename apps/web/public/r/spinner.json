@@ -6,13 +6,14 @@
   "description": "Rotating print-registration target spinner for pending operations.",
   "dependencies": [],
   "registryDependencies": [
-    "folio-provider"
+    "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
   ],
   "files": [
     {
-      "path": "folio-ui/components/spinner.tsx",
+      "path": "components/ui/folio/spinner.tsx",
       "type": "registry:ui",
-      "content": "/**\n * @registry\n * name=\"spinner\"\n * type=\"ui\"\n * title=\"Spinner\"\n * description=\"Rotating print-registration target spinner for pending operations.\"\n */\nimport { cn } from \"../lib/cn\";\n\nexport function Spinner({ size = 20, className }: { size?: number; className?: string }) {\n  return (\n    <svg\n      width={size}\n      height={size}\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      strokeWidth=\"1.8\"\n      role=\"status\"\n      aria-label=\"Loading\"\n      className={cn(\"animate-spin text-[var(--folio-accent)]\", className)}\n    >\n      <circle cx=\"12\" cy=\"12\" r=\"8\" strokeDasharray=\"34 18\" />\n      <path d=\"M12 2v4M12 18v4M2 12h4M18 12h4\" />\n    </svg>\n  );\n}\n"
+      "target": "src/components/ui/folio/spinner.tsx",
+      "content": "/**\n * @registry\n * name=\"spinner\"\n * type=\"ui\"\n * title=\"Spinner\"\n * description=\"Rotating print-registration target spinner for pending operations.\"\n */\nimport { cn } from \"@/lib/folio/cn\";\n\nexport function Spinner({ size = 20, className }: { size?: number; className?: string }) {\n  return (\n    <svg\n      width={size}\n      height={size}\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      strokeWidth=\"1.8\"\n      role=\"status\"\n      aria-label=\"Loading\"\n      className={cn(\"animate-spin text-[var(--folio-accent)]\", className)}\n    >\n      <circle cx=\"12\" cy=\"12\" r=\"8\" strokeDasharray=\"34 18\" />\n      <path d=\"M12 2v4M12 18v4M2 12h4M18 12h4\" />\n    </svg>\n  );\n}\n"
     }
   ]
 }

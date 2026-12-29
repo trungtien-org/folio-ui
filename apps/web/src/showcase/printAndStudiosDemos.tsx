@@ -20,9 +20,10 @@ import {
   TemplateDigitalMagazine,
   TemplateFieldNotebook,
   TemplateIndieBookstore,
+  TemplatePrintStudioPortfolio,
   WashiNote,
   WaxSeal,
-} from "folio-ui";
+} from "@trungtien-org/folio-ui";
 import type { ShowcaseEntry } from "./types";
 
 export const PRINT_AND_STUDIOS_DEMOS: ShowcaseEntry[] = [
@@ -373,5 +374,16 @@ export const PRINT_AND_STUDIOS_DEMOS: ShowcaseEntry[] = [
     wide: true,
     code: `<TemplateIndieBookstore locale="en" />`,
     render: (locale) => <TemplateIndieBookstore locale={locale} />,
+  },
+  {
+    slug: "template-print-studio",
+    title: "Template: Print Studio & Risograph Portfolio",
+    titleVi: "Mẫu App: Xưởng In Riso & Thiệp Thủ Công",
+    category: "studios-templates",
+    description: "Risograph print studio portfolio & greeting card press room with live 2-color halftone separation preview and print run estimator.",
+    descriptionVi: "Trang portfolio xưởng in Risograph & thiệp thủ công với xem trước tách màu 2 trục trực tiếp và bảng tính báo giá đặt in.",
+    wide: true,
+    code: `<TemplatePrintStudioPortfolio locale="en" />`,
+    render: (locale) => <TemplatePrintStudioPortfolio locale={locale} />,
   },
 ];

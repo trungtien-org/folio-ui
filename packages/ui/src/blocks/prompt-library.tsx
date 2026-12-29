@@ -96,7 +96,7 @@ export function PromptLibrary({
     <div className={cn("folio-sheet p-5 space-y-4", className)}>
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--folio-rule)] pb-3">
         <div>
-          <span className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
+          <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
             INDEX-CARD CATALOG
           </span>
           <h3 className="folio-font-display text-lg font-bold text-[var(--folio-fg)]">
@@ -140,7 +140,7 @@ export function PromptLibrary({
             className="p-3.5 bg-[var(--folio-surface-alt)]/55 border border-[var(--folio-border)]/75 rounded-[var(--folio-radius-sm)] flex flex-col justify-between gap-3"
           >
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between folio-font-mono text-[10px]">
+              <div className="flex items-center justify-between folio-font-mono text-[11px]">
                 <span className="text-[var(--folio-accent)] font-semibold">{item.code}</span>
                 <span className="text-[var(--folio-muted)] uppercase">{item.category}</span>
               </div>

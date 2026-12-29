@@ -59,7 +59,7 @@ export function MarketingShowcase({
     <section className={cn("folio-sheet p-5 sm:p-7 space-y-6", className)}>
       <div className="border-b-2 border-[var(--folio-border)] pb-4 grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
         <div className="lg:col-span-8 space-y-2">
-          <span className="folio-font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--folio-accent)] font-bold">
+          <span className="folio-font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--folio-accent)] font-bold">
             {kicker}
           </span>
           <h3 className="folio-font-display text-2xl sm:text-3xl font-bold leading-tight text-[var(--folio-fg)]">

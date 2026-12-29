@@ -123,7 +123,7 @@ export function Calendar({
           <div className="folio-font-display text-sm font-bold text-[var(--folio-fg)] leading-tight">
             {monthName}
           </div>
-          <div className="folio-font-mono text-[10px] tracking-[0.14em] text-[var(--folio-muted)]">
+          <div className="folio-font-mono text-[11px] tracking-[0.14em] text-[var(--folio-muted)]">
             {viewYear}
           </div>
         </div>
@@ -143,7 +143,7 @@ export function Calendar({
         {weekdays.map((wd) => (
           <div
             key={wd}
-            className="text-center folio-font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--folio-muted)] py-1"
+            className="text-center folio-font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--folio-muted)] py-1"
           >
             {wd}
           </div>

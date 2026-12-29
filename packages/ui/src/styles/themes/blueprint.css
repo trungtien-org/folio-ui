@@ -3,7 +3,7 @@
    Dark (Signature): Authentic Deep Prussian Blue (#0A3666) + Chalk White Ink
    Light (Diazo): Diazo Drafting Paper (#E5F0FA) + Prussian Blue Ink (#0A3666)
    2-Tier Coordinate Grid (16px + 80px), 4 L-Shaped Corner Crop Marks,
-   Title Block Borders, 100% Technical Monospace, 0px Corners
+   Title Block Borders, 100% Technical Monospace (including body & serif), 0px Corners
    ========================================================================== */
 
 [data-folio-theme="blueprint"][data-folio-mode="light"],
@@ -12,7 +12,7 @@
   --folio-surface: #f2f8fe;
   --folio-surface-alt: #d5e7f7;
   --folio-fg: #07284c;
-  --folio-muted: #285785;
+  --folio-muted: #174470;
   --folio-border: #0a3666;
   --folio-rule: rgba(10, 54, 102, 0.3);
 
@@ -25,7 +25,7 @@
 
   --folio-danger: #b43138;
   --folio-success: #166654;
-  --folio-warning: #b86a12;
+  --folio-warning: #9c580c;
   --folio-info: #0a3666;
 
   --folio-radius: 0px;
@@ -36,8 +36,9 @@
   --folio-shadow-elevated: 0 0 0 1px rgba(10, 54, 102, 0.35);
   --folio-grain-opacity: 0.035;
 
-  /* 100% Technical Monospace Drafting Voice */
+  /* 100% Technical Monospace Drafting Voice (display, serif, sans & body) */
   --folio-font-display: var(--folio-font-mono);
+  --folio-font-serif: var(--folio-font-mono);
   --folio-font-sans: var(--folio-font-mono);
   --folio-font-body: var(--folio-font-mono);
 
@@ -60,7 +61,7 @@
   --folio-surface: #0e4078;
   --folio-surface-alt: #134d8e;
   --folio-fg: #f2f8ff;
-  --folio-muted: #a6d1f7;
+  --folio-muted: #cce4fc;
   --folio-border: rgba(224, 241, 255, 0.82);
   --folio-rule: rgba(166, 209, 247, 0.34);
 
@@ -86,6 +87,7 @@
   --folio-grain-opacity: 0.05;
 
   --folio-font-display: var(--folio-font-mono);
+  --folio-font-serif: var(--folio-font-mono);
   --folio-font-sans: var(--folio-font-mono);
   --folio-font-body: var(--folio-font-mono);
 
@@ -109,7 +111,7 @@
 [data-folio-theme="blueprint"] .folio-sheet-elevated,
 [data-folio-theme="blueprint"].folio-sheet,
 [data-folio-theme="blueprint"].folio-card {
-  border-radius: 0px;
+  border-radius: var(--folio-radius);
   border: 1px solid var(--folio-border);
   box-shadow: inset 0 0 0 3px transparent;
 }
@@ -147,7 +149,7 @@
 }
 
 [data-folio-theme="blueprint"] .folio-btn {
-  border-radius: 0px;
+  border-radius: var(--folio-radius);
   font-family: var(--folio-font-mono);
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -156,21 +158,21 @@
 }
 
 [data-folio-theme="blueprint"] .folio-badge {
-  border-radius: 0px;
+  border-radius: var(--folio-radius);
   font-family: var(--folio-font-mono);
   border: 1px solid var(--folio-border);
   letter-spacing: 0.12em;
 }
 
 [data-folio-theme="blueprint"] .folio-input {
-  border-radius: 0px;
+  border-radius: var(--folio-radius);
   font-family: var(--folio-font-mono);
   border: 1px solid var(--folio-border);
   box-shadow: none;
 }
 
 [data-folio-theme="blueprint"] .folio-masthead {
-  border: 1.5px solid var(--folio-border);
+  border: 2px solid var(--folio-border);
   background-color: var(--folio-surface);
   background-image: var(--folio-card-pattern);
   background-size: var(--folio-card-pattern-size);
@@ -186,5 +188,5 @@
 }
 
 [data-folio-theme="blueprint"] .folio-navbar {
-  border-bottom: 1.5px solid var(--folio-border);
+  border-bottom: 2px solid var(--folio-border);
 }

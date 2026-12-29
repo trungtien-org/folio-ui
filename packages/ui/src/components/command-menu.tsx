@@ -34,9 +34,15 @@ export function CommandMenu({
   emptyLabel = "No catalog entries found.",
 }: CommandMenuProps) {
   const [query, setQuery] = React.useState("");
+  const inputRef = React.useRef<HTMLInputElement>(null);
 
   React.useEffect(() => {
-    if (!open) setQuery("");
+    if (!open) {
+      setQuery("");
+      return;
+    }
+    const id = requestAnimationFrame(() => inputRef.current?.focus());
+    return () => cancelAnimationFrame(id);
   }, [open]);
 
   const filtered = React.useMemo(() => {
@@ -53,14 +59,14 @@ export function CommandMenu({
     <BaseDialog.Root open={open} onOpenChange={onOpenChange}>
       <BaseDialog.Portal>
         <BaseDialog.Backdrop className="fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px]" />
-        <BaseDialog.Popup className="folio-sheet-elevated fixed left-1/2 top-[18%] z-50 w-[min(92vw,540px)] -translate-x-1/2 overflow-hidden outline-none">
+        <BaseDialog.Popup className="folio-sheet-elevated fixed left-1/2 top-[18%] z-50 w-[min(92vw,540px)] -translate-x-1/2 overflow-hidden outline-none focus-visible:outline-2 focus-visible:outline-[var(--folio-accent)]">
           <div className="border-b border-[var(--folio-rule)] px-4 py-3">
             <input
-              autoFocus
+              ref={inputRef}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={placeholder}
-              className="w-full bg-transparent text-sm text-[var(--folio-fg)] placeholder:text-[var(--folio-muted)] outline-none"
+              className="w-full bg-transparent text-sm text-[var(--folio-fg)] placeholder:text-[var(--folio-muted)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--folio-accent)] rounded-[var(--folio-radius-sm)]"
             />
           </div>
           <div className="max-h-72 overflow-y-auto p-2">
@@ -83,7 +89,7 @@ export function CommandMenu({
                 >
                   <span className="flex items-center gap-2">
                     {item.group && (
-                      <span className="folio-font-mono text-[10px] uppercase tracking-wider text-[var(--folio-muted)]">
+                      <span className="folio-font-mono text-[11px] uppercase tracking-wider text-[var(--folio-muted)]">
                         {item.group}
                       </span>
                     )}

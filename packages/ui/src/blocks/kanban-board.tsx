@@ -86,7 +86,7 @@ export function KanbanBoard({
     <div className={cn("folio-sheet p-4 sm:p-5 space-y-4", className)}>
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--folio-rule)] pb-3">
         <div>
-          <span className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
+          <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
             NEWSROOM DESK BOARD
           </span>
           <h3 className="folio-font-display text-lg font-bold text-[var(--folio-fg)]">
@@ -119,10 +119,10 @@ export function KanbanBoard({
               className="folio-inset p-3 flex flex-col gap-2.5 min-h-[210px]"
             >
               <div className="flex items-center justify-between border-b border-[var(--folio-rule)] pb-2">
-                <span className="folio-font-mono text-[10px] uppercase tracking-[0.1em] font-semibold text-[var(--folio-fg)]">
+                <span className="folio-font-mono text-[11px] uppercase tracking-[0.1em] font-semibold text-[var(--folio-fg)]">
                   {col.title}
                 </span>
-                <span className="folio-font-mono text-[10px] px-1.5 py-0.5 rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface)] border border-[var(--folio-rule)] text-[var(--folio-muted)]">
+                <span className="folio-font-mono text-[11px] px-1.5 py-0.5 rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface)] border border-[var(--folio-rule)] text-[var(--folio-muted)]">
                   {colCards.length}
                 </span>
               </div>
@@ -134,10 +134,10 @@ export function KanbanBoard({
                     className="p-2.5 bg-[var(--folio-surface)] border border-[var(--folio-border)]/80 rounded-[var(--folio-radius-sm)] shadow-[var(--folio-shadow)] space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="folio-font-mono text-[9px] uppercase tracking-[0.12em] px-1.5 py-0.5 rounded-[2px] bg-[var(--folio-surface-alt)] text-[var(--folio-accent)] font-semibold">
+                      <span className="folio-font-mono text-[11px] uppercase tracking-[0.12em] px-1.5 py-0.5 rounded-[2px] bg-[var(--folio-surface-alt)] text-[var(--folio-accent)] font-semibold">
                         {card.tag}
                       </span>
-                      <span className="folio-font-mono text-[10px] text-[var(--folio-muted)]">
+                      <span className="folio-font-mono text-[11px] text-[var(--folio-muted)]">
                         @{card.assignee}
                       </span>
                     </div>
@@ -150,7 +150,7 @@ export function KanbanBoard({
                         disabled={colIdx === 0}
                         onClick={() => moveCard(card.id, -1)}
                         aria-label={`Move ${card.title} left`}
-                        className="folio-focus text-[10px] folio-font-mono px-1.5 py-0.5 border border-[var(--folio-rule)] rounded-[2px] hover:border-[var(--folio-border)] disabled:opacity-30 cursor-pointer"
+                        className="folio-focus text-[11px] folio-font-mono px-1.5 py-0.5 border border-[var(--folio-rule)] rounded-[2px] hover:border-[var(--folio-border)] disabled:opacity-30 cursor-pointer"
                       >
                         ← Back
                       </button>
@@ -159,7 +159,7 @@ export function KanbanBoard({
                         disabled={colIdx === columns.length - 1}
                         onClick={() => moveCard(card.id, 1)}
                         aria-label={`Move ${card.title} right`}
-                        className="folio-focus text-[10px] folio-font-mono px-1.5 py-0.5 border border-[var(--folio-rule)] rounded-[2px] hover:border-[var(--folio-accent)] hover:text-[var(--folio-accent)] disabled:opacity-30 cursor-pointer"
+                        className="folio-focus text-[11px] folio-font-mono px-1.5 py-0.5 border border-[var(--folio-rule)] rounded-[2px] hover:border-[var(--folio-accent)] hover:text-[var(--folio-accent)] disabled:opacity-30 cursor-pointer"
                       >
                         Next →
                       </button>

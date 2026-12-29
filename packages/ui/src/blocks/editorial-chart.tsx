@@ -97,7 +97,7 @@ export function EditorialChart({
                 setVariant(mode);
               }}
               className={cn(
-                "folio-focus px-2.5 py-1 folio-font-mono text-[10px] uppercase cursor-pointer",
+                "folio-focus px-2.5 py-1 folio-font-mono text-[11px] uppercase cursor-pointer",
                 variant === mode
                   ? "bg-[var(--folio-accent)] text-[var(--folio-accent-fg)] font-semibold"
                   : "bg-[var(--folio-surface)] text-[var(--folio-muted)] hover:text-[var(--folio-fg)]",
@@ -113,7 +113,7 @@ export function EditorialChart({
       {variant === "sparkline" ? (
         <div className="folio-inset p-4 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="folio-font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--folio-muted)]">
+            <div className="folio-font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--folio-muted)]">
               LATEST · {active?.label}
             </div>
             <div className="folio-font-display text-3xl font-bold tabular-nums text-[var(--folio-fg)]">
@@ -156,7 +156,7 @@ export function EditorialChart({
                   x={padX - 6}
                   y={y + 3}
                   textAnchor="end"
-                  className="fill-[var(--folio-muted)] text-[9px] folio-font-mono"
+                  className="fill-[var(--folio-muted)] text-[11px] folio-font-mono"
                 >
                   {Math.round(maxVal * frac)}
                 </text>
@@ -192,7 +192,7 @@ export function EditorialChart({
                     x={x + barW / 2}
                     y={y - 5}
                     textAnchor="middle"
-                    className="fill-[var(--folio-fg)] text-[10px] font-semibold folio-font-mono"
+                    className="fill-[var(--folio-fg)] text-[11px] font-semibold folio-font-mono"
                   >
                     {pt.value}
                     {unit}
@@ -201,7 +201,7 @@ export function EditorialChart({
                     x={x + barW / 2}
                     y={height - 4}
                     textAnchor="middle"
-                    className="fill-[var(--folio-muted)] text-[10px] folio-font-mono"
+                    className="fill-[var(--folio-muted)] text-[11px] folio-font-mono"
                   >
                     {pt.label}
                   </text>
@@ -246,7 +246,7 @@ export function EditorialChart({
                       x={x}
                       y={height - 4}
                       textAnchor="middle"
-                      className="fill-[var(--folio-muted)] text-[10px] folio-font-mono"
+                      className="fill-[var(--folio-muted)] text-[11px] folio-font-mono"
                     >
                       {pt.label}
                     </text>
@@ -259,7 +259,7 @@ export function EditorialChart({
       )}
 
       {/* Colophon Source Line */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--folio-rule)] folio-font-mono text-[10px] text-[var(--folio-muted)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--folio-rule)] folio-font-mono text-[11px] text-[var(--folio-muted)]">
         <span>{source}</span>
         {active && (
           <span className="text-[var(--folio-fg)] font-semibold">

@@ -66,7 +66,7 @@ export function Timeline({
     <div className={cn("folio-sheet p-5 space-y-4", className)}>
       <div className="border-b border-[var(--folio-rule)] pb-2.5 flex items-center justify-between">
         <div>
-          <span className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
+          <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
             ARCHIVE CHRONICLE
           </span>
           <h3 className="folio-font-display text-lg font-bold text-[var(--folio-fg)]">{title}</h3>
@@ -93,7 +93,7 @@ export function Timeline({
               />
 
               <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2 folio-font-mono text-[10px] text-[var(--folio-muted)]">
+                <div className="flex flex-wrap items-center gap-2 folio-font-mono text-[11px] text-[var(--folio-muted)]">
                   <time className="font-semibold text-[var(--folio-fg)]">{entry.date}</time>
                   {entry.edition && <span>· {entry.edition}</span>}
                   {entry.status && (

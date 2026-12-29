@@ -1,13 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
-import { findLocalRegistryDir, runSkillCommand } from "./commands/skill";
+import {
+  DEFAULT_REGISTRY_URL,
+  findLocalRegistryDir,
+  runSkillCommand,
+} from "./commands/skill";
 import { runMcpServer } from "./commands/mcp";
 
-const VERSION = "1.0.0";
-const DEFAULT_REGISTRY_URL = (
-  process.env.FOLIO_REGISTRY_URL ||
-  "https://trungtien-org.github.io/folio-ui/r"
-).replace(/\/+$/, "");
+const VERSION = "2.2.0";
 
 interface RegistryItem {
   name: string;
@@ -25,8 +25,15 @@ interface RegistryIndex {
   items: { name: string; type: string; title: string; description: string }[];
 }
 
+function normalizeSlug(raw: string): string {
+  const trimmed = raw.trim();
+  const match = trimmed.match(/\/r\/([^/]+?)(?:\.json)?$/);
+  if (match) return match[1];
+  return trimmed.replace(/\.json$/, "");
+}
+
 function printHelp() {
-  console.log(`folio-ui v${VERSION} — Tactile Print, Paper Craft & Editorial UI CLI
+  console.log(`@trungtien-org/folio-ui-cli v${VERSION} — Tactile Print, Paper Craft & Editorial UI CLI
 
 Usage:
   folio-ui init [--dir src/components]       Initialize folio.config.json in your project
@@ -36,6 +43,9 @@ Usage:
   folio-ui skill <list|info|add> [slug|all]  Manage modular Folio UI AI skills
   folio-ui mcp                               Start built-in stdio JSON-RPC 2.0 MCP server
   folio-ui --version | --help                Show version or help
+
+Recommended shadcn install (works without cloning):
+  npx shadcn@latest add ${DEFAULT_REGISTRY_URL}/stamp-button.json
 `);
 }
 
@@ -58,10 +68,11 @@ async function resolveWithDeps(names: string[]): Promise<RegistryItem[]> {
   const visited = new Set<string>();
   const resolved: RegistryItem[] = [];
 
-  async function visit(name: string) {
-    if (visited.has(name)) return;
-    visited.add(name);
-    const item = await fetchJson<RegistryItem>(`${name}.json`);
+  async function visit(rawName: string) {
+    const slug = normalizeSlug(rawName);
+    if (visited.has(slug)) return;
+    visited.add(slug);
+    const item = await fetchJson<RegistryItem>(`${slug}.json`);
     for (const dep of item.registryDependencies ?? []) {
       await visit(dep);
     }
@@ -99,15 +110,15 @@ async function main() {
   }
 
   if (cmd === "skill") {
-    runSkillCommand(args.slice(1));
+    await runSkillCommand(args.slice(1));
     return;
   }
 
   if (cmd === "init") {
-    const outDir = getFlagValue(args, "--dir", "src/components");
+    const outDir = getFlagValue(args, "--dir", "src/components/ui/folio");
     const configPath = path.resolve(process.cwd(), "folio.config.json");
     const cfg = {
-      $schema: "https://trungtien-org.github.io/folio-ui/r/registry.json",
+      $schema: `${DEFAULT_REGISTRY_URL}/registry.json`,
       defaultTheme: "risograph",
       defaultMode: "light",
       componentsDir: outDir,
@@ -115,13 +126,13 @@ async function main() {
     };
     fs.writeFileSync(configPath, `${JSON.stringify(cfg, null, 2)}\n`, "utf8");
     console.log(`✓ Created folio.config.json (componentsDir: ${outDir})`);
-    console.log(`Next: npx @folio-ui/cli add folio-provider stamp-button`);
+    console.log(`Next: npx shadcn@latest add ${DEFAULT_REGISTRY_URL}/stamp-button.json`);
     return;
   }
 
   if (cmd === "list") {
     const index = await fetchJson<RegistryIndex>("registry.json");
-    console.log(`Folio UI Registry (${index.items.length} items)\n`);
+    console.log(`Folio UI Registry v${VERSION} (${index.items.length} items)\n`);
     for (const item of index.items) {
       const kind = item.type.replace("registry:", "").padEnd(6);
       console.log(`  [${kind}] ${item.name.padEnd(28)} ${item.title}`);
@@ -130,10 +141,10 @@ async function main() {
   }
 
   if (cmd === "add") {
-    const dir = getFlagValue(args, "--dir", "src");
+    const dir = getFlagValue(args, "--dir", ".");
     const targets = args.slice(1).filter((a, i, arr) => a !== "--dir" && arr[i - 1] !== "--dir");
     if (targets.length === 0) {
-      console.error("Usage: folio-ui add <component-name...> [--dir src]");
+      console.error("Usage: folio-ui add <component-name...> [--dir .]");
       process.exit(1);
     }
 
@@ -142,7 +153,8 @@ async function main() {
     for (const item of items) {
       for (const dep of item.dependencies ?? []) npmDeps.add(dep);
       for (const file of item.files) {
-        const dest = path.resolve(process.cwd(), dir, file.path);
+        const relTarget = file.target || path.join("src", file.path);
+        const dest = path.resolve(process.cwd(), dir, relTarget);
         fs.mkdirSync(path.dirname(dest), { recursive: true });
         fs.writeFileSync(dest, file.content, "utf8");
         console.log(`✓ Wrote ${path.relative(process.cwd(), dest)}`);
@@ -150,7 +162,9 @@ async function main() {
     }
 
     if (npmDeps.size > 0) {
-      console.log(`\nInstall peer/runtime dependencies:\n  npm install ${Array.from(npmDeps).join(" ")}`);
+      console.log(
+        `\nInstall runtime dependencies:\n  npm install ${Array.from(npmDeps).join(" ")}`,
+      );
     }
     return;
   }
@@ -158,22 +172,23 @@ async function main() {
   if (cmd === "diff") {
     const target = args[1];
     if (!target) {
-      console.error("Usage: folio-ui diff <component-name> [--dir src]");
+      console.error("Usage: folio-ui diff <component-name> [--dir .]");
       process.exit(1);
     }
-    const dir = getFlagValue(args, "--dir", "src");
-    const item = await fetchJson<RegistryItem>(`${target}.json`);
+    const dir = getFlagValue(args, "--dir", ".");
+    const item = await fetchJson<RegistryItem>(`${normalizeSlug(target)}.json`);
     for (const file of item.files) {
-      const localPath = path.resolve(process.cwd(), dir, file.path);
+      const relTarget = file.target || path.join("src", file.path);
+      const localPath = path.resolve(process.cwd(), dir, relTarget);
       if (!fs.existsSync(localPath)) {
-        console.log(`[missing] ${file.path}`);
+        console.log(`[missing] ${relTarget}`);
         continue;
       }
       const localContent = fs.readFileSync(localPath, "utf8");
       if (localContent === file.content) {
-        console.log(`[up-to-date] ${file.path}`);
+        console.log(`[up-to-date] ${relTarget}`);
       } else {
-        console.log(`[modified] ${file.path} (local differs from registry)`);
+        console.log(`[modified] ${relTarget} (local differs from registry)`);
       }
     }
     return;

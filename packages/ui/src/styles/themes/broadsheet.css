@@ -1,7 +1,7 @@
 /* ==========================================================================
    Material 2: BROADSHEET — Fine Editorial Press (NYT / Monocle / Kinfolk)
    Archival Newsprint (#F8F6F1 / #111110), ZERO shadow, 0px corners,
-   Double Newspaper Rules (top/bottom), Literary Serif Hierarchy
+   Double Newspaper Rules (top/bottom), Literary Newsreader Serif Hierarchy
    ========================================================================== */
 
 [data-folio-theme="broadsheet"][data-folio-mode="light"],
@@ -10,7 +10,7 @@
   --folio-surface: #fdfcf9;
   --folio-surface-alt: #f0ede5;
   --folio-fg: #12110f;
-  --folio-muted: #524d44;
+  --folio-muted: #403c35;
   --folio-border: #181613;
   --folio-rule: rgba(18, 17, 15, 0.22);
 
@@ -32,6 +32,7 @@
   --folio-shadow: none;
   --folio-shadow-elevated: none;
   --folio-grain-opacity: 0.045;
+  --folio-font-display: "Newsreader", "Source Serif 4", Georgia, serif;
   --folio-font-body: var(--folio-font-serif);
 
   --folio-paper-pattern: none;
@@ -44,7 +45,7 @@
   --folio-surface: #181715;
   --folio-surface-alt: #211f1c;
   --folio-fg: #f0ece2;
-  --folio-muted: #aba498;
+  --folio-muted: #bab3a6;
   --folio-border: #d9d2c4;
   --folio-rule: rgba(240, 236, 226, 0.2);
 
@@ -66,6 +67,7 @@
   --folio-shadow: none;
   --folio-shadow-elevated: none;
   --folio-grain-opacity: 0.04;
+  --folio-font-display: "Newsreader", "Source Serif 4", Georgia, serif;
   --folio-font-body: var(--folio-font-serif);
 
   --folio-paper-pattern: none;
@@ -73,18 +75,18 @@
   --folio-card-pattern: none;
 }
 
-/* --- Broadsheet Newspaper Structural Chrome (Zero Shadow, 0px Corners, Double Rules) --- */
+/* --- Broadsheet Newspaper Structural Chrome (Zero Shadow, Sharp Corners, Double Rules) --- */
 [data-folio-theme="broadsheet"] .folio-sheet,
 [data-folio-theme="broadsheet"] .folio-card,
 [data-folio-theme="broadsheet"] .folio-sheet-elevated,
 [data-folio-theme="broadsheet"].folio-sheet,
 [data-folio-theme="broadsheet"].folio-card {
-  border-radius: 0px;
+  border-radius: var(--folio-radius);
   box-shadow: none;
   border-left: 1px solid var(--folio-rule);
   border-right: 1px solid var(--folio-rule);
   border-top: 4px double var(--folio-border);
-  border-bottom: 1.5px solid var(--folio-border);
+  border-bottom: 2px solid var(--folio-border);
 }
 
 [data-folio-theme="broadsheet"] .folio-catalog-card {
@@ -97,7 +99,7 @@
 }
 
 [data-folio-theme="broadsheet"] .folio-btn {
-  border-radius: 0px;
+  border-radius: var(--folio-radius);
   box-shadow: none;
   font-family: var(--folio-font-serif);
   font-weight: 600;
@@ -107,7 +109,7 @@
 }
 
 [data-folio-theme="broadsheet"] .folio-badge {
-  border-radius: 0px;
+  border-radius: var(--folio-radius);
   border-left: 0;
   border-right: 0;
   border-top: 1px solid var(--folio-border);
@@ -119,12 +121,12 @@
 }
 
 [data-folio-theme="broadsheet"] .folio-input {
-  border-radius: 0px;
+  border-radius: var(--folio-radius);
   box-shadow: none;
   border-top: 0;
   border-left: 0;
   border-right: 0;
-  border-bottom: 1.5px solid var(--folio-border);
+  border-bottom: 2px solid var(--folio-border);
   background-color: transparent;
   font-family: var(--folio-font-serif);
 }

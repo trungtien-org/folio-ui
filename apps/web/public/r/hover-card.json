@@ -8,13 +8,14 @@
     "@base-ui/react"
   ],
   "registryDependencies": [
-    "folio-provider"
+    "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
   ],
   "files": [
     {
-      "path": "folio-ui/components/hover-card.tsx",
+      "path": "components/ui/folio/hover-card.tsx",
       "type": "registry:ui",
-      "content": "/**\n * @registry\n * name=\"hover-card\"\n * type=\"ui\"\n * title=\"Hover Card\"\n * description=\"Accessible Base UI citation/glossary preview card on hover.\"\n * dependencies=\"@base-ui/react\"\n */\nimport * as React from \"react\";\nimport { PreviewCard as BasePreviewCard } from \"@base-ui/react/preview-card\";\nimport { cn } from \"../lib/cn\";\n\nexport const HoverCard = BasePreviewCard.Root;\nexport const HoverCardTrigger = BasePreviewCard.Trigger;\n\nexport function HoverCardContent({\n  className,\n  sideOffset = 8,\n  children,\n}: {\n  className?: string;\n  sideOffset?: number;\n  children: React.ReactNode;\n}) {\n  return (\n    <BasePreviewCard.Portal>\n      <BasePreviewCard.Positioner sideOffset={sideOffset} className=\"z-50\">\n        <BasePreviewCard.Popup\n          className={cn(\"folio-sheet-elevated w-72 p-4 text-sm outline-none\", className)}\n        >\n          {children}\n        </BasePreviewCard.Popup>\n      </BasePreviewCard.Positioner>\n    </BasePreviewCard.Portal>\n  );\n}\n"
+      "target": "src/components/ui/folio/hover-card.tsx",
+      "content": "/**\n * @registry\n * name=\"hover-card\"\n * type=\"ui\"\n * title=\"Hover Card\"\n * description=\"Accessible Base UI citation/glossary preview card on hover.\"\n * dependencies=\"@base-ui/react\"\n */\nimport * as React from \"react\";\nimport { PreviewCard as BasePreviewCard } from \"@base-ui/react/preview-card\";\nimport { cn } from \"@/lib/folio/cn\";\n\nexport const HoverCard = BasePreviewCard.Root;\nexport const HoverCardTrigger = BasePreviewCard.Trigger;\n\nexport function HoverCardContent({\n  className,\n  sideOffset = 8,\n  children,\n}: {\n  className?: string;\n  sideOffset?: number;\n  children: React.ReactNode;\n}) {\n  return (\n    <BasePreviewCard.Portal>\n      <BasePreviewCard.Positioner sideOffset={sideOffset} className=\"z-50\">\n        <BasePreviewCard.Popup\n          className={cn(\"folio-sheet-elevated w-72 p-4 text-sm outline-none focus-visible:outline-2 focus-visible:outline-[var(--folio-accent)]\", className)}\n        >\n          {children}\n        </BasePreviewCard.Popup>\n      </BasePreviewCard.Positioner>\n    </BasePreviewCard.Portal>\n  );\n}\n"
     }
   ]
 }

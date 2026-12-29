@@ -66,7 +66,7 @@ export function FocusTimer({ defaultMinutes, className }: FocusTimerProps) {
     <div className={cn("folio-sheet p-5 space-y-4", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--folio-rule)] pb-3">
         <div>
-          <span className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
+          <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
             DESK CHRONOMETER
           </span>
           <h3 className="folio-font-display text-lg font-bold text-[var(--folio-fg)]">
@@ -83,7 +83,7 @@ export function FocusTimer({ defaultMinutes, className }: FocusTimerProps) {
                 setMode(m);
               }}
               className={cn(
-                "folio-focus folio-font-mono text-[10px] px-2.5 py-1 border rounded-[var(--folio-radius-sm)] cursor-pointer",
+                "folio-focus folio-font-mono text-[11px] px-2.5 py-1 border rounded-[var(--folio-radius-sm)] cursor-pointer",
                 mode === m
                   ? "bg-[var(--folio-accent)] text-[var(--folio-accent-fg)] border-[var(--folio-border)] font-semibold"
                   : "bg-[var(--folio-surface-alt)] text-[var(--folio-muted)] border-[var(--folio-rule)]",
@@ -101,7 +101,7 @@ export function FocusTimer({ defaultMinutes, className }: FocusTimerProps) {
           {mins}:{secs}
         </div>
         <div className="h-1.5 w-full max-w-xs mx-auto rounded-full bg-[var(--folio-surface)] border border-[var(--folio-rule)] overflow-hidden">
-          <div className="h-full bg-[var(--folio-accent)] transition-all" style={{ width: `${pct}%` }} />
+          <div className="h-full bg-[var(--folio-accent)] transition-[transform,box-shadow,border-color,background-color,color]" style={{ width: `${pct}%` }} />
         </div>
         <div className="flex items-center justify-center gap-2 pt-1">
           <button
@@ -130,7 +130,7 @@ export function FocusTimer({ defaultMinutes, className }: FocusTimerProps) {
 
       {/* Session Logbook */}
       <div className="space-y-1.5">
-        <div className="folio-font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--folio-muted)]">
+        <div className="folio-font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--folio-muted)]">
           Session Logbook
         </div>
         <ul className="space-y-1 folio-font-mono text-[11px] text-[var(--folio-fg)]">

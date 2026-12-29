@@ -53,7 +53,7 @@ export function BlueprintFrame({
       />
 
       {/* Coordinate Margin Header */}
-      <div className="flex items-center justify-between folio-font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--folio-muted)] pb-3 mb-4 border-b border-[var(--folio-rule)]">
+      <div className="flex items-center justify-between folio-font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--folio-muted)] pb-3 mb-4 border-b border-[var(--folio-rule)]">
         <span>GRID A1 — D4</span>
         <span>{drawingNo}</span>
         <span>{revision}</span>
@@ -64,19 +64,19 @@ export function BlueprintFrame({
       {/* Engineering Title Block */}
       <div className="mt-5 pt-3 border-t-2 border-[var(--folio-border)] grid grid-cols-2 sm:grid-cols-4 gap-3 folio-font-mono text-[11px]">
         <div className="col-span-2">
-          <div className="text-[9px] uppercase tracking-widest text-[var(--folio-muted)]">
+          <div className="text-[11px] uppercase tracking-widest text-[var(--folio-muted)]">
             SHEET TITLE
           </div>
           <div className="font-semibold text-[var(--folio-fg)] mt-0.5">{title}</div>
         </div>
         <div>
-          <div className="text-[9px] uppercase tracking-widest text-[var(--folio-muted)]">
+          <div className="text-[11px] uppercase tracking-widest text-[var(--folio-muted)]">
             SCALE
           </div>
           <div className="font-semibold text-[var(--folio-fg)] mt-0.5">{scale}</div>
         </div>
         <div>
-          <div className="text-[9px] uppercase tracking-widest text-[var(--folio-muted)]">
+          <div className="text-[11px] uppercase tracking-widest text-[var(--folio-muted)]">
             DRAWN BY
           </div>
           <div className="font-semibold text-[var(--folio-fg)] mt-0.5">{architect}</div>

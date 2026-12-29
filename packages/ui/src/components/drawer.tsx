@@ -56,8 +56,11 @@ export function Drawer({
   return (
     <div className="fixed inset-0 z-50 flex" role="dialog" aria-modal="true" aria-label={title ?? "Archival Drawer"}>
       {/* Backdrop */}
-      <div
-        className="fixed inset-0 bg-black/45 backdrop-blur-[1px]"
+      <button
+        type="button"
+        aria-label="Close drawer"
+        tabIndex={-1}
+        className="fixed inset-0 w-full h-full border-0 bg-black/45 backdrop-blur-[1px] cursor-default"
         onClick={() => {
           playSound("page-turn", 0.2);
           onOpenChange(false);

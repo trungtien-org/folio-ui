@@ -67,7 +67,7 @@ export function UptimeHeatmap({
     <div className={cn("folio-sheet p-5 space-y-4", className)}>
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--folio-rule)] pb-3">
         <div>
-          <span className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
+          <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
             HALFTONE CADENCE · 90 DAYS
           </span>
           <h3 className="folio-font-display text-lg font-bold text-[var(--folio-fg)]">
@@ -77,11 +77,11 @@ export function UptimeHeatmap({
         </div>
         <div className="flex items-center gap-4 folio-font-mono text-xs">
           <div>
-            <div className="text-[10px] text-[var(--folio-muted)]">UPTIME</div>
+            <div className="text-[11px] text-[var(--folio-muted)]">UPTIME</div>
             <div className="font-bold text-[var(--folio-success)]">{uptimePct}%</div>
           </div>
           <div>
-            <div className="text-[10px] text-[var(--folio-muted)]">PROOFS</div>
+            <div className="text-[11px] text-[var(--folio-muted)]">PROOFS</div>
             <div className="font-bold text-[var(--folio-fg)]">{totalSheets}</div>
           </div>
         </div>
@@ -123,7 +123,7 @@ export function UptimeHeatmap({
             <span className="text-[var(--folio-muted)]">Select a dot to inspect press log</span>
           )}
         </div>
-        <div className="flex items-center gap-1.5 text-[10px] text-[var(--folio-muted)]">
+        <div className="flex items-center gap-1.5 text-[11px] text-[var(--folio-muted)]">
           <span>Light</span>
           {([0, 1, 2, 3, 4] as const).map((lvl) => (
             <span

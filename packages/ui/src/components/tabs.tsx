@@ -57,7 +57,7 @@ export function TabsTrigger({
   return (
     <BaseTabs.Tab
       className={cn(
-        "folio-focus px-3.5 py-2 text-xs font-mono uppercase tracking-[0.06em] text-[var(--folio-muted)] border-b-2 border-transparent -mb-[1px] cursor-pointer transition-colors hover:text-[var(--folio-fg)] data-[selected]:text-[var(--folio-fg)] data-[selected]:border-[var(--folio-accent)] data-[selected]:font-semibold",
+        "folio-focus px-3.5 py-2 text-xs font-mono uppercase tracking-[0.06em] text-[var(--folio-muted)] border-b-2 border-transparent -mb-px cursor-pointer transition-colors hover:text-[var(--folio-fg)] data-[selected]:text-[var(--folio-fg)] data-[selected]:border-[var(--folio-accent)] data-[selected]:font-semibold",
         className,
       )}
       {...props}
@@ -71,5 +71,5 @@ export function TabsContent({
 }: Omit<React.ComponentPropsWithoutRef<typeof BaseTabs.Panel>, "className"> & {
   className?: string;
 }) {
-  return <BaseTabs.Panel className={cn("pt-4 outline-none", className)} {...props} />;
+  return <BaseTabs.Panel className={cn("pt-4 outline-none focus-visible:outline-2 focus-visible:outline-[var(--folio-accent)]", className)} {...props} />;
 }

@@ -54,7 +54,7 @@ export function PerforatedTicket({
       {/* Main Ticket Body */}
       <div className="folio-sheet relative flex-1 min-w-[240px] p-5 sm:pr-7 flex flex-col justify-between gap-4 border-r sm:border-r-0">
         <div className="flex items-center justify-between gap-3">
-          <span className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
+          <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
             {edition}
           </span>
           <span className="folio-font-mono text-[11px] text-[var(--folio-muted)]">{serial}</span>
@@ -78,7 +78,7 @@ export function PerforatedTicket({
       {/* Perforated Seam + Stub */}
       <div
         className={cn(
-          "folio-sheet relative sm:w-40 p-4 flex flex-row sm:flex-col items-center justify-between gap-3 border-t-2 sm:border-t border-t-dashed sm:border-l-2 sm:border-l-dashed transition-all duration-300 origin-top-left",
+          "folio-sheet relative sm:w-40 p-4 flex flex-row sm:flex-col items-center justify-between gap-3 border-t-2 sm:border-t border-t-dashed sm:border-l-2 sm:border-l-dashed transition-[transform,box-shadow,border-color,background-color,color] duration-300 origin-top-left",
           isTorn && "sm:translate-x-4 sm:rotate-[5deg] translate-y-2 opacity-90",
         )}
       >
@@ -93,13 +93,13 @@ export function PerforatedTicket({
         />
 
         <div className="text-left sm:text-center">
-          <div className="folio-font-mono text-[10px] uppercase tracking-widest text-[var(--folio-muted)]">
+          <div className="folio-font-mono text-[11px] uppercase tracking-widest text-[var(--folio-muted)]">
             STUB
           </div>
           <div className="folio-font-display text-2xl font-bold text-[var(--folio-accent)]">
             {price}
           </div>
-          <div className="folio-font-mono text-[10px] text-[var(--folio-muted)]">{serial}</div>
+          <div className="folio-font-mono text-[11px] text-[var(--folio-muted)]">{serial}</div>
         </div>
 
         <button
