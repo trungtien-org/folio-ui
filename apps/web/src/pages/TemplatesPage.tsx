@@ -46,7 +46,7 @@ export function TemplatesPage({ locale }: { locale: Locale }) {
     <div className="space-y-8">
       <div className="border-b-2 border-[var(--folio-border)] pb-4">
         <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
-          {isVi ? "BỐN MẪU ỨNG DỤNG IN ẤN HOÀN CHỈNH (V2.2)" : "FOUR INTERACTIVE FULL-APP PRINT TEMPLATES (V2.2)"}
+          {isVi ? "BỐN MẪU ỨNG DỤNG IN ẤN HOÀN CHỈNH (V2.3)" : "FOUR INTERACTIVE FULL-APP PRINT TEMPLATES (V2.3)"}
         </span>
         <h1 className="folio-font-display text-3xl sm:text-4xl font-bold text-[var(--folio-fg)] mt-1">
           {isVi ? "Mẫu Ứng Dụng Tương Tác Đầy Đủ" : "Full-App Editorial & Print Templates"}

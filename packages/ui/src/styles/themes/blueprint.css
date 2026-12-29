@@ -173,11 +173,18 @@
 
 [data-folio-theme="blueprint"] .folio-masthead {
   border: 2px solid var(--folio-border);
+  outline: 1px dashed var(--folio-rule);
+  outline-offset: -7px;
   background-color: var(--folio-surface);
   background-image: var(--folio-card-pattern);
   background-size: var(--folio-card-pattern-size);
   padding-inline: 1.5rem;
   box-shadow: none;
+}
+
+[data-folio-theme="blueprint"] .folio-blueprint-crops {
+  outline: 1px dashed var(--folio-rule);
+  outline-offset: -6px;
 }
 
 [data-folio-theme="blueprint"] .folio-masthead h2 {

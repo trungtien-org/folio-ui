@@ -22,6 +22,7 @@ export const RISO_INKS: readonly RisoInkSwatch[] = [
 ] as const;
 
 export type RisoMotif = "botanical" | "editorial-sun" | "architecture" | "waves";
+export type RisoLayerMode = "overprint" | "drum-a" | "drum-b";
 
 export interface RisographRenderOptions {
   width: number;
@@ -37,6 +38,8 @@ export interface RisographRenderOptions {
   offsetY?: number;
   contrast?: number;
   motif?: RisoMotif;
+  layerMode?: RisoLayerMode;
+  showRegistrationMarks?: boolean;
   sourceImage?: HTMLImageElement | null;
 }
 
@@ -183,6 +186,8 @@ export function renderRisographHalftone(
     offsetY = 2,
     contrast = 1.15,
     motif = "botanical",
+    layerMode = "overprint",
+    showRegistrationMarks = true,
     sourceImage = null,
   } = options;
 
@@ -269,21 +274,58 @@ export function renderRisographHalftone(
   };
 
   // Drum 1: Midtones & Highlights (e.g. Fluorescent Pink / Sunflower)
-  drawInkLayer(inkA, angleA, -offsetX * 0.5, -offsetY * 0.5, (lum) => {
-    // Peaks in midtones & warm tones
-    return Math.max(0, 1 - lum * 1.05) * 0.92;
-  });
+  if (layerMode === "overprint" || layerMode === "drum-a") {
+    drawInkLayer(inkA, angleA, -offsetX * 0.5, -offsetY * 0.5, (lum) => {
+      // Peaks in midtones & warm tones
+      return Math.max(0, 1 - lum * 1.05) * 0.92;
+    });
+  }
 
   // Drum 2: Shadows & Deep Structure (e.g. Medium Blue / Hunter Green)
-  drawInkLayer(inkB, angleB, offsetX, offsetY, (lum) => {
-    return Math.max(0, (0.72 - lum) / 0.72);
-  });
+  if (layerMode === "overprint" || layerMode === "drum-b") {
+    drawInkLayer(inkB, angleB, offsetX, offsetY, (lum) => {
+      return Math.max(0, (0.72 - lum) / 0.72);
+    });
+  }
 
   // Optional Drum 3: Highlight accent screen (e.g. Sunflower)
-  if (inkC) {
+  if (inkC && layerMode === "overprint") {
     drawInkLayer(inkC, 45, offsetX * 0.4, -offsetY * 0.8, (lum) => {
       // Soft halo around mid-light tones
       return lum > 0.3 && lum < 0.82 ? (0.82 - lum) * 0.9 : 0;
     });
+  }
+
+  // Optional corner press registration marks (⊕) with subtle 2-drum shift
+  if (showRegistrationMarks && width >= 180 && height >= 120) {
+    const drawRegMark = (cx: number, cy: number, color: string) => {
+      ctx.save();
+      ctx.globalCompositeOperation = "multiply";
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+      ctx.moveTo(cx - 8, cy);
+      ctx.lineTo(cx + 8, cy);
+      ctx.moveTo(cx, cy - 8);
+      ctx.lineTo(cx, cy + 8);
+      ctx.stroke();
+      ctx.restore();
+    };
+    const m = 14;
+    const corners: [number, number][] = [
+      [m, m],
+      [width - m, m],
+      [m, height - m],
+      [width - m, height - m],
+    ];
+    for (const [cx, cy] of corners) {
+      if (layerMode === "overprint" || layerMode === "drum-a") {
+        drawRegMark(cx - offsetX * 0.25, cy - offsetY * 0.25, inkA);
+      }
+      if (layerMode === "overprint" || layerMode === "drum-b") {
+        drawRegMark(cx + offsetX * 0.25, cy + offsetY * 0.25, inkB);
+      }
+    }
   }
 }

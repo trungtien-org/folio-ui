@@ -46,7 +46,7 @@ export function DocsPage({
     <div className="space-y-10">
       <div className="border-b-2 border-[var(--folio-border)] pb-4">
         <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
-          {isVi ? "TÀI LIỆU KỸ THUẬT V2.2 & TUYÊN NGÔN IN ẤN" : "DOCUMENTATION V2.2 & PRINT MANIFESTO"}
+          {isVi ? "TÀI LIỆU KỸ THUẬT V2.3 & TUYÊN NGÔN IN ẤN" : "DOCUMENTATION V2.3 & PRINT MANIFESTO"}
         </span>
         <h1 className="folio-font-display text-3xl sm:text-4xl font-bold text-[var(--folio-fg)] mt-1">
           {isVi ? "Cài Đặt, Tailwind v4, Tokens, SSR & Truy Cập" : "Installation, Tailwind v4, Tokens, SSR & A11y"}

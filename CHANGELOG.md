@@ -4,6 +4,20 @@ All notable changes to **Folio UI** (`@trungtien-org/folio-ui` & `@trungtien-org
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.0] — 2026-12-29
+
+### Added
+- **Direct Competitor & Inspiration Field Study (`docs/competitor-study.md`)**: Live Playwright visual inspection and architectural comparison of Looseleaf, Fabricator UI Blueprint, Paper & Ink (`hammadrizvi.tech`), and Dotdrum Print Studio Template — strictly distilling physical craft principles without copying code or assets.
+- **2-Drum Ink Pass Separation & Corner Registration Marks**: Added `layerMode` (`"overprint" | "drum-a" | "drum-b"`) and `showRegistrationMarks` (`⊕` corner press crosshairs) to `renderRisographHalftone` (`lib/halftone.ts`) and `RisographDuotoneCanvas`, with overlapping multiply swatch pills.
+- **Stationery Hardware Props**: Added optional `pageNo` folio numbering and metallic SVG paperclip (`showPaperclip`) to `FieldNotebookEntry`, plus `pinStyle?: "washi" | "paperclip"` to `WashiNote`.
+- **Architectural Drafting Frame Precision**: Added inner dashed datum frame, coordinate axis witness ticks (`A · B · C · D`), reticle indicator (`⊕`), and `dimensions` / `datumLabel` / `showReticle` props to `BlueprintFrame`.
+
+### Changed
+- **Notebook & Zine Theme Craft**: Added flush Hobonichi-style right-edge color index tabs on Notebook catalog cards (zero mobile horizontal overflow) and diagonal DIY photocopy corner tape strips on Zine catalog cards.
+- **Blueprint Theme Chrome**: Added subtle inner dashed datum guides on Blueprint mastheads and crop frames.
+- **TemplatePrintStudioPortfolio Upgrade**: Added interactive **2-Drum Pass Inspector** (`Overprint (2-Drum)` / `Pass 1` / `Pass 2`), **Halftone Screen Pitch selector** (`85 LPI Fine` / `65 LPI Classic` / `45 LPI Poster`), **3-tile Press Dossier KPI strip** (`Copies` / `LPI Screen` / `Per Unit`), and a third uncoated paper stock (`300gsm Kraft Folded Card`).
+- **Flagship Documentation & README Overhaul**: Rewrote root `README.md`, `packages/ui/README.md`, and `packages/cli/README.md` with fresh `v2.3.0` Playwright screenshots, categorized 106-item live index with `/docs/<slug>` links, verified `shadcn` Quick Start, AI-Native CLI/MCP/Skills guide, WCAG AAA 10/10 benchmarks, and the 7-library `trungtien-org` Sister Libraries table.
+
 ## [2.2.0] — 2026-12-29
 
 ### Added

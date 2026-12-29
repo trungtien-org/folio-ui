@@ -3,7 +3,7 @@ name: folio-ui
 description: Umbrella skill for building Tactile Print, Paper Craft & Editorial Publishing interfaces with Folio UI (React 19, Tailwind CSS v4, 5 materials × Light/Dark).
 ---
 
-# Folio UI — Tactile Print, Paper & Editorial Skill (v2.2)
+# Folio UI — Tactile Print, Paper & Editorial Skill (v2.3)
 
 Use Folio UI to build editorial web applications, digital magazines, AI research notebooks, indie publishing storefronts, print studio portfolios, and drafting interfaces that feel physically printed on paper — **never pixel art**.
 

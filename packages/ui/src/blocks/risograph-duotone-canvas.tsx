@@ -10,6 +10,7 @@ import { cn } from "../lib/cn";
 import {
   renderRisographHalftone,
   RISO_INKS,
+  type RisoLayerMode,
   type RisoMotif,
 } from "../lib/halftone";
 
@@ -27,6 +28,8 @@ export interface RisographDuotoneCanvasProps {
   offsetY?: number;
   contrast?: number;
   motif?: RisoMotif;
+  layerMode?: RisoLayerMode;
+  showRegistrationMarks?: boolean;
   sourceImage?: HTMLImageElement | null;
   caption?: string;
   showExport?: boolean;
@@ -47,6 +50,8 @@ export function RisographDuotoneCanvas({
   offsetY = 2,
   contrast = 1.15,
   motif = "botanical",
+  layerMode = "overprint",
+  showRegistrationMarks = true,
   sourceImage = null,
   caption,
   showExport = false,
@@ -71,6 +76,8 @@ export function RisographDuotoneCanvas({
       offsetY,
       contrast,
       motif,
+      layerMode,
+      showRegistrationMarks,
       sourceImage,
     });
   }, [
@@ -87,6 +94,8 @@ export function RisographDuotoneCanvas({
     offsetY,
     contrast,
     motif,
+    layerMode,
+    showRegistrationMarks,
     sourceImage,
   ]);
 
@@ -94,7 +103,7 @@ export function RisographDuotoneCanvas({
     const canvas = canvasRef.current;
     if (!canvas) return;
     const link = document.createElement("a");
-    link.download = `folio-riso-${motif}.png`;
+    link.download = `folio-riso-${motif}-${layerMode}.png`;
     link.href = canvas.toDataURL("image/png");
     link.click();
   };
@@ -107,27 +116,31 @@ export function RisographDuotoneCanvas({
           width={width}
           height={height}
           className="block w-full h-auto border border-[var(--folio-rule)]"
-          aria-label={caption ?? `Risograph halftone print (${motif})`}
+          aria-label={caption ?? `Risograph halftone print (${motif}, ${layerMode})`}
         />
       </div>
       {(caption || showExport) && (
         <figcaption className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 border-t border-[var(--folio-rule)] bg-[var(--folio-surface)]">
-          <div className="flex items-center gap-2 folio-font-mono text-[11px] text-[var(--folio-muted)]">
-            <span
-              className="inline-block h-2.5 w-2.5 rounded-full border border-black/20"
-              style={{ backgroundColor: inkA }}
-            />
-            <span
-              className="inline-block h-2.5 w-2.5 rounded-full border border-black/20"
-              style={{ backgroundColor: inkB }}
-            />
-            {inkC && (
+          <div className="flex flex-wrap items-center gap-2 folio-font-mono text-[11px] text-[var(--folio-muted)]">
+            <span className="inline-flex items-center" aria-hidden="true">
               <span
-                className="inline-block h-2.5 w-2.5 rounded-full border border-black/20"
-                style={{ backgroundColor: inkC }}
+                className="inline-block h-3 w-3 rounded-full border border-[var(--folio-border)]/40"
+                style={{ backgroundColor: inkA }}
               />
-            )}
-            <span>{caption ?? `RISO ${dotSpacing}px · REG (${offsetX}, ${offsetY})`}</span>
+              <span
+                className="inline-block h-3 w-3 -ml-1 rounded-full border border-[var(--folio-border)]/40 mix-blend-multiply"
+                style={{ backgroundColor: inkB }}
+              />
+              {inkC && (
+                <span
+                  className="inline-block h-3 w-3 -ml-1 rounded-full border border-[var(--folio-border)]/40 mix-blend-multiply"
+                  style={{ backgroundColor: inkC }}
+                />
+              )}
+            </span>
+            <span className="tabular-nums">
+              {caption ?? `RISO ${dotSpacing}px · REG (${offsetX}, ${offsetY})`}
+            </span>
           </div>
           {showExport && (
             <button

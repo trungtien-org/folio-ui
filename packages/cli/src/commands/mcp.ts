@@ -10,7 +10,7 @@ import {
 const MCP_PROTOCOL_VERSION = "2024-11-05";
 const SERVER_INFO = {
   name: "folio-ui-mcp",
-  version: "2.2.0",
+  version: "2.3.0",
 };
 
 type FramingMode = "ndjson" | "content-length";
@@ -292,7 +292,7 @@ async function handleToolCall(
     case "get_print_craft_guide":
       return ok(
         [
-          "# Folio UI Print & Editorial Craft Guide (v2.2)",
+          "# Folio UI Print & Editorial Craft Guide (v2.3)",
           "- Zero pixel art: use hairline rules, optical serif typography, multiply soy-ink overprints, and tiled SVG paper grain.",
           "- GPU-safe grain: use a small 180x180 tiled SVG feTurbulence Data URI (numOctaves=2, stitchTiles=stitch), never live viewport filter: url(#...).",
           "- Vietnamese typography: Source Serif 4 body with leading >= 1.75 + Be Vietnam Pro UI labels.",

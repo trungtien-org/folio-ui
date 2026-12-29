@@ -1,4 +1,4 @@
-# Folio UI v2.2.0
+# Folio UI v2.3.0
 
 > Tactile print, paper craft & editorial publishing component library for React 19 & Tailwind CSS v4. One unified non-pixel API that transforms across 5 physical paper & ink materials (`risograph`, `broadsheet`, `notebook`, `blueprint`, `zine`) in both Light and Dark modes, with GPU-safe SVG paper grain, procedural paper/stamp Web Audio FX, Vietnamese-verified editorial typography, and 52 custom ink SVG icons.
 

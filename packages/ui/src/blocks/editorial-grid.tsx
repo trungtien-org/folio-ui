@@ -78,7 +78,7 @@ export function EditorialMasthead({
         <div className="mt-3 pt-2.5 border-t border-[var(--folio-border)] grid grid-cols-3 gap-2 folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-muted)]">
           <span>DWG NO. FOL-22</span>
           <span className="text-center text-[var(--folio-accent)] font-semibold">SCALE 1:1</span>
-          <span className="text-right">REV 2.2 · CYANOTYPE</span>
+          <span className="text-right">REV 2.3 · CYANOTYPE</span>
         </div>
       ) : theme === "zine" ? (
         <div className="mt-3 folio-perforated-line" />

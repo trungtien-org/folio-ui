@@ -1,7 +1,7 @@
 {
   "name": "folio-ui-monorepo",
   "private": true,
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Folio UI — Tactile print, paper craft & editorial component library for React 19 & Tailwind CSS v4",
   "engines": {
     "node": ">=22"
