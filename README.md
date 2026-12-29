@@ -1,141 +1,134 @@
-# Folio UI
+# Folio UI (v2.2.0)
 
 > **Tactile Print, Paper Craft & Editorial Publishing Component Library for React 19 & Tailwind CSS v4.**  
-> One unified non-pixel API switching smoothly across **5 physical paper & ink materials** (`risograph`, `broadsheet`, `notebook`, `blueprint`, `zine`) × **Light / Dark** modes.
+> One unified non-pixel API transforming across **5 distinct physical paper & print materials** (`risograph`, `broadsheet`, `notebook`, `blueprint`, `zine`) × **Light / Dark** modes.
 
-[![Live Showcase](https://img.shields.io/badge/Live_Showcase-GitHub_Pages-c51d76?style=flat-square)](https://trungtien-org.github.io/folio-ui/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-2b4ea2?style=flat-square)](./LICENSE)
+[![CI](https://github.com/trungtien-org/folio-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/trungtien-org/folio-ui/actions/workflows/ci.yml)
+[![Deploy Pages](https://github.com/trungtien-org/folio-ui/actions/workflows/pages.yml/badge.svg)](https://trungtien-org.github.io/folio-ui/)
+[![Live Showcase](https://img.shields.io/badge/Live_Showcase-v2.2.0-c41874?style=flat-square)](https://trungtien-org.github.io/folio-ui/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-3255a4?style=flat-square)](./LICENSE)
 [![React 19](https://img.shields.io/badge/React-19-141311?style=flat-square)](https://react.dev)
-[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-0f4c7a?style=flat-square)](https://tailwindcss.com)
+[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-0a3666?style=flat-square)](https://tailwindcss.com)
 
 ---
 
-![Folio UI — Risograph Light Showcase](./docs/screenshots/risograph-light.png)
+![Folio UI v2.2 — Risograph Light Showcase](./docs/screenshots/risograph-light.png)
 
 ## Why Folio UI?
 
-Digital interfaces do not have to feel like sterile glass—and nostalgic design does not have to mean pixel art. **`folio-ui`** distills five physical printmaking and publishing crafts into an accessible React 19 design system built on `@base-ui/react`:
+Digital interfaces do not have to feel like sterile glass—and nostalgic design does not have to mean pixel art. **Folio UI** (`@trungtien-org/folio-ui`) distills five physical printmaking and publishing crafts into an accessible React 19 design system built on `@base-ui/react`:
 
-- **5 Physical Materials × Light/Dark (10 WCAG AAA Palettes):**
-  - `risograph` — Official soy-ink swatches (Fluorescent Pink, Medium Blue, Sunflower, Hunter Green), multiply overprint blend, micro-registration shifts, and halftone screens on warm uncoated cotton stock.
-  - `broadsheet` — NYT / Monocle / Kinfolk editorial grids, hairline 1px rules, literary drop caps, and Edward Tufte margin sidenotes.
-  - `notebook` — Midori MD cream stock (`#F5F2EB`), subtle 20px cross-grid, stitched binding spine, translucent Japanese washi tape notes, and highlighter sweeps.
-  - `blueprint` — 19th-century Prussian cyanotype (`#082038`) & diazo drafting vellum, orthogonal engineering grids, crop marks, and title blocks.
-  - `zine` — Recycled kraft paper (`#EBE1CE`), perforated tear stubs, stark offset ink borders, and vermilion rubber stamps.
-- **Performance-Safe Paper Craft & Procedural Audio:**
-  - GPU-friendly `180×180` tiled SVG `feTurbulence` paper grain Data URI (`numOctaves="2"`, `stitchTiles="stitch"`) — toggleable via `<FolioProvider defaultPaperGrain>`.
-  - Zero-asset procedural Web Audio API sound synthesis (`page-turn`, `stamp-thud`, `paper-tear`, `pencil-tick`, `ink-click`, `wax-seal`), SSR-safe and `reducedMotion`-aware.
+- **5 Physical Materials × Light/Dark (10 Automated WCAG AAA Palettes):**
+  - `risograph` (`#FAF4E6` / `#191522`) — Soy-ink overprints (Fluorescent Pink `#FF48B0`, Medium Blue `#3255A4`, Sunflower `#FFB511`), dual-layer registration offset shadows, and halftone screens on warm uncoated cotton stock.
+  - `broadsheet` (`#F8F6F1` / `#111110`) — NYT / Monocle editorial grids, zero shadow, sharp corners, double top/bottom newspaper rules, literary Newsreader serif, and Edward Tufte margin sidenotes.
+  - `notebook` (`#F5F1E6` / `#171B21`) — Midori MD / Hobonichi cream stock, 24px dot-grid & ruled lines, vertical red margin rule, stitched spine seam, translucent diagonal washi tape, and highlighter sweeps.
+  - `blueprint` (`#E5F0FA` / `#0A3666`) — 19th-century Prussian cyanotype & diazo drafting vellum, 2-tier 16px/80px coordinate grid, 4 L-shaped corner crop marks, engineering title blocks, and **100% IBM Plex Mono** typography.
+  - `zine` (`#EADBC3` / `#1E1813`) — Coarse recycled kraft stock, heavy 2px black photocopy borders, hard 5px offset collage shadows, subtle organic tilt, perforated tear seams, and vermilion rubber stamps.
+- **Verified Accessibility & Knowns UI Craft:**
+  - All 10 palettes are automatically verified in CI for WCAG AAA text contrast (`fg ≥ 9.7:1`, `muted ≥ 7.9:1`) and AA accent buttons (`≥ 5.3:1`).
+  - Zero issues across all 5 Knowns UI engineering checkers (`surface-theming`, `alignment`, `accessibility`, `data-presentation`, `motion-choreography`).
+  - Honors `prefers-color-scheme`, `prefers-reduced-motion`, crisp 2px `:focus-visible` rings, skip-to-content navigation, and audio off by default (`defaultSound={false}`).
 - **Standout Bilingual EN / VI Editorial Typography:**
-  - Verified four-voice stack (`Fraunces`, `Source Serif 4`, `Be Vietnam Pro`, `IBM Plex Mono`) tuned so Vietnamese stacked diacritics (`ế`, `ắ`, `ộ`, `ử`, `ơ`, `ư`) breathe effortlessly.
+  - Verified five-voice stack (`Fraunces`, `Newsreader`, `Source Serif 4`, `Be Vietnam Pro`, `IBM Plex Mono`) tuned so Vietnamese stacked diacritics (`ế`, `ắ`, `ộ`, `ử`, `ơ`, `ư`) breathe effortlessly.
 
 ---
 
-## Visual Tour
+## Visual Tour (v2.2)
 
-| Broadsheet Vietnamese Edition | Blueprint Dark Cyanotype |
+| Broadsheet Vietnamese Edition | Blueprint Dark Cyanotype (100% Mono) |
 |---|---|
 | ![Broadsheet VI](./docs/screenshots/broadsheet-vi.png) | ![Blueprint Dark](./docs/screenshots/blueprint-dark.png) |
 
-| Signature Print & Editorial Catalog | Live Risograph Layer & Halftone Studio |
+| New: Print Studio & Risograph Portfolio Template | 106 Live Components & Print Blocks |
 |---|---|
-| ![Components Catalog](./docs/screenshots/components-catalog.png) | ![Risograph Studio](./docs/screenshots/risograph-studio.png) |
+| ![Print Studio Template](./docs/screenshots/print-studio-template.png) | ![Components Catalog](./docs/screenshots/components-catalog.png) |
 
-| 52 Custom Editorial Ink SVG Icons |
-|---|
-| ![Editorial Ink Icons](./docs/screenshots/editorial-icons.png) |
+| Live Risograph Layer Studio | 52 Custom Editorial Ink Icons |
+|---|---|
+| ![Risograph Studio](./docs/screenshots/risograph-studio.png) | ![Editorial Ink Icons](./docs/screenshots/editorial-icons.png) |
 
 ---
 
 ## Ecosystem Overview
 
-| Pillar | Included in `folio-ui` |
+| Pillar | Included in Folio UI v2.2.0 |
 |---|---|
 | **Base UI Components** | 53 accessible `@base-ui/react` & paper-styled primitives (`Button`, `ActionButton`, `HoldButton`, `AnimatedNumber`, `Countdown`, `AnnouncementBar`, `Calendar`, `DatePicker`, `Carousel`, `Combobox`, `ContextMenu`, `Drawer`, `FileDropzone`, `FormField`, `InputGroup`, `OtpInput`, `SecretField`, `TagInput`, `Resizable`, `Dialog`, `Tabs`, `Accordion`, `Select`, `Slider`, `Switch`, `Toast`, `Table`, `CommandMenu`, `CodeBlock`, …) |
 | **Signature Print Blocks** | 14 original tactile blocks: `StampButton`, `PerforatedTicket`, `IndexCard` & `IndexCardDeck`, `WashiNote`, `EditorialMasthead` & `EditorialGrid`, `DropCapArticle`, `MarginNote`, `RisographDuotoneCanvas`, `BookmarkRibbon`, `ReceiptSlip`, `BlueprintFrame`, `WaxSeal`, `FieldNotebookEntry`, `FolioThemeSwitcher` |
 | **App, Data, AI & SaaS Blocks** | 29 print & editorial blocks: `DataTable`, `DataFlow`, `KanbanBoard`, `Timeline`, `UptimeHeatmap`, `EditorialChart`, `StatBar`, `Leaderboard`, `AiAgentCard`, `ExecutionTrace`, `FullChat`, `PromptLibrary`, `PressTerminal`, `NotificationCenter`, `AppShell`, `ControlCenter`, `FocusTimer`, `ProjectChecklist`, `ExportPanel`, `PalettePicker`, `AudioArticlePlayer`, `Questionnaire`, `PricingTable`, `AuthCard`, `MarketingShowcase`, `Editorial404`, `WeatherAlmanac`, `FolderDeck`, `FloatingDock` |
-| **100% Live Showcase** | All **105 registry items** render live & interactive in `apps/web` — enforced automatically by `npm run verify:showcase` |
+| **100% Live Showcase + 106 Detail Docs** | All **106 registry items** render live in `apps/web` with dedicated `/docs/:slug` pages (5-material live preview + auto-extracted TypeScript Props table), `/blocks`, `/releases`, and `Editorial404` |
 | **Interactive Studios** | 3 live creative studios: `RisographStudio`, `EditorialLayoutComposer`, `StampAndSealStudio` |
-| **Full-App Templates** | 3 bilingual interactive templates: `TemplateDigitalMagazine`, `TemplateFieldNotebook` (AI Reader), `TemplateIndieBookstore` |
-| **Custom Ink Icons** | 52 hand-crafted 24×24 editorial, printmaking, stationery & drafting SVG icons (`folio-ui/icons`) |
-| **Dual Distribution** | Standalone npm package (`folio-ui` + `folio-ui/styles.css`) + shadcn-compatible Registry JSON (`/r/registry.json`, `/r/*.json`) + `/llms.txt` |
-| **CLI, MCP & AI Skills** | `@folio-ui/cli` (`init`, `add`, `list`, `diff`, `skill`, `mcp` stdio JSON-RPC 2.0 server) + 8 modular `folio-*` AI skills (including executable contrast audit, Riso spec, and type-scale scripts) |
+| **Full-App Templates** | 4 bilingual interactive templates: `TemplatePrintStudioPortfolio` (**new in v2.2**), `TemplateDigitalMagazine`, `TemplateFieldNotebook`, `TemplateIndieBookstore` |
+| **Custom Ink Icons** | 52 hand-crafted 24×24 editorial, printmaking, stationery & drafting SVG icons |
+| **shadcn Registry (Primary)** | 106 `/r/*.json` items with explicit `target` paths, full HTTPS `registryDependencies`, and rewritten `@/lib/folio/*` & `@/components/ui/folio/*` imports + `/llms.txt` + `/llms-full.txt` |
+| **Standalone CLI, MCP & AI Skills** | `@trungtien-org/folio-ui-cli` (`init`, `add`, `list`, `diff`, `skill`, `mcp` stdio JSON-RPC 2.0 server) with bundled `dist/assets/` + Pages HTTPS fallback so it runs from any directory (including `/tmp`) + 8 modular `folio-*` AI skills |
 
 ---
 
 ## Quick Start
 
-### Option 1 — Standalone npm Package
+### Option 1 — shadcn-compatible Registry JSON (Recommended — Works Today)
+
+Install any component directly into a React 19 + Tailwind CSS v4 project (with `@/*` mapped to `./src/*`):
 
 ```bash
-npm install folio-ui
+npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/stamp-button.json
+npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/perforated-ticket.json
+```
+
+Import the generated stylesheet once in your global CSS (`src/index.css`):
+
+```css
+@import "tailwindcss";
+@import "./styles/folio/index.css";
 ```
 
 ```tsx
-import {
-  FolioProvider,
-  FolioThemeSwitcher,
-  EditorialMasthead,
-  DropCapArticle,
-  MarginNote,
-  MarginNoteContainer,
-  StampButton,
-} from "folio-ui";
-import "folio-ui/styles.css";
+import { FolioProvider } from "@/components/ui/folio/folio-provider";
+import { StampButton } from "@/components/ui/folio/stamp-button";
+import { PerforatedTicket } from "@/components/ui/folio/perforated-ticket";
 
 export function App() {
   return (
     <FolioProvider defaultTheme="risograph" defaultMode="light" defaultPaperGrain>
       <main className="folio-paper min-h-screen p-8 space-y-6">
-        <FolioThemeSwitcher />
-        <EditorialMasthead publication="THE MERIDIAN PRESS" />
-        <MarginNoteContainer>
-          <DropCapArticle headline="Crafted for Deep Reading">
-            <p>
-              Tactile digital publishing begins with calm paper contrast.
-              <MarginNote number={1}>
-                Sidenotes sit cleanly in the desktop margin and fold neatly on mobile.
-              </MarginNote>
-            </p>
-          </DropCapArticle>
-        </MarginNoteContainer>
         <StampButton stampText="PRESS APPROVED">Approve Proof</StampButton>
+        <PerforatedTicket title="Risograph Open-Press Night" />
       </main>
     </FolioProvider>
   );
 }
 ```
 
-### Option 2 — Folio UI CLI & shadcn Registry
+### Option 2 — Scoped Package & Standalone CLI (GitHub / Local Tarball)
+
+> **Distribution note:** `@trungtien-org/folio-ui` and `@trungtien-org/folio-ui-cli` are currently distributed via GitHub source or local tarball (`npm pack`) and are **not yet published on `npmjs.org`**. Do not install the unscoped `folio-ui` name from npmjs.org (that unscoped name belongs to an unrelated package).
 
 ```bash
-npx @folio-ui/cli init
-npx @folio-ui/cli add folio-provider stamp-button perforated-ticket margin-note
-npx @folio-ui/cli list
+git clone https://github.com/trungtien-org/folio-ui.git
+cd folio-ui && npm install && npm run build
 
-# Or directly via shadcn CLI
-npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/stamp-button.json
+# Run CLI & skills from ANY directory (even /tmp — bundled assets + HTTPS fallback)
+node packages/cli/dist/index.js list
+node packages/cli/dist/index.js add folio-provider stamp-button
+node packages/cli/dist/index.js skill list
+node packages/cli/dist/index.js skill add all
 ```
 
-### Option 3 — Built-in stdio MCP Server & Modular AI Skills
+### Option 3 — Standalone stdio MCP Server
 
-Add `@folio-ui/cli mcp` to Claude Code, Cursor, Windsurf, or Antigravity:
+Connect Claude Code, Cursor, Windsurf, or Antigravity to the built-in stdio MCP server:
 
 ```json
 {
   "mcpServers": {
     "folio-ui": {
-      "command": "npx",
-      "args": ["-y", "@folio-ui/cli", "mcp"]
+      "command": "node",
+      "args": ["/path/to/folio-ui/packages/cli/dist/index.js", "mcp"]
     }
   }
 }
-```
-
-Install modular print & editorial AI skills:
-
-```bash
-npx @folio-ui/cli skill list
-npx @folio-ui/cli skill add all
 ```
 
 ---
@@ -146,12 +139,12 @@ npx @folio-ui/cli skill add all
 npm install
 npm run dev              # Launch bilingual EN/VI showcase (apps/web)
 npm run typecheck        # Strict TypeScript check across all workspaces
-npm test                 # Vitest UI suite + CLI & MCP server tests + 100% showcase coverage check
-npm run build            # Build packages/ui, packages/cli, registry JSON, and apps/web
-npm run build:registry   # Regenerate apps/web/public/r/*.json, llms.txt & verify 100% live coverage
+npm test                 # Vitest UI + contrast + registry tests + standalone CLI/MCP tests + 100% showcase coverage
+npm run build            # Build packages/ui, registry JSON, packages/cli (with bundled assets), and apps/web
+npm run build:registry   # Regenerate apps/web/public/r/*.json, llms.txt, llms-full.txt, sitemap.xml & props metadata
 ```
 
-Read the full research notes and design philosophy in [docs/research-and-manifesto.md](./docs/research-and-manifesto.md).
+See [CHANGELOG.md](./CHANGELOG.md) for full release history and [docs/research-and-manifesto.md](./docs/research-and-manifesto.md) for printmaking research notes.
 
 ## License
 

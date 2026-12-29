@@ -73,7 +73,7 @@ export function AiAgentCard({
     <div className={cn("folio-sheet p-5 space-y-4", className)}>
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--folio-rule)] pb-3">
         <div>
-          <div className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-muted)]">
+          <div className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-muted)]">
             EDITORIAL AI DESK
           </div>
           <h3 className="folio-font-display text-lg font-bold text-[var(--folio-fg)]">{name}</h3>
@@ -82,7 +82,7 @@ export function AiAgentCard({
 
         <span
           className={cn(
-            "folio-font-mono text-[10px] font-bold uppercase tracking-[0.12em] px-2.5 py-1 border rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface-alt)]",
+            "folio-font-mono text-[11px] font-bold uppercase tracking-[0.12em] px-2.5 py-1 border rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface-alt)]",
             meta.tone,
           )}
         >
@@ -94,15 +94,15 @@ export function AiAgentCard({
 
       {/* Progress Hairline */}
       <div className="space-y-1.5">
-        <div className="flex items-center justify-between folio-font-mono text-[10px] text-[var(--folio-muted)]">
+        <div className="flex items-center justify-between folio-font-mono text-[11px] text-[var(--folio-muted)]">
           <span>DESK PROGRESS</span>
           <span className="tabular-nums font-semibold text-[var(--folio-fg)]">
-            {meta.progress}% · {tokensUsed.toLocaleString()} tokens
+            {meta.progress}% · {tokensUsed.toLocaleString("en-US")} tokens
           </span>
         </div>
         <div className="h-2 w-full rounded-full bg-[var(--folio-surface-alt)] border border-[var(--folio-rule)] overflow-hidden">
           <div
-            className="h-full bg-[var(--folio-accent)] transition-all duration-300"
+            className="h-full bg-[var(--folio-accent)] transition-[transform,box-shadow,border-color,background-color,color] duration-300"
             style={{ width: `${meta.progress}%` }}
           />
         </div>
@@ -110,13 +110,13 @@ export function AiAgentCard({
 
       {/* Citation Slips */}
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="folio-font-mono text-[10px] uppercase text-[var(--folio-muted)] mr-1">
+        <span className="folio-font-mono text-[11px] uppercase text-[var(--folio-muted)] mr-1">
           Sources:
         </span>
         {citations.map((cite) => (
           <span
             key={cite}
-            className="px-2 py-0.5 rounded-[var(--folio-radius-sm)] border border-[var(--folio-rule)] bg-[var(--folio-surface-alt)] folio-font-mono text-[10px] text-[var(--folio-fg)]"
+            className="px-2 py-0.5 rounded-[var(--folio-radius-sm)] border border-[var(--folio-rule)] bg-[var(--folio-surface-alt)] folio-font-mono text-[11px] text-[var(--folio-fg)]"
           >
             [{cite}]
           </span>
@@ -124,7 +124,7 @@ export function AiAgentCard({
       </div>
 
       <div className="flex items-center justify-between pt-2 border-t border-[var(--folio-rule)]">
-        <span className="folio-font-mono text-[10px] text-[var(--folio-muted)]">
+        <span className="folio-font-mono text-[11px] text-[var(--folio-muted)]">
           Model: Editorial-Pro · Grounded Mode
         </span>
         <button

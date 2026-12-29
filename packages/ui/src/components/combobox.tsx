@@ -98,7 +98,7 @@ export function Combobox({
         <span className={selectedOption ? "truncate font-medium" : "truncate text-[var(--folio-muted)]"}>
           {selectedOption ? selectedOption.label : placeholder}
         </span>
-        <span className="folio-font-mono text-[10px] text-[var(--folio-muted)]">
+        <span className="folio-font-mono text-[11px] text-[var(--folio-muted)]">
           {open ? "▴" : "▾"}
         </span>
       </button>
@@ -126,7 +126,7 @@ export function Combobox({
                 }
               }}
               placeholder={searchPlaceholder}
-              className="w-full bg-[var(--folio-surface)] text-xs px-2.5 py-1.5 border border-[var(--folio-rule)] rounded-[var(--folio-radius-sm)] text-[var(--folio-fg)] placeholder:text-[var(--folio-muted)] focus:outline-none focus:border-[var(--folio-accent)]"
+              className="w-full bg-[var(--folio-surface)] text-xs px-2.5 py-1.5 border border-[var(--folio-rule)] rounded-[var(--folio-radius-sm)] text-[var(--folio-fg)] placeholder:text-[var(--folio-muted)] focus:outline-none focus-visible:outline-2 focus-visible:outline-[var(--folio-accent)] focus:border-[var(--folio-accent)]"
             />
           </div>
 
@@ -156,7 +156,7 @@ export function Combobox({
                       <span className="truncate">{opt.label}</span>
                       <span className="flex items-center gap-1.5 shrink-0">
                         {opt.meta && (
-                          <span className="folio-font-mono text-[10px] text-[var(--folio-muted)]">
+                          <span className="folio-font-mono text-[11px] text-[var(--folio-muted)]">
                             {opt.meta}
                           </span>
                         )}

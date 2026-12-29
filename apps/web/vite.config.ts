@@ -12,8 +12,8 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
-      "folio-ui/icons": path.resolve(__dirname, "../../packages/ui/src/icons/index.ts"),
-      "folio-ui": path.resolve(__dirname, "../../packages/ui/src/index.ts"),
+      "@trungtien-org/folio-ui/icons": path.resolve(__dirname, "../../packages/ui/src/icons/index.ts"),
+      "@trungtien-org/folio-ui": path.resolve(__dirname, "../../packages/ui/src/index.ts"),
     },
   },
   server: {

@@ -70,12 +70,12 @@ export function Carousel({
         if (e.key === "ArrowLeft") goTo(index - 1);
         if (e.key === "ArrowRight") goTo(index + 1);
       }}
-      className={cn("folio-sheet overflow-hidden focus:outline-none folio-focus", className)}
+      className={cn("folio-sheet overflow-hidden focus:outline-none focus-visible:outline-2 focus-visible:outline-[var(--folio-accent)] folio-focus", className)}
       {...props}
     >
       {/* Top Folio Header Bar */}
       <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-[var(--folio-rule)] bg-[var(--folio-surface-alt)]">
-        <span className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold truncate">
+        <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold truncate">
           {active?.kicker ?? `PLATE ${pad2(index + 1)}`}
         </span>
         <span className="folio-font-mono text-xs tabular-nums font-semibold text-[var(--folio-fg)]">
@@ -104,7 +104,7 @@ export function Carousel({
                 aria-current={i === index ? "true" : undefined}
                 onClick={() => goTo(i)}
                 className={cn(
-                  "folio-focus h-2 rounded-full transition-all cursor-pointer",
+                  "folio-focus h-2 rounded-full transition-[transform,box-shadow,border-color,background-color,color] cursor-pointer",
                   i === index
                     ? "w-5 bg-[var(--folio-accent)]"
                     : "w-2 bg-[var(--folio-rule)] hover:bg-[var(--folio-muted)]",

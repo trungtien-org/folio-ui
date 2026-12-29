@@ -130,7 +130,7 @@ export function DatePicker({
             ✕
           </span>
         ) : (
-          <span className="text-[10px] text-[var(--folio-muted)]">▾</span>
+          <span className="text-[11px] text-[var(--folio-muted)]">▾</span>
         )}
       </button>
 

@@ -10,21 +10,21 @@
   --folio-surface: #fdfaf2;
   --folio-surface-alt: #ece5d5;
   --folio-fg: #1d2a38;
-  --folio-muted: #566371;
+  --folio-muted: #3c4957;
   --folio-border: #8b96a4;
   --folio-rule: rgba(114, 134, 156, 0.3);
 
-  --folio-accent: #c04430;
+  --folio-accent: #b83b28;
   --folio-accent-fg: #fdfaf2;
-  --folio-accent-2: #2f6e57;
+  --folio-accent-2: #265f4b;
   --folio-accent-3: #d69c18;
   --folio-margin-red: rgba(198, 66, 52, 0.44);
   --folio-highlight: rgba(252, 224, 92, 0.65);
 
-  --folio-danger: #c04430;
-  --folio-success: #2f6e57;
-  --folio-warning: #b3730e;
-  --folio-info: #2d557d;
+  --folio-danger: #b83b28;
+  --folio-success: #265f4b;
+  --folio-warning: #9a610b;
+  --folio-info: #254d73;
 
   --folio-radius: 6px;
   --folio-radius-sm: 5px;
@@ -33,6 +33,7 @@
   --folio-shadow: 0 4px 14px rgba(30, 42, 56, 0.08);
   --folio-shadow-elevated: 0 12px 26px rgba(30, 42, 56, 0.14);
   --folio-grain-opacity: 0.05;
+  --folio-font-display: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
   --folio-font-body: var(--folio-font-sans);
 
   /* 3-Layer Authentic Midori/Hobonichi Page: Red Margin Rule + 24px Dot Grid + 24px Ruled Lines */
@@ -44,7 +45,7 @@
       rgba(198, 66, 52, 0.42) 40px,
       transparent 40px
     ),
-    radial-gradient(rgba(82, 106, 132, 0.34) 1.2px, transparent 1.2px),
+    radial-gradient(rgba(82, 106, 132, 0.34) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(114, 138, 164, 0.16) 1px, transparent 1px);
   --folio-paper-pattern-size: 100% 100%, 24px 24px, 100% 24px;
   --folio-paper-pattern-position: 0 0, 12px 12px, 0 0;
@@ -55,8 +56,8 @@
       to right,
       transparent 14px,
       rgba(198, 66, 52, 0.24) 14px,
-      rgba(198, 66, 52, 0.24) 15.5px,
-      transparent 15.5px
+      rgba(198, 66, 52, 0.24) 16px,
+      transparent 16px
     ),
     linear-gradient(to bottom, rgba(114, 138, 164, 0.11) 1px, transparent 1px);
   --folio-card-pattern-size: 100% 100%, 100% 24px;
@@ -68,7 +69,7 @@
   --folio-surface: #20252d;
   --folio-surface-alt: #282f3a;
   --folio-fg: #ece9df;
-  --folio-muted: #9da8b5;
+  --folio-muted: #b8c2ce;
   --folio-border: #4e5a6b;
   --folio-rule: rgba(157, 168, 181, 0.22);
 
@@ -91,6 +92,7 @@
   --folio-shadow: 0 4px 16px rgba(0, 0, 0, 0.36);
   --folio-shadow-elevated: 0 12px 30px rgba(0, 0, 0, 0.52);
   --folio-grain-opacity: 0.045;
+  --folio-font-display: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
   --folio-font-body: var(--folio-font-sans);
 
   --folio-paper-pattern:
@@ -101,7 +103,7 @@
       rgba(232, 117, 95, 0.36) 40px,
       transparent 40px
     ),
-    radial-gradient(rgba(157, 168, 181, 0.22) 1.2px, transparent 1.2px),
+    radial-gradient(rgba(157, 168, 181, 0.22) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(157, 168, 181, 0.1) 1px, transparent 1px);
   --folio-paper-pattern-size: 100% 100%, 24px 24px, 100% 24px;
   --folio-paper-pattern-position: 0 0, 12px 12px, 0 0;
@@ -111,8 +113,8 @@
       to right,
       transparent 14px,
       rgba(232, 117, 95, 0.24) 14px,
-      rgba(232, 117, 95, 0.24) 15.5px,
-      transparent 15.5px
+      rgba(232, 117, 95, 0.24) 16px,
+      transparent 16px
     ),
     linear-gradient(to bottom, rgba(157, 168, 181, 0.08) 1px, transparent 1px);
   --folio-card-pattern-size: 100% 100%, 100% 24px;
@@ -124,7 +126,7 @@
 [data-folio-theme="notebook"] .folio-card,
 [data-folio-theme="notebook"].folio-sheet,
 [data-folio-theme="notebook"].folio-card {
-  border-radius: 6px;
+  border-radius: var(--folio-radius);
   border: 1px solid var(--folio-border);
   border-left: 3px dashed var(--folio-margin-red);
   box-shadow: var(--folio-shadow);
@@ -133,7 +135,7 @@
 /* Translucent Diagonal-Striped Washi Tape Strip Pinned on Catalog Cards & Masthead */
 [data-folio-theme="notebook"] .folio-catalog-card,
 [data-folio-theme="notebook"] .folio-notebook-taped {
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 [data-folio-theme="notebook"] .folio-catalog-card::before,
@@ -152,13 +154,13 @@
     rgba(47, 110, 87, 0.42) 0 5px,
     rgba(255, 250, 234, 0.72) 5px 10px
   );
-  border-left: 1.5px dashed rgba(30, 42, 56, 0.25);
-  border-right: 1.5px dashed rgba(30, 42, 56, 0.25);
+  border-left: 2px dashed rgba(30, 42, 56, 0.25);
+  border-right: 2px dashed rgba(30, 42, 56, 0.25);
   box-shadow: 0 1px 3px rgba(30, 42, 56, 0.14);
 }
 
 [data-folio-theme="notebook"] .folio-catalog-card:nth-child(even)::before {
-  transform: translateX(-50%) rotate(2.2deg);
+  transform: translateX(-50%) rotate(2deg);
   background-image: repeating-linear-gradient(
     45deg,
     rgba(192, 68, 48, 0.36) 0 5px,
@@ -167,13 +169,13 @@
 }
 
 [data-folio-theme="notebook"] .folio-btn {
-  border-radius: 6px;
+  border-radius: var(--folio-radius);
   border-style: solid;
   box-shadow: 0 2px 0 rgba(30, 42, 56, 0.14);
 }
 
 [data-folio-theme="notebook"] .folio-badge {
-  border-radius: 6px;
+  border-radius: var(--folio-radius);
   border-style: dashed;
 }
 
@@ -189,12 +191,12 @@
 }
 
 [data-folio-theme="notebook"] .folio-input {
-  border-radius: 6px;
+  border-radius: var(--folio-radius);
   border-bottom: 2px solid var(--folio-accent-2);
 }
 
 [data-folio-theme="notebook"] .folio-masthead {
-  border-radius: 6px;
+  border-radius: var(--folio-radius);
   border: 1px solid var(--folio-border);
   border-left: 4px dashed var(--folio-margin-red);
   background-color: var(--folio-surface);
@@ -209,7 +211,7 @@
   position: absolute;
   top: -10px;
   left: 50%;
-  transform: translateX(-50%) rotate(-1.5deg);
+  transform: translateX(-50%) rotate(-2deg);
   width: 112px;
   height: 20px;
   pointer-events: none;
@@ -219,8 +221,8 @@
     rgba(47, 110, 87, 0.42) 0 6px,
     rgba(255, 250, 234, 0.72) 6px 12px
   );
-  border-left: 1.5px dashed rgba(30, 42, 56, 0.25);
-  border-right: 1.5px dashed rgba(30, 42, 56, 0.25);
+  border-left: 2px dashed rgba(30, 42, 56, 0.25);
+  border-right: 2px dashed rgba(30, 42, 56, 0.25);
 }
 
 [data-folio-theme="notebook"] .folio-masthead h2 {
@@ -250,7 +252,7 @@
       rgba(198, 66, 52, 0.48) 18px,
       transparent 18px
     ),
-    radial-gradient(rgba(82, 106, 132, 0.36) 1.2px, transparent 1.2px),
+    radial-gradient(rgba(82, 106, 132, 0.36) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(114, 138, 164, 0.16) 1px, transparent 1px);
   background-size: 100% 100%, 20px 20px, 100% 20px;
   background-position: 0 0, 10px 10px, 0 0;
@@ -264,10 +266,10 @@
         to right,
         transparent 8px,
         rgba(198, 66, 52, 0.36) 8px,
-        rgba(198, 66, 52, 0.36) 9.5px,
-        transparent 9.5px
+        rgba(198, 66, 52, 0.36) 10px,
+        transparent 10px
       ),
-      radial-gradient(rgba(82, 106, 132, 0.32) 1.2px, transparent 1.2px),
+      radial-gradient(rgba(82, 106, 132, 0.32) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(114, 138, 164, 0.14) 1px, transparent 1px);
   }
 }

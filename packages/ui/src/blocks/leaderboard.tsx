@@ -44,7 +44,7 @@ export function Leaderboard({
     <div className={cn("folio-sheet p-5 space-y-4", className)}>
       <div className="border-b border-[var(--folio-rule)] pb-3 flex items-end justify-between gap-2">
         <div>
-          <span className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
+          <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
             PRESS RANKING
           </span>
           <h3 className="folio-font-display text-lg font-bold text-[var(--folio-fg)]">{title}</h3>
@@ -76,17 +76,17 @@ export function Leaderboard({
                     <div className="text-sm font-semibold text-[var(--folio-fg)] truncate">
                       {item.title}
                     </div>
-                    <div className="folio-font-mono text-[10px] text-[var(--folio-muted)]">
+                    <div className="folio-font-mono text-[11px] text-[var(--folio-muted)]">
                       {item.author} · {item.edition}
                     </div>
                   </div>
                 </div>
                 <div className="text-right shrink-0">
                   <div className="folio-font-mono text-xs font-bold tabular-nums text-[var(--folio-fg)]">
-                    {item.score.toLocaleString()}
+                    {item.score.toLocaleString("en-US")}
                   </div>
                   {item.unit && (
-                    <div className="folio-font-mono text-[9px] uppercase text-[var(--folio-muted)]">
+                    <div className="folio-font-mono text-[11px] uppercase text-[var(--folio-muted)]">
                       {item.unit}
                     </div>
                   )}

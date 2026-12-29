@@ -20,14 +20,9 @@ import {
   ArrowRightIcon,
   useFolio,
   type FolioTheme,
-} from "folio-ui";
+} from "@trungtien-org/folio-ui";
 import { COPY, type Locale, type RouteId } from "../i18n/translations";
 
-/**
- * Hero Right-Side Material Specimen Plate:
- * Transforms completely into the authentic signature physical artifact of whichever
- * material is active (Riso print, Broadsheet column, Midori journal, Cyanotype drawing, or Kraft Zine).
- */
 function HeroMaterialPlate({ locale }: { locale: Locale }) {
   const isVi = locale === "vi";
   const { theme } = useFolio();
@@ -36,9 +31,9 @@ function HeroMaterialPlate({ locale }: { locale: Locale }) {
     return (
       <div className="space-y-4">
         <div className="folio-sheet p-5 sm:p-6 space-y-4">
-          <div className="flex items-center justify-between border-b border-[var(--folio-border)] pb-2 folio-font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--folio-accent)] font-semibold">
+          <div className="flex items-center justify-between border-b border-[var(--folio-border)] pb-2 folio-font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--folio-accent)] font-semibold">
             <span>{isVi ? "CHUYÊN MỤC · ẤN BẢN ĐẶC BIỆT" : "FRONT PAGE · SPECIAL EDITION"}</span>
-            <span>NO. 21</span>
+            <span>NO. 22</span>
           </div>
           <DropCapArticle
             kicker={isVi ? "BÁO IN EDITORIAL · KHÔNG BÓNG ĐỔ · KẺ ĐÔI" : "ARCHIVAL NEWSPRINT · ZERO SHADOW · DOUBLE RULES"}
@@ -59,7 +54,7 @@ function HeroMaterialPlate({ locale }: { locale: Locale }) {
         </div>
         <div className="border-t-2 border-b border-[var(--folio-border)] py-3 px-1 flex items-center justify-between folio-font-serif italic text-xs text-[var(--folio-muted)]">
           <span>{isVi ? "“Bố cục báo chí, không phải thẻ SaaS.”" : "“Editorial newspaper columns, never generic SaaS boxes.”"}</span>
-          <span className="folio-font-mono not-italic text-[10px] uppercase tracking-widest">90 GSM</span>
+          <span className="folio-font-mono not-italic text-[11px] uppercase tracking-widest">90 GSM</span>
         </div>
       </div>
     );
@@ -102,11 +97,10 @@ function HeroMaterialPlate({ locale }: { locale: Locale }) {
         drawingNo="DWG-001"
         title={isVi ? "BẢN VẼ KỸ THUẬT FOLIO SYSTEM" : "FOLIO COMPONENT ARCHITECTURE SHEET"}
         scale="1:1"
-        revision="REV 2.1"
+        revision="REV 2.2"
         architect="CYANOTYPE LAB"
       >
         <div className="space-y-4">
-          {/* Technical SVG Architectural Schematic */}
           <div className="border border-[var(--folio-border)] p-3 bg-[var(--folio-bg)]/45">
             <svg
               viewBox="0 0 360 165"
@@ -114,7 +108,6 @@ function HeroMaterialPlate({ locale }: { locale: Locale }) {
               role="img"
               aria-label="Blueprint architectural drafting diagram"
             >
-              {/* Dimension lines */}
               <line x1="24" y1="22" x2="336" y2="22" stroke="currentColor" strokeOpacity="0.45" strokeDasharray="4 3" />
               <line x1="24" y1="16" x2="24" y2="28" stroke="currentColor" strokeWidth="1.5" />
               <line x1="336" y1="16" x2="336" y2="28" stroke="currentColor" strokeWidth="1.5" />
@@ -122,27 +115,24 @@ function HeroMaterialPlate({ locale }: { locale: Locale }) {
                 312.0 MM · 2-TIER GRID (16PX / 80PX)
               </text>
 
-              {/* Outer technical frame */}
               <rect x="24" y="36" width="312" height="106" fill="none" stroke="currentColor" strokeWidth="1.5" />
-              {/* Internal architectural elevation */}
               <rect x="44" y="54" width="118" height="70" fill="none" stroke="currentColor" strokeWidth="1.2" />
               <line x1="44" y1="74" x2="162" y2="74" stroke="currentColor" strokeOpacity="0.6" />
               <circle cx="103" cy="99" r="18" fill="none" stroke="var(--folio-accent)" strokeWidth="1.5" />
               <line x1="80" y1="99" x2="126" y2="99" stroke="var(--folio-accent)" strokeWidth="1" strokeDasharray="3 2" />
               <line x1="103" y1="76" x2="103" y2="122" stroke="var(--folio-accent)" strokeWidth="1" strokeDasharray="3 2" />
 
-              {/* Spec callouts */}
               <rect x="180" y="54" width="136" height="30" fill="none" stroke="currentColor" strokeOpacity="0.8" />
-              <text x="190" y="73" fill="currentColor" fontSize="9.5" fontFamily="IBM Plex Mono, monospace">
-                CORNER CROP: 4× L-MARK
+              <text x="188" y="73" fill="currentColor" fontSize="9" fontFamily="IBM Plex Mono, monospace">
+                4× L-CORNER CROP
               </text>
               <rect x="180" y="94" width="136" height="30" fill="none" stroke="var(--folio-accent)" strokeWidth="1.2" />
-              <text x="190" y="113" fill="var(--folio-accent)" fontSize="9.5" fontFamily="IBM Plex Mono, monospace">
-                RADIUS: 0PX · 100% MONO
+              <text x="188" y="113" fill="var(--folio-accent)" fontSize="9" fontFamily="IBM Plex Mono, monospace">
+                0PX · 100% MONO
               </text>
 
               <text x="24" y="156" fill="currentColor" fillOpacity="0.7" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">
-                PROJ: FOLIO-UI V2.1
+                PROJ: FOLIO-UI V2.2
               </text>
               <text x="336" y="156" textAnchor="end" fill="var(--folio-accent)" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">
                 PRUSSIAN CYANOTYPE #0A3666
@@ -165,14 +155,14 @@ function HeroMaterialPlate({ locale }: { locale: Locale }) {
         <div className="folio-sheet folio-zine-tilt-right p-5 space-y-4">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <span className="inline-block bg-[var(--folio-fg)] text-[var(--folio-surface)] px-2 py-0.5 folio-font-mono text-[10px] font-bold uppercase tracking-widest">
+              <span className="inline-block bg-[var(--folio-fg)] text-[var(--folio-surface)] px-2 py-0.5 folio-font-mono text-[11px] font-bold uppercase tracking-widest">
                 {isVi ? "PHOTOCOPY CUT & PASTE" : "DIY PHOTOCOPY COLLAGE"}
               </span>
               <h3 className="folio-font-display text-2xl font-extrabold uppercase mt-2 leading-tight">
                 {isVi ? "Xưởng In Zine Thủ Công #05" : "Underground Kraft Press #05"}
               </h3>
             </div>
-            <span className="folio-rubber-stamp text-[10px] text-[var(--folio-accent)] rotate-6 shrink-0">
+            <span className="folio-rubber-stamp text-[11px] text-[var(--folio-accent)] rotate-6 shrink-0">
               STAMP · OK
             </span>
           </div>
@@ -181,8 +171,8 @@ function HeroMaterialPlate({ locale }: { locale: Locale }) {
 
           <p className="text-xs leading-relaxed text-[var(--folio-muted)]">
             {isVi
-              ? "Giấy kraft tái chế có hạt thô, viền mực đen dày 2.5px, bóng cắt dán cứng offset 5px, độ nghiêng thủ công nhẹ và dấu mộc cao su đỏ."
-              : "Coarse recycled kraft stock, heavy 2.5px black photocopy ink borders, hard 5px offset shadows, subtle hand-cut tilt, perforated tear seams, and vermilion rubber stamps."}
+              ? "Giấy kraft tái chế có hạt thô, viền mực đen dày 2px, bóng cắt dán cứng offset 5px, độ nghiêng thủ công nhẹ và dấu mộc cao su đỏ."
+              : "Coarse recycled kraft stock, thick 2px black photocopy ink borders, hard 5px offset shadows, subtle hand-cut tilt, perforated tear seams, and vermilion rubber stamps."}
           </p>
         </div>
 
@@ -200,7 +190,6 @@ function HeroMaterialPlate({ locale }: { locale: Locale }) {
     );
   }
 
-  // Default: Risograph 3-Drum Plate
   return (
     <div className="space-y-5">
       <RisographDuotoneCanvas
@@ -227,8 +216,8 @@ function HeroMaterialPlate({ locale }: { locale: Locale }) {
         tilt="right"
       >
         {isVi
-          ? "Bóng lệch bản in 2 lớp thật (Xanh +5px / Hồng -2.5px), dải chấm bi halftone và hạt giấy SVG 180×180 siêu nhẹ không lag GPU."
-          : "True dual-layer soy-ink registration offset (+5px Medium Blue / -2.5px Fluorescent Pink), halftone screens, and GPU-safe 180×180 tiled SVG paper grain."}
+          ? "Bóng lệch bản in 2 lớp thật (Xanh +5px / Hồng -2px), dải chấm bi halftone và hạt giấy SVG 180×180 siêu nhẹ không lag GPU."
+          : "True dual-layer soy-ink registration offset (+5px Medium Blue / -2px Fluorescent Pink), halftone screens, and GPU-safe 180×180 tiled SVG paper grain."}
       </WashiNote>
     </div>
   );
@@ -245,6 +234,10 @@ export function HomePage({
   const isVi = locale === "vi";
   const { theme, setTheme, mode, setMode, playSound } = useFolio();
 
+  const copyLabel = isVi ? "Sao chép" : "Copy";
+  const copiedLabel = isVi ? "Đã chép ✓" : "Copied ✓";
+  const wrapLabel = isVi ? "Xuống dòng" : "Wrap";
+
   const applyMaterial = (next: FolioTheme, preferredMode?: "light" | "dark") => {
     setTheme(next);
     if (preferredMode) {
@@ -255,7 +248,7 @@ export function HomePage({
 
   return (
     <div className="space-y-14">
-      {/* Editorial Hero Press Front */}
+      {/* Editorial Hero Press Front — layout structure adapts authentically per material */}
       <section className="space-y-8">
         <EditorialMasthead
           publication={
@@ -284,17 +277,46 @@ export function HomePage({
           edition="MIT OPEN SOURCE"
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Hero Copy */}
-          <div className="lg:col-span-7 space-y-6">
+        {/* Material-Specific Hero Layout Wrapper */}
+        <div
+          className={
+            theme === "broadsheet"
+              ? "grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 lg:divide-x lg:divide-[var(--folio-border)] items-start border-b border-[var(--folio-border)] pb-8"
+              : theme === "notebook"
+                ? "grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pl-3 sm:pl-6 border-l-4 border-dashed border-[var(--folio-accent)]/60"
+                : theme === "blueprint"
+                  ? "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start border border-[var(--folio-border)] p-4 sm:p-6 bg-[var(--folio-surface)]/55"
+                  : theme === "zine"
+                    ? "grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+                    : "grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+          }
+        >
+          {/* Left Hero Column */}
+          <div
+            className={
+              theme === "broadsheet"
+                ? "lg:col-span-7 lg:pr-8 space-y-6"
+                : theme === "zine"
+                  ? "lg:col-span-7 lg:order-2 space-y-6"
+                  : "lg:col-span-7 space-y-6"
+            }
+          >
             <div className="flex flex-wrap gap-2">
               <Badge variant="accent">ZERO PIXEL ART</Badge>
-              <Badge variant="outline">105 LIVE ITEMS</Badge>
+              <Badge variant="outline">106 LIVE ITEMS</Badge>
               <Badge variant="ink2">5 DISTINCT ARTIFACTS</Badge>
               <Badge variant="default">52 INK ICONS</Badge>
             </div>
 
-            <h1 className="folio-font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold leading-[1.08] tracking-tight text-[var(--folio-fg)]">
+            <h1
+              className={`folio-font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold leading-[1.08] tracking-tight text-[var(--folio-fg)] ${
+                theme === "blueprint"
+                  ? "uppercase tracking-wider text-3xl sm:text-4xl"
+                  : theme === "zine"
+                    ? "uppercase font-extrabold"
+                    : ""
+              }`}
+            >
               {c.heroTitle}
             </h1>
 
@@ -328,7 +350,7 @@ export function HomePage({
                 <StampButton stampText={isVi ? "ĐÃ DUYỆT BẢN IN" : "PRESS APPROVED"}>
                   {isVi ? "Đóng dấu mộc thử" : "Press Rubber Stamp"}
                 </StampButton>
-                <WaxSeal monogram="FP" subtitle="EDITION 2.1" pigment="vermilion" size={68} />
+                <WaxSeal monogram="FP" subtitle="EDITION 2.2" pigment="vermilion" size={68} />
               </div>
               <PerforatedTicket
                 edition={isVi ? "VÉ XƯỞNG IN · XÉ THỬ CUỐNG VÉ" : "PRESS PASS · INTERACTIVE TEAR"}
@@ -348,16 +370,22 @@ export function HomePage({
           </div>
 
           {/* Right Hero Material-Adaptive Specimen Plate */}
-          <div className="lg:col-span-5">
+          <div
+            className={
+              theme === "broadsheet"
+                ? "lg:col-span-5 lg:pl-8"
+                : theme === "zine"
+                  ? "lg:col-span-5 lg:order-1"
+                  : "lg:col-span-5"
+            }
+          >
             <HeroMaterialPlate locale={locale} />
           </div>
         </div>
       </section>
 
       {/* ====================================================================
-          01 · FIVE DISTINCT PHYSICAL MATERIAL CARDS (NO COLOR-ONLY SWAPS!)
-          Each card is crafted as a totally different physical printed medium
-          inside its own isolated <FolioProvider target="self">.
+          01 · FIVE DISTINCT PHYSICAL MATERIAL CARDS (100% Semantic Tokens)
          ==================================================================== */}
       <section id="five-materials" className="space-y-6">
         <div className="border-b-2 border-[var(--folio-border)] pb-3 flex flex-wrap items-end justify-between gap-3">
@@ -373,9 +401,7 @@ export function HomePage({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-6 items-stretch pt-2">
-          {/* ----------------------------------------------------------------
-              CARD 01: RISOGRAPH — Soy-Ink 2-Layer Registration Offset + Halftone
-             ---------------------------------------------------------------- */}
+          {/* CARD 01: RISOGRAPH */}
           <FolioProvider
             target="self"
             defaultTheme="risograph"
@@ -384,14 +410,13 @@ export function HomePage({
             className="flex"
           >
             <div className="folio-card folio-material-specimen w-full flex flex-col justify-between overflow-hidden">
-              {/* Halftone Ink Drum Top Strip */}
               <div
                 aria-hidden="true"
-                className="h-5 w-full border-b-2 border-[#3255A4]"
+                className="h-5 w-full border-b-2 border-[var(--folio-border)]"
                 style={{
-                  backgroundColor: "#FAF4E6",
+                  backgroundColor: "var(--folio-bg)",
                   backgroundImage:
-                    "radial-gradient(#FF48B0 2px, transparent 2px), radial-gradient(#3255A4 1.5px, transparent 1.5px)",
+                    "radial-gradient(var(--folio-riso-pink) 2px, transparent 2px), radial-gradient(var(--folio-riso-blue) 1px, transparent 1px)",
                   backgroundSize: "8px 8px, 8px 8px",
                   backgroundPosition: "0 0, 4px 4px",
                 }}
@@ -400,40 +425,39 @@ export function HomePage({
               <div className="p-4 flex-1 flex flex-col justify-between gap-4">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="folio-font-mono text-[10px] font-bold uppercase tracking-[0.14em] px-1.5 py-0.5 bg-[#FF48B0] text-[#FFFDF7] border border-[#3255A4]">
-                      01 · RISOGRAPH
+                    <span className="folio-font-mono text-[11px] font-bold uppercase tracking-[0.12em] px-1.5 py-0.5 bg-[var(--folio-accent)] text-[var(--folio-accent-fg)] border border-[var(--folio-border)]">
+                      01 · RISO
                     </span>
-                    <span className="folio-font-mono text-[10px] text-[#3255A4] font-bold">
+                    <span className="folio-font-mono text-[11px] text-[var(--folio-accent-2)] font-bold">
                       ⊕ +4PX
                     </span>
                   </div>
 
-                  {/* Live Soy-Ink Overprint Registration Mini Plate */}
-                  <div className="relative h-14 border border-[#3255A4]/40 bg-[#FFFDF7] flex items-center justify-center overflow-hidden">
+                  <div className="relative h-14 border border-[var(--folio-border)]/40 bg-[var(--folio-surface)] flex items-center justify-center overflow-hidden">
                     <span
                       aria-hidden="true"
-                      className="h-9 w-9 rounded-full bg-[#FF48B0]/80 -mr-3 mix-blend-multiply"
+                      className="h-9 w-9 rounded-full bg-[var(--folio-riso-pink)]/80 -mr-3 mix-blend-multiply"
                     />
                     <span
                       aria-hidden="true"
-                      className="h-9 w-9 rounded-full bg-[#3255A4]/80 -mr-3 translate-y-1 mix-blend-multiply"
+                      className="h-9 w-9 rounded-full bg-[var(--folio-riso-blue)]/80 -mr-3 translate-y-1 mix-blend-multiply"
                     />
                     <span
                       aria-hidden="true"
-                      className="h-8 w-8 rounded-full bg-[#FFB511]/85 -translate-y-1 mix-blend-multiply"
+                      className="h-8 w-8 rounded-full bg-[var(--folio-riso-sun)]/85 -translate-y-1 mix-blend-multiply"
                     />
                   </div>
 
                   <div>
                     <h3
-                      className="folio-font-display text-xl font-extrabold text-[#1D1824] leading-tight"
+                      className="folio-font-display text-xl font-extrabold text-[var(--folio-fg)] leading-tight"
                       style={{
-                        textShadow: "2px 1.5px 0 rgba(255, 72, 176, 0.35), -1px -1px 0 rgba(50, 85, 164, 0.25)",
+                        textShadow: "2px 2px 0 rgba(255, 72, 176, 0.35), -1px -1px 0 rgba(50, 85, 164, 0.25)",
                       }}
                     >
                       {isVi ? "In Lụa Riso" : "Risograph"}
                     </h3>
-                    <p className="text-xs leading-relaxed text-[#5A4E61] mt-1">
+                    <p className="text-xs leading-relaxed text-[var(--folio-muted)] mt-1">
                       {isVi
                         ? "Lệch bản in 2 lớp Hồng/Xanh thật, nền cotton kem & dải chấm halftone đậu nành."
                         : "True 2-layer Pink/Blue registration offset, cotton cream stock & soy-ink halftones."}
@@ -441,15 +465,15 @@ export function HomePage({
                   </div>
                 </div>
 
-                <div className="space-y-2.5 pt-2.5 border-t border-[#3255A4]/25">
-                  <div className="flex items-center justify-between folio-font-mono text-[9px] text-[#3255A4] font-semibold">
-                    <span>COTTON 140GSM</span>
+                <div className="space-y-2.5 pt-2.5 border-t border-[var(--folio-rule)]">
+                  <div className="flex items-center justify-between folio-font-mono text-[11px] text-[var(--folio-accent-2)] font-semibold">
+                    <span>COTTON 140G</span>
                     <span>MULTIPLY</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => applyMaterial("risograph", "light")}
-                    className="folio-btn folio-focus folio-press w-full py-2 px-3 text-xs folio-font-mono font-bold bg-[#D41C7D] text-[#FFFDF7] cursor-pointer"
+                    className="folio-btn folio-focus folio-press w-full py-2 px-3 text-xs folio-font-mono font-bold bg-[var(--folio-accent)] text-[var(--folio-accent-fg)] cursor-pointer"
                   >
                     {theme === "risograph"
                       ? isVi
@@ -464,9 +488,7 @@ export function HomePage({
             </div>
           </FolioProvider>
 
-          {/* ----------------------------------------------------------------
-              CARD 02: BROADSHEET — Newspaper Double Rule, Zero Shadow, Drop-Cap Serif
-             ---------------------------------------------------------------- */}
+          {/* CARD 02: BROADSHEET */}
           <FolioProvider
             target="self"
             defaultTheme="broadsheet"
@@ -476,39 +498,36 @@ export function HomePage({
           >
             <div className="folio-card folio-material-specimen w-full p-4 flex flex-col justify-between gap-4">
               <div className="space-y-3">
-                {/* Newspaper Masthead Dateline */}
-                <div className="border-b border-[#181613] pb-1.5 flex items-center justify-between folio-font-mono text-[9px] uppercase tracking-[0.18em] text-[#524D44]">
-                  <span className="text-[#9B1D22] font-bold">02 · BROADSHEET</span>
+                <div className="border-b border-[var(--folio-border)] pb-1.5 flex items-center justify-between folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-muted)]">
+                  <span className="text-[var(--folio-accent)] font-bold">02 · PRESS</span>
                   <span>NO. IV</span>
                 </div>
 
-                {/* Editorial Serif Headline */}
-                <div className="border-b border-[#181613]/25 pb-2">
-                  <h3 className="folio-font-display text-2xl font-bold text-[#12110F] leading-none tracking-tight">
+                <div className="border-b border-[var(--folio-rule)] pb-2">
+                  <h3 className="folio-font-display text-2xl font-bold text-[var(--folio-fg)] leading-none tracking-tight">
                     {isVi ? "Báo In Editorial" : "Broadsheet"}
                   </h3>
-                  <div className="folio-font-mono text-[9px] uppercase tracking-[0.16em] text-[#524D44] mt-1">
-                    {isVi ? "CHUYÊN MỤC · 0PX · KHÔNG BÓNG ĐỔ" : "SECTION A · 0PX · ZERO SHADOW"}
+                  <div className="folio-font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--folio-muted)] mt-1">
+                    {isVi ? "0PX · KHÔNG BÓNG ĐỔ" : "0PX · ZERO SHADOW"}
                   </div>
                 </div>
 
-                {/* Authentic Drop-Cap Newspaper Column Excerpt */}
-                <p className="folio-drop-cap folio-font-serif text-xs leading-[1.55] text-[#2B2823]">
+                <p className="folio-drop-cap folio-font-serif text-xs leading-[1.55] text-[var(--folio-fg)]">
                   {isVi
                     ? "Kẻ đôi trên-dưới chuẩn báo in NYT, cột chữ Serif trang trọng và ghi chú lề Tufte tĩnh tại."
                     : "Archival ivory newsprint, double-rule headers, hairline column dividers, and timeless serif prose."}
                 </p>
               </div>
 
-              <div className="space-y-2.5 pt-2.5 border-t-2 border-double border-[#181613]">
-                <div className="flex items-center justify-between folio-font-mono text-[9px] uppercase tracking-[0.14em] text-[#524D44]">
-                  <span>NEWSPRINT 90GSM</span>
+              <div className="space-y-2.5 pt-2.5 border-t-2 border-double border-[var(--folio-border)]">
+                <div className="flex items-center justify-between folio-font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--folio-muted)]">
+                  <span>NEWSPRINT 90G</span>
                   <span>SERIF</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => applyMaterial("broadsheet", "light")}
-                  className="folio-btn folio-focus folio-press w-full py-2 px-3 text-[11px] bg-[#12110F] text-[#FDFCF9] border border-[#12110F] cursor-pointer"
+                  className="folio-btn folio-focus folio-press w-full py-2 px-3 text-[11px] bg-[var(--folio-fg)] text-[var(--folio-surface)] border border-[var(--folio-border)] cursor-pointer"
                 >
                   {theme === "broadsheet"
                     ? isVi
@@ -522,9 +541,7 @@ export function HomePage({
             </div>
           </FolioProvider>
 
-          {/* ----------------------------------------------------------------
-              CARD 03: NOTEBOOK — Midori Dot-Grid, Red Margin Rule, Washi Tape & Highlighter
-             ---------------------------------------------------------------- */}
+          {/* CARD 03: NOTEBOOK */}
           <FolioProvider
             target="self"
             defaultTheme="notebook"
@@ -533,7 +550,6 @@ export function HomePage({
             className="flex"
           >
             <div className="folio-card folio-material-specimen w-full p-4 pl-7 flex flex-col justify-between gap-4 relative">
-              {/* Diagonal-Striped Translucent Washi Tape Strip Pinned on Top */}
               <div
                 aria-hidden="true"
                 className="folio-washi-strip absolute -top-2.5 left-1/2 -translate-x-1/2 -rotate-2 h-5 w-24 z-10"
@@ -541,47 +557,46 @@ export function HomePage({
 
               <div className="space-y-3 pt-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="folio-highlight folio-font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#1D2A38]">
+                  <span className="folio-highlight folio-font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--folio-fg)]">
                     03 · NOTEBOOK
                   </span>
-                  <span className="folio-font-mono text-[9px] text-[#C04430] font-semibold">
-                    24px GRID
+                  <span className="folio-font-mono text-[11px] text-[var(--folio-accent)] font-semibold">
+                    24px
                   </span>
                 </div>
 
                 <div>
-                  <h3 className="folio-font-display text-xl font-bold text-[#1D2A38] leading-tight">
+                  <h3 className="folio-font-display text-xl font-bold text-[var(--folio-fg)] leading-tight">
                     {isVi ? "Sổ Tay Midori" : "Midori Notebook"}
                   </h3>
-                  <p className="text-xs leading-relaxed text-[#566371] mt-1">
+                  <p className="text-xs leading-relaxed text-[var(--folio-muted)] mt-1">
                     {isVi
                       ? "Giấy kem chấm dot-grid 24px, lề đỏ dọc, gáy khâu chỉ, băng keo washi & bút dạ quang."
                       : "Midori cream 24px dot-grid, red vertical margin rule, stitched spine, washi tape & highlighter."}
                   </p>
                 </div>
 
-                {/* Mini Stationery Ruled Checklist */}
-                <div className="space-y-1 pt-1 text-[11px] text-[#1D2A38]">
-                  <div className="flex items-center gap-1.5 border-b border-[#72869C]/30 pb-1">
-                    <span className="text-[#2F6E57] font-bold">✓</span>
+                <div className="space-y-1 pt-1 text-[11px] text-[var(--folio-fg)]">
+                  <div className="flex items-center gap-1.5 border-b border-[var(--folio-rule)] pb-1">
+                    <span className="text-[var(--folio-accent-2)] font-bold">✓</span>
                     <span className="folio-highlight">{isVi ? "Băng keo washi sọc chéo" : "Striped washi tape"}</span>
                   </div>
-                  <div className="flex items-center gap-1.5 border-b border-[#72869C]/30 pb-1">
-                    <span className="text-[#C04430] font-bold">│</span>
+                  <div className="flex items-center gap-1.5 border-b border-[var(--folio-rule)] pb-1">
+                    <span className="text-[var(--folio-accent)] font-bold">│</span>
                     <span>{isVi ? "Lề đỏ + gáy chỉ khâu" : "Red margin + stitched spine"}</span>
                   </div>
                 </div>
               </div>
 
-              <div className="space-y-2.5 pt-2 border-t border-dashed border-[#8B96A4]">
-                <div className="flex items-center justify-between folio-font-mono text-[9px] text-[#566371]">
-                  <span>MIDORI MD 80GSM</span>
+              <div className="space-y-2.5 pt-2 border-t border-dashed border-[var(--folio-border)]">
+                <div className="flex items-center justify-between folio-font-mono text-[11px] text-[var(--folio-muted)]">
+                  <span>MIDORI 80G</span>
                   <span>6PX SOFT</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => applyMaterial("notebook", "light")}
-                  className="folio-btn folio-focus folio-press w-full py-2 px-3 text-xs folio-font-sans font-semibold bg-[#2F6E57] text-[#FDFAF2] border border-[#1D2A38]/40 cursor-pointer"
+                  className="folio-btn folio-focus folio-press w-full py-2 px-3 text-xs folio-font-sans font-semibold bg-[var(--folio-accent-2)] text-[var(--folio-accent-fg)] border border-[var(--folio-border)] cursor-pointer"
                 >
                   {theme === "notebook"
                     ? isVi
@@ -595,9 +610,7 @@ export function HomePage({
             </div>
           </FolioProvider>
 
-          {/* ----------------------------------------------------------------
-              CARD 04: BLUEPRINT — Deep Prussian Cyanotype #0A3666 + 4 Crop Marks + Title Block
-             ---------------------------------------------------------------- */}
+          {/* CARD 04: BLUEPRINT */}
           <FolioProvider
             target="self"
             defaultTheme="blueprint"
@@ -605,37 +618,36 @@ export function HomePage({
             defaultSound={false}
             className="flex"
           >
-            <div className="folio-card folio-material-specimen folio-blueprint-crops w-full p-4 flex flex-col justify-between gap-3.5 text-[#F2F8FF]">
+            <div className="folio-card folio-material-specimen folio-blueprint-crops w-full p-4 flex flex-col justify-between gap-3.5 text-[var(--folio-fg)]">
               <div className="space-y-2.5">
-                <div className="flex items-center justify-between border-b border-[#E0F1FF]/40 pb-1.5 folio-font-mono text-[9px] uppercase tracking-[0.16em]">
-                  <span className="text-[#7DE2FF] font-bold">04 · BLUEPRINT</span>
-                  <span className="text-[#A6D1F7]">#0A3666</span>
+                <div className="flex items-center justify-between border-b border-[var(--folio-rule)] pb-1.5 folio-font-mono text-[11px] uppercase tracking-[0.12em]">
+                  <span className="text-[var(--folio-accent)] font-bold">04 · DWG</span>
+                  <span className="text-[var(--folio-muted)]">#0A3666</span>
                 </div>
 
-                {/* Mini Architectural Schematic Wireframe */}
-                <div className="border border-[#E0F1FF]/55 p-2 bg-[#082B52]/65">
+                <div className="border border-[var(--folio-border)]/70 p-2 bg-[var(--folio-bg)]/75">
                   <svg
                     viewBox="0 0 180 56"
-                    className="w-full h-11 text-[#F2F8FF]"
+                    className="w-full h-11 text-[var(--folio-fg)]"
                     role="img"
                     aria-label="Cyanotype schematic preview"
                   >
                     <rect x="10" y="10" width="66" height="36" fill="none" stroke="currentColor" strokeWidth="1.2" />
-                    <line x1="10" y1="28" x2="76" y2="28" stroke="#7DE2FF" strokeDasharray="3 2" />
-                    <circle cx="43" cy="28" r="10" fill="none" stroke="#7DE2FF" strokeWidth="1.2" />
+                    <line x1="10" y1="28" x2="76" y2="28" stroke="var(--folio-accent)" strokeDasharray="3 2" />
+                    <circle cx="43" cy="28" r="10" fill="none" stroke="var(--folio-accent)" strokeWidth="1.2" />
                     <line x1="88" y1="16" x2="170" y2="16" stroke="currentColor" strokeOpacity="0.65" />
                     <line x1="88" y1="30" x2="156" y2="30" stroke="currentColor" strokeOpacity="0.65" />
-                    <text x="88" y="45" fill="#7DE2FF" fontSize="8" fontFamily="IBM Plex Mono, monospace">
+                    <text x="88" y="45" fill="var(--folio-accent)" fontSize="8" fontFamily="IBM Plex Mono, monospace">
                       16PX / 80PX GRID
                     </text>
                   </svg>
                 </div>
 
                 <div>
-                  <h3 className="folio-font-mono text-lg font-bold uppercase tracking-wider text-[#F2F8FF] leading-tight">
+                  <h3 className="folio-font-mono text-lg font-bold uppercase tracking-wider text-[var(--folio-fg)] leading-tight">
                     {isVi ? "BẢN VẼ CYANOTYPE" : "CYANOTYPE"}
                   </h3>
-                  <p className="folio-font-mono text-[11px] leading-relaxed text-[#B6D9F8] mt-1">
+                  <p className="folio-font-mono text-[11px] leading-relaxed text-[var(--folio-muted)] mt-1">
                     {isVi
                       ? "Xanh Phổ sâu, lưới tọa độ 2 tầng, 4 dấu cắt góc L-mark & 100% monospace."
                       : "Prussian blue cyanotype, 2-tier drafting grid, 4 corner crop marks & 100% mono."}
@@ -643,27 +655,26 @@ export function HomePage({
                 </div>
               </div>
 
-              {/* Authentic Engineering Title Block */}
               <div className="space-y-2.5">
-                <div className="grid grid-cols-3 border border-[#E0F1FF]/65 folio-font-mono text-[8.5px] uppercase text-center">
-                  <div className="py-1 px-1 border-r border-[#E0F1FF]/45">
-                    <div className="text-[#A6D1F7]">DWG NO.</div>
-                    <div className="font-bold text-[#FFFFFF]">DWG-04</div>
+                <div className="grid grid-cols-3 border border-[var(--folio-border)]/75 folio-font-mono text-[11px] uppercase text-center">
+                  <div className="py-1 px-1 border-r border-[var(--folio-rule)]">
+                    <div className="text-[var(--folio-muted)]">DWG</div>
+                    <div className="font-bold text-[var(--folio-fg)]">04</div>
                   </div>
-                  <div className="py-1 px-1 border-r border-[#E0F1FF]/45">
-                    <div className="text-[#A6D1F7]">SCALE</div>
-                    <div className="font-bold text-[#7DE2FF]">1:1</div>
+                  <div className="py-1 px-1 border-r border-[var(--folio-rule)]">
+                    <div className="text-[var(--folio-muted)]">SCALE</div>
+                    <div className="font-bold text-[var(--folio-accent)]">1:1</div>
                   </div>
                   <div className="py-1 px-1">
-                    <div className="text-[#A6D1F7]">REV</div>
-                    <div className="font-bold text-[#FFFFFF]">2.1</div>
+                    <div className="text-[var(--folio-muted)]">REV</div>
+                    <div className="font-bold text-[var(--folio-fg)]">2.2</div>
                   </div>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => applyMaterial("blueprint", "dark")}
-                  className="folio-btn folio-focus folio-press w-full py-2 px-3 text-[11px] font-bold bg-[#7DE2FF] text-[#062140] border border-[#FFFFFF] cursor-pointer"
+                  className="folio-btn folio-focus folio-press w-full py-2 px-3 text-[11px] font-bold bg-[var(--folio-accent)] text-[var(--folio-accent-fg)] border border-[var(--folio-border)] cursor-pointer"
                 >
                   {theme === "blueprint"
                     ? isVi
@@ -677,9 +688,7 @@ export function HomePage({
             </div>
           </FolioProvider>
 
-          {/* ----------------------------------------------------------------
-              CARD 05: ZINE — Recycled Kraft, Heavy 2.5px Ink, Tilt, Perforated Edge & Red Stamp
-             ---------------------------------------------------------------- */}
+          {/* CARD 05: ZINE */}
           <FolioProvider
             target="self"
             defaultTheme="zine"
@@ -690,47 +699,45 @@ export function HomePage({
             <div className="folio-card folio-material-specimen folio-zine-tilt-left w-full p-4 flex flex-col justify-between gap-3.5 relative">
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-2">
-                  <span className="inline-block bg-[#14100C] text-[#FAF4E6] px-2 py-0.5 folio-font-mono text-[10px] font-bold uppercase tracking-widest">
+                  <span className="inline-block bg-[var(--folio-fg)] text-[var(--folio-surface)] px-2 py-0.5 folio-font-mono text-[11px] font-bold uppercase tracking-widest">
                     05 · ZINE
                   </span>
-                  <span className="folio-rubber-stamp text-[9px] text-[#C4241B] rotate-6 shrink-0">
+                  <span className="folio-rubber-stamp text-[11px] text-[var(--folio-accent)] rotate-6 shrink-0">
                     STAMP
                   </span>
                 </div>
 
                 <div>
-                  <h3 className="folio-font-display text-2xl font-extrabold uppercase text-[#14100C] leading-none tracking-tight">
+                  <h3 className="folio-font-display text-2xl font-extrabold uppercase text-[var(--folio-fg)] leading-none tracking-tight">
                     {isVi ? "TẠP CHÍ ZINE" : "KRAFT ZINE"}
                   </h3>
-                  <p className="text-xs leading-relaxed text-[#4C3F31] mt-1.5">
+                  <p className="text-xs leading-relaxed text-[var(--folio-muted)] mt-1.5">
                     {isVi
-                      ? "Giấy kraft tái chế thô, viền đen dày 2.5px, bóng cắt dán cứng, nghiêng thủ công & dấu mộc đỏ."
-                      : "Recycled kraft stock, thick 2.5px ink border, hard collage shadow, handmade tilt & red stamp."}
+                      ? "Giấy kraft tái chế thô, viền đen dày 2px, bóng cắt dán cứng, nghiêng thủ công & dấu mộc đỏ."
+                      : "Recycled kraft stock, thick 2px ink border, hard collage shadow, handmade tilt & red stamp."}
                   </p>
                 </div>
 
-                {/* Collage Cut-Out Tape Strip */}
                 <div className="flex flex-wrap gap-1.5 pt-0.5">
-                  <span className="px-1.5 py-0.5 bg-[#F4C642] text-[#14100C] border border-[#14100C] folio-font-mono text-[9px] font-bold uppercase -rotate-1">
+                  <span className="px-1.5 py-0.5 bg-[var(--folio-highlight)] text-[var(--folio-fg)] border border-[var(--folio-border)] folio-font-mono text-[11px] font-bold uppercase -rotate-1">
                     CUT &amp; PASTE
                   </span>
-                  <span className="px-1.5 py-0.5 bg-[#FAF4E6] text-[#C4241B] border border-[#C4241B] folio-font-mono text-[9px] font-bold uppercase rotate-2">
+                  <span className="px-1.5 py-0.5 bg-[var(--folio-surface)] text-[var(--folio-accent)] border border-[var(--folio-accent)] folio-font-mono text-[11px] font-bold uppercase rotate-2">
                     PHOTOCOPY
                   </span>
                 </div>
               </div>
 
-              {/* Perforated Tear Edge + Stub Button */}
               <div className="space-y-2.5 pt-1">
                 <div className="folio-perforated-line" />
-                <div className="flex items-center justify-between folio-font-mono text-[9px] font-bold text-[#524436]">
-                  <span>✂ KRAFT 160GSM</span>
-                  <span>2.5PX INK</span>
+                <div className="flex items-center justify-between folio-font-mono text-[11px] font-bold text-[var(--folio-muted)]">
+                  <span>✂ KRAFT 160G</span>
+                  <span>2PX INK</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => applyMaterial("zine", "light")}
-                  className="folio-btn folio-focus folio-press w-full py-2 px-3 text-xs folio-font-mono font-bold bg-[#C4241B] text-[#FAF4E6] cursor-pointer"
+                  className="folio-btn folio-focus folio-press w-full py-2 px-3 text-xs folio-font-mono font-bold bg-[var(--folio-accent)] text-[var(--folio-accent-fg)] cursor-pointer"
                 >
                   {theme === "zine"
                     ? isVi
@@ -762,13 +769,13 @@ export function HomePage({
 
         <MarginNoteContainer>
           <DropCapArticle
-            kicker={isVi ? "MẪU SẮP CHỮ · FRAUNCES + SOURCE SERIF 4" : "TYPE SPECIMEN · FRAUNCES + SOURCE SERIF 4"}
+            kicker={isVi ? "MẪU SẮP CHỮ · FRAUNCES + NEWSREADER + SOURCE SERIF 4" : "TYPE SPECIMEN · FRAUNCES + NEWSREADER + SOURCE SERIF 4"}
             headline={
               isVi
                 ? "Nghệ thuật xếp chữ tiếng Việt trên nền giấy không tráng phủ"
                 : "Tiếng Việt & English Literary Craft on Uncoated Stock"
             }
-            byline="Fraunces · Source Serif 4 · Be Vietnam Pro · IBM Plex Mono"
+            byline="Fraunces · Newsreader · Source Serif 4 · Be Vietnam Pro · IBM Plex Mono"
             readingTime="65ch measure · 1.82 leading"
           >
             <p>
@@ -777,24 +784,24 @@ export function HomePage({
               <em>chuyển nhịp giữa thớ giấy ấm</em> và những khoảng trắng lặng lẽ ở lề trang.
               <MarginNote number={1}>
                 {isVi
-                  ? "Source Serif 4 giữ khoảng thở giữa dấu mũ và dấu thanh sắc/hỏi/ngã hoàn hảo ngay cả ở cỡ chữ 15–16px."
+                  ? "Source Serif 4 giữ khoảng thở giữa dấu mũ và dấu thanh sắc/hỏi/ngã rõ nét ngay cả ở cỡ chữ 15–16px."
                   : "Source Serif 4 preserves clear separation between circumflexes and tone marks even at 15–16px body sizes."}
               </MarginNote>
             </p>
             <p>
-              Alongside classical English book prose, every headline, badge, table numeral, and
-              margin note shares one calm typographic rhythm without visual fatigue across all ten
-              material palettes.
+              {isVi
+                ? "Song hành cùng nhịp văn biên tập tiếng Anh cổ điển, mọi tiêu đề, huy hiệu, bảng số liệu và chú thích lề đều giữ chung một nhịp đọc êm mắt và độ tương phản đạt chuẩn WCAG AAA trên cả 10 bảng màu."
+                : "Alongside classical English book prose, every headline, badge, table numeral, and margin note shares one calm typographic rhythm verified at WCAG AAA text contrast across all ten material palettes."}
             </p>
           </DropCapArticle>
         </MarginNoteContainer>
       </section>
 
-      {/* Dual Distribution & AI-Native Strip */}
+      {/* Distribution & AI-Native Strip (shadcn Registry Primary — zero unscoped npm install folio-ui) */}
       <section className="space-y-5">
         <div className="border-b border-[var(--folio-border)] pb-3">
           <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
-            {isVi ? "03 · PHÂN PHỐI KÉP & AI-NATIVE" : "03 · DUAL DISTRIBUTION & AI-NATIVE"}
+            {isVi ? "03 · CÀI ĐẶT CHẠY THẬT & HỆ SINH THÁI AI-NATIVE" : "03 · REGISTRY-FIRST INSTALL & AI-NATIVE"}
           </span>
           <h2 className="folio-font-display text-2xl sm:text-3xl font-bold text-[var(--folio-fg)] mt-1">
             {c.distributionTitle}
@@ -806,26 +813,53 @@ export function HomePage({
 
         <EditorialGrid columns={3} divided>
           <EditorialColumn className="space-y-3">
-            <h3 className="folio-font-display text-lg font-bold">1. Standalone npm</h3>
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="folio-font-display text-lg font-bold">
+                {isVi ? "1. shadcn Registry (Khuyên dùng)" : "1. shadcn Registry (Recommended)"}
+              </h3>
+              <Badge variant="success">{isVi ? "CHẠY NGAY" : "WORKS NOW"}</Badge>
+            </div>
             <CodeBlock
-              filename="npm"
-              code={`npm install folio-ui\n\nimport { FolioProvider, StampButton } from "folio-ui";\nimport "folio-ui/styles.css";`}
+              filename="shadcn-add.sh"
+              defaultWrap
+              copyLabel={copyLabel}
+              copiedLabel={copiedLabel}
+              wrapLabel={wrapLabel}
+              code={`npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/folio-provider.json\nnpx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/stamp-button.json`}
             />
           </EditorialColumn>
 
           <EditorialColumn className="space-y-3">
-            <h3 className="folio-font-display text-lg font-bold">2. CLI &amp; shadcn Registry</h3>
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="folio-font-display text-lg font-bold">
+                {isVi ? "2. Gói Scope & CLI Nội Bộ" : "2. Scoped Package & Local CLI"}
+              </h3>
+              <Badge variant="outline">GITHUB / TARBALL</Badge>
+            </div>
             <CodeBlock
-              filename="registry"
-              code={`npx @folio-ui/cli init\nnpx @folio-ui/cli add stamp-button margin-note\nnpx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/perforated-ticket.json`}
+              filename="scoped-package.tsx"
+              defaultWrap
+              copyLabel={copyLabel}
+              copiedLabel={copiedLabel}
+              wrapLabel={wrapLabel}
+              code={`// @trungtien-org/folio-ui (GitHub / local tarball)\nimport { FolioProvider, StampButton } from "@trungtien-org/folio-ui";\nimport "@trungtien-org/folio-ui/styles.css";`}
             />
           </EditorialColumn>
 
           <EditorialColumn className="space-y-3">
-            <h3 className="folio-font-display text-lg font-bold">3. Built-in stdio MCP</h3>
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="folio-font-display text-lg font-bold">
+                {isVi ? "3. Máy Chủ stdio MCP Độc Lập" : "3. Standalone stdio MCP Server"}
+              </h3>
+              <Badge variant="ink2">8 TOOLS</Badge>
+            </div>
             <CodeBlock
               filename="mcp.json"
-              code={`{\n  "mcpServers": {\n    "folio-ui": {\n      "command": "npx",\n      "args": ["-y", "@folio-ui/cli", "mcp"]\n    }\n  }\n}`}
+              defaultWrap
+              copyLabel={copyLabel}
+              copiedLabel={copiedLabel}
+              wrapLabel={wrapLabel}
+              code={`{\n  "mcpServers": {\n    "folio-ui": {\n      "command": "node",\n      "args": ["/path/to/folio-ui/packages/cli/dist/index.js", "mcp"]\n    }\n  }\n}`}
             />
           </EditorialColumn>
         </EditorialGrid>

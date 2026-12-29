@@ -117,7 +117,7 @@ export function FloatingDock({
               aria-pressed={isActive}
               onClick={() => pick(tool.id)}
               className={cn(
-                "folio-focus folio-press relative inline-flex h-10 w-10 items-center justify-center rounded-full border transition-all cursor-pointer",
+                "folio-focus folio-press relative inline-flex h-10 w-10 items-center justify-center rounded-full border transition-[transform,box-shadow,border-color,background-color,color] cursor-pointer",
                 isActive
                   ? "bg-[var(--folio-accent)] text-[var(--folio-accent-fg)] border-[var(--folio-border)] -translate-y-0.5"
                   : "bg-[var(--folio-surface-alt)] text-[var(--folio-fg)] border-transparent hover:border-[var(--folio-rule)]",
@@ -130,7 +130,7 @@ export function FloatingDock({
       </div>
 
       {activeItem && (
-        <span className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-muted)]">
+        <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-muted)]">
           Tool: <strong className="text-[var(--folio-fg)]">{activeItem.label}</strong>
           {activeItem.shortcut ? ` [${activeItem.shortcut}]` : ""}
         </span>

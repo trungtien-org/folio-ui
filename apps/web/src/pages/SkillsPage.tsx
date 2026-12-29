@@ -1,23 +1,26 @@
-import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle, CodeBlock } from "folio-ui";
+import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle, CodeBlock } from "@trungtien-org/folio-ui";
 import catalog from "../../../../skills/catalog.json";
 import type { Locale } from "../i18n/translations";
 
 export function SkillsPage({ locale }: { locale: Locale }) {
   const isVi = locale === "vi";
+  const copyLabel = isVi ? "Sao chép" : "Copy";
+  const copiedLabel = isVi ? "Đã chép ✓" : "Copied ✓";
+  const wrapLabel = isVi ? "Xuống dòng" : "Wrap";
 
   return (
     <div className="space-y-10">
-      <div className="border-b border-[var(--folio-border)] pb-4">
+      <div className="border-b-2 border-[var(--folio-border)] pb-4">
         <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
-          {isVi ? "HỆ SINH THÁI AI AGENT · CLI · STDIO MCP" : "AI-NATIVE ECOSYSTEM · CLI · STDIO MCP"}
+          {isVi ? "HỆ SINH THÁI AI AGENT · CLI ĐỘC LẬP · STDIO MCP" : "AI-NATIVE ECOSYSTEM · STANDALONE CLI · STDIO MCP"}
         </span>
         <h1 className="folio-font-display text-3xl sm:text-4xl font-bold text-[var(--folio-fg)] mt-1">
-          {isVi ? "Bộ Kỹ Năng AI (folio-*) & Máy Chủ MCP" : "Modular AI Skills & Built-in MCP Server"}
+          {isVi ? "Bộ Kỹ Năng AI (folio-*) & Máy Chủ MCP" : "Modular AI Skills & Standalone MCP Server"}
         </h1>
         <p className="text-sm text-[var(--folio-muted)] mt-2 max-w-2xl">
           {isVi
-            ? "Cài đặt bộ kỹ năng chuyên sâu cho AI Agent về tách lớp Riso, kiểm toán độ tương phản 10 bảng màu, thang chữ tiếng Việt, và kết nối trực tiếp stdio MCP."
-            : "Install modular print & editorial skills into your repo or connect Claude Code, Cursor, Windsurf, or Antigravity directly to @folio-ui/cli's built-in stdio MCP server."}
+            ? "@trungtien-org/folio-ui-cli đóng gói sẵn toàn bộ 106 registry JSON + 8 kỹ năng AI vào dist/assets/ kèm fallback HTTPS từ GitHub Pages, chạy độc lập từ bất kỳ thư mục nào (kể cả /tmp). Hiện phân phối qua GitHub/tarball (chưa publish lên npmjs.org)."
+            : "@trungtien-org/folio-ui-cli bundles all 106 registry items and 8 AI skills inside dist/assets/ with GitHub Pages HTTPS fallback, running standalone from any directory (including /tmp). Currently distributed via GitHub/local tarball (not yet on npmjs.org)."}
         </p>
       </div>
 
@@ -25,25 +28,32 @@ export function SkillsPage({ locale }: { locale: Locale }) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <CodeBlock
           filename="mcp-config.json"
+          defaultWrap
+          copyLabel={copyLabel}
+          copiedLabel={copiedLabel}
+          wrapLabel={wrapLabel}
           code={`{
   "mcpServers": {
     "folio-ui": {
-      "command": "npx",
-      "args": ["-y", "@folio-ui/cli", "mcp"]
+      "command": "node",
+      "args": ["/path/to/folio-ui/packages/cli/dist/index.js", "mcp"]
     }
   }
 }`}
         />
         <CodeBlock
           filename="cli-skills.sh"
-          code={`# List all ${catalog.total} modular AI skills
-npx @folio-ui/cli skill list
+          defaultWrap
+          copyLabel={copyLabel}
+          copiedLabel={copiedLabel}
+          wrapLabel={wrapLabel}
+          code={`# Run from any directory (bundled assets + HTTPS fallback)
+node packages/cli/dist/index.js list
+node packages/cli/dist/index.js skill list
 
-# Install a single skill into .agents/skills/
-npx @folio-ui/cli skill add risograph-halftone
-
-# Install all Folio UI skills at once
-npx @folio-ui/cli skill add all`}
+# Install a single skill or all ${catalog.total} skills into .agents/skills/
+node packages/cli/dist/index.js skill add risograph-halftone
+node packages/cli/dist/index.js skill add all`}
         />
       </div>
 
@@ -76,7 +86,7 @@ npx @folio-ui/cli skill add all`}
                 {skill.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="folio-font-mono text-[10px] uppercase px-2 py-0.5 border border-[var(--folio-rule)] rounded-[var(--folio-radius-sm)] text-[var(--folio-muted)]"
+                    className="folio-font-mono text-[11px] uppercase px-2 py-0.5 border border-[var(--folio-rule)] rounded-[var(--folio-radius-sm)] text-[var(--folio-muted)]"
                   >
                     #{tag}
                   </span>

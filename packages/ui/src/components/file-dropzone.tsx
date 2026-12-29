@@ -69,16 +69,17 @@ export function FileDropzone({
 
   return (
     <div className={cn("space-y-3", className)}>
-      <div
-        role="button"
-        tabIndex={0}
+      <input
+        ref={inputRef}
+        type="file"
+        accept={accept}
+        multiple={multiple}
+        className="hidden"
+        onChange={(e) => addFileList(e.target.files)}
+      />
+      <button
+        type="button"
         onClick={() => inputRef.current?.click()}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            inputRef.current?.click();
-          }
-        }}
         onDragOver={(e) => {
           e.preventDefault();
           setDragging(true);
@@ -90,7 +91,7 @@ export function FileDropzone({
           addFileList(e.dataTransfer.files);
         }}
         className={cn(
-          "folio-focus relative flex flex-col items-center justify-center gap-2 p-6 text-center border-2 border-dashed rounded-[var(--folio-radius)] transition-colors cursor-pointer",
+          "folio-focus relative w-full flex flex-col items-center justify-center gap-2 p-6 text-center border-2 border-dashed rounded-[var(--folio-radius)] transition-colors cursor-pointer",
           dragging
             ? "border-[var(--folio-accent)] bg-[var(--folio-highlight)]/30"
             : "border-[var(--folio-border)]/65 bg-[var(--folio-surface-alt)] hover:border-[var(--folio-accent)]",
@@ -102,21 +103,12 @@ export function FileDropzone({
         <span aria-hidden="true" className="absolute bottom-1.5 left-1.5 h-2.5 w-2.5 border-b-2 border-l-2 border-[var(--folio-border)]" />
         <span aria-hidden="true" className="absolute bottom-1.5 right-1.5 h-2.5 w-2.5 border-b-2 border-r-2 border-[var(--folio-border)]" />
 
-        <input
-          ref={inputRef}
-          type="file"
-          accept={accept}
-          multiple={multiple}
-          className="hidden"
-          onChange={(e) => addFileList(e.target.files)}
-        />
-
-        <div className="folio-font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--folio-accent)] font-semibold">
+        <div className="folio-font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--folio-accent)] font-semibold">
           MANUSCRIPT INTAKE TRAY
         </div>
         <p className="text-sm font-medium text-[var(--folio-fg)]">{label}</p>
         <p className="folio-font-mono text-[11px] text-[var(--folio-muted)]">{hint}</p>
-      </div>
+      </button>
 
       {files.length > 0 && (
         <ul className="space-y-1.5">
@@ -127,7 +119,7 @@ export function FileDropzone({
             >
               <div className="min-w-0">
                 <div className="font-medium text-[var(--folio-fg)] truncate">{file.name}</div>
-                <div className="folio-font-mono text-[10px] text-[var(--folio-muted)]">
+                <div className="folio-font-mono text-[11px] text-[var(--folio-muted)]">
                   {formatBytes(file.size)}
                 </div>
               </div>

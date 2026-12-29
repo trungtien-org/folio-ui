@@ -74,7 +74,7 @@ export function Questionnaire({
     <div className={cn("folio-sheet p-5 space-y-4", className)}>
       <div className="flex items-center justify-between gap-2 border-b border-[var(--folio-rule)] pb-3">
         <div>
-          <span className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
+          <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
             READER CARD · STEP {Math.min(stepIdx + 1, steps.length)} / {steps.length}
           </span>
           <h3 className="folio-font-display text-lg font-bold text-[var(--folio-fg)]">{title}</h3>
@@ -85,18 +85,18 @@ export function Questionnaire({
       </div>
 
       <div className="h-1.5 w-full rounded-full bg-[var(--folio-surface-alt)] border border-[var(--folio-rule)] overflow-hidden">
-        <div className="h-full bg-[var(--folio-accent)] transition-all" style={{ width: `${pct}%` }} />
+        <div className="h-full bg-[var(--folio-accent)] transition-[transform,box-shadow,border-color,background-color,color]" style={{ width: `${pct}%` }} />
       </div>
 
       {submitted ? (
         <div className="folio-inset p-4 space-y-3">
-          <div className="inline-block folio-animate-stamp folio-font-mono text-[10px] font-bold uppercase tracking-[0.16em] px-2.5 py-1 border-2 border-dashed border-[var(--folio-success)] text-[var(--folio-success)]">
+          <div className="inline-block folio-animate-stamp folio-font-mono text-[11px] font-bold uppercase tracking-[0.16em] px-2.5 py-1 border-2 border-dashed border-[var(--folio-success)] text-[var(--folio-success)]">
             SURVEY FILED · THANK YOU
           </div>
           <ul className="space-y-1 text-xs text-[var(--folio-fg)]">
             {steps.map((s) => (
               <li key={s.id}>
-                <span className="folio-font-mono text-[10px] text-[var(--folio-muted)] uppercase mr-2">
+                <span className="folio-font-mono text-[11px] text-[var(--folio-muted)] uppercase mr-2">
                   {s.id}:
                 </span>
                 <strong>{answers[s.id] ?? "—"}</strong>

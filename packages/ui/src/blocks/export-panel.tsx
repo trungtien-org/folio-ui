@@ -41,7 +41,7 @@ export function ExportPanel({
     <div className={cn("folio-sheet p-5 space-y-4", className)}>
       <div className="border-b border-[var(--folio-rule)] pb-3 flex items-center justify-between gap-2">
         <div>
-          <span className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
+          <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
             PRESS OUTPUT SPECIFICATION
           </span>
           <h3 className="folio-font-display text-lg font-bold text-[var(--folio-fg)]">
@@ -77,7 +77,7 @@ export function ExportPanel({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
         <label className="space-y-1">
-          <span className="folio-font-mono text-[10px] uppercase text-[var(--folio-muted)]">
+          <span className="folio-font-mono text-[11px] uppercase text-[var(--folio-muted)]">
             Paper Trim &amp; Stock
           </span>
           <select
@@ -93,7 +93,7 @@ export function ExportPanel({
         </label>
 
         <label className="space-y-1">
-          <span className="folio-font-mono text-[10px] uppercase text-[var(--folio-muted)]">
+          <span className="folio-font-mono text-[11px] uppercase text-[var(--folio-muted)]">
             Resolution
           </span>
           <select

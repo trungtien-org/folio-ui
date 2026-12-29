@@ -84,7 +84,7 @@ export function DataFlow({
     <div className={cn("folio-sheet p-5 space-y-4", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--folio-rule)] pb-3">
         <div>
-          <span className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
+          <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
             WORKFLOW DIAGRAM
           </span>
           <h3 className="folio-font-display text-lg font-bold text-[var(--folio-fg)]">
@@ -109,19 +109,19 @@ export function DataFlow({
                   setActiveId(node.id);
                 }}
                 className={cn(
-                  "folio-focus flex-1 min-w-[165px] text-left p-3.5 border rounded-[var(--folio-radius)] transition-all cursor-pointer",
+                  "folio-focus flex-1 min-w-[165px] text-left p-3.5 border rounded-[var(--folio-radius)] transition-[transform,box-shadow,border-color,background-color,color] cursor-pointer",
                   isSelected
                     ? "bg-[var(--folio-surface-alt)] border-2 border-[var(--folio-accent)] shadow-[var(--folio-shadow)]"
                     : "bg-[var(--folio-surface)] border-[var(--folio-border)]/70 hover:border-[var(--folio-border)]",
                 )}
               >
                 <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <span className="folio-font-mono text-[10px] text-[var(--folio-muted)]">
+                  <span className="folio-font-mono text-[11px] text-[var(--folio-muted)]">
                     {node.stage}
                   </span>
                   <span
                     className={cn(
-                      "folio-font-mono text-[9px] uppercase font-bold px-1.5 py-0.5 border rounded-[2px]",
+                      "folio-font-mono text-[11px] uppercase font-bold px-1.5 py-0.5 border rounded-[2px]",
                       statusTone(node.status),
                     )}
                   >
@@ -131,7 +131,7 @@ export function DataFlow({
                 <div className="folio-font-display text-sm font-bold text-[var(--folio-fg)]">
                   {node.title}
                 </div>
-                <div className="mt-2 pt-2 border-t border-dashed border-[var(--folio-rule)] flex items-center justify-between folio-font-mono text-[10px] text-[var(--folio-muted)]">
+                <div className="mt-2 pt-2 border-t border-dashed border-[var(--folio-rule)] flex items-center justify-between folio-font-mono text-[11px] text-[var(--folio-muted)]">
                   <span>{node.owner}</span>
                   <span className="text-[var(--folio-fg)] font-semibold">{node.metric}</span>
                 </div>
@@ -168,7 +168,7 @@ export function DataFlow({
       {selected && (
         <div className="folio-inset p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div>
-            <span className="folio-font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--folio-accent)] font-semibold">
+            <span className="folio-font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--folio-accent)] font-semibold">
               INSPECTING · {selected.stage}
             </span>
             <p className="text-[var(--folio-fg)] mt-0.5">

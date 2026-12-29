@@ -2,7 +2,7 @@ import {
   EditorialLayoutComposer,
   RisographStudio,
   StampAndSealStudio,
-} from "folio-ui";
+} from "@trungtien-org/folio-ui";
 import type { Locale } from "../i18n/translations";
 
 export function StudiosPage({ locale }: { locale: Locale }) {

@@ -3,8 +3,8 @@
   "compilerOptions": {
     "noEmit": true,
     "paths": {
-      "folio-ui": ["../../packages/ui/src/index.ts"],
-      "folio-ui/icons": ["../../packages/ui/src/icons/index.ts"]
+      "@trungtien-org/folio-ui": ["../../packages/ui/src/index.ts"],
+      "@trungtien-org/folio-ui/icons": ["../../packages/ui/src/icons/index.ts"]
     }
   },
   "include": ["src", "vite.config.ts"]

@@ -12,7 +12,7 @@ import { cn } from "../lib/cn";
 import { useFolio } from "../provider/FolioProvider";
 
 export const buttonVariants = cva(
-  "folio-btn folio-press folio-focus inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium cursor-pointer disabled:pointer-events-none disabled:opacity-50 select-none text-sm leading-none transition-all",
+  "folio-btn folio-press folio-focus inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium cursor-pointer disabled:pointer-events-none disabled:opacity-50 select-none text-sm leading-none transition-[transform,box-shadow,border-color,background-color,color]",
   {
     variants: {
       variant: {

@@ -64,7 +64,7 @@ export function AudioArticlePlayer({
     <div className={cn("folio-sheet p-5 space-y-4", className)}>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <span className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
+          <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
             AUDIO EDITION · ISSUE 14
           </span>
           <h3 className="folio-font-display text-base sm:text-lg font-bold text-[var(--folio-fg)] mt-0.5">

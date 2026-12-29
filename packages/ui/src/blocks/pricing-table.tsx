@@ -83,7 +83,7 @@ export function PricingTable({
     <div className={cn("space-y-5", className)}>
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--folio-border)] pb-3">
         <div>
-          <span className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
+          <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
             SUBSCRIPTION LEDGER
           </span>
           <h3 className="folio-font-display text-xl sm:text-2xl font-bold text-[var(--folio-fg)]">
@@ -127,11 +127,11 @@ export function PricingTable({
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-bold">
+                  <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-bold">
                     {tier.edition}
                   </span>
                   {isPicked && (
-                    <span className="folio-font-mono text-[9px] uppercase px-1.5 py-0.5 border border-[var(--folio-success)] text-[var(--folio-success)] font-bold">
+                    <span className="folio-font-mono text-[11px] uppercase px-1.5 py-0.5 border border-[var(--folio-success)] text-[var(--folio-success)] font-bold">
                       SELECTED
                     </span>
                   )}

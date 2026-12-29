@@ -8,7 +8,7 @@ import {
   useFolio,
   type FolioIconCategory,
   type FolioIconName,
-} from "folio-ui";
+} from "@trungtien-org/folio-ui";
 import type { Locale } from "../i18n/translations";
 
 const CATEGORIES: readonly { id: "all" | FolioIconCategory; label: string }[] = [
@@ -119,7 +119,7 @@ export function IconsPage({ locale }: { locale: Locale }) {
                 <div className="folio-font-mono text-[11px] text-[var(--folio-fg)] break-all">
                   {isCopied ? "Copied ✓" : name.replace(/Icon$/, "")}
                 </div>
-                <Badge variant="outline" className="text-[9px] py-0.5 px-1.5">
+                <Badge variant="outline" className="text-[11px] py-0.5 px-1.5">
                   {FOLIO_ICON_CATEGORIES[name]}
                 </Badge>
               </div>

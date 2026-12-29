@@ -1,0 +1,1134 @@
+# Folio UI v2.2.0
+
+> Tactile print, paper craft & editorial publishing component library for React 19 & Tailwind CSS v4. One unified non-pixel API that transforms across 5 physical paper & ink materials (`risograph`, `broadsheet`, `notebook`, `blueprint`, `zine`) in both Light and Dark modes, with GPU-safe SVG paper grain, procedural paper/stamp Web Audio FX, Vietnamese-verified editorial typography, and 52 custom ink SVG icons.
+
+## Installation (Recommended — Works Today)
+
+### Option 1: shadcn-compatible Registry JSON (Primary)
+Install any component directly into a React 19 + Tailwind CSS v4 project (with `@/*` alias to `./src/*`):
+```bash
+npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/stamp-button.json
+npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/perforated-ticket.json
+```
+
+Import the installed stylesheet once in your global CSS (e.g. `src/index.css`):
+```css
+@import "tailwindcss";
+@import "./styles/folio/index.css";
+```
+
+```tsx
+import { FolioProvider } from "@/components/ui/folio/folio-provider";
+import { StampButton } from "@/components/ui/folio/stamp-button";
+
+export function App() {
+  return (
+    <FolioProvider defaultTheme="risograph" defaultMode="light">
+      <StampButton stampText="APPROVED">Approve Proof</StampButton>
+    </FolioProvider>
+  );
+}
+```
+
+### Option 2: Scoped Package & CLI (GitHub / Local Tarball — Not Yet Published on npmjs.org)
+> Note: `@trungtien-org/folio-ui` and `@trungtien-org/folio-ui-cli` are currently distributed via GitHub source / local tarball (`npm pack`) and are not yet published on `npmjs.org`. Do NOT install the unscoped `folio-ui` name from npmjs.org (that unscoped package belongs to an unrelated project).
+
+```bash
+# Build & run CLI / MCP server locally from GitHub clone or tarball:
+node packages/cli/dist/index.js list
+node packages/cli/dist/index.js add folio-provider stamp-button
+node packages/cli/dist/index.js skill list
+node packages/cli/dist/index.js mcp
+```
+
+## Materials & HTML Attributes
+- `data-folio-theme`: `"risograph"` | `"broadsheet"` | `"notebook"` | `"blueprint"` | `"zine"`
+- `data-folio-mode`: `"light"` | `"dark"`
+- `data-folio-grain`: `"true"` | `"false"`
+- `data-folio-bleed`: `"true"` | `"false"`
+- `data-folio-reduced-motion`: `"true"` | `"false"`
+
+## Bilingual Editorial Typography (EN / VI)
+- Display Serif: `Fraunces`, `Newsreader`
+- Body Serif: `Source Serif 4`
+- UI Sans: `Be Vietnam Pro`
+- Technical Mono: `IBM Plex Mono` (100% monospace in Blueprint theme)
+
+## Foundation Registry Items (3)
+- **Folio Styles & 5 Print Materials** (`folio-styles`): Core --folio-* CSS tokens, GPU-safe tiled SVG feTurbulence paper grain, print primitives (.folio-paper, .folio-sheet, .folio-overprint, .folio-drop-cap, .folio-highlight), and 5 materials (risograph, broadsheet, notebook, blueprint, zine) in Light & Dark modes. — Docs: `https://trungtien-org.github.io/folio-ui/docs/folio-styles` · Registry: `https://trungtien-org.github.io/folio-ui/r/folio-styles.json`
+- **FolioProvider, Paper Audio & Halftone Engine** (`folio-provider`): Context provider for switching 5 print materials, light/dark modes, paper grain, ink bleed, prefers-reduced-motion & prefers-color-scheme, SSR-safe tactile paper/stamp Web Audio synth, and deterministic Risograph halftone canvas engine. — Docs: `https://trungtien-org.github.io/folio-ui/docs/folio-provider` · Registry: `https://trungtien-org.github.io/folio-ui/r/folio-provider.json`
+- **Folio Editorial Ink Icons (52 × 24×24)** (`folio-icons`): 52 custom hand-crafted 24x24 editorial, printmaking, stationery & drafting SVG icons with FOLIO_ICONS map and category metadata. — Docs: `https://trungtien-org.github.io/folio-ui/docs/folio-icons` · Registry: `https://trungtien-org.github.io/folio-ui/r/folio-icons.json`
+
+## Base Components (53)
+- **Accordion** (`accordion`): Accessible Base UI ruled editorial accordion for colophons, FAQs, and footnotes. — Docs: `https://trungtien-org.github.io/folio-ui/docs/accordion` · Registry: `https://trungtien-org.github.io/folio-ui/r/accordion.json`
+- **Action Button** (`action-button`): Stateful tactile button supporting idle, loading, success, and error states with async action handling and ink-stamp confirmation. — Docs: `https://trungtien-org.github.io/folio-ui/docs/action-button` · Registry: `https://trungtien-org.github.io/folio-ui/r/action-button.json`
+- **Alert Dialog** (`alert-dialog`): Accessible Base UI confirmation sheet for high-consequence actions. — Docs: `https://trungtien-org.github.io/folio-ui/docs/alert-dialog` · Registry: `https://trungtien-org.github.io/folio-ui/r/alert-dialog.json`
+- **Alert** (`alert`): Editorial notice callout and press errata banner with semantic ink accents. — Docs: `https://trungtien-org.github.io/folio-ui/docs/alert` · Registry: `https://trungtien-org.github.io/folio-ui/r/alert.json`
+- **Animated Number** (`animated-number`): Smooth interpolated tabular editorial numeral for issue numbers, print runs, and KPI metrics. — Docs: `https://trungtien-org.github.io/folio-ui/docs/animated-number` · Registry: `https://trungtien-org.github.io/folio-ui/r/animated-number.json`
+- **Announcement Bar** (`announcement-bar`): Special-edition editorial ribbon banner with kicker badge, optional live countdown, CTA, and tear-off dismiss. — Docs: `https://trungtien-org.github.io/folio-ui/docs/announcement-bar` · Registry: `https://trungtien-org.github.io/folio-ui/r/announcement-bar.json`
+- **Avatar** (`avatar`): Editorial author portrait medallion with monogram fallback. — Docs: `https://trungtien-org.github.io/folio-ui/docs/avatar` · Registry: `https://trungtien-org.github.io/folio-ui/r/avatar.json`
+- **Badge** (`badge`): Editorial press stamp, catalog tag, and ink-spot badge across 5 materials. — Docs: `https://trungtien-org.github.io/folio-ui/docs/badge` · Registry: `https://trungtien-org.github.io/folio-ui/r/badge.json`
+- **Breadcrumb** (`breadcrumb`): Editorial section path breadcrumb with hairline slash dividers. — Docs: `https://trungtien-org.github.io/folio-ui/docs/breadcrumb` · Registry: `https://trungtien-org.github.io/folio-ui/r/breadcrumb.json`
+- **Button** (`button`): Tactile paper-press button with primary, outline, ghost, editorial, ink, and destructive variants. — Docs: `https://trungtien-org.github.io/folio-ui/docs/button` · Registry: `https://trungtien-org.github.io/folio-ui/r/button.json`
+- **Calendar** (`calendar`): Tear-off archival press & Midori monthly calendar sheet with date selection and issue highlights. — Docs: `https://trungtien-org.github.io/folio-ui/docs/calendar` · Registry: `https://trungtien-org.github.io/folio-ui/r/calendar.json`
+- **Card** (`card`): Tactile printed sheet card with header, folio number, title, description, content, and footer. — Docs: `https://trungtien-org.github.io/folio-ui/docs/card` · Registry: `https://trungtien-org.github.io/folio-ui/r/card.json`
+- **Carousel** (`carousel`): Editorial magazine spread and print plate carousel with folio page index (01 / 04), keyboard controls, and page-turn audio. — Docs: `https://trungtien-org.github.io/folio-ui/docs/carousel` · Registry: `https://trungtien-org.github.io/folio-ui/r/carousel.json`
+- **Checkbox** (`checkbox`): Accessible Base UI checkbox with crisp hand-checked ink stroke. — Docs: `https://trungtien-org.github.io/folio-ui/docs/checkbox` · Registry: `https://trungtien-org.github.io/folio-ui/r/checkbox.json`
+- **Code Block** (`code-block`): Archival press specimen code block with filename header, wrap/scroll toggle, and one-click copy. — Docs: `https://trungtien-org.github.io/folio-ui/docs/code-block` · Registry: `https://trungtien-org.github.io/folio-ui/r/code-block.json`
+- **Collapsible** (`collapsible`): Accessible Base UI expandable archival foldout section. — Docs: `https://trungtien-org.github.io/folio-ui/docs/collapsible` · Registry: `https://trungtien-org.github.io/folio-ui/r/collapsible.json`
+- **Combobox** (`combobox`): Searchable archival index-card combobox with live filtering, keyboard navigation, and clearable selection. — Docs: `https://trungtien-org.github.io/folio-ui/docs/combobox` · Registry: `https://trungtien-org.github.io/folio-ui/r/combobox.json`
+- **Command Menu** (`command-menu`): Keyboard-first editorial catalog search & command palette (Cmd/Ctrl+K). — Docs: `https://trungtien-org.github.io/folio-ui/docs/command-menu` · Registry: `https://trungtien-org.github.io/folio-ui/r/command-menu.json`
+- **Context Menu** (`context-menu`): Right-click index-card context menu with editorial shortcuts, separators, and destructive press ink items. — Docs: `https://trungtien-org.github.io/folio-ui/docs/context-menu` · Registry: `https://trungtien-org.github.io/folio-ui/r/context-menu.json`
+- **Countdown** (`countdown`): Tear-off press calendar countdown displaying days, hours, minutes, and seconds with horizontal fold hairline. — Docs: `https://trungtien-org.github.io/folio-ui/docs/countdown` · Registry: `https://trungtien-org.github.io/folio-ui/r/countdown.json`
+- **Date Picker** (`date-picker`): Archival publication date selector pairing a tactile ruled trigger with the tear-off Calendar sheet. — Docs: `https://trungtien-org.github.io/folio-ui/docs/date-picker` · Registry: `https://trungtien-org.github.io/folio-ui/r/date-picker.json`
+- **Dialog** (`dialog`): Accessible Base UI printed-sheet modal dialog with archival backdrop. — Docs: `https://trungtien-org.github.io/folio-ui/docs/dialog` · Registry: `https://trungtien-org.github.io/folio-ui/r/dialog.json`
+- **Drawer** (`drawer`): Tactile archival filing drawer sliding from the bottom or side with paper pull-handle and keyboard ESC dismissal. — Docs: `https://trungtien-org.github.io/folio-ui/docs/drawer` · Registry: `https://trungtien-org.github.io/folio-ui/r/drawer.json`
+- **Dropdown Menu** (`dropdown-menu`): Accessible Base UI press-index dropdown menu with keyboard navigation. — Docs: `https://trungtien-org.github.io/folio-ui/docs/dropdown-menu` · Registry: `https://trungtien-org.github.io/folio-ui/r/dropdown-menu.json`
+- **File Dropzone** (`file-dropzone`): Manuscript & press plate drop tray with architectural crop-mark corners, drag highlight, and uploaded proof list. — Docs: `https://trungtien-org.github.io/folio-ui/docs/file-dropzone` · Registry: `https://trungtien-org.github.io/folio-ui/r/file-dropzone.json`
+- **Form Field** (`form-field`): Editorial form field wrapper with label, optional catalog code, required indicator, margin hint, and errata validation text. — Docs: `https://trungtien-org.github.io/folio-ui/docs/form-field` · Registry: `https://trungtien-org.github.io/folio-ui/r/form-field.json`
+- **Hold Button** (`hold-button`): Press-and-hold confirmation button with rising soy-ink fill progress and rubber-stamp audio thud on completion. — Docs: `https://trungtien-org.github.io/folio-ui/docs/hold-button` · Registry: `https://trungtien-org.github.io/folio-ui/r/hold-button.json`
+- **Hover Card** (`hover-card`): Accessible Base UI citation/glossary preview card on hover. — Docs: `https://trungtien-org.github.io/folio-ui/docs/hover-card` · Registry: `https://trungtien-org.github.io/folio-ui/r/hover-card.json`
+- **Input Group** (`input-group`): Stationery input wrapper with prefix/suffix addons for currency, GSM paper weights, ISSN codes, or inline actions. — Docs: `https://trungtien-org.github.io/folio-ui/docs/input-group` · Registry: `https://trungtien-org.github.io/folio-ui/r/input-group.json`
+- **Input** (`input`): Paper-form text input with standard recessed or stationery ruled-line style. — Docs: `https://trungtien-org.github.io/folio-ui/docs/input` · Registry: `https://trungtien-org.github.io/folio-ui/r/input.json`
+- **Kbd** (`kbd`): Mechanical typewriter keycap badge for keyboard shortcuts. — Docs: `https://trungtien-org.github.io/folio-ui/docs/kbd` · Registry: `https://trungtien-org.github.io/folio-ui/r/kbd.json`
+- **OTP Input** (`otp-input`): Six-cell publication verification and press code input with paste support, auto-advance, and backspace navigation. — Docs: `https://trungtien-org.github.io/folio-ui/docs/otp-input` · Registry: `https://trungtien-org.github.io/folio-ui/r/otp-input.json`
+- **Pagination** (`pagination`): Folio page-number pagination bar styled like archival journal folios. — Docs: `https://trungtien-org.github.io/folio-ui/docs/pagination` · Registry: `https://trungtien-org.github.io/folio-ui/r/pagination.json`
+- **Popover** (`popover`): Accessible Base UI floating paper note popover. — Docs: `https://trungtien-org.github.io/folio-ui/docs/popover` · Registry: `https://trungtien-org.github.io/folio-ui/r/popover.json`
+- **Progress** (`progress`): Accessible Base UI press-run progress bar with halftone track texture. — Docs: `https://trungtien-org.github.io/folio-ui/docs/progress` · Registry: `https://trungtien-org.github.io/folio-ui/r/progress.json`
+- **Radio Group** (`radio-group`): Accessible Base UI radio group styled like archival catalog checkboxes. — Docs: `https://trungtien-org.github.io/folio-ui/docs/radio-group` · Registry: `https://trungtien-org.github.io/folio-ui/r/radio-group.json`
+- **Resizable** (`resizable`): Pointer-draggable editorial column split divider with hairline grip rule and live proportion ratio indicator. — Docs: `https://trungtien-org.github.io/folio-ui/docs/resizable` · Registry: `https://trungtien-org.github.io/folio-ui/r/resizable.json`
+- **Scroll Area** (`scroll-area`): Accessible Base UI archival scrollable viewport with slim hairline scrollbar. — Docs: `https://trungtien-org.github.io/folio-ui/docs/scroll-area` · Registry: `https://trungtien-org.github.io/folio-ui/r/scroll-area.json`
+- **Secret Field** (`secret-field`): Archival press key & API secret field with redacted ink masking, show/hide toggle, and one-click copy. — Docs: `https://trungtien-org.github.io/folio-ui/docs/secret-field` · Registry: `https://trungtien-org.github.io/folio-ui/r/secret-field.json`
+- **Select** (`select`): Accessible Base UI editorial dropdown select with crisp ink items. — Docs: `https://trungtien-org.github.io/folio-ui/docs/select` · Registry: `https://trungtien-org.github.io/folio-ui/r/select.json`
+- **Separator** (`separator`): Accessible editorial rule separator: hairline, double-press, or perforated. — Docs: `https://trungtien-org.github.io/folio-ui/docs/separator` · Registry: `https://trungtien-org.github.io/folio-ui/r/separator.json`
+- **Sheet** (`sheet`): Slide-out editorial folio drawer powered by Base UI Dialog. — Docs: `https://trungtien-org.github.io/folio-ui/docs/sheet` · Registry: `https://trungtien-org.github.io/folio-ui/r/sheet.json`
+- **Skeleton** (`skeleton`): Quiet uncoated-paper loading placeholder block. — Docs: `https://trungtien-org.github.io/folio-ui/docs/skeleton` · Registry: `https://trungtien-org.github.io/folio-ui/r/skeleton.json`
+- **Slider** (`slider`): Accessible Base UI drafting ruler slider with tick markings and live value label. — Docs: `https://trungtien-org.github.io/folio-ui/docs/slider` · Registry: `https://trungtien-org.github.io/folio-ui/r/slider.json`
+- **Spinner** (`spinner`): Rotating print-registration target spinner for pending operations. — Docs: `https://trungtien-org.github.io/folio-ui/docs/spinner` · Registry: `https://trungtien-org.github.io/folio-ui/r/spinner.json`
+- **Switch** (`switch`): Accessible Base UI mechanical press switch with paper-tab thumb. — Docs: `https://trungtien-org.github.io/folio-ui/docs/switch` · Registry: `https://trungtien-org.github.io/folio-ui/r/switch.json`
+- **Table** (`table`): Financial broadsheet and archival ledger table with hairline rules and tabular numerals. — Docs: `https://trungtien-org.github.io/folio-ui/docs/table` · Registry: `https://trungtien-org.github.io/folio-ui/r/table.json`
+- **Tabs** (`tabs`): Accessible Base UI editorial index-folder tabs with crisp ink underline. — Docs: `https://trungtien-org.github.io/folio-ui/docs/tabs` · Registry: `https://trungtien-org.github.io/folio-ui/r/tabs.json`
+- **Tag Input** (`tag-input`): Library classification tag input supporting Enter/comma entry, Backspace removal, and quick catalog suggestions. — Docs: `https://trungtien-org.github.io/folio-ui/docs/tag-input` · Registry: `https://trungtien-org.github.io/folio-ui/r/tag-input.json`
+- **Textarea** (`textarea`): Multi-line editorial manuscript or ruled notebook textarea. — Docs: `https://trungtien-org.github.io/folio-ui/docs/textarea` · Registry: `https://trungtien-org.github.io/folio-ui/r/textarea.json`
+- **Toast** (`toast`): Tactile paper-slip toast notification queue with useFolioToast hook. — Docs: `https://trungtien-org.github.io/folio-ui/docs/toast` · Registry: `https://trungtien-org.github.io/folio-ui/r/toast.json`
+- **Toggle Group** (`toggle-group`): Accessible Base UI press-plate segmented toggle group. — Docs: `https://trungtien-org.github.io/folio-ui/docs/toggle-group` · Registry: `https://trungtien-org.github.io/folio-ui/r/toggle-group.json`
+- **Tooltip** (`tooltip`): Accessible Base UI marginalia tooltip on hover or focus. — Docs: `https://trungtien-org.github.io/folio-ui/docs/tooltip` · Registry: `https://trungtien-org.github.io/folio-ui/r/tooltip.json`
+
+## Signature Tactile Print Blocks, Studios & Templates (50)
+- **AI Agent Card** (`ai-agent-card`): Editorial AI assistant desk card displaying live researching/citing/drafting status, verified source citations, and press controls. — Docs: `https://trungtien-org.github.io/folio-ui/docs/ai-agent-card` · Registry: `https://trungtien-org.github.io/folio-ui/r/ai-agent-card.json`
+- **App Shell** (`app-shell`): Editorial publishing workspace frame combining a collapsible index sidebar, masthead header, paper stage, and colophon status bar. — Docs: `https://trungtien-org.github.io/folio-ui/docs/app-shell` · Registry: `https://trungtien-org.github.io/folio-ui/r/app-shell.json`
+- **Audio Article Player** (`audio-article-player`): Narrated editorial article & podcast player with interactive ink-bar waveform scrub, playback speed control, and chapters. — Docs: `https://trungtien-org.github.io/folio-ui/docs/audio-article-player` · Registry: `https://trungtien-org.github.io/folio-ui/r/audio-article-player.json`
+- **Auth Card** (`auth-card`): Archival reader library card & sign-in/register form with card number stamp, mode switch, and submission feedback. — Docs: `https://trungtien-org.github.io/folio-ui/docs/auth-card` · Registry: `https://trungtien-org.github.io/folio-ui/r/auth-card.json`
+- **Blueprint Frame & Title Block** (`blueprint-frame`): Architectural cyanotype drafting frame with corner crop marks and engineering title block. — Docs: `https://trungtien-org.github.io/folio-ui/docs/blueprint-frame` · Registry: `https://trungtien-org.github.io/folio-ui/r/blueprint-frame.json`
+- **Bookmark Ribbon** (`bookmark-ribbon`): Satin/linen swallowtail bookmark ribbon with chapter index and reading progress indicator. — Docs: `https://trungtien-org.github.io/folio-ui/docs/bookmark-ribbon` · Registry: `https://trungtien-org.github.io/folio-ui/r/bookmark-ribbon.json`
+- **Control Center** (`control-center`): Tactile press control panel wired to live FolioProvider state for switching materials, mode, grain, ink bleed, audio, and motion. — Docs: `https://trungtien-org.github.io/folio-ui/docs/control-center` · Registry: `https://trungtien-org.github.io/folio-ui/r/control-center.json`
+- **Data Flow** (`data-flow`): Editorial & press workflow node diagram with ink-drawn connectors, clickable stage inspection, and status stamps. — Docs: `https://trungtien-org.github.io/folio-ui/docs/data-flow` · Registry: `https://trungtien-org.github.io/folio-ui/r/data-flow.json`
+- **Data Table** (`data-table`): Editorial ledger data table with live search, column sorting, row selection checkboxes, status stamps, and pagination. — Docs: `https://trungtien-org.github.io/folio-ui/docs/data-table` · Registry: `https://trungtien-org.github.io/folio-ui/r/data-table.json`
+- **Drop Cap Article, Pull Quote & Colophon** (`drop-cap-article`): Long-form literary article container with ornamental drop cap, pull quotes, and book colophon. — Docs: `https://trungtien-org.github.io/folio-ui/docs/drop-cap-article` · Registry: `https://trungtien-org.github.io/folio-ui/r/drop-cap-article.json`
+- **Editorial 404** (`editorial-404`): Interactive 'Missing Folio Page' 404 specimen with torn-sheet styling, archive drawer flip, and interactive missing-page rubber stamp. — Docs: `https://trungtien-org.github.io/folio-ui/docs/editorial-404` · Registry: `https://trungtien-org.github.io/folio-ui/r/editorial-404.json`
+- **Editorial Chart** (`editorial-chart`): New York Times / The Economist / Tufte-inspired SVG chart supporting bar, line, and sparkline views with direct ink labels. — Docs: `https://trungtien-org.github.io/folio-ui/docs/editorial-chart` · Registry: `https://trungtien-org.github.io/folio-ui/r/editorial-chart.json`
+- **Editorial Grid & Masthead** (`editorial-grid`): Broadsheet and magazine multi-column layout with hairline column dividers and material-adaptive dateline masthead. — Docs: `https://trungtien-org.github.io/folio-ui/docs/editorial-grid` · Registry: `https://trungtien-org.github.io/folio-ui/r/editorial-grid.json`
+- **Execution Trace** (`execution-trace`): Step-by-step editorial & AI execution ledger with timestamps, token counts, expandable tool transcripts, and pass stamps. — Docs: `https://trungtien-org.github.io/folio-ui/docs/execution-trace` · Registry: `https://trungtien-org.github.io/folio-ui/r/execution-trace.json`
+- **Export Panel** (`export-panel`): Print & code export slip supporting PDF, PNG, JSX, and JSON outputs with paper size, DPI, bleed toggle, and instant download/copy. — Docs: `https://trungtien-org.github.io/folio-ui/docs/export-panel` · Registry: `https://trungtien-org.github.io/folio-ui/r/export-panel.json`
+- **Field Notebook Entry** (`field-notebook-entry`): Midori/Hobonichi-inspired dated field journal entry with stitched spine, dot-grid surface, and tags. — Docs: `https://trungtien-org.github.io/folio-ui/docs/field-notebook-entry` · Registry: `https://trungtien-org.github.io/folio-ui/r/field-notebook-entry.json`
+- **Floating Dock** (`floating-dock`): Tactile stationery floating toolbar dock with editorial tools (pen, ruler, stamp, loupe, swatches), active ink dot, and press audio. — Docs: `https://trungtien-org.github.io/folio-ui/docs/floating-dock` · Registry: `https://trungtien-org.github.io/folio-ui/r/floating-dock.json`
+- **Focus Timer** (`focus-timer`): Editorial writing & typesetting Pomodoro timer with Focus/Break presets, live countdown, and session logbook. — Docs: `https://trungtien-org.github.io/folio-ui/docs/focus-timer` · Registry: `https://trungtien-org.github.io/folio-ui/r/focus-timer.json`
+- **Folder Deck** (`folder-deck`): Stacked Manila archival dossier folders with staggered clickable index tabs, file counts, and open sheet contents. — Docs: `https://trungtien-org.github.io/folio-ui/docs/folder-deck` · Registry: `https://trungtien-org.github.io/folio-ui/r/folder-deck.json`
+- **Folio Theme Switcher** (`folio-theme-switcher`): Interactive paper-swatch selector for switching all 5 print materials, Light/Dark, Paper Grain, and Sound FX. — Docs: `https://trungtien-org.github.io/folio-ui/docs/folio-theme-switcher` · Registry: `https://trungtien-org.github.io/folio-ui/r/folio-theme-switcher.json`
+- **Full Chat** (`full-chat`): Multi-channel newsroom & editorial AI desk chat workspace with channel index, cited replies, and live message composer. — Docs: `https://trungtien-org.github.io/folio-ui/docs/full-chat` · Registry: `https://trungtien-org.github.io/folio-ui/r/full-chat.json`
+- **Index Card** (`index-card`): Archival library index card and tabbed IndexCardDeck with catalog rules and red header line. — Docs: `https://trungtien-org.github.io/folio-ui/docs/index-card` · Registry: `https://trungtien-org.github.io/folio-ui/r/index-card.json`
+- **Kanban Board** (`kanban-board`): Newsroom & editorial desk Kanban board (Ideas → Editing → Typesetting → Press Ready) with interactive stage movement and quick card entry. — Docs: `https://trungtien-org.github.io/folio-ui/docs/kanban-board` · Registry: `https://trungtien-org.github.io/folio-ui/r/kanban-board.json`
+- **Leaderboard** (`leaderboard`): Ranked editorial bestseller and issue leaderboard with Roman ordinal badges, ink coverage bars, and edition metadata. — Docs: `https://trungtien-org.github.io/folio-ui/docs/leaderboard` · Registry: `https://trungtien-org.github.io/folio-ui/r/leaderboard.json`
+- **Margin Note (Tufte Sidenote)** (`margin-note`): Edward Tufte-inspired sidenote anchored in the desktop margin with graceful inline disclosure on mobile. — Docs: `https://trungtien-org.github.io/folio-ui/docs/margin-note` · Registry: `https://trungtien-org.github.io/folio-ui/r/margin-note.json`
+- **Marketing Showcase** (`marketing-showcase`): Broadsheet editorial feature spread with numbered feature columns, pull quote, specimen metrics, and press CTA bar. — Docs: `https://trungtien-org.github.io/folio-ui/docs/marketing-showcase` · Registry: `https://trungtien-org.github.io/folio-ui/r/marketing-showcase.json`
+- **Notification Center** (`notification-center`): Editorial correspondence & press alerts tray with All/Unread filters, per-item mark-read, and bulk clear. — Docs: `https://trungtien-org.github.io/folio-ui/docs/notification-center` · Registry: `https://trungtien-org.github.io/folio-ui/r/notification-center.json`
+- **Palette Picker** (`palette-picker`): Risograph soy-ink swatch book & paper stock picker with live duotone multiply overprint preview and CSS token copy. — Docs: `https://trungtien-org.github.io/folio-ui/docs/palette-picker` · Registry: `https://trungtien-org.github.io/folio-ui/r/palette-picker.json`
+- **Perforated Ticket** (`perforated-ticket`): Tactile event or press admission ticket with semicircular punch notches and interactive tear-off stub. — Docs: `https://trungtien-org.github.io/folio-ui/docs/perforated-ticket` · Registry: `https://trungtien-org.github.io/folio-ui/r/perforated-ticket.json`
+- **Press Terminal** (`press-terminal`): Interactive publishing & print-shop command console supporting built-in commands (help, status, proof, inks, clear). — Docs: `https://trungtien-org.github.io/folio-ui/docs/press-terminal` · Registry: `https://trungtien-org.github.io/folio-ui/r/press-terminal.json`
+- **Pricing Table** (`pricing-table`): Print & SaaS subscription tiers with Monthly/Annual billing toggle, savings stamp, editorial feature list, and highlighted patron tier. — Docs: `https://trungtien-org.github.io/folio-ui/docs/pricing-table` · Registry: `https://trungtien-org.github.io/folio-ui/r/pricing-table.json`
+- **Project Checklist** (`project-checklist`): Pre-press proofing & QA checklist with pencil strikethrough marks, completion meter, and interactive PASS rubber stamp. — Docs: `https://trungtien-org.github.io/folio-ui/docs/project-checklist` · Registry: `https://trungtien-org.github.io/folio-ui/r/project-checklist.json`
+- **Prompt Library** (`prompt-library`): Archival index-card drawer of reusable editorial & AI prompts with category tabs, live search, and instant copy. — Docs: `https://trungtien-org.github.io/folio-ui/docs/prompt-library` · Registry: `https://trungtien-org.github.io/folio-ui/r/prompt-library.json`
+- **Questionnaire** (`questionnaire`): Multi-step reader survey and editorial intake slip with step pagination, selectable options, and stamped completion receipt. — Docs: `https://trungtien-org.github.io/folio-ui/docs/questionnaire` · Registry: `https://trungtien-org.github.io/folio-ui/r/questionnaire.json`
+- **Receipt Slip** (`receipt-slip`): Tactile bookstore and print-shop receipt slip with serrated paper edges, ledger rows, and paid stamp. — Docs: `https://trungtien-org.github.io/folio-ui/docs/receipt-slip` · Registry: `https://trungtien-org.github.io/folio-ui/r/receipt-slip.json`
+- **Risograph Duotone Canvas** (`risograph-duotone-canvas`): Real HTML5 Canvas 2-to-3 soy ink halftone separation engine with registration offset and PNG export. — Docs: `https://trungtien-org.github.io/folio-ui/docs/risograph-duotone-canvas` · Registry: `https://trungtien-org.github.io/folio-ui/r/risograph-duotone-canvas.json`
+- **Stamp Button** (`stamp-button`): Tactile rubber-stamp button that thuds down with press audio and leaves a weathered ink imprint. — Docs: `https://trungtien-org.github.io/folio-ui/docs/stamp-button` · Registry: `https://trungtien-org.github.io/folio-ui/r/stamp-button.json`
+- **Stat Bar** (`stat-bar`): Broadsheet editorial KPI ticker strip with hairline column dividers, tabular numerals, and delta badges. — Docs: `https://trungtien-org.github.io/folio-ui/docs/stat-bar` · Registry: `https://trungtien-org.github.io/folio-ui/r/stat-bar.json`
+- **Zine & Broadsheet Layout Composer** (`studio-layout-composer`): Interactive editorial spread composer switching between Broadsheet 3-column, Tufte Margin-Note Essay, and Zine Collage with copyable JSX. — Docs: `https://trungtien-org.github.io/folio-ui/docs/studio-layout-composer` · Registry: `https://trungtien-org.github.io/folio-ui/r/studio-layout-composer.json`
+- **Risograph Layer & Halftone Studio** (`studio-risograph`): Interactive 2-to-3 drum Risograph print studio with official soy inks, halftone screen controls, registration shift, image upload, and PNG/JSX export. — Docs: `https://trungtien-org.github.io/folio-ui/docs/studio-risograph` · Registry: `https://trungtien-org.github.io/folio-ui/r/studio-risograph.json`
+- **Stamp & Wax Seal Maker** (`studio-stamp-seal`): Interactive studio to design custom rubber ink stamps and embossed wax seals, test-stamp onto a live paper sheet, and copy JSX. — Docs: `https://trungtien-org.github.io/folio-ui/docs/studio-stamp-seal` · Registry: `https://trungtien-org.github.io/folio-ui/r/studio-stamp-seal.json`
+- **Template: Digital Magazine** (`template-digital-magazine`): Full-app interactive bilingual digital broadsheet & literary magazine with issue selector, drop caps, Tufte margin notes, bookmark ribbon, and reader colophon. — Docs: `https://trungtien-org.github.io/folio-ui/docs/template-digital-magazine` · Registry: `https://trungtien-org.github.io/folio-ui/r/template-digital-magazine.json`
+- **Template: Research Field-Notebook & AI Reader** (`template-field-notebook`): Interactive research notebook and AI reading companion with archival index card deck, dated field entries, washi highlights, and interactive citation synthesis. — Docs: `https://trungtien-org.github.io/folio-ui/docs/template-field-notebook` · Registry: `https://trungtien-org.github.io/folio-ui/r/template-field-notebook.json`
+- **Template: Indie Bookstore & Publishing House** (`template-indie-bookstore`): Interactive independent publishing house & bookstore with edition filters, live cart generating a serrated ReceiptSlip, perforated launch ticket, and stamp-to-checkout. — Docs: `https://trungtien-org.github.io/folio-ui/docs/template-indie-bookstore` · Registry: `https://trungtien-org.github.io/folio-ui/r/template-indie-bookstore.json`
+- **Template: Print Studio & Risograph Portfolio** (`template-print-studio`): Full Risograph print studio portfolio & greeting card press room with live 2-color halftone separation preview, print edition archive, and interactive commission order estimator. — Docs: `https://trungtien-org.github.io/folio-ui/docs/template-print-studio` · Registry: `https://trungtien-org.github.io/folio-ui/r/template-print-studio.json`
+- **Timeline** (`timeline`): Archival publication chronicle & edition timeline with hairline vertical spine, edition markers, and expandable colophon notes. — Docs: `https://trungtien-org.github.io/folio-ui/docs/timeline` · Registry: `https://trungtien-org.github.io/folio-ui/r/timeline.json`
+- **Uptime Heatmap** (`uptime-heatmap`): 90-day Risograph halftone dot-screen activity & press uptime heatmap with interactive day inspection and intensity legend. — Docs: `https://trungtien-org.github.io/folio-ui/docs/uptime-heatmap` · Registry: `https://trungtien-org.github.io/folio-ui/r/uptime-heatmap.json`
+- **Washi Note** (`washi-note`): Tactile stationery note pinned with translucent patterned Japanese washi tape strips. — Docs: `https://trungtien-org.github.io/folio-ui/docs/washi-note` · Registry: `https://trungtien-org.github.io/folio-ui/r/washi-note.json`
+- **Wax Seal** (`wax-seal`): Embossed scalloped wax seal medallion with monogram, pigment variants, and press-to-seal SFX. — Docs: `https://trungtien-org.github.io/folio-ui/docs/wax-seal` · Registry: `https://trungtien-org.github.io/folio-ui/r/wax-seal.json`
+- **Weather Almanac** (`weather-almanac`): Classical newspaper almanac weather & barometric report with custom ink glyphs, city switcher, and 5-day forecast ledger. — Docs: `https://trungtien-org.github.io/folio-ui/docs/weather-almanac` · Registry: `https://trungtien-org.github.io/folio-ui/r/weather-almanac.json`
+
+## Full Registry & Machine-Readable Endpoints
+- Registry Index: `https://trungtien-org.github.io/folio-ui/r/registry.json`
+- Skills Catalog: `https://trungtien-org.github.io/folio-ui/skills/catalog.json`
+- LLMs Summary: `https://trungtien-org.github.io/folio-ui/llms.txt`
+- LLMs Full Guide: `https://trungtien-org.github.io/folio-ui/llms-full.txt`
+- Releases & Changelog: `https://trungtien-org.github.io/folio-ui/releases`
+
+
+---
+
+## Detailed Item Reference (106 items)
+
+### Folio Styles & 5 Print Materials (`folio-styles`)
+- Type: `registry:style`
+- Description: Core --folio-* CSS tokens, GPU-safe tiled SVG feTurbulence paper grain, print primitives (.folio-paper, .folio-sheet, .folio-overprint, .folio-drop-cap, .folio-highlight), and 5 materials (risograph, broadsheet, notebook, blueprint, zine) in Light & Dark modes.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/folio-styles.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/folio-styles`
+- npm dependencies: none
+- Registry dependencies: none
+- Target files: src/styles/folio/tokens.css, src/styles/folio/themes/risograph.css, src/styles/folio/themes/broadsheet.css, src/styles/folio/themes/notebook.css, src/styles/folio/themes/blueprint.css, src/styles/folio/themes/zine.css, src/styles/folio/index.css
+
+### FolioProvider, Paper Audio & Halftone Engine (`folio-provider`)
+- Type: `registry:ui`
+- Description: Context provider for switching 5 print materials, light/dark modes, paper grain, ink bleed, prefers-reduced-motion & prefers-color-scheme, SSR-safe tactile paper/stamp Web Audio synth, and deterministic Risograph halftone canvas engine.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/folio-provider.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/folio-provider`
+- npm dependencies: clsx, tailwind-merge
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-styles.json
+- Target files: src/lib/folio/types.ts, src/lib/folio/cn.ts, src/lib/folio/sound.ts, src/lib/folio/halftone.ts, src/components/ui/folio/folio-provider.tsx
+
+### Folio Editorial Ink Icons (52 × 24×24) (`folio-icons`)
+- Type: `registry:ui`
+- Description: 52 custom hand-crafted 24x24 editorial, printmaking, stationery & drafting SVG icons with FOLIO_ICONS map and category metadata.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/folio-icons.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/folio-icons`
+- npm dependencies: none
+- Registry dependencies: none
+- Target files: src/components/ui/folio/folio-icons.tsx
+
+### Accordion (`accordion`)
+- Type: `registry:ui`
+- Description: Accessible Base UI ruled editorial accordion for colophons, FAQs, and footnotes.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/accordion.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/accordion`
+- npm dependencies: @base-ui/react
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/accordion.tsx
+
+### Action Button (`action-button`)
+- Type: `registry:ui`
+- Description: Stateful tactile button supporting idle, loading, success, and error states with async action handling and ink-stamp confirmation.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/action-button.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/action-button`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json, https://trungtien-org.github.io/folio-ui/r/spinner.json
+- Target files: src/components/ui/folio/action-button.tsx
+
+### Alert Dialog (`alert-dialog`)
+- Type: `registry:ui`
+- Description: Accessible Base UI confirmation sheet for high-consequence actions.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/alert-dialog.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/alert-dialog`
+- npm dependencies: @base-ui/react
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/alert-dialog.tsx
+
+### Alert (`alert`)
+- Type: `registry:ui`
+- Description: Editorial notice callout and press errata banner with semantic ink accents.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/alert.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/alert`
+- npm dependencies: class-variance-authority
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/alert.tsx
+
+### Animated Number (`animated-number`)
+- Type: `registry:ui`
+- Description: Smooth interpolated tabular editorial numeral for issue numbers, print runs, and KPI metrics.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/animated-number.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/animated-number`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/animated-number.tsx
+
+### Announcement Bar (`announcement-bar`)
+- Type: `registry:ui`
+- Description: Special-edition editorial ribbon banner with kicker badge, optional live countdown, CTA, and tear-off dismiss.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/announcement-bar.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/announcement-bar`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/countdown.json, https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/announcement-bar.tsx
+
+### Avatar (`avatar`)
+- Type: `registry:ui`
+- Description: Editorial author portrait medallion with monogram fallback.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/avatar.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/avatar`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/avatar.tsx
+
+### Badge (`badge`)
+- Type: `registry:ui`
+- Description: Editorial press stamp, catalog tag, and ink-spot badge across 5 materials.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/badge.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/badge`
+- npm dependencies: class-variance-authority
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/badge.tsx
+
+### Breadcrumb (`breadcrumb`)
+- Type: `registry:ui`
+- Description: Editorial section path breadcrumb with hairline slash dividers.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/breadcrumb.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/breadcrumb`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/breadcrumb.tsx
+
+### Button (`button`)
+- Type: `registry:ui`
+- Description: Tactile paper-press button with primary, outline, ghost, editorial, ink, and destructive variants.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/button.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/button`
+- npm dependencies: class-variance-authority
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/button.tsx
+
+### Calendar (`calendar`)
+- Type: `registry:ui`
+- Description: Tear-off archival press & Midori monthly calendar sheet with date selection and issue highlights.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/calendar.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/calendar`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/calendar.tsx
+
+### Card (`card`)
+- Type: `registry:ui`
+- Description: Tactile printed sheet card with header, folio number, title, description, content, and footer.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/card.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/card`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/card.tsx
+
+### Carousel (`carousel`)
+- Type: `registry:ui`
+- Description: Editorial magazine spread and print plate carousel with folio page index (01 / 04), keyboard controls, and page-turn audio.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/carousel.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/carousel`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/carousel.tsx
+
+### Checkbox (`checkbox`)
+- Type: `registry:ui`
+- Description: Accessible Base UI checkbox with crisp hand-checked ink stroke.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/checkbox.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/checkbox`
+- npm dependencies: @base-ui/react
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/checkbox.tsx
+
+### Code Block (`code-block`)
+- Type: `registry:ui`
+- Description: Archival press specimen code block with filename header, wrap/scroll toggle, and one-click copy.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/code-block.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/code-block`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/code-block.tsx
+
+### Collapsible (`collapsible`)
+- Type: `registry:ui`
+- Description: Accessible Base UI expandable archival foldout section.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/collapsible.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/collapsible`
+- npm dependencies: @base-ui/react
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/collapsible.tsx
+
+### Combobox (`combobox`)
+- Type: `registry:ui`
+- Description: Searchable archival index-card combobox with live filtering, keyboard navigation, and clearable selection.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/combobox.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/combobox`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/combobox.tsx
+
+### Command Menu (`command-menu`)
+- Type: `registry:ui`
+- Description: Keyboard-first editorial catalog search & command palette (Cmd/Ctrl+K).
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/command-menu.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/command-menu`
+- npm dependencies: @base-ui/react
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/command-menu.tsx
+
+### Context Menu (`context-menu`)
+- Type: `registry:ui`
+- Description: Right-click index-card context menu with editorial shortcuts, separators, and destructive press ink items.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/context-menu.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/context-menu`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/context-menu.tsx
+
+### Countdown (`countdown`)
+- Type: `registry:ui`
+- Description: Tear-off press calendar countdown displaying days, hours, minutes, and seconds with horizontal fold hairline.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/countdown.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/countdown`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/countdown.tsx
+
+### Date Picker (`date-picker`)
+- Type: `registry:ui`
+- Description: Archival publication date selector pairing a tactile ruled trigger with the tear-off Calendar sheet.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/date-picker.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/date-picker`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/calendar.json, https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/date-picker.tsx
+
+### Dialog (`dialog`)
+- Type: `registry:ui`
+- Description: Accessible Base UI printed-sheet modal dialog with archival backdrop.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/dialog.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/dialog`
+- npm dependencies: @base-ui/react
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/dialog.tsx
+
+### Drawer (`drawer`)
+- Type: `registry:ui`
+- Description: Tactile archival filing drawer sliding from the bottom or side with paper pull-handle and keyboard ESC dismissal.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/drawer.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/drawer`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/drawer.tsx
+
+### Dropdown Menu (`dropdown-menu`)
+- Type: `registry:ui`
+- Description: Accessible Base UI press-index dropdown menu with keyboard navigation.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/dropdown-menu.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/dropdown-menu`
+- npm dependencies: @base-ui/react
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/dropdown-menu.tsx
+
+### File Dropzone (`file-dropzone`)
+- Type: `registry:ui`
+- Description: Manuscript & press plate drop tray with architectural crop-mark corners, drag highlight, and uploaded proof list.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/file-dropzone.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/file-dropzone`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/file-dropzone.tsx
+
+### Form Field (`form-field`)
+- Type: `registry:ui`
+- Description: Editorial form field wrapper with label, optional catalog code, required indicator, margin hint, and errata validation text.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/form-field.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/form-field`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/form-field.tsx
+
+### Hold Button (`hold-button`)
+- Type: `registry:ui`
+- Description: Press-and-hold confirmation button with rising soy-ink fill progress and rubber-stamp audio thud on completion.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/hold-button.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/hold-button`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/hold-button.tsx
+
+### Hover Card (`hover-card`)
+- Type: `registry:ui`
+- Description: Accessible Base UI citation/glossary preview card on hover.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/hover-card.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/hover-card`
+- npm dependencies: @base-ui/react
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/hover-card.tsx
+
+### Input Group (`input-group`)
+- Type: `registry:ui`
+- Description: Stationery input wrapper with prefix/suffix addons for currency, GSM paper weights, ISSN codes, or inline actions.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/input-group.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/input-group`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/input-group.tsx
+
+### Input (`input`)
+- Type: `registry:ui`
+- Description: Paper-form text input with standard recessed or stationery ruled-line style.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/input.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/input`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/input.tsx
+
+### Kbd (`kbd`)
+- Type: `registry:ui`
+- Description: Mechanical typewriter keycap badge for keyboard shortcuts.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/kbd.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/kbd`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/kbd.tsx
+
+### OTP Input (`otp-input`)
+- Type: `registry:ui`
+- Description: Six-cell publication verification and press code input with paste support, auto-advance, and backspace navigation.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/otp-input.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/otp-input`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/otp-input.tsx
+
+### Pagination (`pagination`)
+- Type: `registry:ui`
+- Description: Folio page-number pagination bar styled like archival journal folios.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/pagination.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/pagination`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/pagination.tsx
+
+### Popover (`popover`)
+- Type: `registry:ui`
+- Description: Accessible Base UI floating paper note popover.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/popover.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/popover`
+- npm dependencies: @base-ui/react
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/popover.tsx
+
+### Progress (`progress`)
+- Type: `registry:ui`
+- Description: Accessible Base UI press-run progress bar with halftone track texture.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/progress.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/progress`
+- npm dependencies: @base-ui/react
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/progress.tsx
+
+### Radio Group (`radio-group`)
+- Type: `registry:ui`
+- Description: Accessible Base UI radio group styled like archival catalog checkboxes.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/radio-group.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/radio-group`
+- npm dependencies: @base-ui/react
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/radio-group.tsx
+
+### Resizable (`resizable`)
+- Type: `registry:ui`
+- Description: Pointer-draggable editorial column split divider with hairline grip rule and live proportion ratio indicator.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/resizable.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/resizable`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/resizable.tsx
+
+### Scroll Area (`scroll-area`)
+- Type: `registry:ui`
+- Description: Accessible Base UI archival scrollable viewport with slim hairline scrollbar.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/scroll-area.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/scroll-area`
+- npm dependencies: @base-ui/react
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/scroll-area.tsx
+
+### Secret Field (`secret-field`)
+- Type: `registry:ui`
+- Description: Archival press key & API secret field with redacted ink masking, show/hide toggle, and one-click copy.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/secret-field.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/secret-field`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/secret-field.tsx
+
+### Select (`select`)
+- Type: `registry:ui`
+- Description: Accessible Base UI editorial dropdown select with crisp ink items.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/select.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/select`
+- npm dependencies: @base-ui/react
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/select.tsx
+
+### Separator (`separator`)
+- Type: `registry:ui`
+- Description: Accessible editorial rule separator: hairline, double-press, or perforated.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/separator.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/separator`
+- npm dependencies: @base-ui/react
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/separator.tsx
+
+### Sheet (`sheet`)
+- Type: `registry:ui`
+- Description: Slide-out editorial folio drawer powered by Base UI Dialog.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/sheet.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/sheet`
+- npm dependencies: @base-ui/react
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/sheet.tsx
+
+### Skeleton (`skeleton`)
+- Type: `registry:ui`
+- Description: Quiet uncoated-paper loading placeholder block.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/skeleton.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/skeleton`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/skeleton.tsx
+
+### Slider (`slider`)
+- Type: `registry:ui`
+- Description: Accessible Base UI drafting ruler slider with tick markings and live value label.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/slider.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/slider`
+- npm dependencies: @base-ui/react
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/slider.tsx
+
+### Spinner (`spinner`)
+- Type: `registry:ui`
+- Description: Rotating print-registration target spinner for pending operations.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/spinner.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/spinner`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/spinner.tsx
+
+### Switch (`switch`)
+- Type: `registry:ui`
+- Description: Accessible Base UI mechanical press switch with paper-tab thumb.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/switch.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/switch`
+- npm dependencies: @base-ui/react
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/switch.tsx
+
+### Table (`table`)
+- Type: `registry:ui`
+- Description: Financial broadsheet and archival ledger table with hairline rules and tabular numerals.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/table.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/table`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/table.tsx
+
+### Tabs (`tabs`)
+- Type: `registry:ui`
+- Description: Accessible Base UI editorial index-folder tabs with crisp ink underline.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/tabs.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/tabs`
+- npm dependencies: @base-ui/react
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/tabs.tsx
+
+### Tag Input (`tag-input`)
+- Type: `registry:ui`
+- Description: Library classification tag input supporting Enter/comma entry, Backspace removal, and quick catalog suggestions.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/tag-input.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/tag-input`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/tag-input.tsx
+
+### Textarea (`textarea`)
+- Type: `registry:ui`
+- Description: Multi-line editorial manuscript or ruled notebook textarea.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/textarea.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/textarea`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/textarea.tsx
+
+### Toast (`toast`)
+- Type: `registry:ui`
+- Description: Tactile paper-slip toast notification queue with useFolioToast hook.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/toast.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/toast`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/toast.tsx
+
+### Toggle Group (`toggle-group`)
+- Type: `registry:ui`
+- Description: Accessible Base UI press-plate segmented toggle group.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/toggle-group.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/toggle-group`
+- npm dependencies: @base-ui/react
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/toggle-group.tsx
+
+### Tooltip (`tooltip`)
+- Type: `registry:ui`
+- Description: Accessible Base UI marginalia tooltip on hover or focus.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/tooltip.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/tooltip`
+- npm dependencies: @base-ui/react
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/tooltip.tsx
+
+### AI Agent Card (`ai-agent-card`)
+- Type: `registry:block`
+- Description: Editorial AI assistant desk card displaying live researching/citing/drafting status, verified source citations, and press controls.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/ai-agent-card.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/ai-agent-card`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/ai-agent-card.tsx
+
+### App Shell (`app-shell`)
+- Type: `registry:block`
+- Description: Editorial publishing workspace frame combining a collapsible index sidebar, masthead header, paper stage, and colophon status bar.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/app-shell.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/app-shell`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/app-shell.tsx
+
+### Audio Article Player (`audio-article-player`)
+- Type: `registry:block`
+- Description: Narrated editorial article & podcast player with interactive ink-bar waveform scrub, playback speed control, and chapters.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/audio-article-player.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/audio-article-player`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/audio-article-player.tsx
+
+### Auth Card (`auth-card`)
+- Type: `registry:block`
+- Description: Archival reader library card & sign-in/register form with card number stamp, mode switch, and submission feedback.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/auth-card.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/auth-card`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/auth-card.tsx
+
+### Blueprint Frame & Title Block (`blueprint-frame`)
+- Type: `registry:block`
+- Description: Architectural cyanotype drafting frame with corner crop marks and engineering title block.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/blueprint-frame.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/blueprint-frame`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/blueprint-frame.tsx
+
+### Bookmark Ribbon (`bookmark-ribbon`)
+- Type: `registry:block`
+- Description: Satin/linen swallowtail bookmark ribbon with chapter index and reading progress indicator.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/bookmark-ribbon.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/bookmark-ribbon`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/bookmark-ribbon.tsx
+
+### Control Center (`control-center`)
+- Type: `registry:block`
+- Description: Tactile press control panel wired to live FolioProvider state for switching materials, mode, grain, ink bleed, audio, and motion.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/control-center.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/control-center`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/control-center.tsx
+
+### Data Flow (`data-flow`)
+- Type: `registry:block`
+- Description: Editorial & press workflow node diagram with ink-drawn connectors, clickable stage inspection, and status stamps.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/data-flow.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/data-flow`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/data-flow.tsx
+
+### Data Table (`data-table`)
+- Type: `registry:block`
+- Description: Editorial ledger data table with live search, column sorting, row selection checkboxes, status stamps, and pagination.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/data-table.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/data-table`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/data-table.tsx
+
+### Drop Cap Article, Pull Quote & Colophon (`drop-cap-article`)
+- Type: `registry:block`
+- Description: Long-form literary article container with ornamental drop cap, pull quotes, and book colophon.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/drop-cap-article.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/drop-cap-article`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/drop-cap-article.tsx
+
+### Editorial 404 (`editorial-404`)
+- Type: `registry:block`
+- Description: Interactive 'Missing Folio Page' 404 specimen with torn-sheet styling, archive drawer flip, and interactive missing-page rubber stamp.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/editorial-404.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/editorial-404`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/editorial-404.tsx
+
+### Editorial Chart (`editorial-chart`)
+- Type: `registry:block`
+- Description: New York Times / The Economist / Tufte-inspired SVG chart supporting bar, line, and sparkline views with direct ink labels.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/editorial-chart.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/editorial-chart`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/editorial-chart.tsx
+
+### Editorial Grid & Masthead (`editorial-grid`)
+- Type: `registry:block`
+- Description: Broadsheet and magazine multi-column layout with hairline column dividers and material-adaptive dateline masthead.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/editorial-grid.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/editorial-grid`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/editorial-grid.tsx
+
+### Execution Trace (`execution-trace`)
+- Type: `registry:block`
+- Description: Step-by-step editorial & AI execution ledger with timestamps, token counts, expandable tool transcripts, and pass stamps.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/execution-trace.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/execution-trace`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/execution-trace.tsx
+
+### Export Panel (`export-panel`)
+- Type: `registry:block`
+- Description: Print & code export slip supporting PDF, PNG, JSX, and JSON outputs with paper size, DPI, bleed toggle, and instant download/copy.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/export-panel.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/export-panel`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/export-panel.tsx
+
+### Field Notebook Entry (`field-notebook-entry`)
+- Type: `registry:block`
+- Description: Midori/Hobonichi-inspired dated field journal entry with stitched spine, dot-grid surface, and tags.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/field-notebook-entry.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/field-notebook-entry`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/field-notebook-entry.tsx
+
+### Floating Dock (`floating-dock`)
+- Type: `registry:block`
+- Description: Tactile stationery floating toolbar dock with editorial tools (pen, ruler, stamp, loupe, swatches), active ink dot, and press audio.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/floating-dock.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/floating-dock`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/floating-dock.tsx
+
+### Focus Timer (`focus-timer`)
+- Type: `registry:block`
+- Description: Editorial writing & typesetting Pomodoro timer with Focus/Break presets, live countdown, and session logbook.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/focus-timer.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/focus-timer`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/focus-timer.tsx
+
+### Folder Deck (`folder-deck`)
+- Type: `registry:block`
+- Description: Stacked Manila archival dossier folders with staggered clickable index tabs, file counts, and open sheet contents.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/folder-deck.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/folder-deck`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/folder-deck.tsx
+
+### Folio Theme Switcher (`folio-theme-switcher`)
+- Type: `registry:block`
+- Description: Interactive paper-swatch selector for switching all 5 print materials, Light/Dark, Paper Grain, and Sound FX.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/folio-theme-switcher.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/folio-theme-switcher`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/folio-theme-switcher.tsx
+
+### Full Chat (`full-chat`)
+- Type: `registry:block`
+- Description: Multi-channel newsroom & editorial AI desk chat workspace with channel index, cited replies, and live message composer.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/full-chat.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/full-chat`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/full-chat.tsx
+
+### Index Card (`index-card`)
+- Type: `registry:block`
+- Description: Archival library index card and tabbed IndexCardDeck with catalog rules and red header line.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/index-card.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/index-card`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/index-card.tsx
+
+### Kanban Board (`kanban-board`)
+- Type: `registry:block`
+- Description: Newsroom & editorial desk Kanban board (Ideas → Editing → Typesetting → Press Ready) with interactive stage movement and quick card entry.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/kanban-board.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/kanban-board`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/kanban-board.tsx
+
+### Leaderboard (`leaderboard`)
+- Type: `registry:block`
+- Description: Ranked editorial bestseller and issue leaderboard with Roman ordinal badges, ink coverage bars, and edition metadata.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/leaderboard.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/leaderboard`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/leaderboard.tsx
+
+### Margin Note (Tufte Sidenote) (`margin-note`)
+- Type: `registry:block`
+- Description: Edward Tufte-inspired sidenote anchored in the desktop margin with graceful inline disclosure on mobile.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/margin-note.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/margin-note`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/margin-note.tsx
+
+### Marketing Showcase (`marketing-showcase`)
+- Type: `registry:block`
+- Description: Broadsheet editorial feature spread with numbered feature columns, pull quote, specimen metrics, and press CTA bar.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/marketing-showcase.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/marketing-showcase`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/marketing-showcase.tsx
+
+### Notification Center (`notification-center`)
+- Type: `registry:block`
+- Description: Editorial correspondence & press alerts tray with All/Unread filters, per-item mark-read, and bulk clear.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/notification-center.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/notification-center`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/notification-center.tsx
+
+### Palette Picker (`palette-picker`)
+- Type: `registry:block`
+- Description: Risograph soy-ink swatch book & paper stock picker with live duotone multiply overprint preview and CSS token copy.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/palette-picker.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/palette-picker`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/palette-picker.tsx
+
+### Perforated Ticket (`perforated-ticket`)
+- Type: `registry:block`
+- Description: Tactile event or press admission ticket with semicircular punch notches and interactive tear-off stub.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/perforated-ticket.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/perforated-ticket`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/perforated-ticket.tsx
+
+### Press Terminal (`press-terminal`)
+- Type: `registry:block`
+- Description: Interactive publishing & print-shop command console supporting built-in commands (help, status, proof, inks, clear).
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/press-terminal.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/press-terminal`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/press-terminal.tsx
+
+### Pricing Table (`pricing-table`)
+- Type: `registry:block`
+- Description: Print & SaaS subscription tiers with Monthly/Annual billing toggle, savings stamp, editorial feature list, and highlighted patron tier.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/pricing-table.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/pricing-table`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/pricing-table.tsx
+
+### Project Checklist (`project-checklist`)
+- Type: `registry:block`
+- Description: Pre-press proofing & QA checklist with pencil strikethrough marks, completion meter, and interactive PASS rubber stamp.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/project-checklist.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/project-checklist`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/project-checklist.tsx
+
+### Prompt Library (`prompt-library`)
+- Type: `registry:block`
+- Description: Archival index-card drawer of reusable editorial & AI prompts with category tabs, live search, and instant copy.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/prompt-library.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/prompt-library`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/prompt-library.tsx
+
+### Questionnaire (`questionnaire`)
+- Type: `registry:block`
+- Description: Multi-step reader survey and editorial intake slip with step pagination, selectable options, and stamped completion receipt.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/questionnaire.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/questionnaire`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/questionnaire.tsx
+
+### Receipt Slip (`receipt-slip`)
+- Type: `registry:block`
+- Description: Tactile bookstore and print-shop receipt slip with serrated paper edges, ledger rows, and paid stamp.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/receipt-slip.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/receipt-slip`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/receipt-slip.tsx
+
+### Risograph Duotone Canvas (`risograph-duotone-canvas`)
+- Type: `registry:block`
+- Description: Real HTML5 Canvas 2-to-3 soy ink halftone separation engine with registration offset and PNG export.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/risograph-duotone-canvas.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/risograph-duotone-canvas`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/risograph-duotone-canvas.tsx
+
+### Stamp Button (`stamp-button`)
+- Type: `registry:block`
+- Description: Tactile rubber-stamp button that thuds down with press audio and leaves a weathered ink imprint.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/stamp-button.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/stamp-button`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/stamp-button.tsx
+
+### Stat Bar (`stat-bar`)
+- Type: `registry:block`
+- Description: Broadsheet editorial KPI ticker strip with hairline column dividers, tabular numerals, and delta badges.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/stat-bar.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/stat-bar`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/stat-bar.tsx
+
+### Zine & Broadsheet Layout Composer (`studio-layout-composer`)
+- Type: `registry:block`
+- Description: Interactive editorial spread composer switching between Broadsheet 3-column, Tufte Margin-Note Essay, and Zine Collage with copyable JSX.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/studio-layout-composer.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/studio-layout-composer`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/code-block.json, https://trungtien-org.github.io/folio-ui/r/drop-cap-article.json, https://trungtien-org.github.io/folio-ui/r/editorial-grid.json, https://trungtien-org.github.io/folio-ui/r/folio-provider.json, https://trungtien-org.github.io/folio-ui/r/margin-note.json, https://trungtien-org.github.io/folio-ui/r/stamp-button.json, https://trungtien-org.github.io/folio-ui/r/washi-note.json
+- Target files: src/components/ui/folio/studio-layout-composer.tsx
+
+### Risograph Layer & Halftone Studio (`studio-risograph`)
+- Type: `registry:block`
+- Description: Interactive 2-to-3 drum Risograph print studio with official soy inks, halftone screen controls, registration shift, image upload, and PNG/JSX export.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/studio-risograph.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/studio-risograph`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/button.json, https://trungtien-org.github.io/folio-ui/r/code-block.json, https://trungtien-org.github.io/folio-ui/r/folio-provider.json, https://trungtien-org.github.io/folio-ui/r/risograph-duotone-canvas.json
+- Target files: src/components/ui/folio/studio-risograph.tsx
+
+### Stamp & Wax Seal Maker (`studio-stamp-seal`)
+- Type: `registry:block`
+- Description: Interactive studio to design custom rubber ink stamps and embossed wax seals, test-stamp onto a live paper sheet, and copy JSX.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/studio-stamp-seal.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/studio-stamp-seal`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/button.json, https://trungtien-org.github.io/folio-ui/r/code-block.json, https://trungtien-org.github.io/folio-ui/r/folio-provider.json, https://trungtien-org.github.io/folio-ui/r/wax-seal.json
+- Target files: src/components/ui/folio/studio-stamp-seal.tsx
+
+### Template: Digital Magazine (`template-digital-magazine`)
+- Type: `registry:block`
+- Description: Full-app interactive bilingual digital broadsheet & literary magazine with issue selector, drop caps, Tufte margin notes, bookmark ribbon, and reader colophon.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/template-digital-magazine.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/template-digital-magazine`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/badge.json, https://trungtien-org.github.io/folio-ui/r/bookmark-ribbon.json, https://trungtien-org.github.io/folio-ui/r/drop-cap-article.json, https://trungtien-org.github.io/folio-ui/r/editorial-grid.json, https://trungtien-org.github.io/folio-ui/r/folio-provider.json, https://trungtien-org.github.io/folio-ui/r/margin-note.json, https://trungtien-org.github.io/folio-ui/r/risograph-duotone-canvas.json, https://trungtien-org.github.io/folio-ui/r/washi-note.json
+- Target files: src/components/ui/folio/template-digital-magazine.tsx
+
+### Template: Research Field-Notebook & AI Reader (`template-field-notebook`)
+- Type: `registry:block`
+- Description: Interactive research notebook and AI reading companion with archival index card deck, dated field entries, washi highlights, and interactive citation synthesis.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/template-field-notebook.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/template-field-notebook`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/badge.json, https://trungtien-org.github.io/folio-ui/r/button.json, https://trungtien-org.github.io/folio-ui/r/field-notebook-entry.json, https://trungtien-org.github.io/folio-ui/r/folio-provider.json, https://trungtien-org.github.io/folio-ui/r/index-card.json, https://trungtien-org.github.io/folio-ui/r/input.json, https://trungtien-org.github.io/folio-ui/r/washi-note.json
+- Target files: src/components/ui/folio/template-field-notebook.tsx
+
+### Template: Indie Bookstore & Publishing House (`template-indie-bookstore`)
+- Type: `registry:block`
+- Description: Interactive independent publishing house & bookstore with edition filters, live cart generating a serrated ReceiptSlip, perforated launch ticket, and stamp-to-checkout.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/template-indie-bookstore.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/template-indie-bookstore`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/badge.json, https://trungtien-org.github.io/folio-ui/r/button.json, https://trungtien-org.github.io/folio-ui/r/folio-provider.json, https://trungtien-org.github.io/folio-ui/r/perforated-ticket.json, https://trungtien-org.github.io/folio-ui/r/receipt-slip.json, https://trungtien-org.github.io/folio-ui/r/stamp-button.json
+- Target files: src/components/ui/folio/template-indie-bookstore.tsx
+
+### Template: Print Studio & Risograph Portfolio (`template-print-studio`)
+- Type: `registry:block`
+- Description: Full Risograph print studio portfolio & greeting card press room with live 2-color halftone separation preview, print edition archive, and interactive commission order estimator.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/template-print-studio.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/template-print-studio`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/badge.json, https://trungtien-org.github.io/folio-ui/r/button.json, https://trungtien-org.github.io/folio-ui/r/folio-provider.json, https://trungtien-org.github.io/folio-ui/r/risograph-duotone-canvas.json, https://trungtien-org.github.io/folio-ui/r/stamp-button.json
+- Target files: src/components/ui/folio/template-print-studio.tsx
+
+### Timeline (`timeline`)
+- Type: `registry:block`
+- Description: Archival publication chronicle & edition timeline with hairline vertical spine, edition markers, and expandable colophon notes.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/timeline.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/timeline`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/timeline.tsx
+
+### Uptime Heatmap (`uptime-heatmap`)
+- Type: `registry:block`
+- Description: 90-day Risograph halftone dot-screen activity & press uptime heatmap with interactive day inspection and intensity legend.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/uptime-heatmap.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/uptime-heatmap`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/uptime-heatmap.tsx
+
+### Washi Note (`washi-note`)
+- Type: `registry:block`
+- Description: Tactile stationery note pinned with translucent patterned Japanese washi tape strips.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/washi-note.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/washi-note`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/washi-note.tsx
+
+### Wax Seal (`wax-seal`)
+- Type: `registry:block`
+- Description: Embossed scalloped wax seal medallion with monogram, pigment variants, and press-to-seal SFX.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/wax-seal.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/wax-seal`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/wax-seal.tsx
+
+### Weather Almanac (`weather-almanac`)
+- Type: `registry:block`
+- Description: Classical newspaper almanac weather & barometric report with custom ink glyphs, city switcher, and 5-day forecast ledger.
+- Install: `npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/weather-almanac.json`
+- Docs: `https://trungtien-org.github.io/folio-ui/docs/weather-almanac`
+- npm dependencies: none
+- Registry dependencies: https://trungtien-org.github.io/folio-ui/r/folio-provider.json
+- Target files: src/components/ui/folio/weather-almanac.tsx

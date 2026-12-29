@@ -51,11 +51,11 @@ export function BookmarkRibbon({
         color: active ? "var(--folio-accent-fg)" : "var(--folio-fg)",
       }}
     >
-      <span className="folio-font-mono text-[10px] font-bold uppercase tracking-widest">
+      <span className="folio-font-mono text-[11px] font-bold uppercase tracking-widest">
         {label}
       </span>
       {progress !== undefined && (
-        <span className="folio-font-mono text-[10px] opacity-85 mt-0.5">
+        <span className="folio-font-mono text-[11px] opacity-85 mt-0.5">
           {Math.round(progress)}%
         </span>
       )}

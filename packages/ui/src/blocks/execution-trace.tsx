@@ -84,7 +84,7 @@ export function ExecutionTrace({
     <div className={cn("folio-sheet overflow-hidden", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-[var(--folio-border)] bg-[var(--folio-surface-alt)]">
         <div>
-          <span className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
+          <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
             {runId}
           </span>
           <h3 className="folio-font-display text-base font-bold text-[var(--folio-fg)]">
@@ -92,7 +92,7 @@ export function ExecutionTrace({
           </h3>
         </div>
         <div className="folio-font-mono text-[11px] text-[var(--folio-muted)] tabular-nums">
-          {steps.length} steps · {totalMs}ms · {totalTokens.toLocaleString()} tok
+          {steps.length} steps · {totalMs}ms · {totalTokens.toLocaleString("en-US")} tok
         </div>
       </div>
 
@@ -111,10 +111,10 @@ export function ExecutionTrace({
                 className="folio-focus w-full flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-left hover:bg-[var(--folio-surface-alt)]/60 cursor-pointer"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="folio-font-mono text-[10px] text-[var(--folio-muted)] tabular-nums">
+                  <span className="folio-font-mono text-[11px] text-[var(--folio-muted)] tabular-nums">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="folio-font-mono text-[10px] text-[var(--folio-muted)] tabular-nums">
+                  <span className="folio-font-mono text-[11px] text-[var(--folio-muted)] tabular-nums">
                     {step.timestamp}
                   </span>
                   <span className="text-xs sm:text-sm font-medium text-[var(--folio-fg)] truncate">
@@ -122,7 +122,7 @@ export function ExecutionTrace({
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2 folio-font-mono text-[10px] shrink-0">
+                <div className="flex items-center gap-2 folio-font-mono text-[11px] shrink-0">
                   <span className="hidden sm:inline px-1.5 py-0.5 rounded-[2px] bg-[var(--folio-surface-alt)] border border-[var(--folio-rule)] text-[var(--folio-muted)]">
                     {step.tool}
                   </span>
@@ -145,7 +145,7 @@ export function ExecutionTrace({
               {isOpen && (
                 <div className="px-4 pb-3 pt-1 bg-[var(--folio-surface-alt)]/40">
                   <div className="folio-inset p-3 text-xs text-[var(--folio-fg)] space-y-1">
-                    <div className="folio-font-mono text-[10px] text-[var(--folio-muted)]">
+                    <div className="folio-font-mono text-[11px] text-[var(--folio-muted)]">
                       TOOL: {step.tool} · TOKENS: {step.tokens}
                     </div>
                     <p className="leading-relaxed">{step.detail}</p>

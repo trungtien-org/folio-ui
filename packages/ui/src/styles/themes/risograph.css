@@ -10,11 +10,11 @@
   --folio-surface: #fffdf7;
   --folio-surface-alt: #f3e9d4;
   --folio-fg: #1d1824;
-  --folio-muted: #5a4e61;
+  --folio-muted: #473c4f;
   --folio-border: #3255a4;
   --folio-rule: rgba(50, 85, 164, 0.28);
 
-  --folio-accent: #d41c7d;
+  --folio-accent: #c41874;
   --folio-accent-fg: #fffdf7;
   --folio-accent-2: #3255a4;
   --folio-accent-3: #ffb511;
@@ -23,9 +23,9 @@
   --folio-riso-sun: #ffb511;
   --folio-highlight: rgba(255, 181, 17, 0.44);
 
-  --folio-danger: #d12e45;
-  --folio-success: #2f6c58;
-  --folio-warning: #c47e00;
+  --folio-danger: #c4233b;
+  --folio-success: #24634b;
+  --folio-warning: #9e5f08;
   --folio-info: #3255a4;
 
   --folio-radius: 2px;
@@ -35,20 +35,21 @@
   --folio-reg-x: 4px;
   --folio-reg-y: 4px;
   --folio-reg-color: rgba(255, 72, 176, 0.62);
-  --folio-shadow: 5px 5px 0 rgba(50, 85, 164, 0.85), -2.5px -2.5px 0 rgba(255, 72, 176, 0.68);
+  --folio-shadow: 5px 5px 0 rgba(50, 85, 164, 0.85), -2px -2px 0 rgba(255, 72, 176, 0.68);
   --folio-shadow-elevated: 7px 7px 0 rgba(50, 85, 164, 0.9), -3px -3px 0 rgba(255, 72, 176, 0.78);
   --folio-grain-opacity: 0.075;
+  --folio-font-display: "Fraunces", "Newsreader", Georgia, serif;
   --folio-font-body: var(--folio-font-sans);
 
   /* Dual-drum halftone dot screen over cotton cream paper */
   --folio-paper-pattern:
-    radial-gradient(rgba(50, 85, 164, 0.15) 1.2px, transparent 1.2px),
-    radial-gradient(rgba(255, 72, 176, 0.13) 1.1px, transparent 1.1px);
+    radial-gradient(rgba(50, 85, 164, 0.16) 1px, transparent 1px),
+    radial-gradient(rgba(255, 72, 176, 0.14) 1px, transparent 1px);
   --folio-paper-pattern-size: 16px 16px, 16px 16px;
   --folio-paper-pattern-position: 0 0, 8px 8px;
 
   /* Subtle top halftone print band inside cards */
-  --folio-card-pattern: radial-gradient(rgba(255, 72, 176, 0.24) 1.25px, transparent 1.25px);
+  --folio-card-pattern: radial-gradient(rgba(255, 72, 176, 0.24) 1px, transparent 1px);
   --folio-card-pattern-size: 7px 7px;
   --folio-card-pattern-position: 0 0;
   --folio-card-pattern-repeat: repeat-x;
@@ -59,7 +60,7 @@
   --folio-surface: #231d2f;
   --folio-surface-alt: #2e263d;
   --folio-fg: #faf3e4;
-  --folio-muted: #c2b6cf;
+  --folio-muted: #cfc4dc;
   --folio-border: #6c97ff;
   --folio-rule: rgba(108, 151, 255, 0.3);
 
@@ -84,18 +85,19 @@
   --folio-reg-x: 4px;
   --folio-reg-y: 4px;
   --folio-reg-color: rgba(255, 92, 184, 0.65);
-  --folio-shadow: 5px 5px 0 rgba(108, 151, 255, 0.72), -2.5px -2.5px 0 rgba(255, 92, 184, 0.62);
+  --folio-shadow: 5px 5px 0 rgba(108, 151, 255, 0.72), -2px -2px 0 rgba(255, 92, 184, 0.62);
   --folio-shadow-elevated: 7px 7px 0 rgba(108, 151, 255, 0.8), -3px -3px 0 rgba(255, 92, 184, 0.7);
   --folio-grain-opacity: 0.06;
+  --folio-font-display: "Fraunces", "Newsreader", Georgia, serif;
   --folio-font-body: var(--folio-font-sans);
 
   --folio-paper-pattern:
-    radial-gradient(rgba(108, 151, 255, 0.16) 1.2px, transparent 1.2px),
-    radial-gradient(rgba(255, 92, 184, 0.14) 1.1px, transparent 1.1px);
+    radial-gradient(rgba(108, 151, 255, 0.16) 1px, transparent 1px),
+    radial-gradient(rgba(255, 92, 184, 0.14) 1px, transparent 1px);
   --folio-paper-pattern-size: 16px 16px, 16px 16px;
   --folio-paper-pattern-position: 0 0, 8px 8px;
 
-  --folio-card-pattern: radial-gradient(rgba(255, 92, 184, 0.24) 1.25px, transparent 1.25px);
+  --folio-card-pattern: radial-gradient(rgba(255, 92, 184, 0.24) 1px, transparent 1px);
   --folio-card-pattern-size: 7px 7px;
   --folio-card-pattern-position: 0 0;
   --folio-card-pattern-repeat: repeat-x;
@@ -108,22 +110,22 @@
 [data-folio-theme="risograph"].folio-card {
   border-color: var(--folio-riso-blue);
   border-top: 3px solid var(--folio-riso-pink);
-  border-radius: 2px;
+  border-radius: var(--folio-radius);
   box-shadow: var(--folio-shadow);
 }
 
 [data-folio-theme="risograph"] .folio-catalog-card > :first-child {
-  background-image: radial-gradient(rgba(255, 72, 176, 0.2) 1.25px, transparent 1.25px);
+  background-image: radial-gradient(rgba(255, 72, 176, 0.2) 1px, transparent 1px);
   background-size: 7px 7px;
 }
 
 [data-folio-theme="risograph"] .folio-btn {
   border-width: 2px;
   border-color: var(--folio-riso-blue);
-  border-radius: 2px;
+  border-radius: var(--folio-radius);
   font-weight: 700;
   letter-spacing: 0.02em;
-  box-shadow: 3px 3px 0 var(--folio-riso-blue), -1.5px -1.5px 0 rgba(255, 72, 176, 0.72);
+  box-shadow: 3px 3px 0 var(--folio-riso-blue), -2px -2px 0 rgba(255, 72, 176, 0.72);
 }
 
 [data-folio-theme="risograph"] .folio-btn:hover:not(:disabled) {
@@ -137,9 +139,9 @@
 }
 
 [data-folio-theme="risograph"] .folio-badge {
-  border-width: 1.5px;
+  border-width: 2px;
   border-color: var(--folio-riso-blue);
-  border-radius: 2px;
+  border-radius: var(--folio-radius);
   font-weight: 700;
   box-shadow: 2px 2px 0 rgba(255, 72, 176, 0.55);
 }
@@ -147,7 +149,7 @@
 [data-folio-theme="risograph"] .folio-input {
   border-width: 2px;
   border-color: var(--folio-riso-blue);
-  border-radius: 2px;
+  border-radius: var(--folio-radius);
   box-shadow: 3px 3px 0 rgba(50, 85, 164, 0.22);
 }
 
@@ -156,8 +158,8 @@
   border-bottom: 3px solid var(--folio-riso-blue);
   background-color: var(--folio-surface);
   background-image:
-    radial-gradient(rgba(255, 72, 176, 0.22) 1.3px, transparent 1.3px),
-    radial-gradient(rgba(50, 85, 164, 0.16) 1.2px, transparent 1.2px);
+    radial-gradient(rgba(255, 72, 176, 0.22) 1px, transparent 1px),
+    radial-gradient(rgba(50, 85, 164, 0.16) 1px, transparent 1px);
   background-size: 10px 10px, 10px 10px;
   background-position: 0 0, 5px 5px;
   padding-inline: 1.25rem;
@@ -166,10 +168,10 @@
 
 [data-folio-theme="risograph"] .folio-masthead h2 {
   font-weight: 800;
-  text-shadow: 2.5px 2px 0 rgba(255, 72, 176, 0.36), -1.5px -1px 0 rgba(50, 85, 164, 0.28);
+  text-shadow: 2px 2px 0 rgba(255, 72, 176, 0.36), -1px -1px 0 rgba(50, 85, 164, 0.28);
 }
 
 [data-folio-theme="risograph"] .folio-navbar {
-  border-bottom: 2.5px solid var(--folio-riso-blue);
+  border-bottom: 2px solid var(--folio-riso-blue);
   box-shadow: 0 3px 0 rgba(255, 72, 176, 0.35);
 }

@@ -6,13 +6,14 @@
   "description": "Quiet uncoated-paper loading placeholder block.",
   "dependencies": [],
   "registryDependencies": [
-    "folio-provider"
+    "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
   ],
   "files": [
     {
-      "path": "folio-ui/components/skeleton.tsx",
+      "path": "components/ui/folio/skeleton.tsx",
       "type": "registry:ui",
-      "content": "/**\n * @registry\n * name=\"skeleton\"\n * type=\"ui\"\n * title=\"Skeleton\"\n * description=\"Quiet uncoated-paper loading placeholder block.\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      aria-hidden=\"true\"\n      className={cn(\n        \"animate-pulse rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface-alt)] border border-[var(--folio-rule)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+      "target": "src/components/ui/folio/skeleton.tsx",
+      "content": "/**\n * @registry\n * name=\"skeleton\"\n * type=\"ui\"\n * title=\"Skeleton\"\n * description=\"Quiet uncoated-paper loading placeholder block.\"\n */\nimport * as React from \"react\";\nimport { cn } from \"@/lib/folio/cn\";\n\nexport function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      aria-hidden=\"true\"\n      className={cn(\n        \"animate-pulse rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface-alt)] border border-[var(--folio-rule)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
     }
   ]
 }

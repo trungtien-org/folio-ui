@@ -26,7 +26,7 @@ export function HoverCardContent({
     <BasePreviewCard.Portal>
       <BasePreviewCard.Positioner sideOffset={sideOffset} className="z-50">
         <BasePreviewCard.Popup
-          className={cn("folio-sheet-elevated w-72 p-4 text-sm outline-none", className)}
+          className={cn("folio-sheet-elevated w-72 p-4 text-sm outline-none focus-visible:outline-2 focus-visible:outline-[var(--folio-accent)]", className)}
         >
           {children}
         </BasePreviewCard.Popup>

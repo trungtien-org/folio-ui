@@ -31,7 +31,7 @@ export function EditorialMasthead({
   return (
     <header
       className={cn(
-        "folio-masthead w-full border-t-2 border-b border-[var(--folio-border)] py-4 transition-all",
+        "folio-masthead w-full border-t-2 border-b border-[var(--folio-border)] py-4 transition-colors",
         className,
       )}
     >
@@ -40,9 +40,9 @@ export function EditorialMasthead({
         <span className="inline-flex items-center gap-2">
           {theme === "risograph" && (
             <span aria-hidden="true" className="inline-flex items-center gap-1">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#FF48B0]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#3255A4]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#FFB511]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[var(--folio-accent)]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[var(--folio-accent-2)]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[var(--folio-accent-3)]" />
             </span>
           )}
           {theme === "blueprint" && (
@@ -53,7 +53,7 @@ export function EditorialMasthead({
         <span>{dateline}</span>
         <span className="inline-flex items-center gap-2">
           {theme === "zine" && (
-            <span className="folio-rubber-stamp text-[9px] text-[var(--folio-accent)] -rotate-3">
+            <span className="folio-rubber-stamp text-[11px] text-[var(--folio-accent)] -rotate-3">
               STAMP · DIY
             </span>
           )}
@@ -75,17 +75,17 @@ export function EditorialMasthead({
 
       {/* Bottom Material-Specific Press Footer */}
       {theme === "blueprint" ? (
-        <div className="mt-3 pt-2.5 border-t border-[var(--folio-border)] grid grid-cols-3 gap-2 folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-muted)]">
-          <span>DWG NO. FOL-21</span>
+        <div className="mt-3 pt-2.5 border-t border-[var(--folio-border)] grid grid-cols-3 gap-2 folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-muted)]">
+          <span>DWG NO. FOL-22</span>
           <span className="text-center text-[var(--folio-accent)] font-semibold">SCALE 1:1</span>
-          <span className="text-right">REV 2.1 · CYANOTYPE</span>
+          <span className="text-right">REV 2.2 · CYANOTYPE</span>
         </div>
       ) : theme === "zine" ? (
         <div className="mt-3 folio-perforated-line" />
       ) : theme === "notebook" ? (
-        <div className="mt-3 pt-2 border-t border-dashed border-[var(--folio-rule)] flex items-center justify-between folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-muted)]">
+        <div className="mt-3 pt-2 border-t border-dashed border-[var(--folio-rule)] flex items-center justify-between folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-muted)]">
           <span>MIDORI MD · 24PX DOT-GRID</span>
-          <span className="folio-highlight text-[var(--folio-fg)] font-semibold">PAGE 01 / 105</span>
+          <span className="folio-highlight text-[var(--folio-fg)] font-semibold">PAGE 01 / 106</span>
         </div>
       ) : (
         <div className="mt-3 h-[4px] border-t border-b border-[var(--folio-border)]" />

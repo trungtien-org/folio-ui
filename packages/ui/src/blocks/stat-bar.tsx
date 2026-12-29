@@ -39,13 +39,13 @@ export function StatBar({ items = DEFAULT_STATS, className }: StatBarProps) {
       {items.map((item) => (
         <div key={item.id} className="p-4 space-y-1.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-muted)] font-semibold">
+            <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-muted)] font-semibold">
               {item.label}
             </span>
             {item.delta && (
               <span
                 className={cn(
-                  "folio-font-mono text-[10px] font-bold px-1.5 py-0.5 rounded-[2px]",
+                  "folio-font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-[2px]",
                   item.trend === "down"
                     ? "text-[var(--folio-accent-2)] bg-[var(--folio-surface-alt)]"
                     : item.trend === "flat"
@@ -61,7 +61,7 @@ export function StatBar({ items = DEFAULT_STATS, className }: StatBarProps) {
             {item.value}
           </div>
           {item.note && (
-            <div className="folio-font-mono text-[10px] text-[var(--folio-muted)]">
+            <div className="folio-font-mono text-[11px] text-[var(--folio-muted)]">
               {item.note}
             </div>
           )}

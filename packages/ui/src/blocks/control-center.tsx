@@ -65,7 +65,7 @@ export function ControlCenter({ className }: ControlCenterProps) {
     <div className={cn("folio-sheet p-5 space-y-4", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--folio-rule)] pb-3">
         <div>
-          <span className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
+          <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
             LIVE PRESS CONTROLS
           </span>
           <h3 className="folio-font-display text-lg font-bold text-[var(--folio-fg)]">
@@ -86,7 +86,7 @@ export function ControlCenter({ className }: ControlCenterProps) {
 
       {/* 5 Materials Matrix */}
       <div className="space-y-2">
-        <div className="folio-font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--folio-muted)]">
+        <div className="folio-font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--folio-muted)]">
           Paper Stock Material
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -140,7 +140,7 @@ export function ControlCenter({ className }: ControlCenterProps) {
           >
             <div>
               <div className="text-xs font-semibold text-[var(--folio-fg)]">{t.label}</div>
-              <div className="folio-font-mono text-[10px] text-[var(--folio-muted)]">{t.hint}</div>
+              <div className="folio-font-mono text-[11px] text-[var(--folio-muted)]">{t.hint}</div>
             </div>
             <span
               className={cn(
@@ -148,7 +148,7 @@ export function ControlCenter({ className }: ControlCenterProps) {
                 t.checked ? "bg-[var(--folio-accent)] justify-end" : "bg-[var(--folio-surface)] justify-start",
               )}
             >
-              <span className="h-3.5 w-3.5 rounded-full bg-white border border-black/20" />
+              <span className="h-3.5 w-3.5 rounded-full bg-[var(--folio-surface)] border border-black/20" />
             </span>
           </button>
         ))}

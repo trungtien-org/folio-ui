@@ -92,7 +92,7 @@ export function WeatherAlmanac({
     <div className={cn("folio-sheet p-5 space-y-4", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[var(--folio-border)] pb-3">
         <div>
-          <span className="folio-font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--folio-accent)] font-bold">
+          <span className="folio-font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--folio-accent)] font-bold">
             DAILY PRESS ALMANAC
           </span>
           <h3 className="folio-font-display text-lg font-bold text-[var(--folio-fg)]">
@@ -109,7 +109,7 @@ export function WeatherAlmanac({
                 setCityId(c.id);
               }}
               className={cn(
-                "folio-focus folio-font-mono text-[10px] px-2.5 py-1 border rounded-[var(--folio-radius-sm)] cursor-pointer",
+                "folio-focus folio-font-mono text-[11px] px-2.5 py-1 border rounded-[var(--folio-radius-sm)] cursor-pointer",
                 c.id === active.id
                   ? "bg-[var(--folio-accent)] text-[var(--folio-accent-fg)] border-[var(--folio-border)] font-semibold"
                   : "bg-[var(--folio-surface-alt)] text-[var(--folio-muted)] border-[var(--folio-rule)]",
@@ -149,19 +149,19 @@ export function WeatherAlmanac({
 
         <div className="sm:col-span-6 grid grid-cols-2 gap-2 folio-inset p-3 folio-font-mono text-[11px]">
           <div>
-            <span className="text-[var(--folio-muted)] block text-[9px]">BAROMETER</span>
+            <span className="text-[var(--folio-muted)] block text-[11px]">BAROMETER</span>
             <strong>{active.pressure}</strong>
           </div>
           <div>
-            <span className="text-[var(--folio-muted)] block text-[9px]">HUMIDITY</span>
+            <span className="text-[var(--folio-muted)] block text-[11px]">HUMIDITY</span>
             <strong>{active.humidity}</strong>
           </div>
           <div>
-            <span className="text-[var(--folio-muted)] block text-[9px]">SUNRISE</span>
+            <span className="text-[var(--folio-muted)] block text-[11px]">SUNRISE</span>
             <strong>{active.sunrise}</strong>
           </div>
           <div>
-            <span className="text-[var(--folio-muted)] block text-[9px]">LUNAR</span>
+            <span className="text-[var(--folio-muted)] block text-[11px]">LUNAR</span>
             <strong>{active.moon}</strong>
           </div>
         </div>
@@ -171,13 +171,13 @@ export function WeatherAlmanac({
       <div className="grid grid-cols-5 divide-x divide-[var(--folio-rule)] border-t border-[var(--folio-rule)] pt-3 text-center">
         {active.forecast.map((d) => (
           <div key={d.day} className="px-1 space-y-1">
-            <div className="folio-font-mono text-[10px] font-bold text-[var(--folio-muted)]">
+            <div className="folio-font-mono text-[11px] font-bold text-[var(--folio-muted)]">
               {d.day}
             </div>
             <div className="folio-font-mono text-xs font-bold tabular-nums text-[var(--folio-fg)]">
               {d.hi}° <span className="text-[var(--folio-muted)] font-normal">/ {d.lo}°</span>
             </div>
-            <div className="text-[10px] text-[var(--folio-muted)] truncate">{d.note}</div>
+            <div className="text-[11px] text-[var(--folio-muted)] truncate">{d.note}</div>
           </div>
         ))}
       </div>

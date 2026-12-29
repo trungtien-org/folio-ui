@@ -1,15 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
 import {
+  DEFAULT_REGISTRY_URL,
   findLocalRegistryDir,
-  loadSkillCatalog,
-  loadSkillContent,
+  loadSkillCatalogAsync,
+  loadSkillContentAsync,
 } from "./skill";
 
 const MCP_PROTOCOL_VERSION = "2024-11-05";
 const SERVER_INFO = {
   name: "folio-ui-mcp",
-  version: "2.0.0",
+  version: "2.2.0",
 };
 
 type FramingMode = "ndjson" | "content-length";
@@ -85,20 +86,39 @@ const RISO_PRESETS: Record<
   },
 };
 
-function readRegistryIndex(): RegistryIndexItem[] {
+async function readRegistryIndex(): Promise<RegistryIndexItem[]> {
   const dir = findLocalRegistryDir();
-  if (!dir) return [];
-  const raw = fs.readFileSync(path.join(dir, "registry.json"), "utf8");
-  const parsed = JSON.parse(raw) as { items?: RegistryIndexItem[] };
-  return parsed.items ?? [];
+  if (dir) {
+    const raw = fs.readFileSync(path.join(dir, "registry.json"), "utf8");
+    const parsed = JSON.parse(raw) as { items?: RegistryIndexItem[] };
+    return parsed.items ?? [];
+  }
+  try {
+    const res = await fetch(`${DEFAULT_REGISTRY_URL}/registry.json`);
+    if (!res.ok) return [];
+    const parsed = (await res.json()) as { items?: RegistryIndexItem[] };
+    return parsed.items ?? [];
+  } catch {
+    return [];
+  }
 }
 
-function readRegistryItem(name: string): RegistryItemPayload | null {
+async function readRegistryItem(name: string): Promise<RegistryItemPayload | null> {
+  const clean = name.replace(/\.json$/, "");
   const dir = findLocalRegistryDir();
-  if (!dir) return null;
-  const full = path.join(dir, `${name}.json`);
-  if (!fs.existsSync(full)) return null;
-  return JSON.parse(fs.readFileSync(full, "utf8")) as RegistryItemPayload;
+  if (dir) {
+    const full = path.join(dir, `${clean}.json`);
+    if (fs.existsSync(full)) {
+      return JSON.parse(fs.readFileSync(full, "utf8")) as RegistryItemPayload;
+    }
+  }
+  try {
+    const res = await fetch(`${DEFAULT_REGISTRY_URL}/${clean}.json`);
+    if (!res.ok) return null;
+    return (await res.json()) as RegistryItemPayload;
+  } catch {
+    return null;
+  }
 }
 
 const TOOLS = [
@@ -182,10 +202,13 @@ const TOOLS = [
   },
 ];
 
-function handleToolCall(name: string, args: Record<string, unknown> = {}): {
+async function handleToolCall(
+  name: string,
+  args: Record<string, unknown> = {},
+): Promise<{
   content: { type: "text"; text: string }[];
   isError?: boolean;
-} {
+}> {
   const ok = (payload: unknown) => ({
     content: [
       {
@@ -197,7 +220,7 @@ function handleToolCall(name: string, args: Record<string, unknown> = {}): {
 
   switch (name) {
     case "list_components": {
-      const items = readRegistryIndex();
+      const items = await readRegistryIndex();
       const filterType = typeof args.type === "string" ? args.type : "all";
       const filtered =
         filterType === "all" ? items : items.filter((i) => i.type === filterType);
@@ -206,7 +229,7 @@ function handleToolCall(name: string, args: Record<string, unknown> = {}): {
 
     case "search_components": {
       const q = String(args.query ?? "").toLowerCase();
-      const items = readRegistryIndex().filter(
+      const items = (await readRegistryIndex()).filter(
         (i) =>
           i.name.toLowerCase().includes(q) ||
           (i.title ?? "").toLowerCase().includes(q) ||
@@ -217,7 +240,7 @@ function handleToolCall(name: string, args: Record<string, unknown> = {}): {
 
     case "get_component": {
       const target = String(args.name ?? "");
-      const item = readRegistryItem(target);
+      const item = await readRegistryItem(target);
       if (!item) {
         return {
           content: [{ type: "text", text: `Component "${target}" not found in registry.` }],
@@ -229,6 +252,7 @@ function handleToolCall(name: string, args: Record<string, unknown> = {}): {
 
     case "list_themes_and_tokens":
       return ok({
+        version: SERVER_INFO.version,
         attributes: {
           theme: "data-folio-theme (risograph | broadsheet | notebook | blueprint | zine)",
           mode: "data-folio-mode (light | dark)",
@@ -268,11 +292,12 @@ function handleToolCall(name: string, args: Record<string, unknown> = {}): {
     case "get_print_craft_guide":
       return ok(
         [
-          "# Folio UI Print & Editorial Craft Guide",
+          "# Folio UI Print & Editorial Craft Guide (v2.2)",
           "- Zero pixel art: use hairline rules, optical serif typography, multiply soy-ink overprints, and tiled SVG paper grain.",
           "- GPU-safe grain: use a small 180x180 tiled SVG feTurbulence Data URI (numOctaves=2, stitchTiles=stitch), never live viewport filter: url(#...).",
           "- Vietnamese typography: Source Serif 4 body with leading >= 1.75 + Be Vietnam Pro UI labels.",
           "- Tufte sidenotes: wrap articles in <MarginNoteContainer> and insert <MarginNote number={1}> inline.",
+          "- Install via shadcn: npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/<slug>.json",
         ].join("\n"),
       );
 
@@ -287,13 +312,13 @@ function handleToolCall(name: string, args: Record<string, unknown> = {}): {
     }
 
     case "list_skills": {
-      const catalog = loadSkillCatalog();
+      const catalog = await loadSkillCatalogAsync();
       return ok(catalog ?? { total: 0, skills: [] });
     }
 
     case "get_skill": {
       const slug = String(args.slug ?? "");
-      const loaded = loadSkillContent(slug);
+      const loaded = await loadSkillContentAsync(slug);
       if (!loaded) {
         return {
           content: [{ type: "text", text: `Skill "${slug}" not found.` }],
@@ -325,7 +350,7 @@ export function runMcpServer(): void {
   let buffer = Buffer.alloc(0);
   let framing: FramingMode = "ndjson";
 
-  const handleRequest = (req: JsonRpcRequest) => {
+  const handleRequest = async (req: JsonRpcRequest) => {
     if (req.method === "notifications/initialized" || req.id === undefined) {
       return;
     }
@@ -360,7 +385,7 @@ export function runMcpServer(): void {
       const params = req.params ?? {};
       const toolName = String(params.name ?? "");
       const toolArgs = (params.arguments ?? {}) as Record<string, unknown>;
-      const result = handleToolCall(toolName, toolArgs);
+      const result = await handleToolCall(toolName, toolArgs);
       writeMessage({ jsonrpc: "2.0", id: req.id, result }, framing);
       return;
     }
@@ -373,6 +398,11 @@ export function runMcpServer(): void {
       },
       framing,
     );
+  };
+
+  let queue: Promise<void> = Promise.resolve();
+  const enqueue = (req: JsonRpcRequest) => {
+    queue = queue.then(() => handleRequest(req)).catch(() => {});
   };
 
   const drain = () => {
@@ -394,7 +424,7 @@ export function runMcpServer(): void {
         const body = buffer.subarray(sep + 4, total).toString("utf8");
         buffer = buffer.subarray(total);
         try {
-          handleRequest(JSON.parse(body) as JsonRpcRequest);
+          enqueue(JSON.parse(body) as JsonRpcRequest);
         } catch {
           // ignore malformed frame
         }
@@ -405,7 +435,7 @@ export function runMcpServer(): void {
         buffer = buffer.subarray(nl + 1);
         if (!line) continue;
         try {
-          handleRequest(JSON.parse(line) as JsonRpcRequest);
+          enqueue(JSON.parse(line) as JsonRpcRequest);
         } catch {
           // ignore malformed line
         }

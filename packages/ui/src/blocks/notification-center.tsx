@@ -79,7 +79,7 @@ export function NotificationCenter({
             Correspondence Tray
           </h3>
           {unreadCount > 0 && (
-            <span className="px-1.5 py-0.5 rounded-[var(--folio-radius-sm)] bg-[var(--folio-accent)] text-[var(--folio-accent-fg)] folio-font-mono text-[10px] font-bold">
+            <span className="px-1.5 py-0.5 rounded-[var(--folio-radius-sm)] bg-[var(--folio-accent)] text-[var(--folio-accent-fg)] folio-font-mono text-[11px] font-bold">
               {unreadCount} new
             </span>
           )}
@@ -92,7 +92,7 @@ export function NotificationCenter({
               type="button"
               onClick={() => setFilter(tab)}
               className={cn(
-                "folio-focus folio-font-mono text-[10px] uppercase px-2 py-1 rounded-[var(--folio-radius-sm)] border cursor-pointer",
+                "folio-focus folio-font-mono text-[11px] uppercase px-2 py-1 rounded-[var(--folio-radius-sm)] border cursor-pointer",
                 filter === tab
                   ? "bg-[var(--folio-surface)] border-[var(--folio-border)] font-semibold text-[var(--folio-fg)]"
                   : "border-transparent text-[var(--folio-muted)] hover:text-[var(--folio-fg)]",
@@ -105,7 +105,7 @@ export function NotificationCenter({
             <button
               type="button"
               onClick={markAllRead}
-              className="folio-focus folio-font-mono text-[10px] text-[var(--folio-accent)] hover:underline ml-1 cursor-pointer"
+              className="folio-focus folio-font-mono text-[11px] text-[var(--folio-accent)] hover:underline ml-1 cursor-pointer"
             >
               Mark all read
             </button>
@@ -128,7 +128,7 @@ export function NotificationCenter({
               )}
             >
               <div className="space-y-1 min-w-0">
-                <div className="flex items-center gap-2 folio-font-mono text-[10px]">
+                <div className="flex items-center gap-2 folio-font-mono text-[11px]">
                   <span className="uppercase px-1.5 py-0.5 rounded-[2px] border border-[var(--folio-rule)] bg-[var(--folio-surface-alt)] text-[var(--folio-accent)] font-semibold">
                     {item.category}
                   </span>
@@ -146,7 +146,7 @@ export function NotificationCenter({
                 <button
                   type="button"
                   onClick={() => markRead(item.id)}
-                  className="folio-focus shrink-0 folio-font-mono text-[10px] px-2 py-1 border border-[var(--folio-rule)] rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface)] hover:border-[var(--folio-accent)] cursor-pointer"
+                  className="folio-focus shrink-0 folio-font-mono text-[11px] px-2 py-1 border border-[var(--folio-rule)] rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface)] hover:border-[var(--folio-accent)] cursor-pointer"
                 >
                   Read ✓
                 </button>

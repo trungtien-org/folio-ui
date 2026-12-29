@@ -122,7 +122,7 @@ export function Resizable({
       </div>
 
       {showRatio && (
-        <span className="pointer-events-none absolute bottom-1.5 right-2 px-1.5 py-0.5 rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface-alt)] border border-[var(--folio-rule)] folio-font-mono text-[10px] text-[var(--folio-muted)]">
+        <span className="pointer-events-none absolute bottom-1.5 right-2 px-1.5 py-0.5 rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface-alt)] border border-[var(--folio-rule)] folio-font-mono text-[11px] text-[var(--folio-muted)]">
           {ratio}% / {100 - ratio}%
         </span>
       )}

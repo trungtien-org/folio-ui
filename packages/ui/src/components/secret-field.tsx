@@ -47,7 +47,7 @@ export function SecretField({
   return (
     <div className={cn("space-y-1.5 w-full max-w-md", className)}>
       {label && (
-        <div className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-muted)]">
+        <div className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-muted)]">
           {label}
         </div>
       )}
@@ -61,7 +61,7 @@ export function SecretField({
             if (controlledValue === undefined) setInternal(e.target.value);
             onValueChange?.(e.target.value);
           }}
-          className="flex-1 min-w-0 px-3 py-2 bg-transparent folio-font-mono text-xs text-[var(--folio-fg)] focus:outline-none"
+          className="flex-1 min-w-0 px-3 py-2 bg-transparent folio-font-mono text-xs text-[var(--folio-fg)] focus:outline-none focus-visible:outline-2 focus-visible:outline-[var(--folio-accent)]"
         />
         <button
           type="button"

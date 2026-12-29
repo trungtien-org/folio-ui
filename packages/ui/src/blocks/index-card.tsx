@@ -31,7 +31,7 @@ export function IndexCard({
     tabColor === "ink2"
       ? "bg-[var(--folio-accent-2)] text-white"
       : tabColor === "ink3"
-        ? "bg-[var(--folio-accent-3)] text-[#1a1408]"
+        ? "bg-[var(--folio-accent-3)] text-[var(--folio-accent-3-fg)]"
         : "bg-[var(--folio-accent)] text-[var(--folio-accent-fg)]";
 
   return (
@@ -108,7 +108,7 @@ export function IndexCardDeck({
                 setActiveId(entry.id);
               }}
               className={cn(
-                "folio-focus folio-font-mono text-[11px] uppercase tracking-wider px-3 py-1.5 border border-b-0 border-[var(--folio-border)] rounded-t-[var(--folio-radius)] cursor-pointer transition-all",
+                "folio-focus folio-font-mono text-[11px] uppercase tracking-wider px-3 py-1.5 border border-b-0 border-[var(--folio-border)] rounded-t-[var(--folio-radius)] cursor-pointer transition-colors",
                 selected
                   ? "bg-[var(--folio-surface)] text-[var(--folio-accent)] font-semibold translate-y-[1px] z-10"
                   : "bg-[var(--folio-surface-alt)] text-[var(--folio-muted)] hover:text-[var(--folio-fg)]",

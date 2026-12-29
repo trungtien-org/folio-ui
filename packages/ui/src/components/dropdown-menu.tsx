@@ -27,7 +27,7 @@ export function DropdownMenuContent({
       <BaseMenu.Positioner sideOffset={sideOffset} className="z-50">
         <BaseMenu.Popup
           className={cn(
-            "folio-sheet-elevated min-w-[190px] p-1.5 text-sm outline-none",
+            "folio-sheet-elevated min-w-[190px] p-1.5 text-sm outline-none focus-visible:outline-2 focus-visible:outline-[var(--folio-accent)]",
             className,
           )}
           {...props}
@@ -48,7 +48,7 @@ export function DropdownMenuItem({
   return (
     <BaseMenu.Item
       className={cn(
-        "flex items-center justify-between gap-2 px-2.5 py-2 text-sm text-[var(--folio-fg)] rounded-[var(--folio-radius-sm)] cursor-pointer outline-none data-[highlighted]:bg-[var(--folio-surface-alt)] data-[highlighted]:text-[var(--folio-accent)]",
+        "flex items-center justify-between gap-2 px-2.5 py-2 text-sm text-[var(--folio-fg)] rounded-[var(--folio-radius-sm)] cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-[var(--folio-accent)] data-[highlighted]:bg-[var(--folio-surface-alt)] data-[highlighted]:text-[var(--folio-accent)]",
         className,
       )}
       {...props}

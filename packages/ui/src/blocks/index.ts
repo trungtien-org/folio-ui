@@ -42,6 +42,7 @@ export * from "./studio-stamp-seal";
 export * from "./template-digital-magazine";
 export * from "./template-field-notebook";
 export * from "./template-indie-bookstore";
+export * from "./template-print-studio";
 export * from "./timeline";
 export * from "./uptime-heatmap";
 export * from "./washi-note";

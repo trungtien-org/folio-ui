@@ -69,7 +69,7 @@ export function PalettePicker({
     <div className={cn("folio-sheet p-5 space-y-4", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--folio-rule)] pb-3">
         <div>
-          <span className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
+          <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
             SOY INK SWATCH BOOK
           </span>
           <h3 className="folio-font-display text-lg font-bold text-[var(--folio-fg)]">
@@ -106,7 +106,7 @@ export function PalettePicker({
             <span className="text-[var(--folio-muted)]">DRUM B:</span>{" "}
             <strong className="text-[var(--folio-fg)]">{drumB.name}</strong> ({drumB.hex})
           </div>
-          <div className="text-[10px] text-[var(--folio-muted)]">
+          <div className="text-[11px] text-[var(--folio-muted)]">
             Overprint blend: mix-blend-mode: var(--folio-overprint-blend)
           </div>
         </div>
@@ -119,7 +119,7 @@ export function PalettePicker({
           { label: "Drum B (Overprint Spot)", current: drumB, onPick: pickB },
         ].map((group) => (
           <div key={group.label} className="space-y-1.5">
-            <div className="folio-font-mono text-[10px] uppercase text-[var(--folio-muted)]">
+            <div className="folio-font-mono text-[11px] uppercase text-[var(--folio-muted)]">
               {group.label}
             </div>
             <div className="grid grid-cols-3 gap-1.5">
@@ -141,7 +141,7 @@ export function PalettePicker({
                       className="block h-5 w-full rounded-[2px] border border-black/15 mb-1"
                       style={{ backgroundColor: s.hex }}
                     />
-                    <span className="block folio-font-mono text-[9px] text-[var(--folio-fg)] truncate">
+                    <span className="block folio-font-mono text-[11px] text-[var(--folio-fg)] truncate">
                       {s.name}
                     </span>
                   </button>

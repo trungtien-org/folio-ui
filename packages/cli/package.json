@@ -1,6 +1,6 @@
 {
-  "name": "@folio-ui/cli",
-  "version": "1.0.0",
+  "name": "@trungtien-org/folio-ui-cli",
+  "version": "2.2.0",
   "description": "CLI, registry installer, AI skills manager, and stdio MCP server for Folio UI",
   "license": "MIT",
   "author": "trungtien-org",
@@ -38,7 +38,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsup",
+    "build": "tsup && node ../../scripts/copy-cli-assets.mjs",
     "typecheck": "tsc --noEmit",
     "test": "npm run build && node --test src/__tests__/cli-mcp.test.mjs"
   },

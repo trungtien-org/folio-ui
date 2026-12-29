@@ -109,7 +109,7 @@ export function FullChat({
       {/* Channel Sidebar */}
       <aside className="md:col-span-4 border-b md:border-b-0 md:border-r border-[var(--folio-rule)] bg-[var(--folio-surface-alt)] p-3.5 space-y-3">
         <div className="border-b border-[var(--folio-rule)] pb-2">
-          <div className="folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
+          <div className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
             NEWSROOM DESKS
           </div>
           <div className="folio-font-display text-sm font-bold text-[var(--folio-fg)]">
@@ -135,7 +135,7 @@ export function FullChat({
                 )}
               >
                 <span># {ch}</span>
-                <span className="text-[10px] opacity-75">
+                <span className="text-[11px] opacity-75">
                   {messages.filter((m) => m.channel === ch).length}
                 </span>
               </button>
@@ -150,7 +150,7 @@ export function FullChat({
           <span className="folio-font-mono text-xs font-semibold text-[var(--folio-fg)]">
             #{channel}
           </span>
-          <span className="folio-font-mono text-[10px] text-[var(--folio-muted)]">
+          <span className="folio-font-mono text-[11px] text-[var(--folio-muted)]">
             AI Editorial Grounding Active
           </span>
         </div>
@@ -166,7 +166,7 @@ export function FullChat({
                   : "bg-[var(--folio-surface)] border-[var(--folio-rule)]",
               )}
             >
-              <div className="flex items-center justify-between gap-2 folio-font-mono text-[10px]">
+              <div className="flex items-center justify-between gap-2 folio-font-mono text-[11px]">
                 <span
                   className={cn(
                     "font-bold",
@@ -179,7 +179,7 @@ export function FullChat({
               </div>
               <p className="text-[var(--folio-fg)] leading-relaxed">{msg.body}</p>
               {msg.citation && (
-                <div className="folio-font-mono text-[10px] text-[var(--folio-accent-2)]">
+                <div className="folio-font-mono text-[11px] text-[var(--folio-accent-2)]">
                   ↳ Ref: {msg.citation}
                 </div>
               )}

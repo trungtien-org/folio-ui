@@ -79,7 +79,7 @@ export function FieldNotebookEntry({
             {tags.map((tag) => (
               <span
                 key={tag}
-                className="folio-font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-[var(--folio-radius-sm)] border border-[var(--folio-rule)] bg-[var(--folio-surface-alt)] text-[var(--folio-muted)]"
+                className="folio-font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 rounded-[var(--folio-radius-sm)] border border-[var(--folio-rule)] bg-[var(--folio-surface-alt)] text-[var(--folio-muted)]"
               >
                 #{tag}
               </span>

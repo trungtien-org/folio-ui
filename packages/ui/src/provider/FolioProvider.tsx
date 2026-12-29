@@ -24,7 +24,7 @@ const FolioContext = React.createContext<FolioContextValue | null>(null);
 export interface FolioProviderProps {
   children: React.ReactNode;
   defaultTheme?: FolioTheme;
-  defaultMode?: FolioMode;
+  defaultMode?: FolioMode | "system";
   defaultPaperGrain?: boolean;
   defaultInkBleed?: boolean;
   defaultSound?: boolean;
@@ -58,14 +58,28 @@ function readStored<T extends string>(key: string | undefined, fallback: T, vali
   }
 }
 
+function getSystemMode(): FolioMode {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return "light";
+  }
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function getSystemReducedMotion(): boolean {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return false;
+  }
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 export function FolioProvider({
   children,
   defaultTheme = "risograph",
   defaultMode = "light",
   defaultPaperGrain = true,
   defaultInkBleed = false,
-  defaultSound = true,
-  defaultReducedMotion = false,
+  defaultSound = false,
+  defaultReducedMotion,
   target = "root",
   storageKey,
   className,
@@ -73,15 +87,47 @@ export function FolioProvider({
   const [theme, setThemeState] = React.useState<FolioTheme>(() =>
     storageKey ? readStored(`${storageKey}:theme`, defaultTheme, VALID_THEMES) : defaultTheme,
   );
-  const [mode, setModeState] = React.useState<FolioMode>(() =>
-    storageKey
-      ? readStored(`${storageKey}:mode`, defaultMode, new Set<FolioMode>(["light", "dark"]))
-      : defaultMode,
-  );
+  const [mode, setModeState] = React.useState<FolioMode>(() => {
+    const resolvedDefault = defaultMode === "system" ? getSystemMode() : defaultMode;
+    return storageKey
+      ? readStored(`${storageKey}:mode`, resolvedDefault, new Set<FolioMode>(["light", "dark"]))
+      : resolvedDefault;
+  });
   const [paperGrain, setPaperGrain] = React.useState<boolean>(defaultPaperGrain);
   const [inkBleed, setInkBleed] = React.useState<boolean>(defaultInkBleed);
   const [sound, setSound] = React.useState<boolean>(defaultSound);
-  const [reducedMotion, setReducedMotion] = React.useState<boolean>(defaultReducedMotion);
+  const [reducedMotion, setReducedMotionState] = React.useState<boolean>(() =>
+    defaultReducedMotion !== undefined ? defaultReducedMotion : getSystemReducedMotion(),
+  );
+  const motionOverrideRef = React.useRef<boolean>(defaultReducedMotion !== undefined);
+
+  const setReducedMotion = React.useCallback((enabled: boolean) => {
+    motionOverrideRef.current = true;
+    setReducedMotionState(enabled);
+  }, []);
+
+  React.useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = (e: MediaQueryListEvent) => {
+      if (!motionOverrideRef.current) {
+        setReducedMotionState(e.matches);
+      }
+    };
+    mq.addEventListener?.("change", onChange);
+    return () => mq.removeEventListener?.("change", onChange);
+  }, []);
+
+  React.useEffect(() => {
+    if (defaultMode !== "system") return;
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = (e: MediaQueryListEvent) => {
+      setModeState(e.matches ? "dark" : "light");
+    };
+    mq.addEventListener?.("change", onChange);
+    return () => mq.removeEventListener?.("change", onChange);
+  }, [defaultMode]);
 
   const setTheme = React.useCallback(
     (next: FolioTheme) => {
@@ -160,6 +206,7 @@ export function FolioProvider({
       inkBleed,
       sound,
       reducedMotion,
+      setReducedMotion,
       playSound,
     ],
   );

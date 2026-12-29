@@ -39,14 +39,14 @@ export function AuthCard({
       {/* Library Card Top Header */}
       <div className="px-5 py-3.5 border-b-2 border-[var(--folio-border)] bg-[var(--folio-surface-alt)] flex items-center justify-between gap-2">
         <div>
-          <div className="folio-font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--folio-accent)] font-bold">
+          <div className="folio-font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--folio-accent)] font-bold">
             READER BORROWER CARD
           </div>
           <div className="folio-font-display text-base font-bold text-[var(--folio-fg)]">
             {publication}
           </div>
         </div>
-        <span className="folio-font-mono text-[10px] px-2 py-0.5 border border-[var(--folio-border)] rounded-[2px] bg-[var(--folio-surface)] text-[var(--folio-muted)]">
+        <span className="folio-font-mono text-[11px] px-2 py-0.5 border border-[var(--folio-border)] rounded-[2px] bg-[var(--folio-surface)] text-[var(--folio-muted)]">
           NO. 04218
         </span>
       </div>
@@ -76,7 +76,7 @@ export function AuthCard({
 
         <div className="space-y-3">
           <label className="block space-y-1">
-            <span className="folio-font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--folio-muted)]">
+            <span className="folio-font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--folio-muted)]">
               Reader Email
             </span>
             <input
@@ -89,7 +89,7 @@ export function AuthCard({
           </label>
 
           <label className="block space-y-1">
-            <span className="folio-font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--folio-muted)]">
+            <span className="folio-font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--folio-muted)]">
               Passphrase
             </span>
             <input
@@ -112,7 +112,7 @@ export function AuthCard({
         {issued && (
           <div className="p-2.5 folio-inset flex items-center justify-between text-xs">
             <span className="text-[var(--folio-fg)] truncate">Welcome back, {email}</span>
-            <span className="folio-font-mono text-[10px] font-bold uppercase text-[var(--folio-success)] shrink-0 ml-2">
+            <span className="folio-font-mono text-[11px] font-bold uppercase text-[var(--folio-success)] shrink-0 ml-2">
               VERIFIED ✓
             </span>
           </div>

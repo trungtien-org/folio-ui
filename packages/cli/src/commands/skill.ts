@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 export interface SkillEntry {
   name: string;
@@ -29,7 +30,58 @@ export interface SkillCatalog {
   skills: SkillEntry[];
 }
 
-export function findRepoRoot(startDir = process.cwd()): string | null {
+export const DEFAULT_BASE_URL = (
+  process.env.FOLIO_BASE_URL ||
+  "https://trungtien-org.github.io/folio-ui"
+).replace(/\/+$/, "");
+
+export const DEFAULT_REGISTRY_URL = (
+  process.env.FOLIO_REGISTRY_URL ||
+  `${DEFAULT_BASE_URL}/r`
+).replace(/\/+$/, "");
+
+export const DEFAULT_SKILLS_URL = (
+  process.env.FOLIO_SKILLS_URL ||
+  `${DEFAULT_BASE_URL}/skills`
+).replace(/\/+$/, "");
+
+function getModuleDir(): string {
+  try {
+    return path.dirname(fileURLToPath(import.meta.url));
+  } catch {
+    return process.cwd();
+  }
+}
+
+/**
+ * Finds bundled dist/assets directory shipped inside @trungtien-org/folio-ui-cli.
+ * Works regardless of current working directory (e.g. /tmp).
+ */
+export function findBundledAssetsDir(): string | null {
+  const modDir = getModuleDir();
+  const candidates = [
+    path.resolve(modDir, "assets"),
+    path.resolve(modDir, "../assets"),
+    path.resolve(modDir, "../dist/assets"),
+    path.resolve(modDir, "../../dist/assets"),
+  ];
+  for (const dir of candidates) {
+    if (
+      fs.existsSync(path.join(dir, "r", "registry.json")) ||
+      fs.existsSync(path.join(dir, "skills", "catalog.json"))
+    ) {
+      return dir;
+    }
+  }
+  return null;
+}
+
+export function findLocalSkillsRoot(startDir = process.cwd()): string | null {
+  const bundled = findBundledAssetsDir();
+  if (bundled && fs.existsSync(path.join(bundled, "skills", "catalog.json"))) {
+    return bundled;
+  }
+
   let dir = path.resolve(startDir);
   for (let i = 0; i < 6; i++) {
     if (fs.existsSync(path.join(dir, "skills", "catalog.json"))) {
@@ -43,6 +95,11 @@ export function findRepoRoot(startDir = process.cwd()): string | null {
 }
 
 export function findLocalRegistryDir(startDir = process.cwd()): string | null {
+  const bundled = findBundledAssetsDir();
+  if (bundled && fs.existsSync(path.join(bundled, "r", "registry.json"))) {
+    return path.join(bundled, "r");
+  }
+
   let dir = path.resolve(startDir);
   for (let i = 0; i < 6; i++) {
     const candidate = path.join(dir, "apps", "web", "public", "r");
@@ -57,14 +114,28 @@ export function findLocalRegistryDir(startDir = process.cwd()): string | null {
 }
 
 export function loadSkillCatalog(): SkillCatalog | null {
-  const root = findRepoRoot();
+  const root = findLocalSkillsRoot();
   if (!root) return null;
   const raw = fs.readFileSync(path.join(root, "skills", "catalog.json"), "utf8");
   return JSON.parse(raw) as SkillCatalog;
 }
 
-export function loadSkillContent(slugOrName: string): { entry: SkillEntry; content: string } | null {
-  const root = findRepoRoot();
+export async function loadSkillCatalogAsync(): Promise<SkillCatalog | null> {
+  const local = loadSkillCatalog();
+  if (local) return local;
+  try {
+    const res = await fetch(`${DEFAULT_SKILLS_URL}/catalog.json`);
+    if (!res.ok) return null;
+    return (await res.json()) as SkillCatalog;
+  } catch {
+    return null;
+  }
+}
+
+export function loadSkillContent(
+  slugOrName: string,
+): { entry: SkillEntry; content: string } | null {
+  const root = findLocalSkillsRoot();
   const catalog = loadSkillCatalog();
   if (!root || !catalog) return null;
 
@@ -78,13 +149,38 @@ export function loadSkillContent(slugOrName: string): { entry: SkillEntry; conte
   return { entry, content: fs.readFileSync(fullPath, "utf8") };
 }
 
-export function runSkillCommand(args: string[]): void {
+export async function loadSkillContentAsync(
+  slugOrName: string,
+): Promise<{ entry: SkillEntry; content: string } | null> {
+  const local = loadSkillContent(slugOrName);
+  if (local) return local;
+
+  const catalog = await loadSkillCatalogAsync();
+  if (!catalog) return null;
+  const entry = catalog.skills.find(
+    (s) => s.slug === slugOrName || s.name === slugOrName,
+  );
+  if (!entry) return null;
+
+  const relUrlPath = entry.path.replace(/^skills\//, "");
+  try {
+    const res = await fetch(`${DEFAULT_SKILLS_URL}/${relUrlPath}`);
+    if (!res.ok) return null;
+    return { entry, content: await res.text() };
+  } catch {
+    return null;
+  }
+}
+
+export async function runSkillCommand(args: string[]): Promise<void> {
   const sub = args[0] || "list";
-  const catalog = loadSkillCatalog();
+  const catalog = await loadSkillCatalogAsync();
 
   if (sub === "list") {
     if (!catalog) {
-      console.error("Could not find local skills/catalog.json.");
+      console.error(
+        `Could not load skills catalog locally or from ${DEFAULT_SKILLS_URL}/catalog.json.`,
+      );
       process.exit(1);
     }
     console.log(`Folio UI Modular AI Skills (${catalog.total} skills)\n`);
@@ -92,8 +188,8 @@ export function runSkillCommand(args: string[]): void {
       const badge = skill.kind === "executable" ? "[script]" : "[guide] ";
       console.log(`  ${badge} ${skill.slug.padEnd(24)} ${skill.title}`);
     }
-    console.log(`\nInstall one: npx @folio-ui/cli skill add <slug>`);
-    console.log(`Install all: npx @folio-ui/cli skill add all`);
+    console.log(`\nInstall one: folio-ui skill add <slug>`);
+    console.log(`Install all: folio-ui skill add all`);
     return;
   }
 
@@ -103,7 +199,7 @@ export function runSkillCommand(args: string[]): void {
       console.error("Usage: folio-ui skill info <slug>");
       process.exit(1);
     }
-    const loaded = loadSkillContent(target);
+    const loaded = await loadSkillContentAsync(target);
     if (!loaded) {
       console.error(`Skill "${target}" not found.`);
       process.exit(1);
@@ -118,7 +214,7 @@ export function runSkillCommand(args: string[]): void {
       console.error("Usage: folio-ui skill add <slug|all> [--dir .agents/skills]");
       process.exit(1);
     }
-    const root = findRepoRoot()!;
+    const root = findLocalSkillsRoot();
     const dirIdx = args.indexOf("--dir");
     const destBase =
       dirIdx >= 0 && args[dirIdx + 1]
@@ -136,10 +232,19 @@ export function runSkillCommand(args: string[]): void {
     }
 
     for (const skill of toInstall) {
-      const srcDir = path.dirname(path.join(root, skill.path));
       const destDir = path.join(destBase, skill.name);
       fs.mkdirSync(destDir, { recursive: true });
-      fs.cpSync(srcDir, destDir, { recursive: true });
+      if (root && fs.existsSync(path.join(root, skill.path))) {
+        const srcDir = path.dirname(path.join(root, skill.path));
+        fs.cpSync(srcDir, destDir, { recursive: true });
+      } else {
+        const loaded = await loadSkillContentAsync(skill.slug);
+        if (!loaded) {
+          console.error(`Failed to fetch skill "${skill.slug}".`);
+          process.exit(1);
+        }
+        fs.writeFileSync(path.join(destDir, "SKILL.md"), loaded.content, "utf8");
+      }
       console.log(`✓ Installed ${skill.name} -> ${path.relative(process.cwd(), destDir)}`);
     }
     return;

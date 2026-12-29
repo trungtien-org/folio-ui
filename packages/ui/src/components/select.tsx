@@ -53,12 +53,12 @@ export function Select({
       </BaseSelect.Trigger>
       <BaseSelect.Portal>
         <BaseSelect.Positioner sideOffset={6} className="z-50">
-          <BaseSelect.Popup className="folio-sheet-elevated min-w-[180px] p-1 outline-none">
+          <BaseSelect.Popup className="folio-sheet-elevated min-w-[180px] p-1 outline-none focus-visible:outline-2 focus-visible:outline-[var(--folio-accent)]">
             {options.map((opt) => (
               <BaseSelect.Item
                 key={opt.value}
                 value={opt.value}
-                className="flex items-center justify-between gap-2 px-2.5 py-2 text-sm text-[var(--folio-fg)] rounded-[var(--folio-radius-sm)] cursor-pointer outline-none data-[highlighted]:bg-[var(--folio-surface-alt)] data-[selected]:font-semibold data-[selected]:text-[var(--folio-accent)]"
+                className="flex items-center justify-between gap-2 px-2.5 py-2 text-sm text-[var(--folio-fg)] rounded-[var(--folio-radius-sm)] cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-[var(--folio-accent)] data-[highlighted]:bg-[var(--folio-surface-alt)] data-[selected]:font-semibold data-[selected]:text-[var(--folio-accent)]"
               >
                 <BaseSelect.ItemText>{opt.label}</BaseSelect.ItemText>
                 <BaseSelect.ItemIndicator>✓</BaseSelect.ItemIndicator>

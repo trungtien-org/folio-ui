@@ -32,7 +32,7 @@ export function SheetContent({
       <BaseDialog.Backdrop className="fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px]" />
       <BaseDialog.Popup
         className={cn(
-          "folio-sheet-elevated fixed top-0 bottom-0 z-50 w-[min(92vw,380px)] p-6 overflow-y-auto outline-none rounded-none",
+          "folio-sheet-elevated fixed top-0 bottom-0 z-50 w-[min(92vw,380px)] p-6 overflow-y-auto outline-none focus-visible:outline-2 focus-visible:outline-[var(--folio-accent)] rounded-none",
           side === "right" ? "right-0 border-l" : "left-0 border-r",
           className,
         )}
