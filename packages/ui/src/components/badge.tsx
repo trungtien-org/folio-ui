@@ -11,7 +11,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/cn";
 
 export const badgeVariants = cva(
-  "inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] leading-none px-2.5 py-1 border rounded-[var(--folio-radius-sm)] select-none whitespace-nowrap",
+  "folio-badge inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] leading-none px-2.5 py-1 border rounded-[var(--folio-radius-sm)] select-none whitespace-nowrap",
   {
     variants: {
       variant: {
@@ -22,7 +22,7 @@ export const badgeVariants = cva(
         outline:
           "bg-transparent text-[var(--folio-fg)] border-[var(--folio-border)]",
         ink2:
-          "bg-[var(--folio-accent-2)] text-white border-[var(--folio-border)]",
+          "bg-[var(--folio-accent-2)] text-[var(--folio-accent-2-fg,#ffffff)] border-[var(--folio-border)]",
         success:
           "bg-[var(--folio-success)]/15 text-[var(--folio-success)] border-[var(--folio-success)]/50",
         warning:
@@ -42,5 +42,11 @@ export interface BadgeProps
     VariantProps<typeof badgeVariants> {}
 
 export function Badge({ className, variant, ...props }: BadgeProps) {
-  return <span className={cn(badgeVariants({ variant }), className)} {...props} />;
+  return (
+    <span
+      data-badge-variant={variant ?? "default"}
+      className={cn(badgeVariants({ variant }), className)}
+      {...props}
+    />
+  );
 }

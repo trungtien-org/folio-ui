@@ -1,74 +1,175 @@
 /* ==========================================================================
-   Material 1: RISOGRAPH — Soy-Ink Overprint, Halftone & Registration Craft
-   Official Riso Swatches: Fluorescent Pink (#FF48B0), Medium Blue (#3255A4),
-   Sunflower (#FFB511), Hunter Green (#407060) on Uncoated Cream Stock
+   Material 1: RISOGRAPH — 2–3 Drum Soy-Ink Overprint, Halftone & Registration
+   Fluorescent Pink (#FF48B0), Medium Blue (#3255A4), Sunflower (#FFB511)
+   on Warm Uncoated Cotton Stock (#FAF4E6 / #191522)
    ========================================================================== */
 
 [data-folio-theme="risograph"][data-folio-mode="light"],
 [data-folio-theme="risograph"]:not([data-folio-mode="dark"]) {
-  --folio-bg: #faf5ea;
+  --folio-bg: #faf4e6;
   --folio-surface: #fffdf7;
-  --folio-surface-alt: #f2ead9;
-  --folio-fg: #1d1b18;
-  --folio-muted: #5a5248;
-  --folio-border: #2b4ea2;
-  --folio-rule: rgba(43, 78, 162, 0.24);
+  --folio-surface-alt: #f3e9d4;
+  --folio-fg: #1d1824;
+  --folio-muted: #5a4e61;
+  --folio-border: #3255a4;
+  --folio-rule: rgba(50, 85, 164, 0.28);
 
-  --folio-accent: #c51d76;
+  --folio-accent: #d41c7d;
   --folio-accent-fg: #fffdf7;
-  --folio-accent-2: #2b4ea2;
-  --folio-accent-3: #e6a100;
-  --folio-highlight: rgba(255, 181, 17, 0.38);
+  --folio-accent-2: #3255a4;
+  --folio-accent-3: #ffb511;
+  --folio-riso-pink: #ff48b0;
+  --folio-riso-blue: #3255a4;
+  --folio-riso-sun: #ffb511;
+  --folio-highlight: rgba(255, 181, 17, 0.44);
 
   --folio-danger: #d12e45;
   --folio-success: #2f6c58;
   --folio-warning: #c47e00;
-  --folio-info: #2b4ea2;
+  --folio-info: #3255a4;
 
-  --folio-radius: 3px;
+  --folio-radius: 2px;
   --folio-radius-sm: 2px;
-  --folio-radius-lg: 6px;
-  --folio-border-width: 1.5px;
-  --folio-reg-x: 2.5px;
-  --folio-reg-y: 2.5px;
-  --folio-reg-color: rgba(255, 72, 176, 0.34);
-  --folio-shadow: 3px 3px 0 rgba(43, 78, 162, 0.22), -1.5px -1.5px 0 rgba(255, 72, 176, 0.2);
-  --folio-shadow-elevated: 6px 6px 0 rgba(43, 78, 162, 0.24), -2px -2px 0 rgba(255, 72, 176, 0.28);
-  --folio-grain-opacity: 0.065;
-  --folio-paper-pattern: radial-gradient(rgba(43, 78, 162, 0.09) 1px, transparent 1px);
-  --folio-paper-pattern-size: 16px 16px;
+  --folio-radius-lg: 4px;
+  --folio-border-width: 2px;
+  --folio-reg-x: 4px;
+  --folio-reg-y: 4px;
+  --folio-reg-color: rgba(255, 72, 176, 0.62);
+  --folio-shadow: 5px 5px 0 rgba(50, 85, 164, 0.85), -2.5px -2.5px 0 rgba(255, 72, 176, 0.68);
+  --folio-shadow-elevated: 7px 7px 0 rgba(50, 85, 164, 0.9), -3px -3px 0 rgba(255, 72, 176, 0.78);
+  --folio-grain-opacity: 0.075;
+  --folio-font-body: var(--folio-font-sans);
+
+  /* Dual-drum halftone dot screen over cotton cream paper */
+  --folio-paper-pattern:
+    radial-gradient(rgba(50, 85, 164, 0.15) 1.2px, transparent 1.2px),
+    radial-gradient(rgba(255, 72, 176, 0.13) 1.1px, transparent 1.1px);
+  --folio-paper-pattern-size: 16px 16px, 16px 16px;
+  --folio-paper-pattern-position: 0 0, 8px 8px;
+
+  /* Subtle top halftone print band inside cards */
+  --folio-card-pattern: radial-gradient(rgba(255, 72, 176, 0.24) 1.25px, transparent 1.25px);
+  --folio-card-pattern-size: 7px 7px;
+  --folio-card-pattern-position: 0 0;
+  --folio-card-pattern-repeat: repeat-x;
 }
 
 [data-folio-theme="risograph"][data-folio-mode="dark"] {
-  --folio-bg: #16131a;
-  --folio-surface: #201c26;
-  --folio-surface-alt: #2a2433;
-  --folio-fg: #f6f0e4;
-  --folio-muted: #b8afc2;
-  --folio-border: #6f94e8;
-  --folio-rule: rgba(111, 148, 232, 0.28);
+  --folio-bg: #191522;
+  --folio-surface: #231d2f;
+  --folio-surface-alt: #2e263d;
+  --folio-fg: #faf3e4;
+  --folio-muted: #c2b6cf;
+  --folio-border: #6c97ff;
+  --folio-rule: rgba(108, 151, 255, 0.3);
 
-  --folio-accent: #ff62b8;
-  --folio-accent-fg: #180c14;
-  --folio-accent-2: #7da5ff;
-  --folio-accent-3: #ffc93c;
-  --folio-highlight: rgba(255, 201, 60, 0.24);
+  --folio-accent: #ff5cb8;
+  --folio-accent-fg: #180b14;
+  --folio-accent-2: #6c97ff;
+  --folio-accent-3: #ffca3a;
+  --folio-riso-pink: #ff5cb8;
+  --folio-riso-blue: #6c97ff;
+  --folio-riso-sun: #ffca3a;
+  --folio-highlight: rgba(255, 202, 58, 0.28);
 
   --folio-danger: #ff6b7d;
   --folio-success: #5cc49c;
   --folio-warning: #ffbe3d;
-  --folio-info: #7da5ff;
+  --folio-info: #6c97ff;
 
-  --folio-radius: 3px;
+  --folio-radius: 2px;
   --folio-radius-sm: 2px;
-  --folio-radius-lg: 6px;
-  --folio-border-width: 1.5px;
-  --folio-reg-x: 2.5px;
-  --folio-reg-y: 2.5px;
-  --folio-reg-color: rgba(255, 98, 184, 0.35);
-  --folio-shadow: 3px 3px 0 rgba(111, 148, 232, 0.25), -1.5px -1.5px 0 rgba(255, 98, 184, 0.22);
-  --folio-shadow-elevated: 6px 6px 0 rgba(111, 148, 232, 0.3), -2px -2px 0 rgba(255, 98, 184, 0.28);
-  --folio-grain-opacity: 0.05;
-  --folio-paper-pattern: radial-gradient(rgba(125, 165, 255, 0.12) 1px, transparent 1px);
-  --folio-paper-pattern-size: 16px 16px;
+  --folio-radius-lg: 4px;
+  --folio-border-width: 2px;
+  --folio-reg-x: 4px;
+  --folio-reg-y: 4px;
+  --folio-reg-color: rgba(255, 92, 184, 0.65);
+  --folio-shadow: 5px 5px 0 rgba(108, 151, 255, 0.72), -2.5px -2.5px 0 rgba(255, 92, 184, 0.62);
+  --folio-shadow-elevated: 7px 7px 0 rgba(108, 151, 255, 0.8), -3px -3px 0 rgba(255, 92, 184, 0.7);
+  --folio-grain-opacity: 0.06;
+  --folio-font-body: var(--folio-font-sans);
+
+  --folio-paper-pattern:
+    radial-gradient(rgba(108, 151, 255, 0.16) 1.2px, transparent 1.2px),
+    radial-gradient(rgba(255, 92, 184, 0.14) 1.1px, transparent 1.1px);
+  --folio-paper-pattern-size: 16px 16px, 16px 16px;
+  --folio-paper-pattern-position: 0 0, 8px 8px;
+
+  --folio-card-pattern: radial-gradient(rgba(255, 92, 184, 0.24) 1.25px, transparent 1.25px);
+  --folio-card-pattern-size: 7px 7px;
+  --folio-card-pattern-position: 0 0;
+  --folio-card-pattern-repeat: repeat-x;
+}
+
+/* --- Risograph Structural & Material Chrome --- */
+[data-folio-theme="risograph"] .folio-sheet,
+[data-folio-theme="risograph"] .folio-card,
+[data-folio-theme="risograph"].folio-sheet,
+[data-folio-theme="risograph"].folio-card {
+  border-color: var(--folio-riso-blue);
+  border-top: 3px solid var(--folio-riso-pink);
+  border-radius: 2px;
+  box-shadow: var(--folio-shadow);
+}
+
+[data-folio-theme="risograph"] .folio-catalog-card > :first-child {
+  background-image: radial-gradient(rgba(255, 72, 176, 0.2) 1.25px, transparent 1.25px);
+  background-size: 7px 7px;
+}
+
+[data-folio-theme="risograph"] .folio-btn {
+  border-width: 2px;
+  border-color: var(--folio-riso-blue);
+  border-radius: 2px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 3px 3px 0 var(--folio-riso-blue), -1.5px -1.5px 0 rgba(255, 72, 176, 0.72);
+}
+
+[data-folio-theme="risograph"] .folio-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--folio-riso-blue), -2px -2px 0 rgba(255, 72, 176, 0.85);
+}
+
+[data-folio-theme="risograph"] .folio-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--folio-riso-blue);
+}
+
+[data-folio-theme="risograph"] .folio-badge {
+  border-width: 1.5px;
+  border-color: var(--folio-riso-blue);
+  border-radius: 2px;
+  font-weight: 700;
+  box-shadow: 2px 2px 0 rgba(255, 72, 176, 0.55);
+}
+
+[data-folio-theme="risograph"] .folio-input {
+  border-width: 2px;
+  border-color: var(--folio-riso-blue);
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 rgba(50, 85, 164, 0.22);
+}
+
+[data-folio-theme="risograph"] .folio-masthead {
+  border-top: 4px solid var(--folio-riso-pink);
+  border-bottom: 3px solid var(--folio-riso-blue);
+  background-color: var(--folio-surface);
+  background-image:
+    radial-gradient(rgba(255, 72, 176, 0.22) 1.3px, transparent 1.3px),
+    radial-gradient(rgba(50, 85, 164, 0.16) 1.2px, transparent 1.2px);
+  background-size: 10px 10px, 10px 10px;
+  background-position: 0 0, 5px 5px;
+  padding-inline: 1.25rem;
+  box-shadow: 6px 6px 0 rgba(50, 85, 164, 0.82), -3px -3px 0 rgba(255, 72, 176, 0.65);
+}
+
+[data-folio-theme="risograph"] .folio-masthead h2 {
+  font-weight: 800;
+  text-shadow: 2.5px 2px 0 rgba(255, 72, 176, 0.36), -1.5px -1px 0 rgba(50, 85, 164, 0.28);
+}
+
+[data-folio-theme="risograph"] .folio-navbar {
+  border-bottom: 2.5px solid var(--folio-riso-blue);
+  box-shadow: 0 3px 0 rgba(255, 72, 176, 0.35);
 }

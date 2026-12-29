@@ -21,16 +21,16 @@ export const NAV_ITEMS: readonly { id: RouteId; en: string; vi: string }[] = [
 
 export const COPY = {
   en: {
-    editionTag: "EDITION 2.0 · REACT 19 + TAILWIND V4 + BASE UI",
+    editionTag: "EDITION 2.1 · 5 DISTINCT PHYSICAL PRINT MATERIALS",
     heroTitle: "Tactile print, paper craft & editorial UI for the modern web.",
     heroSubtitle:
-      "One unified non-pixel React component API transforming across 5 physical paper & print materials — Risograph, Broadsheet, Notebook, Blueprint, and Zine — in Light & Dark modes.",
+      "One unified non-pixel React component API transforming across 5 truly distinct paper & print artifacts — Risograph soy-ink overprint, Broadsheet newspaper press, Japanese Midori Notebook, Prussian Cyanotype Blueprint, and DIY Kraft Zine.",
     ctaCatalog: "Explore 105 Live Items",
     ctaStudios: "Open Print Studios",
     ctaTemplates: "Live Full-App Templates",
-    materialsTitle: "Five Physical Materials, One Unified API",
+    materialsTitle: "Five Physical Print Artifacts, Not Five Color Swaps",
     materialsSubtitle:
-      "Each card below runs inside an isolated <FolioProvider target=\"self\"> stage — click any material to switch the entire publication live.",
+      "Every card below renders as a distinct physical medium inside its own <FolioProvider target=\"self\"> stage — paper grain, borders, shadows, typography, and print ornaments all transform together.",
     typographyTitle: "Bilingual Editorial Typography (EN / VI Excellence)",
     typographySubtitle:
       "Verified four-voice font stack engineered so stacked Vietnamese diacritics (ế, ắ, ộ, ử) breathe effortlessly alongside classical Latin editorial serifs.",
@@ -41,16 +41,16 @@ export const COPY = {
       "Typeset in Fraunces, Source Serif 4, Be Vietnam Pro & IBM Plex Mono · Open-source MIT · trungtien-org/folio-ui",
   },
   vi: {
-    editionTag: "ẤN BẢN 2.0 · REACT 19 + TAILWIND V4 + BASE UI",
+    editionTag: "ẤN BẢN 2.1 · 5 ẤN PHẨM GIẤY & KỸ THUẬT IN TÁCH BIỆT",
     heroTitle: "Thư viện UI chất liệu giấy, in ấn & biên tập thủ công cho web hiện đại.",
     heroSubtitle:
-      "Một API React thống nhất — tuyệt đối không pixel art — chuyển đổi mượt qua 5 chất liệu giấy và in ấn: In Lụa Riso, Báo In Broadsheet, Sổ Tay Nhật Bản, Bản Vẽ Cyanotype và Tạp Chí Zine ở cả chế độ Sáng & Tối.",
+      "Một API React thống nhất — tuyệt đối không pixel art — biến hóa toàn diện thành 5 ấn phẩm vật lý khác hẳn nhau: In Lụa Riso lệch bản in, Báo In Broadsheet kẻ đôi, Sổ Tay Midori băng keo washi, Bản Vẽ Cyanotype xanh Phổ và Tạp Chí Kraft Zine cắt dán.",
     ctaCatalog: "Khám Phá 105 Thành Phần Sống",
     ctaStudios: "Mở Xưởng In Tương Tác",
     ctaTemplates: "Xem 3 Mẫu Ứng Dụng",
-    materialsTitle: "Năm Chất Liệu Giấy, Một API Thống Nhất",
+    materialsTitle: "Năm Ấn Phẩm Vật Lý Khác Hẳn Nhau — Không Chỉ Đổi Màu",
     materialsSubtitle:
-      "Mỗi thẻ bên dưới chạy trong sân khấu cô lập <FolioProvider target=\"self\"> — nhấn vào bất kỳ chất liệu nào để áp dụng cho toàn bộ trang.",
+      "Mỗi thẻ bên dưới tự thể hiện nguyên bản một chất liệu in ấn trong sân khấu cô lập <FolioProvider target=\"self\"> — nhấn vào bất kỳ ấn phẩm nào để biến hình toàn bộ 105 component.",
     typographyTitle: "Kiểu Chữ Biên Tập Song Ngữ (Tối Ưu Dấu Tiếng Việt)",
     typographySubtitle:
       "Bộ 4 phông chữ đã kiểm chứng giúp các dấu thanh xếp tầng tiếng Việt (ế, ắ, ộ, ử, ơ, ư) thoáng nét, sang trọng như bản in chì cao cấp.",

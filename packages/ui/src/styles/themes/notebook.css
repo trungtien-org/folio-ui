@@ -1,71 +1,273 @@
 /* ==========================================================================
    Material 3: NOTEBOOK — Japanese Stationery (Midori MD / Hobonichi Techo)
-   Cream paper stock (#F5F2EB), subtle cross-dot grid, fountain pen ink & washi
+   Visible 24px Dot-Grid + Ruled Lines + Vertical Red Margin Rule,
+   Translucent Striped Washi Tape, Stitched Spine Seam & Highlighter Sweeps
    ========================================================================== */
 
 [data-folio-theme="notebook"][data-folio-mode="light"],
 [data-folio-theme="notebook"]:not([data-folio-mode="dark"]) {
-  --folio-bg: #f5f2eb;
-  --folio-surface: #fbf9f5;
-  --folio-surface-alt: #ece7dc;
-  --folio-fg: #1e2a38;
-  --folio-muted: #5a6470;
-  --folio-border: #8b95a2;
-  --folio-rule: rgba(114, 132, 152, 0.28);
+  --folio-bg: #f5f1e6;
+  --folio-surface: #fdfaf2;
+  --folio-surface-alt: #ece5d5;
+  --folio-fg: #1d2a38;
+  --folio-muted: #566371;
+  --folio-border: #8b96a4;
+  --folio-rule: rgba(114, 134, 156, 0.3);
 
-  --folio-accent: #b84432;
-  --folio-accent-fg: #fbf9f5;
-  --folio-accent-2: #366454;
-  --folio-accent-3: #c78b1e;
-  --folio-highlight: rgba(252, 224, 98, 0.5);
+  --folio-accent: #c04430;
+  --folio-accent-fg: #fdfaf2;
+  --folio-accent-2: #2f6e57;
+  --folio-accent-3: #d69c18;
+  --folio-margin-red: rgba(198, 66, 52, 0.44);
+  --folio-highlight: rgba(252, 224, 92, 0.65);
 
-  --folio-danger: #b84432;
-  --folio-success: #366454;
+  --folio-danger: #c04430;
+  --folio-success: #2f6e57;
   --folio-warning: #b3730e;
   --folio-info: #2d557d;
 
-  --folio-radius: 4px;
-  --folio-radius-sm: 3px;
-  --folio-radius-lg: 7px;
+  --folio-radius: 6px;
+  --folio-radius-sm: 5px;
+  --folio-radius-lg: 10px;
   --folio-border-width: 1px;
-  --folio-shadow: 0 2px 8px rgba(30, 42, 56, 0.07), inset 3px 0 0 rgba(184, 68, 50, 0.22);
-  --folio-shadow-elevated: 0 10px 24px rgba(30, 42, 56, 0.13);
-  --folio-grain-opacity: 0.045;
+  --folio-shadow: 0 4px 14px rgba(30, 42, 56, 0.08);
+  --folio-shadow-elevated: 0 12px 26px rgba(30, 42, 56, 0.14);
+  --folio-grain-opacity: 0.05;
+  --folio-font-body: var(--folio-font-sans);
+
+  /* 3-Layer Authentic Midori/Hobonichi Page: Red Margin Rule + 24px Dot Grid + 24px Ruled Lines */
   --folio-paper-pattern:
-    linear-gradient(to right, rgba(164, 178, 194, 0.24) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(164, 178, 194, 0.24) 1px, transparent 1px);
-  --folio-paper-pattern-size: 20px 20px;
+    linear-gradient(
+      to right,
+      transparent 38px,
+      rgba(198, 66, 52, 0.42) 38px,
+      rgba(198, 66, 52, 0.42) 40px,
+      transparent 40px
+    ),
+    radial-gradient(rgba(82, 106, 132, 0.34) 1.2px, transparent 1.2px),
+    linear-gradient(to bottom, rgba(114, 138, 164, 0.16) 1px, transparent 1px);
+  --folio-paper-pattern-size: 100% 100%, 24px 24px, 100% 24px;
+  --folio-paper-pattern-position: 0 0, 12px 12px, 0 0;
+
+  /* Inside Cards: Subtle 24px Ruled Notebook Lines + Left Red Margin Thread */
+  --folio-card-pattern:
+    linear-gradient(
+      to right,
+      transparent 14px,
+      rgba(198, 66, 52, 0.24) 14px,
+      rgba(198, 66, 52, 0.24) 15.5px,
+      transparent 15.5px
+    ),
+    linear-gradient(to bottom, rgba(114, 138, 164, 0.11) 1px, transparent 1px);
+  --folio-card-pattern-size: 100% 100%, 100% 24px;
+  --folio-card-pattern-position: 0 0, 0 0;
 }
 
 [data-folio-theme="notebook"][data-folio-mode="dark"] {
-  --folio-bg: #171a1f;
-  --folio-surface: #1f242b;
-  --folio-surface-alt: #282e37;
-  --folio-fg: #eceae2;
-  --folio-muted: #9da6b3;
-  --folio-border: #4a5564;
-  --folio-rule: rgba(157, 166, 179, 0.2);
+  --folio-bg: #171b21;
+  --folio-surface: #20252d;
+  --folio-surface-alt: #282f3a;
+  --folio-fg: #ece9df;
+  --folio-muted: #9da8b5;
+  --folio-border: #4e5a6b;
+  --folio-rule: rgba(157, 168, 181, 0.22);
 
-  --folio-accent: #e5735e;
+  --folio-accent: #e8755f;
   --folio-accent-fg: #18100e;
   --folio-accent-2: #6eb59b;
   --folio-accent-3: #e7b84c;
-  --folio-highlight: rgba(231, 184, 76, 0.26);
+  --folio-margin-red: rgba(232, 117, 95, 0.45);
+  --folio-highlight: rgba(231, 184, 76, 0.32);
 
   --folio-danger: #ee7466;
   --folio-success: #6eb59b;
   --folio-warning: #e7b84c;
   --folio-info: #78a9d6;
 
-  --folio-radius: 4px;
-  --folio-radius-sm: 3px;
-  --folio-radius-lg: 7px;
+  --folio-radius: 6px;
+  --folio-radius-sm: 5px;
+  --folio-radius-lg: 10px;
   --folio-border-width: 1px;
-  --folio-shadow: 0 2px 10px rgba(0, 0, 0, 0.35), inset 3px 0 0 rgba(229, 115, 94, 0.35);
-  --folio-shadow-elevated: 0 12px 30px rgba(0, 0, 0, 0.5);
-  --folio-grain-opacity: 0.04;
+  --folio-shadow: 0 4px 16px rgba(0, 0, 0, 0.36);
+  --folio-shadow-elevated: 0 12px 30px rgba(0, 0, 0, 0.52);
+  --folio-grain-opacity: 0.045;
+  --folio-font-body: var(--folio-font-sans);
+
   --folio-paper-pattern:
-    linear-gradient(to right, rgba(157, 166, 179, 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(157, 166, 179, 0.1) 1px, transparent 1px);
-  --folio-paper-pattern-size: 20px 20px;
+    linear-gradient(
+      to right,
+      transparent 38px,
+      rgba(232, 117, 95, 0.36) 38px,
+      rgba(232, 117, 95, 0.36) 40px,
+      transparent 40px
+    ),
+    radial-gradient(rgba(157, 168, 181, 0.22) 1.2px, transparent 1.2px),
+    linear-gradient(to bottom, rgba(157, 168, 181, 0.1) 1px, transparent 1px);
+  --folio-paper-pattern-size: 100% 100%, 24px 24px, 100% 24px;
+  --folio-paper-pattern-position: 0 0, 12px 12px, 0 0;
+
+  --folio-card-pattern:
+    linear-gradient(
+      to right,
+      transparent 14px,
+      rgba(232, 117, 95, 0.24) 14px,
+      rgba(232, 117, 95, 0.24) 15.5px,
+      transparent 15.5px
+    ),
+    linear-gradient(to bottom, rgba(157, 168, 181, 0.08) 1px, transparent 1px);
+  --folio-card-pattern-size: 100% 100%, 100% 24px;
+  --folio-card-pattern-position: 0 0, 0 0;
+}
+
+/* --- Notebook Stationery Chrome (Stitched Spine, Washi Tape & Highlighter) --- */
+[data-folio-theme="notebook"] .folio-sheet,
+[data-folio-theme="notebook"] .folio-card,
+[data-folio-theme="notebook"].folio-sheet,
+[data-folio-theme="notebook"].folio-card {
+  border-radius: 6px;
+  border: 1px solid var(--folio-border);
+  border-left: 3px dashed var(--folio-margin-red);
+  box-shadow: var(--folio-shadow);
+}
+
+/* Translucent Diagonal-Striped Washi Tape Strip Pinned on Catalog Cards & Masthead */
+[data-folio-theme="notebook"] .folio-catalog-card,
+[data-folio-theme="notebook"] .folio-notebook-taped {
+  margin-top: 6px;
+}
+
+[data-folio-theme="notebook"] .folio-catalog-card::before,
+[data-folio-theme="notebook"] .folio-notebook-taped::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 82px;
+  height: 18px;
+  pointer-events: none;
+  z-index: 3;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(47, 110, 87, 0.42) 0 5px,
+    rgba(255, 250, 234, 0.72) 5px 10px
+  );
+  border-left: 1.5px dashed rgba(30, 42, 56, 0.25);
+  border-right: 1.5px dashed rgba(30, 42, 56, 0.25);
+  box-shadow: 0 1px 3px rgba(30, 42, 56, 0.14);
+}
+
+[data-folio-theme="notebook"] .folio-catalog-card:nth-child(even)::before {
+  transform: translateX(-50%) rotate(2.2deg);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(192, 68, 48, 0.36) 0 5px,
+    rgba(255, 248, 224, 0.72) 5px 10px
+  );
+}
+
+[data-folio-theme="notebook"] .folio-btn {
+  border-radius: 6px;
+  border-style: solid;
+  box-shadow: 0 2px 0 rgba(30, 42, 56, 0.14);
+}
+
+[data-folio-theme="notebook"] .folio-badge {
+  border-radius: 6px;
+  border-style: dashed;
+}
+
+[data-folio-theme="notebook"] .folio-badge[data-badge-variant="default"],
+[data-folio-theme="notebook"] .folio-badge[data-badge-variant="outline"] {
+  background-image: linear-gradient(
+    180deg,
+    transparent 26%,
+    var(--folio-highlight) 26%,
+    var(--folio-highlight) 94%,
+    transparent 94%
+  );
+}
+
+[data-folio-theme="notebook"] .folio-input {
+  border-radius: 6px;
+  border-bottom: 2px solid var(--folio-accent-2);
+}
+
+[data-folio-theme="notebook"] .folio-masthead {
+  border-radius: 6px;
+  border: 1px solid var(--folio-border);
+  border-left: 4px dashed var(--folio-margin-red);
+  background-color: var(--folio-surface);
+  background-image: var(--folio-card-pattern);
+  background-size: var(--folio-card-pattern-size);
+  padding-inline: 1.75rem;
+  box-shadow: var(--folio-shadow);
+}
+
+[data-folio-theme="notebook"] .folio-masthead::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 112px;
+  height: 20px;
+  pointer-events: none;
+  z-index: 3;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(47, 110, 87, 0.42) 0 6px,
+    rgba(255, 250, 234, 0.72) 6px 12px
+  );
+  border-left: 1.5px dashed rgba(30, 42, 56, 0.25);
+  border-right: 1.5px dashed rgba(30, 42, 56, 0.25);
+}
+
+[data-folio-theme="notebook"] .folio-masthead h2 {
+  display: inline-block;
+  background: linear-gradient(
+    180deg,
+    transparent 58%,
+    var(--folio-highlight) 58%,
+    var(--folio-highlight) 96%,
+    transparent 96%
+  );
+  padding-inline: 0.3em;
+}
+
+[data-folio-theme="notebook"] .folio-navbar {
+  border-bottom: 2px dashed var(--folio-margin-red);
+}
+
+/* Compact 16px Red Margin Rule + 20px Dot-Grid inside isolated Notebook specimen cards */
+[data-folio-theme="notebook"] .folio-material-specimen {
+  background-color: var(--folio-bg);
+  background-image:
+    linear-gradient(
+      to right,
+      transparent 16px,
+      rgba(198, 66, 52, 0.48) 16px,
+      rgba(198, 66, 52, 0.48) 18px,
+      transparent 18px
+    ),
+    radial-gradient(rgba(82, 106, 132, 0.36) 1.2px, transparent 1.2px),
+    linear-gradient(to bottom, rgba(114, 138, 164, 0.16) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px, 100% 20px;
+  background-position: 0 0, 10px 10px, 0 0;
+}
+
+@media (max-width: 640px) {
+  [data-folio-theme="notebook"][data-folio-mode="light"],
+  [data-folio-theme="notebook"]:not([data-folio-mode="dark"]) {
+    --folio-paper-pattern:
+      linear-gradient(
+        to right,
+        transparent 8px,
+        rgba(198, 66, 52, 0.36) 8px,
+        rgba(198, 66, 52, 0.36) 9.5px,
+        transparent 9.5px
+      ),
+      radial-gradient(rgba(82, 106, 132, 0.32) 1.2px, transparent 1.2px),
+      linear-gradient(to bottom, rgba(114, 138, 164, 0.14) 1px, transparent 1px);
+  }
 }

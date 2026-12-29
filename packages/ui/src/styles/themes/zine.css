@@ -1,67 +1,183 @@
 /* ==========================================================================
-   Material 5: ZINE — Independent Cut-and-Paste Collage Press
-   Recycled warm kraft stock, stark photocopy ink, vermilion rubber stamp red
+   Material 5: ZINE — Independent Cut-and-Paste Collage / Punk Photocopy & Kraft
+   Recycled Kraft Paper (#EADBC3 / #1E1813), Thick 2.5px Black Ink Border,
+   Hard Offset Collage Shadow (5px 5px 0), Subtle Organic Tilt,
+   Perforated Dashed Tear Edges & Tilted Vermilion Rubber Stamps
    ========================================================================== */
 
 [data-folio-theme="zine"][data-folio-mode="light"],
 [data-folio-theme="zine"]:not([data-folio-mode="dark"]) {
-  --folio-bg: #ebe1ce;
-  --folio-surface: #faf4e6;
-  --folio-surface-alt: #dfd3bc;
-  --folio-fg: #181410;
-  --folio-muted: #564c40;
-  --folio-border: #181410;
-  --folio-rule: rgba(24, 20, 16, 0.28);
+  --folio-bg: #eadbc3;
+  --folio-surface: #f7efe0;
+  --folio-surface-alt: #dfc9a8;
+  --folio-fg: #14100c;
+  --folio-muted: #524436;
+  --folio-border: #14100c;
+  --folio-rule: rgba(20, 16, 12, 0.38);
 
-  --folio-accent: #b2251d;
+  --folio-accent: #c4241b;
   --folio-accent-fg: #faf4e6;
-  --folio-accent-2: #1f5c4e;
+  --folio-accent-2: #1c5c4a;
   --folio-accent-3: #c78312;
-  --folio-highlight: rgba(239, 196, 67, 0.52);
+  --folio-highlight: rgba(244, 198, 66, 0.62);
 
-  --folio-danger: #c42f26;
-  --folio-success: #1f5c4e;
+  --folio-danger: #c4241b;
+  --folio-success: #1c5c4a;
   --folio-warning: #b37007;
-  --folio-info: #294c7a;
+  --folio-info: #254874;
 
-  --folio-radius: 2px;
+  --folio-radius: 1px;
   --folio-radius-sm: 1px;
-  --folio-radius-lg: 4px;
-  --folio-border-width: 2px;
-  --folio-shadow: 4px 4px 0 rgba(24, 20, 16, 0.88);
-  --folio-shadow-elevated: 6px 6px 0 rgba(24, 20, 16, 0.92);
-  --folio-grain-opacity: 0.085;
-  --folio-paper-pattern: radial-gradient(rgba(24, 20, 16, 0.07) 1px, transparent 1px);
-  --folio-paper-pattern-size: 12px 12px;
+  --folio-radius-lg: 2px;
+  --folio-border-width: 2.5px;
+  --folio-shadow: 5px 5px 0 #14100c;
+  --folio-shadow-elevated: 7px 7px 0 #14100c;
+  --folio-grain-opacity: 0.12;
+  --folio-font-body: var(--folio-font-sans);
+
+  /* Coarse Recycled Kraft Fiber + Photocopy Toner Speckle */
+  --folio-paper-pattern:
+    radial-gradient(rgba(20, 16, 12, 0.14) 1.1px, transparent 1.1px),
+    repeating-linear-gradient(
+      -35deg,
+      rgba(116, 82, 46, 0.045) 0 2px,
+      transparent 2px 10px
+    );
+  --folio-paper-pattern-size: 11px 11px, 100% 100%;
+
+  --folio-card-pattern: radial-gradient(rgba(20, 16, 12, 0.06) 1px, transparent 1px);
+  --folio-card-pattern-size: 9px 9px;
 }
 
 [data-folio-theme="zine"][data-folio-mode="dark"] {
-  --folio-bg: #1c1814;
-  --folio-surface: #27221c;
-  --folio-surface-alt: #322c24;
-  --folio-fg: #f4ebd8;
-  --folio-muted: #baae9a;
-  --folio-border: #d9ccb4;
-  --folio-rule: rgba(244, 235, 216, 0.24);
+  --folio-bg: #1e1813;
+  --folio-surface: #2a221b;
+  --folio-surface-alt: #362c22;
+  --folio-fg: #f5ebd7;
+  --folio-muted: #c2b39c;
+  --folio-border: #eadbc3;
+  --folio-rule: rgba(245, 235, 215, 0.28);
 
-  --folio-accent: #f0564a;
-  --folio-accent-fg: #1a0d0b;
+  --folio-accent: #f25244;
+  --folio-accent-fg: #180b09;
   --folio-accent-2: #58b89f;
   --folio-accent-3: #f2bc4b;
-  --folio-highlight: rgba(242, 188, 75, 0.28);
+  --folio-highlight: rgba(242, 188, 75, 0.3);
 
   --folio-danger: #f56358;
   --folio-success: #58b89f;
   --folio-warning: #f2bc4b;
   --folio-info: #78aae8;
 
-  --folio-radius: 2px;
+  --folio-radius: 1px;
   --folio-radius-sm: 1px;
-  --folio-radius-lg: 4px;
-  --folio-border-width: 2px;
-  --folio-shadow: 4px 4px 0 rgba(0, 0, 0, 0.72);
-  --folio-shadow-elevated: 6px 6px 0 rgba(0, 0, 0, 0.82);
-  --folio-grain-opacity: 0.075;
-  --folio-paper-pattern: radial-gradient(rgba(244, 235, 216, 0.06) 1px, transparent 1px);
-  --folio-paper-pattern-size: 12px 12px;
+  --folio-radius-lg: 2px;
+  --folio-border-width: 2.5px;
+  --folio-shadow: 5px 5px 0 #070504;
+  --folio-shadow-elevated: 7px 7px 0 #070504;
+  --folio-grain-opacity: 0.095;
+  --folio-font-body: var(--folio-font-sans);
+
+  --folio-paper-pattern:
+    radial-gradient(rgba(245, 235, 215, 0.1) 1.1px, transparent 1.1px),
+    repeating-linear-gradient(
+      -35deg,
+      rgba(245, 235, 215, 0.035) 0 2px,
+      transparent 2px 10px
+    );
+  --folio-paper-pattern-size: 11px 11px, 100% 100%;
+
+  --folio-card-pattern: radial-gradient(rgba(245, 235, 215, 0.05) 1px, transparent 1px);
+  --folio-card-pattern-size: 9px 9px;
+}
+
+/* --- Zine Punk Collage Chrome (Heavy Ink, Hard Offset, Tilt, Perforated Edges & Rubber Stamp) --- */
+[data-folio-theme="zine"] .folio-sheet,
+[data-folio-theme="zine"] .folio-card,
+[data-folio-theme="zine"].folio-sheet,
+[data-folio-theme="zine"].folio-card {
+  border: 2.5px solid var(--folio-border);
+  border-radius: 1px;
+  box-shadow: var(--folio-shadow);
+}
+
+/* Subtle Organic Handmade Cut-and-Paste Tilt on Catalog Cards (straightens cleanly on hover) */
+[data-folio-theme="zine"] .folio-catalog-card:nth-child(odd),
+[data-folio-theme="zine"] .folio-zine-tilt-left {
+  transform: rotate(-0.6deg);
+}
+
+[data-folio-theme="zine"] .folio-catalog-card:nth-child(even),
+[data-folio-theme="zine"] .folio-zine-tilt-right {
+  transform: rotate(0.5deg);
+}
+
+[data-folio-theme="zine"] .folio-catalog-card:hover,
+[data-folio-theme="zine"] .folio-catalog-card:focus-within,
+[data-folio-theme="zine"] .folio-zine-tilt-left:hover,
+[data-folio-theme="zine"] .folio-zine-tilt-right:hover {
+  transform: rotate(0deg);
+}
+
+/* Perforated / Dashed Tear Seams on Catalog Card Header & Footer */
+[data-folio-theme="zine"] .folio-catalog-card > :first-child {
+  border-bottom: 2px dashed var(--folio-border);
+}
+
+[data-folio-theme="zine"] .folio-catalog-card > :last-child {
+  border-top: 2px dashed var(--folio-border);
+}
+
+[data-folio-theme="zine"] .folio-btn {
+  border: 2.5px solid var(--folio-border);
+  border-radius: 1px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 3.5px 3.5px 0 var(--folio-border);
+}
+
+[data-folio-theme="zine"] .folio-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4.5px 4.5px 0 var(--folio-border);
+}
+
+[data-folio-theme="zine"] .folio-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1.5px 1.5px 0 var(--folio-border);
+}
+
+/* Tilted Vermilion Rubber-Stamp Badges */
+[data-folio-theme="zine"] .folio-badge {
+  border: 2px solid var(--folio-accent);
+  border-radius: 1px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  transform: rotate(-2deg);
+  box-shadow: 1.5px 1.5px 0 var(--folio-border);
+}
+
+[data-folio-theme="zine"] .folio-input {
+  border: 2.5px solid var(--folio-border);
+  border-radius: 1px;
+  box-shadow: 3px 3px 0 var(--folio-border);
+}
+
+[data-folio-theme="zine"] .folio-masthead {
+  border: 3px solid var(--folio-border);
+  border-bottom: 3px dashed var(--folio-border);
+  background-color: var(--folio-surface);
+  padding-inline: 1.25rem;
+  box-shadow: 6px 6px 0 var(--folio-border);
+  transform: rotate(-0.4deg);
+}
+
+[data-folio-theme="zine"] .folio-masthead h2 {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+[data-folio-theme="zine"] .folio-navbar {
+  border-bottom: 2.5px solid var(--folio-border);
 }

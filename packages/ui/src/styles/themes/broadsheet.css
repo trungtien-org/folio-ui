@@ -1,54 +1,58 @@
 /* ==========================================================================
-   Material 2: BROADSHEET — Fine Editorial Publishing (NYT / Monocle / Kinfolk)
-   Hairline 1px ink rules, restrained vermilion accent, literary serif rhythm
+   Material 2: BROADSHEET — Fine Editorial Press (NYT / Monocle / Kinfolk)
+   Archival Newsprint (#F8F6F1 / #111110), ZERO shadow, 0px corners,
+   Double Newspaper Rules (top/bottom), Literary Serif Hierarchy
    ========================================================================== */
 
 [data-folio-theme="broadsheet"][data-folio-mode="light"],
 [data-folio-theme="broadsheet"]:not([data-folio-mode="dark"]) {
-  --folio-bg: #fbf9f4;
-  --folio-surface: #ffffff;
-  --folio-surface-alt: #f3efe6;
-  --folio-fg: #141311;
-  --folio-muted: #575249;
-  --folio-border: #1e1c19;
-  --folio-rule: rgba(20, 19, 17, 0.2);
+  --folio-bg: #f8f6f1;
+  --folio-surface: #fdfcf9;
+  --folio-surface-alt: #f0ede5;
+  --folio-fg: #12110f;
+  --folio-muted: #524d44;
+  --folio-border: #181613;
+  --folio-rule: rgba(18, 17, 15, 0.22);
 
-  --folio-accent: #a6262c;
-  --folio-accent-fg: #ffffff;
-  --folio-accent-2: #243b55;
-  --folio-accent-3: #8c6626;
-  --folio-highlight: rgba(166, 38, 44, 0.14);
+  --folio-accent: #9b1d22;
+  --folio-accent-fg: #fdfcf9;
+  --folio-accent-2: #1f334a;
+  --folio-accent-3: #8a6423;
+  --folio-highlight: rgba(155, 29, 34, 0.12);
 
-  --folio-danger: #a6262c;
-  --folio-success: #245c43;
-  --folio-warning: #9a5d0c;
-  --folio-info: #243b55;
+  --folio-danger: #9b1d22;
+  --folio-success: #22543d;
+  --folio-warning: #8f560a;
+  --folio-info: #1f334a;
 
   --folio-radius: 0px;
   --folio-radius-sm: 0px;
   --folio-radius-lg: 0px;
   --folio-border-width: 1px;
-  --folio-shadow: 0 1px 0 rgba(20, 19, 17, 0.06);
-  --folio-shadow-elevated: 0 14px 36px rgba(20, 19, 17, 0.12);
-  --folio-grain-opacity: 0.04;
+  --folio-shadow: none;
+  --folio-shadow-elevated: none;
+  --folio-grain-opacity: 0.045;
+  --folio-font-body: var(--folio-font-serif);
+
   --folio-paper-pattern: none;
   --folio-paper-pattern-size: 24px 24px;
+  --folio-card-pattern: none;
 }
 
 [data-folio-theme="broadsheet"][data-folio-mode="dark"] {
-  --folio-bg: #121110;
-  --folio-surface: #1b1917;
-  --folio-surface-alt: #24211e;
+  --folio-bg: #111110;
+  --folio-surface: #181715;
+  --folio-surface-alt: #211f1c;
   --folio-fg: #f0ece2;
   --folio-muted: #aba498;
-  --folio-border: #4a453e;
-  --folio-rule: rgba(240, 236, 226, 0.16);
+  --folio-border: #d9d2c4;
+  --folio-rule: rgba(240, 236, 226, 0.2);
 
   --folio-accent: #e05a5f;
   --folio-accent-fg: #140c0c;
   --folio-accent-2: #8aaad0;
   --folio-accent-3: #d9ad5b;
-  --folio-highlight: rgba(224, 90, 95, 0.22);
+  --folio-highlight: rgba(224, 90, 95, 0.2);
 
   --folio-danger: #e86b70;
   --folio-success: #5fb88e;
@@ -59,9 +63,87 @@
   --folio-radius-sm: 0px;
   --folio-radius-lg: 0px;
   --folio-border-width: 1px;
-  --folio-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
-  --folio-shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.5);
-  --folio-grain-opacity: 0.035;
+  --folio-shadow: none;
+  --folio-shadow-elevated: none;
+  --folio-grain-opacity: 0.04;
+  --folio-font-body: var(--folio-font-serif);
+
   --folio-paper-pattern: none;
   --folio-paper-pattern-size: 24px 24px;
+  --folio-card-pattern: none;
+}
+
+/* --- Broadsheet Newspaper Structural Chrome (Zero Shadow, 0px Corners, Double Rules) --- */
+[data-folio-theme="broadsheet"] .folio-sheet,
+[data-folio-theme="broadsheet"] .folio-card,
+[data-folio-theme="broadsheet"] .folio-sheet-elevated,
+[data-folio-theme="broadsheet"].folio-sheet,
+[data-folio-theme="broadsheet"].folio-card {
+  border-radius: 0px;
+  box-shadow: none;
+  border-left: 1px solid var(--folio-rule);
+  border-right: 1px solid var(--folio-rule);
+  border-top: 4px double var(--folio-border);
+  border-bottom: 1.5px solid var(--folio-border);
+}
+
+[data-folio-theme="broadsheet"] .folio-catalog-card {
+  background-color: var(--folio-surface);
+}
+
+[data-folio-theme="broadsheet"] .folio-catalog-card > :first-child {
+  background-color: transparent;
+  border-bottom: 1px solid var(--folio-border);
+}
+
+[data-folio-theme="broadsheet"] .folio-btn {
+  border-radius: 0px;
+  box-shadow: none;
+  font-family: var(--folio-font-serif);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-width: 1px;
+}
+
+[data-folio-theme="broadsheet"] .folio-badge {
+  border-radius: 0px;
+  border-left: 0;
+  border-right: 0;
+  border-top: 1px solid var(--folio-border);
+  border-bottom: 1px solid var(--folio-border);
+  letter-spacing: 0.15em;
+  font-family: var(--folio-font-serif);
+  font-weight: 600;
+  padding-inline: 0.45rem;
+}
+
+[data-folio-theme="broadsheet"] .folio-input {
+  border-radius: 0px;
+  box-shadow: none;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 1.5px solid var(--folio-border);
+  background-color: transparent;
+  font-family: var(--folio-font-serif);
+}
+
+[data-folio-theme="broadsheet"] .folio-masthead {
+  border-top: 5px double var(--folio-border);
+  border-bottom: 4px double var(--folio-border);
+  background-color: transparent;
+  box-shadow: none;
+  padding-inline: 0;
+}
+
+[data-folio-theme="broadsheet"] .folio-masthead h2 {
+  font-family: var(--folio-font-display);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+[data-folio-theme="broadsheet"] .folio-navbar {
+  border-bottom: 4px double var(--folio-border);
+  box-shadow: none;
 }

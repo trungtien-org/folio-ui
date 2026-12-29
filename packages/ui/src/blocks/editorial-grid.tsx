@@ -3,10 +3,11 @@
  * name="editorial-grid"
  * type="block"
  * title="Editorial Grid & Masthead"
- * description="Broadsheet and magazine multi-column layout with hairline column dividers and dateline masthead."
+ * description="Broadsheet and magazine multi-column layout with hairline column dividers and material-adaptive dateline masthead."
  */
 import * as React from "react";
 import { cn } from "../lib/cn";
+import { useFolio } from "../provider/FolioProvider";
 
 export interface EditorialMastheadProps {
   publication: string;
@@ -25,13 +26,42 @@ export function EditorialMasthead({
   tagline,
   className,
 }: EditorialMastheadProps) {
+  const { theme } = useFolio();
+
   return (
-    <header className={cn("w-full border-t-2 border-b border-[var(--folio-border)] py-4", className)}>
+    <header
+      className={cn(
+        "folio-masthead w-full border-t-2 border-b border-[var(--folio-border)] py-4 transition-all",
+        className,
+      )}
+    >
+      {/* Top Dateline Strip */}
       <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[var(--folio-rule)] folio-font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--folio-muted)]">
-        <span>{issue}</span>
+        <span className="inline-flex items-center gap-2">
+          {theme === "risograph" && (
+            <span aria-hidden="true" className="inline-flex items-center gap-1">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#FF48B0]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#3255A4]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#FFB511]" />
+            </span>
+          )}
+          {theme === "blueprint" && (
+            <span className="text-[var(--folio-accent)] font-semibold">⊕ GRID A1—D4 ·</span>
+          )}
+          {issue}
+        </span>
         <span>{dateline}</span>
-        <span>{edition}</span>
+        <span className="inline-flex items-center gap-2">
+          {theme === "zine" && (
+            <span className="folio-rubber-stamp text-[9px] text-[var(--folio-accent)] -rotate-3">
+              STAMP · DIY
+            </span>
+          )}
+          {edition}
+        </span>
       </div>
+
+      {/* Central Publication Nameplate */}
       <div className="text-center py-2">
         <h2 className="folio-font-display text-3xl sm:text-5xl font-bold tracking-tight text-[var(--folio-fg)]">
           {publication}
@@ -42,7 +72,24 @@ export function EditorialMasthead({
           </p>
         )}
       </div>
-      <div className="mt-3 h-[4px] border-t border-b border-[var(--folio-border)]" />
+
+      {/* Bottom Material-Specific Press Footer */}
+      {theme === "blueprint" ? (
+        <div className="mt-3 pt-2.5 border-t border-[var(--folio-border)] grid grid-cols-3 gap-2 folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-muted)]">
+          <span>DWG NO. FOL-21</span>
+          <span className="text-center text-[var(--folio-accent)] font-semibold">SCALE 1:1</span>
+          <span className="text-right">REV 2.1 · CYANOTYPE</span>
+        </div>
+      ) : theme === "zine" ? (
+        <div className="mt-3 folio-perforated-line" />
+      ) : theme === "notebook" ? (
+        <div className="mt-3 pt-2 border-t border-dashed border-[var(--folio-rule)] flex items-center justify-between folio-font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--folio-muted)]">
+          <span>MIDORI MD · 24PX DOT-GRID</span>
+          <span className="folio-highlight text-[var(--folio-fg)] font-semibold">PAGE 01 / 105</span>
+        </div>
+      ) : (
+        <div className="mt-3 h-[4px] border-t border-b border-[var(--folio-border)]" />
+      )}
     </header>
   );
 }

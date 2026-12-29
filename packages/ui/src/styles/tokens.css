@@ -1,25 +1,25 @@
 /* ==========================================================================
-   Folio UI — Core Tokens & Tactile Print Primitives
-   5 Physical Paper & Print Materials × Light/Dark Modes
+   Folio UI — Core Tokens & Tactile Print Primitives (v2.1)
+   5 Distinct Physical Paper & Print Materials × Light/Dark Modes
    ========================================================================== */
 
 :root,
 [data-folio-theme] {
   /* Core Palette (Default fallback: Risograph Light) */
-  --folio-bg: #faf6ee;
+  --folio-bg: #faf4e6;
   --folio-surface: #fffdf8;
-  --folio-surface-alt: #f3ede0;
-  --folio-fg: #1d1b18;
-  --folio-muted: #5c564e;
-  --folio-border: #2a2621;
-  --folio-rule: rgba(29, 27, 24, 0.18);
+  --folio-surface-alt: #f3ead6;
+  --folio-fg: #1d1824;
+  --folio-muted: #5a4e61;
+  --folio-border: #3255a4;
+  --folio-rule: rgba(50, 85, 164, 0.24);
 
   /* Editorial & Spot Ink Accents */
-  --folio-accent: #d92684;
-  --folio-accent-fg: #ffffff;
-  --folio-accent-2: #2b4ea2;
-  --folio-accent-3: #e09b0b;
-  --folio-highlight: rgba(255, 207, 72, 0.42);
+  --folio-accent: #d61f82;
+  --folio-accent-fg: #fffdf8;
+  --folio-accent-2: #3255a4;
+  --folio-accent-3: #ffb511;
+  --folio-highlight: rgba(255, 207, 72, 0.48);
 
   /* Semantic Press Inks */
   --folio-danger: #c72c35;
@@ -28,25 +28,34 @@
   --folio-info: #255a8c;
 
   /* Tactile Geometry & Shadows */
-  --folio-radius: 3px;
+  --folio-radius: 2px;
   --folio-radius-sm: 2px;
-  --folio-radius-lg: 5px;
-  --folio-border-width: 1px;
-  --folio-shadow: 0 2px 6px rgba(29, 27, 24, 0.08);
-  --folio-shadow-elevated: 0 10px 28px rgba(29, 27, 24, 0.14);
-  --folio-reg-x: 0px;
-  --folio-reg-y: 0px;
-  --folio-reg-color: rgba(43, 78, 162, 0.22);
-  --folio-grain-opacity: 0.055;
+  --folio-radius-lg: 4px;
+  --folio-border-width: 1.5px;
+  --folio-shadow: 4px 4px 0 rgba(50, 85, 164, 0.72), -2px -2px 0 rgba(255, 72, 176, 0.6);
+  --folio-shadow-elevated: 6px 6px 0 rgba(50, 85, 164, 0.8), -3px -3px 0 rgba(255, 72, 176, 0.68);
+  --folio-reg-x: 3px;
+  --folio-reg-y: 3px;
+  --folio-reg-color: rgba(255, 72, 176, 0.34);
+  --folio-grain-opacity: 0.06;
   --folio-overprint-blend: multiply;
+
+  /* Paper & Surface Pattern Layers */
   --folio-paper-pattern: none;
   --folio-paper-pattern-size: 24px 24px;
+  --folio-paper-pattern-position: 0 0;
+  --folio-paper-pattern-repeat: repeat;
+  --folio-card-pattern: none;
+  --folio-card-pattern-size: 24px 24px;
+  --folio-card-pattern-position: 0 0;
+  --folio-card-pattern-repeat: repeat;
 
   /* Bilingual Editorial Typography (Vietnamese-verified stack) */
   --folio-font-display: "Fraunces", "Newsreader", Georgia, "Times New Roman", serif;
   --folio-font-serif: "Source Serif 4", "Newsreader", Georgia, serif;
   --folio-font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --folio-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --folio-font-body: var(--folio-font-sans);
 
   /* Performance-safe 180x180 tiled SVG fractalNoise Data URI (numOctaves=2, stitchTiles=stitch) */
   --folio-grain-uri: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
@@ -75,14 +84,18 @@
   font-family: var(--folio-font-mono);
 }
 
-/* Tactile Paper Surface & Pattern */
+/* ==========================================================================
+   Tactile Paper Surface & Pattern
+   ========================================================================== */
 .folio-paper {
   position: relative;
   background-color: var(--folio-bg);
   color: var(--folio-fg);
-  font-family: var(--folio-font-sans);
+  font-family: var(--folio-font-body);
   background-image: var(--folio-paper-pattern);
   background-size: var(--folio-paper-pattern-size);
+  background-position: var(--folio-paper-pattern-position);
+  background-repeat: var(--folio-paper-pattern-repeat);
 }
 
 [data-folio-grain="true"] .folio-paper::before,
@@ -98,12 +111,19 @@
   opacity: var(--folio-grain-opacity);
 }
 
-/* Scoped stage grain (when provider target="self") */
+/* Keep scoped target="self" grain strictly inside its own box */
+[data-folio-scope="self"].folio-paper[data-folio-grain="true"]::before,
+[data-folio-scope="self"][data-folio-grain="true"] .folio-paper::before {
+  position: absolute;
+  z-index: 1;
+  border-radius: inherit;
+}
+
 [data-folio-scope="self"][data-folio-grain="true"] {
   position: relative;
 }
 
-[data-folio-scope="self"][data-folio-grain="true"]::after {
+[data-folio-scope="self"][data-folio-grain="true"]:not(.folio-paper)::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -116,25 +136,71 @@
   border-radius: inherit;
 }
 
-/* Printed Sheet Primitive */
-.folio-sheet {
+/* ==========================================================================
+   Printed Sheet, Card, Frame, Button, Input, Badge, Masthead & Navbar Hooks
+   ========================================================================== */
+.folio-sheet,
+.folio-card {
+  position: relative;
   background-color: var(--folio-surface);
+  background-image: var(--folio-card-pattern);
+  background-size: var(--folio-card-pattern-size);
+  background-position: var(--folio-card-pattern-position);
+  background-repeat: var(--folio-card-pattern-repeat);
   color: var(--folio-fg);
   border: var(--folio-border-width) solid var(--folio-border);
   border-radius: var(--folio-radius);
   box-shadow: var(--folio-shadow);
-  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 150ms ease,
-    border-color 150ms ease,
-    background-color 150ms ease;
+  transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 170ms ease,
+    border-color 170ms ease,
+    background-color 170ms ease;
 }
 
 .folio-sheet-elevated {
+  position: relative;
   background-color: var(--folio-surface);
+  background-image: var(--folio-card-pattern);
+  background-size: var(--folio-card-pattern-size);
+  background-position: var(--folio-card-pattern-position);
+  background-repeat: var(--folio-card-pattern-repeat);
   color: var(--folio-fg);
   border: var(--folio-border-width) solid var(--folio-border);
   border-radius: var(--folio-radius);
   box-shadow: var(--folio-shadow-elevated);
+}
+
+.folio-frame {
+  position: relative;
+}
+
+.folio-btn {
+  position: relative;
+}
+
+.folio-input {
+  position: relative;
+}
+
+.folio-badge {
+  position: relative;
+}
+
+.folio-masthead {
+  position: relative;
+}
+
+.folio-navbar {
+  position: relative;
+}
+
+/* Specimen Card that displays the material's authentic paper ground + card chrome */
+.folio-material-specimen {
+  background-color: var(--folio-bg);
+  background-image: var(--folio-paper-pattern);
+  background-size: var(--folio-paper-pattern-size);
+  background-position: var(--folio-paper-pattern-position);
+  background-repeat: var(--folio-paper-pattern-repeat);
 }
 
 /* Recessed Well (inputs, code wells, tracks) */
@@ -175,8 +241,36 @@
 
 /* Subtle Halftone Dot Screen Utility */
 .folio-halftone {
-  background-image: radial-gradient(currentColor 1px, transparent 1px);
+  background-image: radial-gradient(currentColor 1.25px, transparent 1.25px);
   background-size: 6px 6px;
+}
+
+/* Physical Material Helper Utilities */
+.folio-washi-strip {
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(47, 110, 87, 0.38) 0 5px,
+    rgba(255, 250, 236, 0.65) 5px 10px
+  );
+  border-left: 1.5px dashed rgba(30, 42, 56, 0.25);
+  border-right: 1.5px dashed rgba(30, 42, 56, 0.25);
+  box-shadow: 0 1px 3px rgba(30, 42, 56, 0.14);
+}
+
+.folio-rubber-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--folio-font-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  border: 2px solid currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: -4px;
+  padding: 0.22rem 0.55rem;
+  border-radius: 2px;
 }
 
 /* Editorial Drop Cap */
@@ -195,12 +289,12 @@
 .folio-highlight {
   background: linear-gradient(
     180deg,
-    transparent 45%,
-    var(--folio-highlight) 45%,
-    var(--folio-highlight) 92%,
-    transparent 92%
+    transparent 42%,
+    var(--folio-highlight) 42%,
+    var(--folio-highlight) 94%,
+    transparent 94%
   );
-  padding: 0 0.18em;
+  padding: 0 0.2em;
   border-radius: 2px;
 }
 
@@ -213,8 +307,8 @@
     transparent 5px,
     transparent 10px
   );
-  height: 1.5px;
-  opacity: 0.65;
+  height: 2px;
+  opacity: 0.72;
 }
 
 /* Accessible Focus Ring */
@@ -255,6 +349,7 @@
 @media (prefers-reduced-motion: reduce) {
   .folio-press,
   .folio-sheet,
+  .folio-card,
   .folio-animate-stamp {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;

@@ -12,20 +12,23 @@ const REGISTRY_BASE = "https://trungtien-org.github.io/folio-ui/r";
 
 function ShowcaseCard({
   item,
+  index,
   locale,
   onInspect,
 }: {
   item: ShowcaseEntry;
+  index: number;
   locale: Locale;
   onInspect: (item: ShowcaseEntry) => void;
 }) {
   const isVi = locale === "vi";
-  const { playSound } = useFolio();
+  const { theme, playSound } = useFolio();
   const [showCode, setShowCode] = React.useState(false);
   const [copiedCli, setCopiedCli] = React.useState(false);
 
   const cliCmd = `npx @folio-ui/cli add ${item.slug}`;
   const catMeta = SHOWCASE_CATEGORIES.find((c) => c.id === item.category);
+  const itemNo = String(index + 1).padStart(3, "0");
 
   const copyCli = async () => {
     playSound("ink-click", 0.25);
@@ -41,13 +44,29 @@ function ShowcaseCard({
   return (
     <article
       id={`item-${item.slug}`}
-      className={`folio-sheet flex flex-col overflow-hidden ${item.wide ? "lg:col-span-2" : ""}`}
+      className={`folio-sheet folio-card folio-catalog-card flex flex-col ${
+        item.wide ? "lg:col-span-2" : ""
+      }`}
     >
       {/* Card Header */}
-      <div className="px-4 py-3 border-b border-[var(--folio-rule)] bg-[var(--folio-surface-alt)]/70 flex flex-wrap items-start justify-between gap-2">
-        <div className="min-w-0 space-y-0.5">
+      <div className="px-4 py-3 border-b border-[var(--folio-rule)] bg-[var(--folio-surface-alt)]/70 rounded-t-[calc(var(--folio-radius)-1px)] flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0 space-y-0.5 pl-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="folio-font-display text-base font-bold text-[var(--folio-fg)] leading-tight">
+            {theme === "blueprint" && (
+              <span className="folio-font-mono text-[10px] font-semibold text-[var(--folio-accent)]">
+                [DWG-{itemNo}]
+              </span>
+            )}
+            {theme === "broadsheet" && (
+              <span className="folio-font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--folio-accent)] font-semibold">
+                COL. {itemNo} ·
+              </span>
+            )}
+            <h3
+              className={`folio-font-display text-base font-bold text-[var(--folio-fg)] leading-tight ${
+                theme === "notebook" ? "folio-highlight inline" : ""
+              }`}
+            >
               {isVi ? item.titleVi : item.title}
             </h3>
             <Badge variant="outline" className="text-[10px]">
@@ -61,7 +80,7 @@ function ShowcaseCard({
 
         <div className="flex items-center gap-1.5 shrink-0">
           {catMeta && (
-            <span className="hidden sm:inline-block folio-font-mono text-[9px] uppercase tracking-[0.12em] px-2 py-0.5 rounded-[2px] border border-[var(--folio-rule)] bg-[var(--folio-surface)] text-[var(--folio-muted)]">
+            <span className="hidden sm:inline-block folio-font-mono text-[9px] uppercase tracking-[0.12em] px-2 py-0.5 rounded-[var(--folio-radius-sm)] border border-[var(--folio-rule)] bg-[var(--folio-surface)] text-[var(--folio-muted)]">
               {isVi ? catMeta.vi : catMeta.en}
             </span>
           )}
@@ -93,22 +112,34 @@ function ShowcaseCard({
       </div>
 
       {/* Live Interactive Stage */}
-      <div className="p-4 sm:p-5 flex-1 bg-[var(--folio-surface)]">
+      <div className="p-4 sm:p-5 flex-1 bg-transparent overflow-x-auto">
         {item.render(locale)}
       </div>
 
       {/* Optional Inline JSX Code Drawer */}
       {showCode && (
-        <div className="px-4 pb-4 bg-[var(--folio-surface)]">
+        <div className="px-4 pb-4 bg-transparent">
           <CodeBlock filename={`${item.slug}.tsx`} code={item.code} />
         </div>
       )}
 
-      {/* Card Footer CLI Bar */}
-      <div className="px-4 py-2 border-t border-[var(--folio-rule)] bg-[var(--folio-surface-alt)]/45 flex items-center justify-between gap-2">
-        <code className="folio-font-mono text-[11px] text-[var(--folio-muted)] truncate">
-          {cliCmd}
-        </code>
+      {/* Card Footer CLI Bar (adapts with Blueprint Title Block & Zine Perforated Stub) */}
+      <div className="px-4 py-2 border-t border-[var(--folio-rule)] bg-[var(--folio-surface-alt)]/45 rounded-b-[calc(var(--folio-radius)-1px)] flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          {theme === "blueprint" && (
+            <span className="shrink-0 folio-font-mono text-[9px] uppercase tracking-[0.14em] px-1.5 py-0.5 border border-[var(--folio-border)] text-[var(--folio-accent)]">
+              SCALE 1:1
+            </span>
+          )}
+          {theme === "zine" && (
+            <span className="shrink-0 folio-font-mono text-[9px] font-bold uppercase tracking-widest text-[var(--folio-accent)]">
+              ✂ STUB #{itemNo}
+            </span>
+          )}
+          <code className="folio-font-mono text-[11px] text-[var(--folio-muted)] truncate">
+            {cliCmd}
+          </code>
+        </div>
         <button
           type="button"
           onClick={copyCli}
@@ -123,7 +154,7 @@ function ShowcaseCard({
 
 export function CatalogPage({ locale }: { locale: Locale }) {
   const isVi = locale === "vi";
-  const { playSound } = useFolio();
+  const { theme, playSound } = useFolio();
 
   const initialCategory = React.useMemo<ShowcaseCategory | "all">(() => {
     if (typeof window === "undefined") return "all";
@@ -164,7 +195,7 @@ export function CatalogPage({ locale }: { locale: Locale }) {
   return (
     <div className="space-y-8">
       {/* Masthead Header with Live 100% Coverage Counter */}
-      <div className="border-b-2 border-[var(--folio-border)] pb-5 space-y-4">
+      <div className="folio-masthead border-b-2 border-[var(--folio-border)] pb-5 pt-3 space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
@@ -176,6 +207,9 @@ export function CatalogPage({ locale }: { locale: Locale }) {
               <Badge variant="success">
                 {SHOWCASE_ITEMS.length} / {SHOWCASE_ITEMS.length} items live
               </Badge>
+              <Badge variant="outline">
+                {theme.toUpperCase()}
+              </Badge>
             </div>
             <h1 className="folio-font-display text-3xl sm:text-4xl font-bold text-[var(--folio-fg)]">
               {isVi
@@ -184,12 +218,12 @@ export function CatalogPage({ locale }: { locale: Locale }) {
             </h1>
             <p className="text-sm text-[var(--folio-muted)] max-w-2xl">
               {isVi
-                ? "Mọi mục trong registry.json đều chạy tương tác trực tiếp ngay dưới đây. Tìm kiếm theo tên, lọc theo nhóm, xem mã JSX hoặc sao chép lệnh cài CLI tức thì."
-                : "Every single item in registry.json renders live below. Search by slug or title, filter by group, inspect JSX source, or copy the CLI command in one click."}
+                ? "Mọi mục trong registry.json đều chạy tương tác trực tiếp ngay dưới đây. Chuyển chất liệu giấy phía trên để xem toàn bộ 105 thẻ biến hóa vật liệu thật sự."
+                : "Every single item in registry.json renders live below. Switch paper materials above to watch all 105 catalog sheets physically transform."}
             </p>
           </div>
 
-          <div className="w-full sm:w-72">
+          <div className="w-full sm:w-80">
             <input
               type="search"
               value={query}
@@ -199,7 +233,7 @@ export function CatalogPage({ locale }: { locale: Locale }) {
                   ? "Tìm trong 105 thành phần (vd: kanban, calendar)..."
                   : "Search 105 items (e.g. kanban, calendar)..."
               }
-              className="folio-focus w-full h-10 px-3 text-xs sm:text-sm bg-[var(--folio-surface)] text-[var(--folio-fg)] border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] shadow-[var(--folio-shadow)] placeholder:text-[var(--folio-muted)]"
+              className="folio-input folio-focus w-full h-10 px-3 text-xs sm:text-sm bg-[var(--folio-surface)] text-[var(--folio-fg)] border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] placeholder:text-[var(--folio-muted)]"
             />
           </div>
         </div>
@@ -275,11 +309,12 @@ export function CatalogPage({ locale }: { locale: Locale }) {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {filtered.map((item) => (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
+          {filtered.map((item, idx) => (
             <ShowcaseCard
               key={item.slug}
               item={item}
+              index={idx}
               locale={locale}
               onInspect={setInspected}
             />

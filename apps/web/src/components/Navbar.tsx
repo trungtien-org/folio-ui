@@ -20,6 +20,14 @@ export interface NavbarProps {
   onLocaleChange: (locale: Locale) => void;
 }
 
+const MATERIAL_BADGE_GLYPHS: Record<FolioTheme, { num: string; cue: string }> = {
+  risograph: { num: "01", cue: "RISO" },
+  broadsheet: { num: "02", cue: "PRESS" },
+  notebook: { num: "03", cue: "GRID" },
+  blueprint: { num: "04", cue: "DWG" },
+  zine: { num: "05", cue: "DIY" },
+};
+
 export function Navbar({ route, onNavigate, locale, onLocaleChange }: NavbarProps) {
   const { theme, setTheme, mode, toggleMode, paperGrain, setPaperGrain, sound, setSound, playSound } =
     useFolio();
@@ -31,7 +39,7 @@ export function Navbar({ route, onNavigate, locale, onLocaleChange }: NavbarProp
   };
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[var(--folio-border)] bg-[var(--folio-surface)]/95 backdrop-blur-sm">
+    <header className="folio-navbar sticky top-0 z-30 border-b border-[var(--folio-border)] bg-[var(--folio-surface)]/95 backdrop-blur-sm transition-all">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Top utility row */}
         <div className="flex h-15 items-center justify-between gap-3">
@@ -49,7 +57,15 @@ export function Navbar({ route, onNavigate, locale, onLocaleChange }: NavbarProp
                 folio-ui
               </span>
               <span className="folio-font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--folio-muted)]">
-                PRINT &amp; EDITORIAL
+                {theme === "blueprint"
+                  ? "DWG · CAD PRESS"
+                  : theme === "broadsheet"
+                    ? "THE FOLIO GAZETTE"
+                    : theme === "notebook"
+                      ? "MIDORI STATIONERY"
+                      : theme === "zine"
+                        ? "DIY KRAFT ZINE"
+                        : "RISO PRINT STUDIO"}
               </span>
             </span>
           </button>
@@ -67,9 +83,17 @@ export function Navbar({ route, onNavigate, locale, onLocaleChange }: NavbarProp
                     onNavigate(item.id);
                   }}
                   aria-current={active ? "page" : undefined}
-                  className={`folio-focus px-3 py-1.5 text-xs font-medium rounded-[var(--folio-radius-sm)] cursor-pointer transition-colors ${
+                  className={`folio-focus px-3 py-1.5 text-xs font-medium rounded-[var(--folio-radius-sm)] cursor-pointer transition-all ${
                     active
-                      ? "bg-[var(--folio-surface-alt)] text-[var(--folio-accent)] font-semibold border border-[var(--folio-border)]"
+                      ? theme === "notebook"
+                        ? "folio-highlight text-[var(--folio-fg)] font-bold border border-dashed border-[var(--folio-border)]"
+                        : theme === "broadsheet"
+                          ? "text-[var(--folio-accent)] font-bold border-y border-[var(--folio-border)] rounded-none uppercase tracking-wider"
+                          : theme === "blueprint"
+                            ? "bg-[var(--folio-accent)] text-[var(--folio-accent-fg)] font-semibold border border-[var(--folio-border)] rounded-none uppercase tracking-wider"
+                            : theme === "zine"
+                              ? "bg-[var(--folio-accent)] text-[var(--folio-accent-fg)] font-bold border-2 border-[var(--folio-border)] -rotate-1"
+                              : "bg-[var(--folio-surface-alt)] text-[var(--folio-accent)] font-bold border-2 border-[var(--folio-border)]"
                       : "text-[var(--folio-fg)] hover:text-[var(--folio-accent)] border border-transparent"
                   }`}
                 >
@@ -162,6 +186,7 @@ export function Navbar({ route, onNavigate, locale, onLocaleChange }: NavbarProp
             </span>
             {FOLIO_THEMES.map((item) => {
               const active = theme === item.id;
+              const glyph = MATERIAL_BADGE_GLYPHS[item.id];
               return (
                 <button
                   key={item.id}
@@ -176,11 +201,27 @@ export function Navbar({ route, onNavigate, locale, onLocaleChange }: NavbarProp
                 >
                   <span
                     aria-hidden="true"
-                    className={`h-2.5 w-2.5 rounded-full shrink-0 ${
+                    className={`inline-block h-2.5 w-2.5 shrink-0 ${
+                      item.id === "blueprint" || item.id === "broadsheet"
+                        ? "rounded-none"
+                        : "rounded-full"
+                    } ${
                       active ? "border border-white/85 ring-1 ring-black/20" : "border border-black/25"
                     }`}
-                    style={{ backgroundColor: active ? item.swatches[0] : item.swatches[2] }}
+                    style={{
+                      backgroundColor:
+                        item.id === "blueprint"
+                          ? "#0A3666"
+                          : item.id === "risograph"
+                            ? "#FF48B0"
+                            : item.id === "zine"
+                              ? "#C4241B"
+                              : item.id === "notebook"
+                                ? "#2F6E57"
+                                : "#141311",
+                    }}
                   />
+                  <span className="folio-font-mono text-[9px] opacity-70">{glyph.num}</span>
                   <span>{locale === "vi" ? item.nameVi : item.name}</span>
                 </button>
               );
