@@ -39,7 +39,7 @@ jobs:
 
       - name: Verify npm pack integrity (LICENSE & bundled CLI assets)
         run: |
-          npm pack --dry-run --workspace=packages/ui | grep -q "LICENSE"
-          npm pack --dry-run --workspace=packages/cli | grep -q "LICENSE"
-          npm pack --dry-run --workspace=packages/cli | grep -q "dist/assets/r/registry.json"
-          npm pack --dry-run --workspace=packages/cli | grep -q "dist/assets/skills/catalog.json"
+          npm pack --dry-run --workspace=packages/ui 2>&1 | grep -q "LICENSE"
+          npm pack --dry-run --workspace=packages/cli 2>&1 | grep -q "LICENSE"
+          npm pack --dry-run --workspace=packages/cli 2>&1 | grep -q "dist/assets/r/registry.json"
+          npm pack --dry-run --workspace=packages/cli 2>&1 | grep -q "dist/assets/skills/catalog.json"
