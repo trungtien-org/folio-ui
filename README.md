@@ -4,13 +4,13 @@
 
 **Tactile Print, Paper Craft & Editorial Publishing Component Library for React 19 & Tailwind CSS v4.**
 
-*One unified, accessible React 19 API (**zero pixel art**) transforming across **5 distinct physical paper & print artifacts** (`risograph`, `broadsheet`, `notebook`, `blueprint`, `zine`) × **Light & Dark modes** — powered by `@base-ui/react`, 10 automated WCAG AAA palettes, a real Canvas 2D multi-drum Risograph halftone engine, GPU-safe tiled SVG paper grain, zero-asset paper/stamp Web Audio FX, bilingual EN / VI editorial typography, 100% real `shadcn` Registry JSON (`106` items), standalone offline CLI & stdio MCP Server, and 8 modular `folio-*` AI skills.*
+*One unified, accessible React 19 API (**zero pixel art**) transforming across **5 distinct physical paper & print artifacts** (`risograph`, `broadsheet`, `notebook`, `blueprint`, `zine`) × **Light & Dark modes** — powered by `@base-ui/react`, 10 automated WCAG AAA palettes, a real Canvas 2D multi-drum Risograph halftone engine, GPU-safe tiled SVG paper grain, zero-asset paper/stamp Web Audio FX, bilingual EN / VI editorial typography, 100% real `shadcn` Registry JSON (`118` items), standalone offline CLI & stdio MCP Server, and 8 modular `folio-*` AI skills.*
 
 <p>
-  <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/version-v2.3.0-c41874?style=flat-square" alt="Version v2.3.0" /></a>
+  <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/version-v2.4.0-c41874?style=flat-square" alt="Version v2.4.0" /></a>
   <a href="https://github.com/trungtien-org/folio-ui/actions/workflows/ci.yml"><img src="https://github.com/trungtien-org/folio-ui/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
   <a href="https://github.com/trungtien-org/folio-ui/actions/workflows/pages.yml"><img src="https://github.com/trungtien-org/folio-ui/actions/workflows/pages.yml/badge.svg" alt="Deploy Pages" /></a>
-  <a href="https://trungtien-org.github.io/folio-ui/r/registry.json"><img src="https://img.shields.io/badge/shadcn_registry-106_items-3255a4?style=flat-square" alt="shadcn Registry 106 items" /></a>
+  <a href="https://trungtien-org.github.io/folio-ui/r/registry.json"><img src="https://img.shields.io/badge/shadcn_registry-118_items-3255a4?style=flat-square" alt="shadcn Registry 118 items" /></a>
   <a href="https://trungtien-org.github.io/folio-ui/icons"><img src="https://img.shields.io/badge/editorial_ink_icons-52_SVGs-1d1824?style=flat-square" alt="52 Editorial Ink SVG Icons" /></a>
   <a href="https://react.dev"><img src="https://img.shields.io/badge/React-19-149eca?style=flat-square" alt="React 19" /></a>
   <a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Tailwind_CSS-v4-0a3666?style=flat-square" alt="Tailwind CSS v4" /></a>
@@ -20,13 +20,13 @@
 
 <p>
   <a href="https://trungtien-org.github.io/folio-ui/"><strong>Live Showcase (EN / VI)</strong></a> ·
-  <a href="https://trungtien-org.github.io/folio-ui/components"><strong>Components (53)</strong></a> ·
+  <a href="https://trungtien-org.github.io/folio-ui/components"><strong>Components (65)</strong></a> ·
   <a href="https://trungtien-org.github.io/folio-ui/blocks"><strong>Print &amp; App Blocks (50)</strong></a> ·
   <a href="https://trungtien-org.github.io/folio-ui/studios"><strong>Studios (3)</strong></a> ·
   <a href="https://trungtien-org.github.io/folio-ui/templates"><strong>Templates (4)</strong></a> ·
   <a href="https://trungtien-org.github.io/folio-ui/icons"><strong>Icons (52)</strong></a> ·
   <a href="https://trungtien-org.github.io/folio-ui/skills"><strong>CLI · MCP · Skills (8)</strong></a> ·
-  <a href="https://trungtien-org.github.io/folio-ui/releases"><strong>Releases (v2.3.0)</strong></a> ·
+  <a href="https://trungtien-org.github.io/folio-ui/releases"><strong>Releases (v2.4.0)</strong></a> ·
   <a href="https://trungtien-org.github.io/folio-ui/r/registry.json"><strong>Registry JSON</strong></a> ·
   <a href="https://trungtien-org.github.io/folio-ui/llms.txt"><strong>llms.txt</strong></a>
 </p>
@@ -45,7 +45,7 @@ Digital interfaces do not have to feel like sterile glass — and tactile nostal
 
 - **Five Authentic Print Artifacts, Not Five Color Swaps:** Switching `data-folio-theme` transforms paper stock textures, corner geometry, border weights, shadows, typography voices, and press ornaments — from dual-drum soy-ink overprints (`risograph`) and double-ruled zero-shadow newsprint (`broadsheet`), to 24px dot-grid Midori stationery with red margin rules, washi tape, paperclips & Hobonichi edge index tabs (`notebook`), Prussian cyanotype drafting sheets with 2-tier coordinate grids, L-corner crop marks, datum reticles & 100% `IBM Plex Mono` (`blueprint`), and coarse kraft photocopy collages with perforated tear seams & rubber stamps (`zine`).
 - **Real Printmaking Engines Built In:** HTML5 Canvas 2D multi-drum Risograph halftone separation (`lib/halftone.ts`) with live **2-drum pass separation (`Overprint` / `Pass 1` / `Pass 2`)**, adjustable screen pitch (`85 / 65 / 45 LPI`), misregistration offset, corner press registration crosshairs (`⊕`), and PNG export — paired with GPU-safe 180×180 tiled SVG `feTurbulence` paper grain and a zero-asset Web Audio paper/stamp synthesizer (`page-turn`, `stamp-thud`, `paper-tear`, `pencil-tick`, `ink-click`, `wax-seal`).
-- **Verified Engineering & Accessibility Rigor:** Powered by `@base-ui/react`, audited to **0 issues across all 5 Knowns UI engineering checkers**, verified automatically at **10/10 WCAG AAA text contrast** (`fg ≥ 9.7:1`, `muted ≥ 7.9:1`), and smoke-tested with real `npx shadcn@latest add` installations into clean Vite 6 + React 19 + Tailwind CSS v4 projects.
+- **Verified Engineering & Accessibility Rigor:** Powered by `@base-ui/react`, audited to **0 issues across all 6 strict visual-craft engineering checkers**, verified automatically at **10/10 WCAG AAA text contrast** (`fg ≥ 9.7:1`, `muted ≥ 7.9:1`), and smoke-tested with real `npx shadcn@latest add` installations into clean Vite 6 + React 19 + Tailwind CSS v4 projects.
 - **Standout Bilingual EN / VI Editorial Typography:** Five-voice type stack (`Fraunces`, `Newsreader`, `Source Serif 4`, `Be Vietnam Pro`, `IBM Plex Mono`) verified so Vietnamese stacked diacritics (`ế`, `ắ`, `ộ`, `ử`, `ơ`, `ư`) breathe effortlessly alongside classical English book prose.
 
 > Read our direct live visual analysis of Looseleaf, Fabricator UI Blueprint, Paper & Ink (`hammadrizvi.tech`), and Dotdrum Print Studio in **[docs/competitor-study.md](./docs/competitor-study.md)** and our printmaking research in **[docs/research-and-manifesto.md](./docs/research-and-manifesto.md)**.
@@ -84,7 +84,7 @@ Digital interfaces do not have to feel like sterile glass — and tactile nostal
     <td><img src="./docs/screenshots/print-studio-template.png" alt="TemplatePrintStudioPortfolio with 2-drum pass inspector, LPI screen pitch selector, registration marks, 3-tile press dossier, and stamp approval" /></td>
   </tr>
   <tr>
-    <td align="center"><strong><code>/docs/stamp-button</code> (106 Detail Pages)</strong> — Live 5-material × Light/Dark preview, one-click <code>shadcn</code> install &amp; auto-extracted TS Props</td>
+    <td align="center"><strong><code>/docs/stamp-button</code> (118 Detail Pages)</strong> — Live 5-material × Light/Dark preview, one-click <code>shadcn</code> install &amp; auto-extracted TS Props</td>
     <td align="center"><strong>2-Drum Risograph Press Room (<code>template-print-studio</code>)</strong> — Peel apart Drum 1 / Drum 2 / Overprint, tune 85/65/45 LPI, price runs across 3 paper stocks</td>
   </tr>
 </table>
@@ -131,7 +131,7 @@ Wrap your application once (`target="root"`, default) or isolate independent mat
 
 ### Option 1 — `shadcn` Registry JSON (Recommended — Works Immediately Today)
 
-Every one of the **106 items** is published as a verified `shadcn` Registry JSON with explicit `target` paths (`src/styles/folio/*`, `src/lib/folio/*`, `src/components/ui/folio/*`), full HTTPS `registryDependencies`, and zero `../` relative imports. Smoke-tested end-to-end on clean **Vite 6 + React 19 + Tailwind CSS v4** projects:
+Every one of the **118 items** is published as a verified `shadcn` Registry JSON with explicit `target` paths (`src/styles/folio/*`, `src/lib/folio/*`, `src/components/ui/folio/*`), full HTTPS `registryDependencies`, and zero `../` relative imports. Smoke-tested end-to-end on clean **Vite 6 + React 19 + Tailwind CSS v4** projects:
 
 ```bash
 # 1. Install the core provider, 5 print materials, paper grain, Web Audio & halftone engine
@@ -168,7 +168,7 @@ export function App() {
       <main className="folio-paper min-h-screen p-8 space-y-6">
         <StampButton stampText="PRESS APPROVED">Approve Galley Proof</StampButton>
         <PerforatedTicket title="Risograph Open-Press Night" date="29 DEC · 19:00" />
-        <BlueprintFrame title="Press Elevation" dimensions="312 × 165 MM" revision="REV 2.3">
+        <BlueprintFrame title="Press Elevation" dimensions="312 × 165 MM" revision="REV 2.4">
           <p className="folio-font-mono text-xs">16px / 80px cyanotype drafting datum.</p>
         </BlueprintFrame>
         <FieldNotebookEntry date="29 DEC" title="Stationery Log" pageNo="no. 0029 · p. 1">
@@ -197,14 +197,15 @@ node packages/cli/dist/index.js skill add all
 
 ---
 
-## Complete Catalog — All 106 Live Registry Items
+## Complete Catalog — All 118 Live Registry Items
 
 Every slug below links directly to its dedicated live documentation page (`/docs/<slug>`) featuring an interactive **5-material × Light/Dark preview**, one-click `shadcn` install command, auto-extracted TypeScript Props table, and dependency graph.
 
 ### 1. Foundation & Icons (`3` items)
 [`folio-styles`](https://trungtien-org.github.io/folio-ui/docs/folio-styles) · [`folio-provider`](https://trungtien-org.github.io/folio-ui/docs/folio-provider) · [`folio-icons`](https://trungtien-org.github.io/folio-ui/docs/folio-icons) *(52 custom 24×24 editorial ink SVGs)*
 
-### 2. Base UI Primitives (`53` items — `@base-ui/react` & Paper-Styled)
+### 2. Base UI & Micro-Craft Primitives (`65` items — `@base-ui/react` & Paper-Styled)
+- **Editorial Micro-Craft (`12` new in `v2.4.0`):** [`avatar-group`](https://trungtien-org.github.io/folio-ui/docs/avatar-group) · [`callout`](https://trungtien-org.github.io/folio-ui/docs/callout) · [`copy-field`](https://trungtien-org.github.io/folio-ui/docs/copy-field) · [`empty-state`](https://trungtien-org.github.io/folio-ui/docs/empty-state) · [`floating-action-bar`](https://trungtien-org.github.io/folio-ui/docs/floating-action-bar) · [`inline-edit`](https://trungtien-org.github.io/folio-ui/docs/inline-edit) · [`meter`](https://trungtien-org.github.io/folio-ui/docs/meter) · [`number-stepper`](https://trungtien-org.github.io/folio-ui/docs/number-stepper) · [`rating`](https://trungtien-org.github.io/folio-ui/docs/rating) · [`segmented-control`](https://trungtien-org.github.io/folio-ui/docs/segmented-control) · [`sparkline`](https://trungtien-org.github.io/folio-ui/docs/sparkline) · [`status-dot`](https://trungtien-org.github.io/folio-ui/docs/status-dot)
 - **Actions & Forms (19):** [`action-button`](https://trungtien-org.github.io/folio-ui/docs/action-button) · [`button`](https://trungtien-org.github.io/folio-ui/docs/button) · [`checkbox`](https://trungtien-org.github.io/folio-ui/docs/checkbox) · [`combobox`](https://trungtien-org.github.io/folio-ui/docs/combobox) · [`date-picker`](https://trungtien-org.github.io/folio-ui/docs/date-picker) · [`file-dropzone`](https://trungtien-org.github.io/folio-ui/docs/file-dropzone) · [`form-field`](https://trungtien-org.github.io/folio-ui/docs/form-field) · [`hold-button`](https://trungtien-org.github.io/folio-ui/docs/hold-button) · [`input`](https://trungtien-org.github.io/folio-ui/docs/input) · [`input-group`](https://trungtien-org.github.io/folio-ui/docs/input-group) · [`otp-input`](https://trungtien-org.github.io/folio-ui/docs/otp-input) · [`radio-group`](https://trungtien-org.github.io/folio-ui/docs/radio-group) · [`secret-field`](https://trungtien-org.github.io/folio-ui/docs/secret-field) · [`select`](https://trungtien-org.github.io/folio-ui/docs/select) · [`slider`](https://trungtien-org.github.io/folio-ui/docs/slider) · [`switch`](https://trungtien-org.github.io/folio-ui/docs/switch) · [`tag-input`](https://trungtien-org.github.io/folio-ui/docs/tag-input) · [`textarea`](https://trungtien-org.github.io/folio-ui/docs/textarea) · [`toggle-group`](https://trungtien-org.github.io/folio-ui/docs/toggle-group)
 - **Overlays & Menus (11):** [`alert-dialog`](https://trungtien-org.github.io/folio-ui/docs/alert-dialog) · [`command-menu`](https://trungtien-org.github.io/folio-ui/docs/command-menu) · [`context-menu`](https://trungtien-org.github.io/folio-ui/docs/context-menu) · [`dialog`](https://trungtien-org.github.io/folio-ui/docs/dialog) · [`drawer`](https://trungtien-org.github.io/folio-ui/docs/drawer) · [`dropdown-menu`](https://trungtien-org.github.io/folio-ui/docs/dropdown-menu) · [`hover-card`](https://trungtien-org.github.io/folio-ui/docs/hover-card) · [`popover`](https://trungtien-org.github.io/folio-ui/docs/popover) · [`sheet`](https://trungtien-org.github.io/folio-ui/docs/sheet) · [`toast`](https://trungtien-org.github.io/folio-ui/docs/toast) · [`tooltip`](https://trungtien-org.github.io/folio-ui/docs/tooltip)
 - **Layout, Navigation & Disclosure (11):** [`accordion`](https://trungtien-org.github.io/folio-ui/docs/accordion) · [`breadcrumb`](https://trungtien-org.github.io/folio-ui/docs/breadcrumb) · [`calendar`](https://trungtien-org.github.io/folio-ui/docs/calendar) · [`card`](https://trungtien-org.github.io/folio-ui/docs/card) · [`carousel`](https://trungtien-org.github.io/folio-ui/docs/carousel) · [`collapsible`](https://trungtien-org.github.io/folio-ui/docs/collapsible) · [`pagination`](https://trungtien-org.github.io/folio-ui/docs/pagination) · [`resizable`](https://trungtien-org.github.io/folio-ui/docs/resizable) · [`scroll-area`](https://trungtien-org.github.io/folio-ui/docs/scroll-area) · [`separator`](https://trungtien-org.github.io/folio-ui/docs/separator) · [`tabs`](https://trungtien-org.github.io/folio-ui/docs/tabs)
@@ -229,7 +230,7 @@ Every slug below links directly to its dedicated live documentation page (`/docs
 
 ## AI-Native DX: CLI, stdio MCP Server, 8 Modular Skills & `llms.txt`
 
-`@trungtien-org/folio-ui-cli` bundles all **106 registry JSONs**, **`llms.txt`**, and **8 modular AI skills** directly inside `packages/cli/dist/assets/` with automatic HTTPS fallback to GitHub Pages, so every command and MCP tool runs cleanly from any directory (including `/tmp` outside the monorepo).
+`@trungtien-org/folio-ui-cli` bundles all **118 registry JSONs**, **`llms.txt`**, and **8 modular AI skills** directly inside `packages/cli/dist/assets/` with automatic HTTPS fallback to GitHub Pages, so every command and MCP tool runs cleanly from any directory (including `/tmp` outside the monorepo).
 
 ### Built-in stdio JSON-RPC 2.0 MCP Server (8 Tools)
 Connect Claude Code, Cursor, Windsurf, or Antigravity:
@@ -270,13 +271,13 @@ Available MCP tools: `list_components`, `get_component`, `search_components`, `l
 
 ## Accessibility AAA & Print Craft Benchmarks
 
-| Gate / Benchmark | Verified Status (`v2.3.0`) | How It Is Checked |
+| Gate / Benchmark | Verified Status (`v2.4.0`) | How It Is Checked |
 |---|---|---|
 | **10/10 WCAG AAA Text Contrast** | **PASS** (`fg ≥ 9.7:1`, `muted ≥ 7.9:1`, `accentFg/accent ≥ 5.3:1`) | Automated in `packages/ui/src/__tests__/contrast-and-registry.test.ts` on every CI run |
 | **Knowns UI 5/5 Strict Checkers** | **0 issues** (`surface-theming`, `alignment`, `accessibility`, `data-presentation`, `motion-choreography`) | Scanned across all `114` UI source files & `17` web app files |
 | **Typography & Focus Guarantees** | Min text `>= 11px`, global 2px `:focus-visible`, Skip-to-content link, dynamic `<html lang>`, `prefers-reduced-motion` + `prefers-color-scheme`, audio off by default | Enforced in `tokens.css`, `FolioProvider.tsx`, `App.tsx`, and Vitest suite |
 | **GPU-Safe Paper Grain** | 180×180 tiled SVG `feTurbulence` (`numOctaves="2"`, `stitchTiles="stitch"`) via `background-repeat` — **zero** live viewport CSS `filter: url(#...)` | Enforced in `tokens.css` & verified across desktop/mobile Playwright QA |
-| **Registry & Standalone CLI Integrity** | `106/106` live showcase demos, `0` relative `../` imports, `100%` HTTPS `registryDependencies`, real `shadcn` Vite 6 build pass, CLI/MCP `/tmp` pass | `npm test` + `verify-showcase-coverage.mjs` + `npm pack --dry-run` in CI |
+| **Registry & Standalone CLI Integrity** | `118/118` live showcase demos, `0` relative `../` imports, `100%` HTTPS `registryDependencies`, real `shadcn` Vite 6 build pass, CLI/MCP `/tmp` pass | `npm test` + `verify-showcase-coverage.mjs` + `npm pack --dry-run` in CI |
 
 ---
 
@@ -289,7 +290,7 @@ npm install
 
 npm run dev              # Launch bilingual EN/VI showcase (apps/web)
 npm run typecheck        # Strict TypeScript check across ui, cli, and web
-npm test                 # Vitest (25 tests) + standalone CLI/MCP tests (4 tests) + 106/106 showcase coverage
+npm test                 # Vitest + standalone CLI/MCP tests + 118/118 showcase coverage
 npm run build            # Build packages/ui, registry JSON, packages/cli (bundled assets), and apps/web
 npm run build:registry   # Regenerate public/r/*.json, llms.txt, llms-full.txt, sitemap.xml & TS props metadata
 ```

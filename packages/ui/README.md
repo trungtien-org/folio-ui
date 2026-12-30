@@ -1,6 +1,6 @@
 # @trungtien-org/folio-ui
 
-Tactile print, paper craft & editorial publishing component library for **React 19** and **Tailwind CSS v4** (`v2.3.0`).
+Tactile print, paper craft & editorial publishing component library for **React 19** and **Tailwind CSS v4** (`v2.4.0`).
 
 One unified non-pixel component API switching seamlessly across **5 physical print artifacts** (`risograph`, `broadsheet`, `notebook`, `blueprint`, `zine`) × Light/Dark modes (**10 automated WCAG AAA palettes**), built on `@base-ui/react`.
 
@@ -53,7 +53,7 @@ export function App() {
 
 ## Links
 
-- Live Showcase & 106 Detail Docs: https://trungtien-org.github.io/folio-ui/
+- Live Showcase & 118 Detail Docs: https://trungtien-org.github.io/folio-ui/
 - Registry Index JSON: https://trungtien-org.github.io/folio-ui/r/registry.json
 - Repository & Changelog: https://github.com/trungtien-org/folio-ui
 - License: MIT (see `./LICENSE`)

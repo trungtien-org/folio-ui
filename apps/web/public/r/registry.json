@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "@trungtien-org/folio-ui",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "homepage": "https://trungtien-org.github.io/folio-ui",
   "items": [
     {
@@ -215,6 +215,23 @@
       ]
     },
     {
+      "name": "avatar-group",
+      "type": "registry:ui",
+      "title": "Avatar Group",
+      "description": "Overlapping editorial contributor monograms and avatars with surface-matched rings and tabular overflow badge.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/folio/avatar-group.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/avatar-group.tsx"
+        }
+      ]
+    },
+    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
@@ -300,6 +317,23 @@
           "path": "components/ui/folio/calendar.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/folio/calendar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "callout",
+      "type": "registry:ui",
+      "title": "Margin Callout",
+      "description": "Hairline editorial callout note for corrections, printer's proofs, and archival remarks with smooth dismiss fold.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/folio/callout.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/callout.tsx"
         }
       ]
     },
@@ -446,6 +480,23 @@
       ]
     },
     {
+      "name": "copy-field",
+      "type": "registry:ui",
+      "title": "Copy Field",
+      "description": "Single-line monospace command or reference copy field with fixed-width feedback state and polite aria-live confirmation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/folio/copy-field.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/copy-field.tsx"
+        }
+      ]
+    },
+    {
       "name": "countdown",
       "type": "registry:ui",
       "title": "Countdown",
@@ -536,6 +587,23 @@
       ]
     },
     {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty State",
+      "description": "Calm blank-proof editorial empty state with hairline dashed framing, clear hierarchy, and action slots.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/folio/empty-state.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/empty-state.tsx"
+        }
+      ]
+    },
+    {
       "name": "file-dropzone",
       "type": "registry:ui",
       "title": "File Dropzone",
@@ -549,6 +617,23 @@
           "path": "components/ui/folio/file-dropzone.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/folio/file-dropzone.tsx"
+        }
+      ]
+    },
+    {
+      "name": "floating-action-bar",
+      "type": "registry:ui",
+      "title": "Floating Action Bar",
+      "description": "Contextual bulk-selection toolbar with flex centering, safe-area padding, Escape dismissal, and asymmetric open/close motion.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/folio/floating-action-bar.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/floating-action-bar.tsx"
         }
       ]
     },
@@ -606,6 +691,23 @@
       ]
     },
     {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "Inline Edit",
+      "description": "Click-to-edit editorial headline or label with zero-autoFocus programmatic focus management and Enter/Escape controls.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/folio/inline-edit.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/inline-edit.tsx"
+        }
+      ]
+    },
+    {
       "name": "input-group",
       "type": "registry:ui",
       "title": "Input Group",
@@ -653,6 +755,40 @@
           "path": "components/ui/folio/kbd.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/folio/kbd.tsx"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Ink Meter",
+      "description": "Semantic press-resource meter implementing HTML5 optimum/low/high thresholds with GPU scaleX fill and scale ticks.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/folio/meter.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-stepper",
+      "type": "registry:ui",
+      "title": "Edition Stepper",
+      "description": "Tactile print-run numeric stepper with press-and-hold acceleration, tabular numerals, direct input, and spinbutton ARIA.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/folio/number-stepper.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/number-stepper.tsx"
         }
       ]
     },
@@ -748,6 +884,23 @@
       ]
     },
     {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Editorial Rating",
+      "description": "Print-editorial rating control supporting half-step scores, star/seal/nib glyphs, and full roving keyboard navigation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/folio/rating.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/rating.tsx"
+        }
+      ]
+    },
+    {
       "name": "resizable",
       "type": "registry:ui",
       "title": "Resizable",
@@ -797,6 +950,23 @@
           "path": "components/ui/folio/secret-field.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/folio/secret-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "description": "Editorial press index segmented control with GPU transform sliding indicator and roving tabindex keyboard navigation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/folio/segmented-control.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/segmented-control.tsx"
         }
       ]
     },
@@ -894,6 +1064,23 @@
       ]
     },
     {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "Ink Sparkline",
+      "description": "Zero-dependency SVG ink sparkline with line/area/step variants and keyboard + pointer scrub readout.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/folio/sparkline.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/sparkline.tsx"
+        }
+      ]
+    },
+    {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
@@ -907,6 +1094,23 @@
           "path": "components/ui/folio/spinner.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/folio/spinner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-dot",
+      "type": "registry:ui",
+      "title": "Ink Status Dot",
+      "description": "Print-press status indicator using distinct shapes and colors with optional ink pulse animation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/folio/status-dot.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/status-dot.tsx"
         }
       ]
     },
@@ -1840,10 +2044,12 @@
       "dependencies": [],
       "registryDependencies": [
         "https://trungtien-org.github.io/folio-ui/r/badge.json",
-        "https://trungtien-org.github.io/folio-ui/r/button.json",
         "https://trungtien-org.github.io/folio-ui/r/folio-provider.json",
+        "https://trungtien-org.github.io/folio-ui/r/number-stepper.json",
         "https://trungtien-org.github.io/folio-ui/r/risograph-duotone-canvas.json",
-        "https://trungtien-org.github.io/folio-ui/r/stamp-button.json"
+        "https://trungtien-org.github.io/folio-ui/r/segmented-control.json",
+        "https://trungtien-org.github.io/folio-ui/r/stamp-button.json",
+        "https://trungtien-org.github.io/folio-ui/r/status-dot.json"
       ],
       "files": [
         {

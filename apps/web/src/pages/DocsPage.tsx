@@ -1,11 +1,8 @@
 import {
   Badge,
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
   CodeBlock,
   DropCapArticle,
+  MarginCallout,
   MarginNote,
   MarginNoteContainer,
 } from "@trungtien-org/folio-ui";
@@ -14,13 +11,15 @@ import type { Locale } from "../i18n/translations";
 
 const FEATURED_SLUGS = [
   "folio-provider",
+  "segmented-control",
+  "number-stepper",
+  "callout",
+  "copy-field",
+  "inline-edit",
+  "sparkline",
+  "floating-action-bar",
   "stamp-button",
-  "perforated-ticket",
-  "risograph-duotone-canvas",
-  "margin-note",
   "template-print-studio",
-  "data-table",
-  "kanban-board",
 ] as const;
 
 export function DocsPage({
@@ -43,10 +42,10 @@ export function DocsPage({
   };
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-10 min-w-0">
       <div className="border-b-2 border-[var(--folio-border)] pb-4">
         <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
-          {isVi ? "TÀI LIỆU KỸ THUẬT V2.3 & TUYÊN NGÔN IN ẤN" : "DOCUMENTATION V2.3 & PRINT MANIFESTO"}
+          {isVi ? "TÀI LIỆU KỸ THUẬT V2.4 & TUYÊN NGÔN IN ẤN" : "DOCUMENTATION V2.4 & PRINT MANIFESTO"}
         </span>
         <h1 className="folio-font-display text-3xl sm:text-4xl font-bold text-[var(--folio-fg)] mt-1">
           {isVi ? "Cài Đặt, Tailwind v4, Tokens, SSR & Truy Cập" : "Installation, Tailwind v4, Tokens, SSR & A11y"}
@@ -54,9 +53,9 @@ export function DocsPage({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-8 space-y-8">
-          {/* 1. Manifesto */}
-          <div className="folio-sheet p-6">
+        <div className="lg:col-span-8 min-w-0 space-y-8">
+          {/* 1. Manifesto (sole anchor sheet) */}
+          <div className="folio-sheet p-5 sm:p-6">
             <MarginNoteContainer>
               <DropCapArticle
                 kicker={isVi ? "01 · NGHIÊN CỨU NỀN TẢNG" : "01 · RESEARCH FOUNDATIONS"}
@@ -72,8 +71,8 @@ export function DocsPage({
                     : "Folio UI intentionally rejects pixel-art nostalgia in favor of real printmaking craft: uncoated cotton paper reflectance, translucent soy-ink multiply overprints, editorial hairline rules, Japanese dot-grid stationery, and Prussian cyanotype blueprints."}
                   <MarginNote number={1}>
                     {isVi
-                      ? "Tất cả 10 bảng màu (5 chất liệu × Sáng/Tối) đều được kiểm thử tự động đạt WCAG AAA cho cả chữ chính (≥9.7:1) lẫn chữ phụ (≥7.9:1)."
-                      : "All 10 palettes (5 materials × Light/Dark) are automatically tested to pass WCAG AAA for both primary ink (≥9.7:1) and muted ink (≥7.9:1)."}
+                      ? "Tất cả 10 bảng màu (5 chất liệu × Sáng/Tối) đều được kiểm thử tự động đạt WCAG AAA cho cả chữ chính lẫn chữ phụ."
+                      : "All 10 palettes (5 materials × Light/Dark) are automatically tested to pass WCAG AAA for both primary and muted ink."}
                   </MarginNote>
                 </p>
                 <p>
@@ -85,31 +84,34 @@ export function DocsPage({
             </MarginNoteContainer>
           </div>
 
-          {/* 2. Installation (shadcn primary + scoped package note) */}
-          <section className="folio-sheet p-6 space-y-4">
+          {/* 2. Installation (editorial hairline section, no extra box) */}
+          <section className="folio-section-rule pt-8 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="folio-font-display text-2xl font-bold text-[var(--folio-fg)]">
                 {isVi ? "02 · Cài Đặt Qua shadcn Registry (Khuyên Dùng)" : "02 · Installation via shadcn Registry (Recommended)"}
               </h2>
               <Badge variant="success">{isVi ? "CHẠY THẬT 100%" : "VERIFIED LIVE"}</Badge>
             </div>
-            <p className="text-sm text-[var(--folio-muted)] leading-relaxed">
+            <MarginCallout
+              variant="correction"
+              kicker={isVi ? "LƯU Ý PHÂN PHỐI" : "DISTRIBUTION NOTE"}
+            >
               {isVi
-                ? "Mọi file JSON trong /r/*.json đều có đường dẫn target chuẩn, dependency URL đầy đủ và tự động viết lại import sang @/lib/folio/* & @/components/ui/folio/*. Lưu ý: gói @trungtien-org/folio-ui và @trungtien-org/folio-ui-cli hiện phân phối qua GitHub/tarball (chưa publish lên npmjs.org — không chạy npm install folio-ui vì tên không scope thuộc gói khác)."
-                : "Every JSON file in /r/*.json ships explicit targets, full HTTPS registryDependencies, and rewritten @/lib/folio/* & @/components/ui/folio/* imports. Note: @trungtien-org/folio-ui and @trungtien-org/folio-ui-cli are distributed via GitHub/local tarball and are not yet published on npmjs.org (do not run unscoped npm install folio-ui)."}
-            </p>
+                ? "Không chạy lệnh npm install folio-ui không scope — tên gói không scope trên npmjs.org thuộc dự án khác. Hãy dùng shadcn Registry JSON bên dưới hoặc gói @trungtien-org/folio-ui từ GitHub/tarball."
+                : "Do not run unscoped npm install folio-ui — that npmjs.org name belongs to an unrelated project. Use the shadcn Registry JSON URLs below or @trungtien-org/folio-ui from GitHub/tarball."}
+            </MarginCallout>
             <CodeBlock
               filename="install.sh"
               defaultWrap
               copyLabel={copyLabel}
               copiedLabel={copiedLabel}
               wrapLabel={wrapLabel}
-              code={`npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/folio-provider.json\nnpx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/stamp-button.json\nnpx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/perforated-ticket.json`}
+              code={`npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/folio-provider.json\nnpx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/segmented-control.json\nnpx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/stamp-button.json`}
             />
           </section>
 
           {/* 3. Tailwind CSS v4 Setup */}
-          <section className="folio-sheet p-6 space-y-4">
+          <section className="folio-section-rule pt-8 space-y-4">
             <h2 className="folio-font-display text-2xl font-bold text-[var(--folio-fg)]">
               {isVi ? "03 · Tích Hợp Tailwind CSS v4 & Tùy Biến Token" : "03 · Tailwind CSS v4 Setup & Custom Tokens"}
             </h2>
@@ -128,7 +130,7 @@ export function DocsPage({
           </section>
 
           {/* 4. React 19 + Next.js / SSR + Audio & Reduced Motion */}
-          <section className="folio-sheet p-6 space-y-4">
+          <section className="folio-section-rule pt-8 space-y-4">
             <h2 className="folio-font-display text-2xl font-bold text-[var(--folio-fg)]">
               {isVi ? "04 · Next.js / SSR, Âm Thanh Giấy & Giảm Chuyển Động" : "04 · Next.js / SSR, Paper Audio & Reduced Motion"}
             </h2>
@@ -142,49 +144,49 @@ export function DocsPage({
               copyLabel={copyLabel}
               copiedLabel={copiedLabel}
               wrapLabel={wrapLabel}
-              code={`"use client";\nimport { FolioProvider } from "@/components/ui/folio/folio-provider";\nimport { StampButton } from "@/components/ui/folio/stamp-button";\n\nexport function App() {\n  return (\n    <FolioProvider defaultTheme="risograph" defaultMode="system" defaultSound={false}>\n      <main className="folio-paper min-h-screen p-8">\n        <StampButton stampText="APPROVED">Approve Proof</StampButton>\n      </main>\n    </FolioProvider>\n  );\n}`}
+              code={`"use client";\nimport { FolioProvider } from "@/components/ui/folio/folio-provider";\nimport { StampButton } from "@/components/ui/folio/stamp-button";\n\nexport function App() {\n  return (\n    <FolioProvider defaultTheme="risograph" defaultMode="system" defaultSound={false}>\n      <main className="folio-paper min-h-screen min-h-dvh p-8">\n        <StampButton stampText="APPROVED">Approve Proof</StampButton>\n      </main>\n    </FolioProvider>\n  );\n}`}
             />
           </section>
         </div>
 
-        {/* Right Aside */}
-        <aside className="lg:col-span-4 space-y-5">
-          <Card>
-            <CardHeader>
-              <CardTitle>{isVi ? "Trang Chi Tiết Tiêu Biểu (/docs/:slug)" : "Component Detail Pages (/docs/:slug)"}</CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-wrap gap-1.5">
-              {FEATURED_SLUGS.map((slug) => (
-                <a
-                  key={slug}
-                  href={hrefForPath(`/docs/${slug}`)}
-                  onClick={go(`/docs/${slug}`)}
-                  className="folio-focus folio-font-mono text-xs px-2.5 py-1 border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface-alt)] text-[var(--folio-accent)] hover:underline no-underline"
-                >
-                  {slug}
-                </a>
-              ))}
-            </CardContent>
-          </Card>
+        {/* Right Colophon Rail — single calm surface with hairline dividers */}
+        <aside className="lg:col-span-4 min-w-0">
+          <div className="folio-well p-5 space-y-6">
+            <div className="space-y-3">
+              <h3 className="folio-font-display text-lg font-bold text-[var(--folio-fg)]">
+                {isVi ? "Trang Chi Tiết Tiêu Biểu" : "Featured /docs/:slug Pages"}
+              </h3>
+              <div className="flex flex-wrap gap-1.5">
+                {FEATURED_SLUGS.map((slug) => (
+                  <a
+                    key={slug}
+                    href={hrefForPath(`/docs/${slug}`)}
+                    onClick={go(`/docs/${slug}`)}
+                    className="folio-focus folio-font-mono text-xs px-2 py-1 border border-[var(--folio-rule)] rounded-[var(--folio-radius-inner)] bg-[var(--folio-surface)] text-[var(--folio-accent)] hover:border-[var(--folio-accent)] hover:underline no-underline"
+                  >
+                    {slug}
+                  </a>
+                ))}
+              </div>
+            </div>
 
-          <Card>
-            <CardHeader>
-              <CardTitle>{isVi ? "Chỉ Mục AI & Registry" : "Machine-Readable Endpoints"}</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2.5 text-xs folio-font-mono">
+            <div className="pt-4 border-t border-[var(--folio-rule)] space-y-2 text-xs folio-font-mono">
+              <h3 className="folio-font-display text-base font-bold text-[var(--folio-fg)] mb-2">
+                {isVi ? "Chỉ Mục AI & Registry" : "Machine-Readable Endpoints"}
+              </h3>
               <a
                 href={`${baseUrl}r/registry.json`}
                 target="_blank"
                 rel="noreferrer"
-                className="folio-focus block p-2.5 folio-inset hover:border-[var(--folio-accent)] text-[var(--folio-accent)]"
+                className="folio-focus folio-num block py-1.5 border-b border-[var(--folio-rule)] text-[var(--folio-accent)] hover:underline"
               >
-                /r/registry.json (106 items) →
+                /r/registry.json (118 items) →
               </a>
               <a
                 href={`${baseUrl}llms.txt`}
                 target="_blank"
                 rel="noreferrer"
-                className="folio-focus block p-2.5 folio-inset hover:border-[var(--folio-accent)] text-[var(--folio-accent)]"
+                className="folio-focus block py-1.5 border-b border-[var(--folio-rule)] text-[var(--folio-accent)] hover:underline"
               >
                 /llms.txt →
               </a>
@@ -192,7 +194,7 @@ export function DocsPage({
                 href={`${baseUrl}llms-full.txt`}
                 target="_blank"
                 rel="noreferrer"
-                className="folio-focus block p-2.5 folio-inset hover:border-[var(--folio-accent)] text-[var(--folio-accent)]"
+                className="folio-focus block py-1.5 border-b border-[var(--folio-rule)] text-[var(--folio-accent)] hover:underline"
               >
                 /llms-full.txt →
               </a>
@@ -200,7 +202,7 @@ export function DocsPage({
                 href={`${baseUrl}skills/catalog.json`}
                 target="_blank"
                 rel="noreferrer"
-                className="folio-focus block p-2.5 folio-inset hover:border-[var(--folio-accent)] text-[var(--folio-accent)]"
+                className="folio-focus block py-1.5 border-b border-[var(--folio-rule)] text-[var(--folio-accent)] hover:underline"
               >
                 /skills/catalog.json →
               </a>
@@ -208,25 +210,23 @@ export function DocsPage({
                 href={`${baseUrl}sitemap.xml`}
                 target="_blank"
                 rel="noreferrer"
-                className="folio-focus block p-2.5 folio-inset hover:border-[var(--folio-accent)] text-[var(--folio-accent)]"
+                className="folio-focus block py-1.5 text-[var(--folio-accent)] hover:underline"
               >
                 /sitemap.xml →
               </a>
-            </CardContent>
-          </Card>
+            </div>
 
-          <Card>
-            <CardHeader>
-              <CardTitle>{isVi ? "Thuộc Tính HTML" : "HTML Data Attributes"}</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2 text-xs folio-font-mono">
-              <div><Badge variant="outline">data-folio-theme</Badge> risograph | broadsheet | notebook | blueprint | zine</div>
+            <div className="pt-4 border-t border-[var(--folio-rule)] space-y-2 text-xs folio-font-mono">
+              <h3 className="folio-font-display text-base font-bold text-[var(--folio-fg)] mb-2">
+                {isVi ? "Thuộc Tính HTML" : "HTML Data Attributes"}
+              </h3>
+              <div><Badge variant="outline">data-folio-theme</Badge> 5 materials</div>
               <div><Badge variant="outline">data-folio-mode</Badge> light | dark</div>
               <div><Badge variant="outline">data-folio-grain</Badge> true | false</div>
               <div><Badge variant="outline">data-folio-bleed</Badge> true | false</div>
               <div><Badge variant="outline">data-folio-reduced-motion</Badge> true | false</div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         </aside>
       </div>
     </div>

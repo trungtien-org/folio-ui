@@ -115,6 +115,7 @@ export function RisographStudio({
             sourceImage={uploadedImg}
             caption={`${isVi ? "BẢN IN RISO" : "RISO PROOF"} · ${dotSpacing}px LPI · REG (${offsetX}, ${offsetY})`}
             showExport
+            frameless
             className="w-full"
           />
           <CodeBlock code={jsxSnippet} filename="RisographProof.tsx" />

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-dot",
+  "type": "registry:ui",
+  "title": "Ink Status Dot",
+  "description": "Print-press status indicator using distinct shapes and colors with optional ink pulse animation.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/folio/status-dot.tsx",
+      "type": "registry:ui",
+      "target": "src/components/ui/folio/status-dot.tsx",
+      "content": "/**\n * @registry\n * name=\"status-dot\"\n * type=\"ui\"\n * title=\"Ink Status Dot\"\n * description=\"Print-press status indicator using distinct shapes and colors with optional ink pulse animation.\"\n * registryDependencies=\"folio-provider\"\n */\nimport * as React from \"react\";\nimport { cn } from \"@/lib/folio/cn\";\n\nexport type InkStatusKind = \"draft\" | \"proofing\" | \"approved\" | \"published\" | \"halted\";\n\nexport interface InkStatusDotProps extends React.HTMLAttributes<HTMLSpanElement> {\n  status: InkStatusKind;\n  label?: React.ReactNode;\n  appearance?: \"dot\" | \"ring\" | \"stamp-pulse\";\n  size?: \"sm\" | \"md\";\n}\n\nconst STATUS_STYLE: Record<InkStatusKind, { colorVar: string; shape: string; defaultLabel: string }> = {\n  draft: {\n    colorVar: \"var(--folio-muted)\",\n    shape: \"rounded-full border border-dashed border-[var(--folio-muted)] bg-transparent\",\n    defaultLabel: \"Draft\",\n  },\n  proofing: {\n    colorVar: \"var(--folio-warning)\",\n    shape: \"rounded-full border-2 border-[var(--folio-warning)] bg-[var(--folio-warning)]/25\",\n    defaultLabel: \"Proofing\",\n  },\n  approved: {\n    colorVar: \"var(--folio-success)\",\n    shape: \"rounded-full bg-[var(--folio-success)]\",\n    defaultLabel: \"Approved\",\n  },\n  published: {\n    colorVar: \"var(--folio-accent)\",\n    shape: \"rounded-full bg-[var(--folio-accent)]\",\n    defaultLabel: \"Published\",\n  },\n  halted: {\n    colorVar: \"var(--folio-danger)\",\n    shape: \"rounded-[var(--folio-radius-inner)] bg-[var(--folio-danger)]\",\n    defaultLabel: \"Halted\",\n  },\n};\n\nexport function InkStatusDot({\n  status,\n  label,\n  appearance = \"dot\",\n  size = \"md\",\n  className,\n  ...props\n}: InkStatusDotProps) {\n  const cfg = STATUS_STYLE[status];\n  const dim = size === \"sm\" ? \"h-2 w-2\" : \"h-2.5 w-2.5\";\n  const isPulse = appearance === \"stamp-pulse\" || (appearance === \"dot\" && status === \"proofing\");\n\n  return (\n    <span\n      data-status={status}\n      className={cn(\n        \"inline-flex items-center gap-2 font-medium text-[var(--folio-fg)] leading-none\",\n        size === \"sm\" ? \"text-xs\" : \"text-sm\",\n        className,\n      )}\n      {...props}\n    >\n      <span\n        aria-hidden=\"true\"\n        className={cn(\"relative inline-flex items-center justify-center shrink-0\", dim)}\n      >\n        {isPulse && (\n          <span\n            className=\"folio-status-pulse absolute inset-0 rounded-full\"\n            style={{ backgroundColor: cfg.colorVar }}\n          />\n        )}\n        <span\n          className={cn(\n            \"relative block h-full w-full\",\n            appearance === \"ring\"\n              ? \"rounded-full border-2 bg-transparent\"\n              : cfg.shape,\n          )}\n          style={appearance === \"ring\" ? { borderColor: cfg.colorVar } : undefined}\n        />\n      </span>\n      {label !== undefined ? <span>{label}</span> : null}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

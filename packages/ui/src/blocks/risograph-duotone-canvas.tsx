@@ -33,6 +33,7 @@ export interface RisographDuotoneCanvasProps {
   sourceImage?: HTMLImageElement | null;
   caption?: string;
   showExport?: boolean;
+  frameless?: boolean;
   className?: string;
 }
 
@@ -55,6 +56,7 @@ export function RisographDuotoneCanvas({
   sourceImage = null,
   caption,
   showExport = false,
+  frameless = false,
   className,
 }: RisographDuotoneCanvasProps) {
   const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
@@ -109,7 +111,7 @@ export function RisographDuotoneCanvas({
   };
 
   return (
-    <figure className={cn("folio-sheet overflow-hidden inline-flex flex-col", className)}>
+    <figure className={cn(frameless ? "folio-well overflow-hidden inline-flex flex-col" : "folio-sheet overflow-hidden inline-flex flex-col", className)}>
       <div className="relative bg-[var(--folio-surface-alt)] p-2">
         <canvas
           ref={canvasRef}
@@ -120,9 +122,9 @@ export function RisographDuotoneCanvas({
         />
       </div>
       {(caption || showExport) && (
-        <figcaption className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 border-t border-[var(--folio-rule)] bg-[var(--folio-surface)]">
-          <div className="flex flex-wrap items-center gap-2 folio-font-mono text-[11px] text-[var(--folio-muted)]">
-            <span className="inline-flex items-center" aria-hidden="true">
+        <figcaption className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-t border-[var(--folio-rule)] bg-[var(--folio-surface)]">
+          <div className="flex flex-wrap items-center gap-2 folio-font-mono text-[11px] text-[var(--folio-muted)] min-w-0">
+            <span className="inline-flex items-center shrink-0" aria-hidden="true">
               <span
                 className="inline-block h-3 w-3 rounded-full border border-[var(--folio-border)]/40"
                 style={{ backgroundColor: inkA }}
@@ -138,7 +140,7 @@ export function RisographDuotoneCanvas({
                 />
               )}
             </span>
-            <span className="tabular-nums">
+            <span className="folio-num truncate">
               {caption ?? `RISO ${dotSpacing}px · REG (${offsetX}, ${offsetY})`}
             </span>
           </div>
@@ -146,7 +148,7 @@ export function RisographDuotoneCanvas({
             <button
               type="button"
               onClick={handleDownload}
-              className="folio-focus folio-font-mono text-[11px] uppercase tracking-wider px-2 py-1 border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] hover:bg-[var(--folio-accent)] hover:text-[var(--folio-accent-fg)] cursor-pointer"
+              className="folio-focus folio-touch-target folio-font-mono text-[11px] uppercase tracking-wider px-2 py-1 border border-[var(--folio-border)] rounded-[var(--folio-radius-inner)] bg-[var(--folio-surface)] text-[var(--folio-fg)] hover:bg-[var(--folio-accent)] hover:text-[var(--folio-accent-fg)] cursor-pointer shrink-0"
             >
               Export PNG
             </button>

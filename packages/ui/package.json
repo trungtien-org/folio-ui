@@ -1,6 +1,6 @@
 {
   "name": "@trungtien-org/folio-ui",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "Tactile print, paper craft & editorial component library for React 19 & Tailwind CSS v4 (risograph, broadsheet, notebook, blueprint, zine)",
   "license": "MIT",
   "author": "trungtien-org",

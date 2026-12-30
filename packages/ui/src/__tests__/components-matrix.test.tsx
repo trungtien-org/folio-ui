@@ -156,23 +156,25 @@ describe("TemplatePrintStudioPortfolio & v2.3 print/stationery craft", () => {
     fireEvent.click(screen.getByRole("button", { name: /Solstice Press Exhibition Poster/i }));
     expect(screen.getAllByText(/A3 Poster · Munken Pure 150gsm/i).length).toBeGreaterThanOrEqual(2);
 
-    // Switch 2-drum pass inspector & halftone pitch
-    const pass1Btn = screen.getByRole("button", { name: /Pass 1 · Sunflower/i });
+    // Switch 2-drum pass inspector & halftone pitch (SegmentedControl role="radio")
+    const pass1Btn = screen.getByRole("radio", { name: /^Pass 1$/i });
     fireEvent.click(pass1Btn);
-    expect(pass1Btn).toHaveAttribute("aria-pressed", "true");
-    const posterPitchBtn = screen.getByRole("button", { name: "Poster" });
+    expect(pass1Btn).toHaveAttribute("aria-checked", "true");
+    const posterPitchBtn = screen.getByRole("radio", { name: "Poster" });
     fireEvent.click(posterPitchBtn);
-    expect(posterPitchBtn).toHaveAttribute("aria-pressed", "true");
+    expect(posterPitchBtn).toHaveAttribute("aria-checked", "true");
 
-    // Switch quantity tier & 300gsm kraft stock
-    fireEvent.click(screen.getByRole("button", { name: "250" }));
+    // Set edition quantity via EditionStepper & switch 300gsm kraft stock
+    const qtyInput = screen.getByRole("spinbutton", { name: /Edition quantity/i });
+    fireEvent.change(qtyInput, { target: { value: "250" } });
+    fireEvent.keyDown(qtyInput, { key: "Enter" });
     fireEvent.click(screen.getByRole("button", { name: /300gsm/i }));
     expect(screen.getByText(/250 · 300gsm/i)).toBeInTheDocument();
 
     // Approve press run stamp
     fireEvent.click(screen.getByRole("button", { name: /Approve & Queue Press Run/i }));
     expect(screen.getByText(/PROOF APPROVED/i)).toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent(/#RISO-250/i);
+    expect(screen.getByText(/#RISO-250/i)).toBeInTheDocument();
   });
 
   it("renders BlueprintFrame datum reticle, FieldNotebookEntry pageNo, and WashiNote paperclip", () => {

@@ -1,6 +1,6 @@
 {
   "name": "@trungtien-org/folio-ui-cli",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "CLI, registry installer, AI skills manager, and stdio MCP server for Folio UI",
   "license": "MIT",
   "author": "trungtien-org",

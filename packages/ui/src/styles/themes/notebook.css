@@ -27,12 +27,18 @@
   --folio-info: #254d73;
 
   --folio-radius: 6px;
-  --folio-radius-sm: 5px;
+  --folio-radius-sm: 4px;
+  --folio-radius-inner: 2px;
   --folio-radius-lg: 10px;
   --folio-border-width: 1px;
   --folio-shadow: 0 4px 14px rgba(30, 42, 56, 0.08);
+  --folio-shadow-sm: 0 2px 8px rgba(30, 42, 56, 0.06);
   --folio-shadow-elevated: 0 12px 26px rgba(30, 42, 56, 0.14);
   --folio-grain-opacity: 0.05;
+  --folio-dur-fast: 140ms;
+  --folio-dur: 200ms;
+  --folio-dur-slow: 300ms;
+  --folio-dur-glide: 400ms;
   --folio-font-display: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
   --folio-font-body: var(--folio-font-sans);
 
@@ -50,18 +56,10 @@
   --folio-paper-pattern-size: 100% 100%, 24px 24px, 100% 24px;
   --folio-paper-pattern-position: 0 0, 12px 12px, 0 0;
 
-  /* Inside Cards: Subtle 24px Ruled Notebook Lines + Left Red Margin Thread */
-  --folio-card-pattern:
-    linear-gradient(
-      to right,
-      transparent 14px,
-      rgba(198, 66, 52, 0.24) 14px,
-      rgba(198, 66, 52, 0.24) 16px,
-      transparent 16px
-    ),
-    linear-gradient(to bottom, rgba(114, 138, 164, 0.11) 1px, transparent 1px);
-  --folio-card-pattern-size: 100% 100%, 100% 24px;
-  --folio-card-pattern-position: 0 0, 0 0;
+  /* Inside Cards: Clean 24px Ruled Notebook Lines (no duplicate red line beside stitched spine) */
+  --folio-card-pattern: linear-gradient(to bottom, rgba(114, 138, 164, 0.1) 1px, transparent 1px);
+  --folio-card-pattern-size: 100% 24px;
+  --folio-card-pattern-position: 0 0;
 }
 
 [data-folio-theme="notebook"][data-folio-mode="dark"] {
@@ -86,12 +84,18 @@
   --folio-info: #78a9d6;
 
   --folio-radius: 6px;
-  --folio-radius-sm: 5px;
+  --folio-radius-sm: 4px;
+  --folio-radius-inner: 2px;
   --folio-radius-lg: 10px;
   --folio-border-width: 1px;
   --folio-shadow: 0 4px 16px rgba(0, 0, 0, 0.36);
+  --folio-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
   --folio-shadow-elevated: 0 12px 30px rgba(0, 0, 0, 0.52);
   --folio-grain-opacity: 0.045;
+  --folio-dur-fast: 140ms;
+  --folio-dur: 200ms;
+  --folio-dur-slow: 300ms;
+  --folio-dur-glide: 400ms;
   --folio-font-display: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
   --folio-font-body: var(--folio-font-sans);
 
@@ -108,17 +112,9 @@
   --folio-paper-pattern-size: 100% 100%, 24px 24px, 100% 24px;
   --folio-paper-pattern-position: 0 0, 12px 12px, 0 0;
 
-  --folio-card-pattern:
-    linear-gradient(
-      to right,
-      transparent 14px,
-      rgba(232, 117, 95, 0.24) 14px,
-      rgba(232, 117, 95, 0.24) 16px,
-      transparent 16px
-    ),
-    linear-gradient(to bottom, rgba(157, 168, 181, 0.08) 1px, transparent 1px);
-  --folio-card-pattern-size: 100% 100%, 100% 24px;
-  --folio-card-pattern-position: 0 0, 0 0;
+  --folio-card-pattern: linear-gradient(to bottom, rgba(157, 168, 181, 0.08) 1px, transparent 1px);
+  --folio-card-pattern-size: 100% 24px;
+  --folio-card-pattern-position: 0 0;
 }
 
 /* --- Notebook Stationery Chrome (Stitched Spine, Washi Tape & Highlighter) --- */
@@ -145,8 +141,8 @@
   top: -10px;
   left: 50%;
   transform: translateX(-50%) rotate(-2deg);
-  width: 82px;
-  height: 18px;
+  width: 80px;
+  height: 16px;
   pointer-events: none;
   z-index: 3;
   background-image: repeating-linear-gradient(
@@ -176,7 +172,7 @@
   top: 28px;
   right: 0;
   width: 8px;
-  height: 30px;
+  height: 28px;
   pointer-events: none;
   z-index: 3;
   border-radius: 3px 0 0 3px;
@@ -197,13 +193,18 @@
 }
 
 [data-folio-theme="notebook"] .folio-btn {
-  border-radius: var(--folio-radius);
+  border-radius: var(--folio-radius-sm);
   border-style: solid;
-  box-shadow: 0 2px 0 rgba(30, 42, 56, 0.14);
+  box-shadow: 0 2px 0 rgba(30, 42, 56, 0.12);
+}
+
+[data-folio-theme="notebook"] .folio-btn[data-variant="ghost"],
+[data-folio-theme="notebook"] .folio-btn[data-variant="editorial"] {
+  box-shadow: none;
 }
 
 [data-folio-theme="notebook"] .folio-badge {
-  border-radius: var(--folio-radius);
+  border-radius: var(--folio-radius-sm);
   border-style: dashed;
 }
 
@@ -219,8 +220,29 @@
 }
 
 [data-folio-theme="notebook"] .folio-input {
-  border-radius: var(--folio-radius);
+  border-radius: var(--folio-radius-sm);
   border-bottom: 2px solid var(--folio-accent-2);
+}
+
+[data-folio-theme="notebook"] .folio-segmented {
+  border-style: dashed;
+  border-color: var(--folio-border);
+  border-radius: var(--folio-radius-sm);
+}
+
+[data-folio-theme="notebook"] .folio-segmented-indicator {
+  background-color: var(--folio-highlight);
+  border: 1px dashed var(--folio-border);
+  border-radius: var(--folio-radius-inner);
+}
+
+[data-folio-theme="notebook"] .folio-callout {
+  border-left-style: dashed;
+  background-color: color-mix(in srgb, var(--folio-highlight) 22%, var(--folio-surface));
+}
+
+[data-folio-theme="notebook"] .folio-action-bar {
+  border-radius: var(--folio-radius-lg);
 }
 
 [data-folio-theme="notebook"] .folio-masthead {
@@ -230,7 +252,7 @@
   background-color: var(--folio-surface);
   background-image: var(--folio-card-pattern);
   background-size: var(--folio-card-pattern-size);
-  padding-inline: 1.75rem;
+  padding-inline: 1.5rem;
   box-shadow: var(--folio-shadow);
 }
 

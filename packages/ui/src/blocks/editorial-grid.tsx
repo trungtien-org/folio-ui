@@ -51,13 +51,13 @@ export function EditorialMasthead({
           {issue}
         </span>
         <span>{dateline}</span>
-        <span className="inline-flex items-center gap-2">
+        <span className="inline-flex items-center gap-3">
           {theme === "zine" && (
-            <span className="folio-rubber-stamp text-[11px] text-[var(--folio-accent)] -rotate-3">
+            <span className="hidden sm:inline-flex folio-rubber-stamp text-[11px] text-[var(--folio-accent)] -rotate-2">
               STAMP · DIY
             </span>
           )}
-          {edition}
+          <span className="whitespace-nowrap">{edition}</span>
         </span>
       </div>
 
@@ -76,16 +76,16 @@ export function EditorialMasthead({
       {/* Bottom Material-Specific Press Footer */}
       {theme === "blueprint" ? (
         <div className="mt-3 pt-2.5 border-t border-[var(--folio-border)] grid grid-cols-3 gap-2 folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-muted)]">
-          <span>DWG NO. FOL-22</span>
+          <span>DWG NO. FOL-24</span>
           <span className="text-center text-[var(--folio-accent)] font-semibold">SCALE 1:1</span>
-          <span className="text-right">REV 2.3 · CYANOTYPE</span>
+          <span className="text-right">REV 2.4 · CYANOTYPE</span>
         </div>
       ) : theme === "zine" ? (
         <div className="mt-3 folio-perforated-line" />
       ) : theme === "notebook" ? (
-        <div className="mt-3 pt-2 border-t border-dashed border-[var(--folio-rule)] flex items-center justify-between folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-muted)]">
+        <div className="mt-3 pt-2 border-t border-dashed border-[var(--folio-rule)] flex flex-wrap items-center justify-between gap-2 folio-font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--folio-muted)]">
           <span>MIDORI MD · 24PX DOT-GRID</span>
-          <span className="folio-highlight text-[var(--folio-fg)] font-semibold">PAGE 01 / 106</span>
+          <span className="folio-highlight folio-num text-[var(--folio-fg)] font-semibold whitespace-nowrap">PAGE 01 / 118</span>
         </div>
       ) : (
         <div className="mt-3 h-[4px] border-t border-b border-[var(--folio-border)]" />

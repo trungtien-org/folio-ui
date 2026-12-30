@@ -18,7 +18,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     <textarea
       ref={ref}
       className={cn(
-        "folio-focus w-full min-h-[104px] px-3.5 py-2.5 text-sm leading-7 text-[var(--folio-fg)] bg-[var(--folio-surface)] border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] placeholder:text-[var(--folio-muted)]/75 focus:border-[var(--folio-accent)] disabled:opacity-50",
+        "folio-focus w-full min-h-[104px] px-3 py-2 text-base sm:text-sm leading-7 text-[var(--folio-fg)] bg-[var(--folio-surface)] border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] placeholder:text-[var(--folio-muted)]/75 focus:border-[var(--folio-accent)] disabled:opacity-50",
         ruled &&
           "bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_27px,var(--folio-rule)_27px,var(--folio-rule)_28px)] bg-local",
         className,

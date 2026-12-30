@@ -1,15 +1,15 @@
 # @trungtien-org/folio-ui-cli
 
-Standalone CLI, `shadcn` registry installer, modular AI skills manager, and stdio JSON-RPC 2.0 MCP server for **Folio UI** (`v2.3.0`).
+Standalone CLI, `shadcn` registry installer, modular AI skills manager, and stdio JSON-RPC 2.0 MCP server for **Folio UI** (`v2.4.0`).
 
-Bundles all **106 registry JSON items**, **`llms.txt`**, and **8 modular `folio-*` AI skills** inside `dist/assets/` with automatic HTTPS fallback to `https://trungtien-org.github.io/folio-ui/`, so every CLI command and MCP tool runs cleanly from any working directory (including `/tmp` outside the monorepo).
+Bundles all **118 registry JSON items**, **`llms.txt`**, and **8 modular `folio-*` AI skills** inside `dist/assets/` with automatic HTTPS fallback to `https://trungtien-org.github.io/folio-ui/`, so every CLI command and MCP tool runs cleanly from any working directory (including `/tmp` outside the monorepo).
 
 > **Distribution status:** Currently distributed via GitHub source or local tarball (`npm pack --workspace=packages/cli`) and **not yet published on `npmjs.org`**.
 
 ## CLI Usage
 
 ```bash
-# List all 106 registry components & blocks (works from any cwd)
+# List all 118 registry components & blocks (works from any cwd)
 node packages/cli/dist/index.js list
 
 # Initialize folio.config.json or install components directly

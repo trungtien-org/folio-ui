@@ -189,7 +189,7 @@ export function StampAndSealStudio({
                 ]);
               }
             }}
-            className="folio-sheet relative h-72 w-full overflow-hidden bg-[var(--folio-bg)] cursor-crosshair select-none border-dashed"
+            className="folio-well relative h-72 w-full overflow-hidden bg-[var(--folio-bg)] cursor-crosshair select-none border-dashed"
           >
             <div className="pointer-events-none absolute inset-4 border border-[var(--folio-rule)] flex items-end justify-between p-3 folio-font-mono text-[11px] uppercase tracking-widest text-[var(--folio-muted)]/70">
               <span>ARCHIVE SPECIMEN SHEET</span>

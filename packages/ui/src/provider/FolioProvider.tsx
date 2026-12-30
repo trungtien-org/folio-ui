@@ -172,11 +172,24 @@ export function FolioProvider({
   React.useEffect(() => {
     if (target !== "root" || typeof document === "undefined") return;
     const el = document.documentElement;
+    el.classList.add("folio-switching");
     el.setAttribute("data-folio-theme", theme);
     el.setAttribute("data-folio-mode", mode);
     el.setAttribute("data-folio-grain", String(paperGrain));
     el.setAttribute("data-folio-bleed", String(inkBleed));
     el.setAttribute("data-folio-reduced-motion", String(reducedMotion));
+    el.style.colorScheme = mode;
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
+        el.classList.remove("folio-switching");
+      });
+    });
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+      el.classList.remove("folio-switching");
+    };
   }, [target, theme, mode, paperGrain, inkBleed, reducedMotion]);
 
   const value = React.useMemo<FolioContextValue>(

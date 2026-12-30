@@ -71,15 +71,17 @@ describe("@trungtien-org/folio-ui-cli & built-in MCP server", () => {
     assert.match(out, /editorial-typography/);
   });
 
-  it("lists >= 106 registry components via CLI including v2.3 print studio template", () => {
+  it("lists >= 118 registry components via CLI including v2.4 micro-craft items", () => {
     const out = execFileSync(process.execPath, [CLI_BIN, "list"], {
       cwd: REPO_ROOT,
       encoding: "utf8",
     });
-    assert.match(out, /v2\.3\.0/);
+    assert.match(out, /v2\.4\.0/);
     assert.match(out, /stamp-button/);
     assert.match(out, /perforated-ticket/);
     assert.match(out, /template-print-studio/);
+    assert.match(out, /segmented-control/);
+    assert.match(out, /floating-action-bar/);
     assert.match(out, /editorial-404/);
   });
 
@@ -88,7 +90,7 @@ describe("@trungtien-org/folio-ui-cli & built-in MCP server", () => {
       cwd: TMP_CWD,
       encoding: "utf8",
     });
-    assert.match(listOut, /\(10[6-9] items\)/);
+    assert.match(listOut, /\(11[8-9] items\)/);
     assert.match(listOut, /template-print-studio/);
 
     const skillListOut = execFileSync(process.execPath, [CLI_BIN, "skill", "list"], {
@@ -109,7 +111,7 @@ describe("@trungtien-org/folio-ui-cli & built-in MCP server", () => {
     assert.match(skillInfoOut, /Risograph/i);
   });
 
-  it("runs stdio MCP server standalone from /tmp with >= 106 components and 8 skills", async () => {
+  it("runs stdio MCP server standalone from /tmp with >= 118 components and 8 skills", async () => {
     const responses = await runMcpSession(TMP_CWD, [
       { jsonrpc: "2.0", id: 1, method: "initialize", params: {} },
       { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} },
@@ -134,11 +136,11 @@ describe("@trungtien-org/folio-ui-cli & built-in MCP server", () => {
     ]);
 
     assert.equal(responses[0].result.serverInfo.name, "folio-ui-mcp");
-    assert.equal(responses[0].result.serverInfo.version, "2.3.0");
+    assert.equal(responses[0].result.serverInfo.version, "2.4.0");
     assert.ok(responses[1].result.tools.length >= 8);
 
     const listed = JSON.parse(responses[2].result.content[0].text);
-    assert.ok(listed.total >= 106, `Expected >= 106 MCP registry items from /tmp, got ${listed.total}`);
+    assert.ok(listed.total >= 118, `Expected >= 118 MCP registry items from /tmp, got ${listed.total}`);
 
     const skills = JSON.parse(responses[3].result.content[0].text);
     assert.equal(skills.total, 8, `Expected 8 MCP skills from /tmp, got ${skills.total}`);
