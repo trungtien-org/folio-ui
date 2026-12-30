@@ -198,8 +198,9 @@ async function main() {
     process.exit(1);
   }
 
+  const logicalCount = 9 + items.length;
   console.log(
-    `[verify-static-routes] PASS: ${checked200} valid public routes returned HTTP 200 (with canonical & title) and ${checked404} unknown routes returned real HTTP 404 without SPA fallback.`,
+    `[verify-static-routes] PASS: ${logicalCount} logical public routes (${checked200} HTTP 200 requests incl. trailing-slash variants, with canonical & title) and ${checked404} unknown routes returned real HTTP 404 without SPA fallback.`,
   );
 }
 

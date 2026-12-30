@@ -241,7 +241,7 @@ export const PRINT_AND_STUDIOS_DEMOS: ShowcaseEntry[] = [
   {
     slug: "risograph-duotone-canvas",
     title: "Risograph Duotone Canvas",
-    titleVi: "Khung In Lụa 2-3 Trục Mực",
+    titleVi: "Khung In Riso 2-3 Trục Mực",
     category: "print",
     description: "Deterministic HTML5 canvas halftone separation engine with misregistration offset and PNG export.",
     descriptionVi: "Động cơ tách chấm halftone Riso 2-3 trục mực đậu nành có nút xuất ảnh PNG.",
@@ -315,7 +315,7 @@ export const PRINT_AND_STUDIOS_DEMOS: ShowcaseEntry[] = [
   {
     slug: "studio-risograph",
     title: "Risograph Layer Studio",
-    titleVi: "Xưởng Tách Màu In Lụa Riso",
+    titleVi: "Xưởng Tách Màu In Riso",
     category: "studios-templates",
     description: "Interactive 2-to-3 drum soy-ink halftone composer with angle, offset, and PNG export.",
     descriptionVi: "Xưởng chỉnh lớp mực Riso, độ lệch bản in và tải ảnh PNG trực tiếp.",

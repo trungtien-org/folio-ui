@@ -4588,7 +4588,7 @@
     "name": "print-preview",
     "type": "registry:block",
     "title": "Print Preview",
-    "description": "Interactive press proof and print-sheet previewer with paper stock format selector, crop marks, bleed guides, grayscale proof toggle, and print trigger.",
+    "description": "Isolated browser print-proof previewer with true paper aspect ratios (A5/A4/Letter/Broadsheet), outer bleed vs. inner safe-area guides in mm, trim crop marks, grayscale check, and scoped @page printing.",
     "dependencies": [],
     "registryDependencies": [
       "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
@@ -4635,7 +4635,19 @@
       },
       {
         "interfaceName": "PrintPreviewProps",
+        "name": "safeAreaMm",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "interfaceName": "PrintPreviewProps",
         "name": "printLabel",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "PrintPreviewProps",
+        "name": "browserNote",
         "required": false,
         "type": "string"
       },

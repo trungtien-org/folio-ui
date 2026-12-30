@@ -126,9 +126,9 @@ export const PAGE_DESCRIPTIONS: Record<
 export const COPY = {
   en: {
     editionTag: "5 PRINT MATERIALS · REACT 19 + TAILWIND V4",
-    heroTitle: "Tactile print, paper craft & editorial UI for the modern web.",
+    heroTitle: "Print craft & editorial UI for the modern web.",
     heroSubtitle:
-      "One React 19 API that shifts across five physical print artifacts — Risograph, Broadsheet, Midori Notebook, Cyanotype Blueprint, and Kraft Zine — with calm editorial typography and real shadcn Registry installs.",
+      "One React 19 + Tailwind v4 API across five tactile paper materials, calm typography, and real shadcn Registry installs.",
     ctaCatalog: "Explore Catalog",
     ctaDocs: "Read Docs",
     ctaStudios: "Print Studios",
@@ -146,12 +146,12 @@ export const COPY = {
     skipToContent: "Skip to main content",
   },
   vi: {
-    editionTag: "5 CHẤT LIỆU IN · REACT 19 + TAILWIND V4",
-    heroTitle: "Giao diện chất liệu giấy, in ấn & biên tập tạp chí cho web hiện đại.",
+    editionTag: "5 CHẤT LIỆU GIẤY · REACT 19 + TAILWIND V4",
+    heroTitle: "Giao diện giấy in & biên tập cho web hiện đại.",
     heroSubtitle:
-      "Một API React 19 thống nhất chuyển hóa trọn vẹn qua 5 ấn phẩm vật lý — In Lụa Riso, Báo In Broadsheet, Sổ Tay Midori, Bản Vẽ Cyanotype và Kraft Zine — chữ tiếng Việt sắc nét và cài trực tiếp qua shadcn Registry.",
-    ctaCatalog: "Khám phá danh mục",
-    ctaDocs: "Đọc tài liệu",
+      "Một API React 19 + Tailwind v4 trên năm chất liệu giấy, chữ Việt sắc nét và cài trực tiếp qua shadcn Registry.",
+    ctaCatalog: "Khám phá",
+    ctaDocs: "Tài liệu",
     ctaStudios: "Xưởng in",
     materialsTitle: "Năm Ấn Phẩm Vật Lý — Không Chỉ Đổi Bảng Màu",
     materialsSubtitle:

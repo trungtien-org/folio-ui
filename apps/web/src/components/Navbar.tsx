@@ -33,19 +33,70 @@ export function Navbar({ route, onNavigatePath, locale, onLocaleChange }: Navbar
   const { theme, setTheme, mode, toggleMode, paperGrain, setPaperGrain, sound, setSound, playSound } =
     useFolio();
   const [mobileOpen, setMobileOpen] = React.useState(false);
-  const materialBtnRefs = React.useRef<Partial<Record<FolioTheme, HTMLButtonElement | null>>>({});
+  const [materialTrayOpen, setMaterialTrayOpen] = React.useState(false);
+  const trayRef = React.useRef<HTMLDivElement | null>(null);
+  const trayTriggerRef = React.useRef<HTMLButtonElement | null>(null);
+  const trayOptionRefs = React.useRef<Array<HTMLButtonElement | null>>([]);
+  const materialTrayId = React.useId();
 
-  React.useEffect(() => {
-    if (typeof window === "undefined") return;
-    const activeBtn = materialBtnRefs.current[theme];
-    if (activeBtn && typeof activeBtn.scrollIntoView === "function") {
-      activeBtn.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "instant" });
-    }
-  }, [theme]);
+  const activeThemeMeta = FOLIO_THEMES.find((t) => t.id === theme) ?? FOLIO_THEMES[0];
 
-  const handleMaterial = (next: FolioTheme) => {
+  const handleMaterial = (next: FolioTheme, closeTray = false) => {
     setTheme(next);
     playSound("page-turn", 0.25);
+    if (closeTray) {
+      setMaterialTrayOpen(false);
+      trayTriggerRef.current?.focus();
+    }
+  };
+
+  React.useEffect(() => {
+    if (!materialTrayOpen) return;
+    const activeIndex = Math.max(
+      0,
+      FOLIO_THEMES.findIndex((t) => t.id === theme),
+    );
+    trayOptionRefs.current[activeIndex]?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMaterialTrayOpen(false);
+        trayTriggerRef.current?.focus();
+      }
+    };
+    const onPointerDown = (e: MouseEvent) => {
+      if (
+        trayRef.current &&
+        !trayRef.current.contains(e.target as Node) &&
+        trayTriggerRef.current &&
+        !trayTriggerRef.current.contains(e.target as Node)
+      ) {
+        setMaterialTrayOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("mousedown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("mousedown", onPointerDown);
+    };
+  }, [materialTrayOpen, theme]);
+
+  const handleTrayKeyDown = (idx: number) => (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    const count = FOLIO_THEMES.length;
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+      e.preventDefault();
+      trayOptionRefs.current[(idx + 1) % count]?.focus();
+    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      trayOptionRefs.current[(idx - 1 + count) % count]?.focus();
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      trayOptionRefs.current[0]?.focus();
+    } else if (e.key === "End") {
+      e.preventDefault();
+      trayOptionRefs.current[count - 1]?.focus();
+    }
   };
 
   const handleLinkClick = (targetPath: string, closeMobile = false) => (
@@ -62,7 +113,7 @@ export function Navbar({ route, onNavigatePath, locale, onLocaleChange }: Navbar
 
   return (
     <header className="folio-navbar sticky top-0 z-30 border-b border-[var(--folio-rule)] bg-[var(--folio-surface)]/95 backdrop-blur-sm transition-colors">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 min-w-0">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 min-w-0">
         {/* Compact Primary Row */}
         <div className="flex h-12 sm:h-14 items-center justify-between gap-2 sm:gap-3 min-w-0">
           {/* Brand */}
@@ -79,7 +130,7 @@ export function Navbar({ route, onNavigatePath, locale, onLocaleChange }: Navbar
                 folio-ui
               </span>
               <span className="hidden sm:block folio-font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--folio-muted)]">
-                {FOLIO_THEMES.find((t) => t.id === theme)?.[locale === "vi" ? "nameVi" : "name"]}
+                {locale === "vi" ? activeThemeMeta.nameVi : activeThemeMeta.name}
               </span>
             </span>
           </a>
@@ -150,7 +201,7 @@ export function Navbar({ route, onNavigatePath, locale, onLocaleChange }: Navbar
                     : "Switch to light mode"
               }
               title={mode === "light" ? "Dark mode" : "Light mode"}
-              className="folio-focus folio-touch-target inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center border border-[var(--folio-rule)] rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface)] text-[var(--folio-fg)] hover:border-[var(--folio-accent)] cursor-pointer"
+              className="folio-focus folio-touch-target inline-flex h-8 w-8 items-center justify-center border border-[var(--folio-rule)] rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface)] text-[var(--folio-fg)] hover:border-[var(--folio-accent)] cursor-pointer"
             >
               {mode === "light" ? <MoonIcon size={14} /> : <SunIcon size={14} />}
             </button>
@@ -189,24 +240,122 @@ export function Navbar({ route, onNavigatePath, locale, onLocaleChange }: Navbar
 
             <button
               type="button"
-              onClick={() => setMobileOpen((v) => !v)}
+              onClick={() => {
+                setMaterialTrayOpen(false);
+                setMobileOpen((v) => !v);
+              }}
               aria-label={locale === "vi" ? "Mở trình đơn" : "Toggle menu"}
               aria-expanded={mobileOpen}
-              className="folio-focus folio-touch-target lg:hidden inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center border border-[var(--folio-rule)] rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface)] text-[var(--folio-fg)] cursor-pointer"
+              className="folio-focus folio-touch-target lg:hidden inline-flex h-8 w-8 items-center justify-center border border-[var(--folio-rule)] rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface)] text-[var(--folio-fg)] cursor-pointer"
             >
               {mobileOpen ? <CloseIcon size={15} /> : <MenuIcon size={15} />}
             </button>
           </div>
         </div>
 
-        {/* Sleek 5-Material Swatch Strip */}
-        <div className="relative flex items-center justify-between gap-2 py-1.5 border-t border-[var(--folio-rule)] min-w-0">
+        {/* Mobile (< 640px): Clean full-label Material Selector trigger + keyboard-accessible tray (zero half-cut pills at 320px/390px) */}
+        <div className="sm:hidden relative py-1.5 border-t border-[var(--folio-rule)]">
+          <button
+            ref={trayTriggerRef}
+            type="button"
+            aria-expanded={materialTrayOpen}
+            aria-controls={materialTrayId}
+            aria-haspopup="listbox"
+            onClick={() => {
+              setMobileOpen(false);
+              setMaterialTrayOpen((v) => !v);
+            }}
+            className="folio-focus w-full min-h-[40px] px-3 py-1.5 flex items-center justify-between gap-2 text-xs rounded-[var(--folio-radius-sm)] border border-[var(--folio-rule)] bg-[var(--folio-surface-alt)]/60 text-[var(--folio-fg)] cursor-pointer"
+          >
+            <span className="inline-flex items-center gap-2 min-w-0">
+              <span
+                aria-hidden="true"
+                className={`inline-block h-2.5 w-2.5 shrink-0 ${
+                  theme === "blueprint" || theme === "broadsheet" ? "rounded-none" : "rounded-full"
+                } border border-[var(--folio-muted)]/60`}
+                style={{ backgroundColor: SWATCH_COLORS[theme] }}
+              />
+              <span className="folio-font-mono text-[11px] uppercase tracking-wider text-[var(--folio-muted)] shrink-0">
+                {locale === "vi" ? "Chất liệu:" : "Material:"}
+              </span>
+              <span className="font-semibold truncate">
+                {locale === "vi" ? activeThemeMeta.nameVi : activeThemeMeta.name}
+              </span>
+            </span>
+            <span className="folio-font-mono text-[11px] text-[var(--folio-accent)] shrink-0">
+              {materialTrayOpen
+                ? locale === "vi"
+                  ? "Đóng ▴"
+                  : "Close ▴"
+                : locale === "vi"
+                  ? "5 mẫu ▾"
+                  : "5 themes ▾"}
+            </span>
+          </button>
+
+          {materialTrayOpen && (
+            <div
+              ref={trayRef}
+              id={materialTrayId}
+              role="listbox"
+              aria-label={locale === "vi" ? "Chọn chất liệu giấy" : "Select paper material"}
+              className="mt-1.5 p-1.5 border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface)] space-y-1 shadow-md"
+            >
+              {FOLIO_THEMES.map((item, idx) => {
+                const active = theme === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    ref={(el) => {
+                      trayOptionRefs.current[idx] = el;
+                    }}
+                    type="button"
+                    role="option"
+                    aria-selected={active}
+                    onClick={() => handleMaterial(item.id, true)}
+                    onKeyDown={handleTrayKeyDown(idx)}
+                    className={`folio-focus w-full min-h-[44px] px-3 py-2 flex items-center justify-between gap-2 text-left text-xs rounded-[var(--folio-radius-inner)] border cursor-pointer transition-colors ${
+                      active
+                        ? "bg-[var(--folio-accent)] text-[var(--folio-accent-fg)] border-[var(--folio-border)] font-semibold"
+                        : "bg-[var(--folio-surface)] text-[var(--folio-fg)] border-transparent hover:bg-[var(--folio-surface-alt)]"
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-2 min-w-0">
+                      <span
+                        aria-hidden="true"
+                        className={`inline-block h-2.5 w-2.5 shrink-0 ${
+                          item.id === "blueprint" || item.id === "broadsheet"
+                            ? "rounded-none"
+                            : "rounded-full"
+                        } ${active ? "ring-1 ring-white/80" : "border border-[var(--folio-muted)]/60"}`}
+                        style={{ backgroundColor: SWATCH_COLORS[item.id] }}
+                      />
+                      <span className="truncate">
+                        {locale === "vi" ? item.nameVi : item.name}
+                      </span>
+                    </span>
+                    <span
+                      className={`folio-font-mono text-[11px] shrink-0 ${
+                        active ? "opacity-90" : "text-[var(--folio-muted)]"
+                      }`}
+                    >
+                      {active ? "✓" : item.id}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {/* Tablet & Desktop (>= 640px): All 5 Material Pills fit cleanly on 1 row with zero clipping */}
+        <div className="hidden sm:flex items-center justify-between gap-2 py-1.5 border-t border-[var(--folio-rule)] min-w-0">
           <div
             role="group"
             aria-label={locale === "vi" ? "Chọn chất liệu giấy" : "Select paper material"}
-            className="flex items-center gap-1.5 overflow-x-auto snap-x snap-mandatory scroll-px-4 pr-6 sm:pr-0 min-w-0"
+            className="flex flex-wrap items-center gap-1.5 min-w-0"
           >
-            <span className="folio-font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--folio-muted)] mr-1 hidden sm:inline shrink-0">
+            <span className="folio-font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--folio-muted)] mr-1 shrink-0">
               {locale === "vi" ? "Chất liệu:" : "Material:"}
             </span>
             {FOLIO_THEMES.map((item) => {
@@ -214,13 +363,10 @@ export function Navbar({ route, onNavigatePath, locale, onLocaleChange }: Navbar
               return (
                 <button
                   key={item.id}
-                  ref={(el) => {
-                    materialBtnRefs.current[item.id] = el;
-                  }}
                   type="button"
                   onClick={() => handleMaterial(item.id)}
                   aria-pressed={active}
-                  className={`folio-focus folio-touch-target snap-start inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-[var(--folio-radius-sm)] border cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
+                  className={`folio-focus folio-touch-target inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-[var(--folio-radius-sm)] border cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
                     active
                       ? "bg-[var(--folio-accent)] text-[var(--folio-accent-fg)] border-[var(--folio-border)] font-semibold"
                       : "bg-[var(--folio-surface)] text-[var(--folio-fg)] border-[var(--folio-rule)] hover:border-[var(--folio-border)]"
@@ -241,13 +387,8 @@ export function Navbar({ route, onNavigatePath, locale, onLocaleChange }: Navbar
             })}
           </div>
 
-          <div
-            aria-hidden="true"
-            className="sm:hidden pointer-events-none absolute right-0 top-1 bottom-1 w-6 bg-gradient-to-l from-[var(--folio-surface)] to-transparent"
-          />
-
           <span className="folio-font-mono text-[11px] text-[var(--folio-muted)] hidden md:inline shrink-0">
-            {FOLIO_THEMES.find((t) => t.id === theme)?.paperStock}
+            {activeThemeMeta.paperStock}
           </span>
         </div>
 
@@ -267,7 +408,7 @@ export function Navbar({ route, onNavigatePath, locale, onLocaleChange }: Navbar
                     href={hrefForPath(item.path)}
                     onClick={handleLinkClick(item.path, true)}
                     aria-current={active ? "page" : undefined}
-                    className={`folio-focus px-3 py-2 text-left text-xs font-medium rounded-[var(--folio-radius-sm)] border no-underline ${
+                    className={`folio-focus min-h-[40px] flex items-center px-3 py-2 text-left text-xs font-medium rounded-[var(--folio-radius-sm)] border no-underline ${
                       active
                         ? "bg-[var(--folio-accent)] text-[var(--folio-accent-fg)] border-[var(--folio-border)] font-semibold"
                         : "bg-[var(--folio-surface-alt)] text-[var(--folio-fg)] border-[var(--folio-rule)]"
@@ -284,7 +425,7 @@ export function Navbar({ route, onNavigatePath, locale, onLocaleChange }: Navbar
                 type="button"
                 onClick={() => setSound(!sound)}
                 aria-pressed={sound}
-                className="folio-focus flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs folio-font-mono border border-[var(--folio-rule)] rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface)] text-[var(--folio-fg)] cursor-pointer"
+                className="folio-focus min-h-[40px] flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs folio-font-mono border border-[var(--folio-rule)] rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface)] text-[var(--folio-fg)] cursor-pointer"
               >
                 {sound ? <VolumeIcon size={14} /> : <VolumeMuteIcon size={14} />}
                 <span>
@@ -301,7 +442,7 @@ export function Navbar({ route, onNavigatePath, locale, onLocaleChange }: Navbar
                 type="button"
                 onClick={() => setPaperGrain(!paperGrain)}
                 aria-pressed={paperGrain}
-                className="folio-focus flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs folio-font-mono border border-[var(--folio-rule)] rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface)] text-[var(--folio-fg)] cursor-pointer"
+                className="folio-focus min-h-[40px] flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs folio-font-mono border border-[var(--folio-rule)] rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface)] text-[var(--folio-fg)] cursor-pointer"
               >
                 <span>
                   {locale === "vi"

@@ -253,7 +253,7 @@ export default function App() {
 
             <main
               id="main-content"
-              className="flex-1 min-w-0 mx-auto w-full max-w-7xl px-4 sm:px-6 py-6 sm:py-10"
+              className="flex-1 min-w-0 mx-auto w-full max-w-7xl px-3 sm:px-6 py-4 sm:py-10"
             >
               {parsed.id === "home" && (
                 <HomePage locale={locale} onNavigate={navigateRoute} />

@@ -67,7 +67,7 @@ const ISSUES: readonly MagIssue[] = [
     titleEn: "Two Drums, One Zine: Risograph Collective Notes",
     titleVi: "Hai Trục Mực, Một Cuốn Zine: Nhật Ký Xưởng In Riso",
     kickerEn: "FIELD DISPATCH · RISOGRAPH",
-    kickerVi: "PHÓNG SỰ THỰC ĐỊA · IN LỤA RISO",
+    kickerVi: "PHÓNG SỰ THỰC ĐỊA · IN RISO",
     standfirstEn:
       "Inside an alley printshop where Fluorescent Pink meets Sunflower soy ink at 120 copies per minute.",
     standfirstVi:

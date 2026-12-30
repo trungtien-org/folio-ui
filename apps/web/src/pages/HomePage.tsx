@@ -188,7 +188,7 @@ function EditorialMagazineFeature({ locale }: { locale: Locale }) {
             title={isVi ? "Tĩnh Tại Trên Giấy Cotton" : "Quiet Craft on Uncoated Stock"}
             subtitle={
               isVi
-                ? "Ấn phẩm chuyên đề về chữ Việt serif, in lụa Riso và lưới biên tập hiện đại."
+                ? "Ấn phẩm chuyên đề về chữ Việt serif, in Riso mực đậu nành và lưới biên tập hiện đại."
                 : "A special monograph on Vietnamese serif typography, soy-ink Risograph, and modern editorial grids."
             }
             coverLines={
@@ -252,7 +252,14 @@ function EditorialMagazineFeature({ locale }: { locale: Locale }) {
         <PrintPreview
           title={isVi ? "Bản Duyệt In · Số 07" : "Press Proof · Issue 07"}
           defaultPaperSize="A4"
+          bleedMm={3}
+          safeAreaMm={8}
           printLabel={isVi ? "In bản thử" : "Print proof"}
+          browserNote={
+            isVi
+              ? "Bản in thử CSS @page trên trình duyệt (RGB / đen trắng). Chọn Lề: Không và bật Đồ họa nền trong hộp thoại in; không phải xuất tách màu CMYK / PDF/X-4."
+              : undefined
+          }
         >
           <ArticleHeader
             as="h2"
@@ -708,8 +715,8 @@ export function HomePage({
   return (
     <div className="space-y-12 sm:space-y-16">
       {/* Editorial Hero — Single clear H1, zero double masthead on mobile, CTA & interactive demo immediately visible */}
-      <section className="space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--folio-border)] folio-font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--folio-muted)]">
+      <section className="space-y-4 sm:space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--folio-border)] folio-font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--folio-muted)]">
           <span className="text-[var(--folio-accent)] font-semibold">{c.editionTag}</span>
           <span className="hidden sm:inline folio-num">
             {isVi
@@ -718,11 +725,11 @@ export function HomePage({
           </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start">
           {/* Left Editorial Column */}
-          <div className="lg:col-span-6 min-w-0 space-y-5">
+          <div className="lg:col-span-6 min-w-0 space-y-4 sm:space-y-5">
             <h1
-              className={`folio-font-display text-3xl sm:text-5xl font-bold leading-[1.08] tracking-tight text-[var(--folio-fg)] ${
+              className={`folio-font-display text-3xl sm:text-5xl font-bold leading-[1.1] tracking-tight text-[var(--folio-fg)] ${
                 theme === "blueprint"
                   ? "uppercase tracking-wide text-2xl sm:text-4xl"
                   : theme === "zine"
@@ -737,8 +744,8 @@ export function HomePage({
               {c.heroSubtitle}
             </p>
 
-            {/* Primary & Secondary CTAs right above the fold on 390px and 320px */}
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            {/* Primary & Secondary CTAs right above the fold on 320px and 390px */}
+            <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
               <Button size="md" onClick={() => onNavigate("components")}>
                 {c.ctaCatalog} <ArrowRightIcon size={15} />
               </Button>
@@ -838,7 +845,7 @@ export function HomePage({
 
                   <div>
                     <h3 className="folio-font-display text-lg font-extrabold text-[var(--folio-fg)] leading-tight">
-                      {isVi ? "In Lụa Riso" : "Risograph"}
+                      {isVi ? "In Riso" : "Risograph"}
                     </h3>
                     <p className="text-xs leading-relaxed text-[var(--folio-muted)] mt-1">
                       {isVi

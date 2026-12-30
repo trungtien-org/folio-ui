@@ -277,31 +277,37 @@ export const EDITORIAL_WAVE7_DEMOS: ShowcaseEntry[] = [
     category: "print",
     aliases: ["press-proof", "proof", "print-sheet", "crop-marks", "bleed"],
     description:
-      "Interactive press-proof previewer with paper format switcher (A5/A4/Letter/Broadsheet), crop marks, bleed guide, grayscale check, and print trigger.",
+      "Isolated browser print-proof previewer with real paper aspect ratios (A5/A4/Letter/Broadsheet), outer bleed (0/3/6mm) vs. inner safe area, trim crop marks, grayscale check, and scoped @page printing.",
     descriptionVi:
-      "Khung duyệt bản in thử tương tác chọn khổ giấy A5/A4/Letter/Broadsheet, bật tắt dấu cắt xén, vùng tràn lề, kiểm tra đen trắng và lệnh in.",
+      "Khung duyệt bản in thử cô lập đúng tỉ lệ khổ giấy A5/A4/Letter/Broadsheet, phân biệt vùng bleed ngoài mép cắt (0/3/6mm) với safe area bên trong, dấu cắt xén, kiểm tra đen trắng và in cô lập qua @page.",
     wide: true,
-    code: `<PrintPreview title="Issue 07 Proof" defaultPaperSize="A4">\n  <article>Ready for press</article>\n</PrintPreview>`,
+    code: `<PrintPreview title="Issue 07 Proof" defaultPaperSize="A4" bleedMm={3} safeAreaMm={8}>\n  <article>Isolated browser proof sheet</article>\n</PrintPreview>`,
     render: (locale) => {
       const isVi = locale === "vi";
       return (
         <PrintPreview
           title={isVi ? "Bản In Thử · Số 07" : "Press Proof · Issue 07"}
           defaultPaperSize="A5"
-          printLabel={isVi ? "In thử" : "Print"}
-          onPrint={() => {}}
+          bleedMm={3}
+          safeAreaMm={8}
+          printLabel={isVi ? "In cô lập" : "Print proof"}
+          browserNote={
+            isVi
+              ? "In thử CSS @page trên trình duyệt (RGB / đen trắng), cô lập đúng khung này; không phải tách màu CMYK / PDF/X-4."
+              : undefined
+          }
         >
           <div className="space-y-2">
             <div className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
               {isVi ? "BẢN DUYỆT MÀU · 140GSM" : "PRESS PROOF · 140GSM COTTON"}
             </div>
             <h4 className="folio-font-display text-xl font-bold text-[var(--folio-fg)]">
-              {isVi ? "Kiểm tra dấu cắt xén & độ tương phản mực" : "Verify Crop Marks & Ink Contrast"}
+              {isVi ? "Kiểm tra dấu cắt xén, bleed ngoài mép cắt & safe area" : "Inspect Trim Crop Marks, Outer Bleed & Safe Area"}
             </h4>
             <p className="folio-font-serif text-sm text-[var(--folio-muted)] leading-relaxed">
               {isVi
-                ? "Bật nút Bleed hoặc B&W trên thanh công cụ để kiểm tra vùng tràn lề 3mm và độ rõ khi in đơn sắc."
-                : "Toggle Bleed or B&W in the toolbar above to inspect 3mm trim safety and monochrome legibility."}
+                ? "Thử chuyển 0mm / 3mm / 6mm, đổi khổ A5/A4/Letter/Broadsheet, bật B&W hoặc bấm In cô lập để chỉ in đúng bản này."
+                : "Switch 0mm / 3mm / 6mm bleed, compare A5/A4/Letter/Broadsheet ratios, toggle B&W, or print only this isolated proof."}
             </p>
           </div>
         </PrintPreview>
