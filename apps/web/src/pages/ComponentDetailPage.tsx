@@ -1,6 +1,5 @@
 import * as React from "react";
 import {
-  Badge,
   buttonVariants,
   CodeBlock,
   CopyField,
@@ -37,6 +36,14 @@ interface RegistryItemMeta {
 
 const REGISTRY_META = registryMetaRaw as Record<string, RegistryItemMeta>;
 const REGISTRY_BASE = "https://trungtien-org.github.io/folio-ui/r";
+
+const SWATCH_COLORS: Record<FolioTheme, string> = {
+  risograph: "#FF48B0",
+  broadsheet: "#141311",
+  notebook: "#265F4B",
+  blueprint: "#0A3666",
+  zine: "#B81F17",
+};
 
 function slugFromDepUrl(url: string): string {
   const m = url.match(/\/r\/([^/]+?)\.json$/);
@@ -114,7 +121,7 @@ export function ComponentDetailPage({
   };
 
   return (
-    <div className="space-y-8 min-w-0">
+    <div className="space-y-8 sm:space-y-10 min-w-0">
       {/* Quiet Editorial Breadcrumb */}
       <nav
         aria-label="Breadcrumb"
@@ -145,108 +152,133 @@ export function ComponentDetailPage({
         <span className="text-[var(--folio-fg)] font-semibold">{item.slug}</span>
       </nav>
 
-      {/* Calm Header — zero loud print stamps or #080/118 badges */}
-      <header className="border-b border-[var(--folio-border)] pb-5 space-y-2.5 max-w-3xl">
-        <div className="flex flex-wrap items-center gap-2 folio-font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--folio-muted)]">
-          {catMeta && (
-            <span className="text-[var(--folio-accent)] font-semibold">
-              {isVi ? catMeta.vi : catMeta.en}
-            </span>
-          )}
-          <span aria-hidden="true">·</span>
-          <span>{meta.type}</span>
+      {/* Editorial Specimen Title */}
+      <header className="border-b border-[var(--folio-border)] pb-5">
+        <div className="space-y-2.5 max-w-3xl">
+          <div className="flex flex-wrap items-center gap-2 folio-font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--folio-muted)]">
+            {catMeta && (
+              <span className="text-[var(--folio-accent)] font-semibold">
+                {isVi ? catMeta.vi : catMeta.en}
+              </span>
+            )}
+            <span aria-hidden="true">·</span>
+            <span>{meta.type}</span>
+          </div>
+          <h1 className="folio-font-display text-3xl sm:text-4xl font-bold text-[var(--folio-fg)] leading-tight">
+            {isVi ? item.titleVi : item.title}
+          </h1>
+          <p className="folio-font-serif text-base sm:text-lg text-[var(--folio-muted)] leading-relaxed m-0">
+            {isVi ? item.descriptionVi : item.description}
+          </p>
         </div>
-        <h1 className="folio-font-display text-3xl sm:text-4xl font-bold text-[var(--folio-fg)] leading-tight">
-          {isVi ? item.titleVi : item.title}
-        </h1>
-        <p className="text-base text-[var(--folio-muted)] leading-relaxed">
-          {isVi ? item.descriptionVi : item.description}
-        </p>
       </header>
 
-      {/* 1. Interactive Playground (halftone & paper textures strictly live inside the stage) */}
-      <section className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="folio-font-display text-xl font-bold text-[var(--folio-fg)]">
-            {isVi ? "Xem trước tương tác" : "Interactive Playground"}
-          </h2>
+      {/* 1. Unified Specimen Playground Stage */}
+      <section className="space-y-0">
+        {/* Clean Docked Control Hairline (no 9-button rectangle clutter) */}
+        <div className="flex flex-wrap items-center justify-between gap-3 py-2.5 border-t border-b border-[var(--folio-rule)]">
+          <div
+            role="group"
+            aria-label={isVi ? "Chọn chất liệu xem trước" : "Preview material"}
+            className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5"
+          >
+            {FOLIO_THEMES.map((t) => {
+              const active = previewTheme === t.id;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => {
+                    setPreviewTheme(t.id);
+                    playSound("page-turn", 0.2);
+                  }}
+                  className={`folio-focus folio-touch-target inline-flex items-center gap-1.5 py-0.5 text-xs cursor-pointer bg-transparent border-0 border-b-2 transition-colors ${
+                    active
+                      ? "border-[var(--folio-accent)] text-[var(--folio-fg)] font-semibold"
+                      : "border-transparent text-[var(--folio-muted)] hover:text-[var(--folio-fg)]"
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`inline-block h-2 w-2 shrink-0 ${
+                      t.id === "blueprint" || t.id === "broadsheet" ? "rounded-none" : "rounded-full"
+                    } border border-[var(--folio-muted)]/50`}
+                    style={{ backgroundColor: SWATCH_COLORS[t.id] }}
+                  />
+                  <span>{isVi ? t.nameVi : t.name}</span>
+                </button>
+              );
+            })}
+          </div>
 
-          {/* Responsive Wrapping Material & State Controls (zero horizontal clipping at 320px/390px) */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <div
-              role="group"
-              aria-label={isVi ? "Chọn chất liệu xem trước" : "Preview material"}
-              className="flex flex-wrap items-center gap-1"
-            >
-              {FOLIO_THEMES.map((t) => {
-                const active = previewTheme === t.id;
-                return (
-                  <button
-                    key={t.id}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => {
-                      setPreviewTheme(t.id);
-                      playSound("page-turn", 0.2);
-                    }}
-                    className={`folio-focus folio-touch-target px-2.5 py-1 text-xs rounded-[var(--folio-radius-sm)] border cursor-pointer transition-colors ${
-                      active
-                        ? "bg-[var(--folio-accent)] text-[var(--folio-accent-fg)] border-[var(--folio-border)] font-semibold"
-                        : "bg-[var(--folio-surface)] text-[var(--folio-fg)] border-[var(--folio-rule)] hover:border-[var(--folio-border)]"
-                    }`}
-                  >
-                    {isVi ? t.nameVi : t.name}
-                  </button>
-                );
-              })}
-            </div>
-
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 folio-font-mono text-[11px] text-[var(--folio-muted)]">
             <button
               type="button"
               aria-pressed={previewMode === "dark"}
               onClick={() => setPreviewMode((m) => (m === "light" ? "dark" : "light"))}
-              className="folio-focus folio-touch-target folio-font-mono text-[11px] px-2.5 py-1 border border-[var(--folio-rule)] rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface-alt)] text-[var(--folio-fg)] hover:border-[var(--folio-border)] cursor-pointer"
+              className="folio-focus folio-touch-target bg-transparent border-0 p-0 text-[var(--folio-fg)] font-semibold hover:text-[var(--folio-accent)] cursor-pointer"
             >
-              {previewMode === "light" ? (isVi ? "☀ Sáng" : "☀ Light") : isVi ? "☾ Tối" : "☾ Dark"}
+              {previewMode === "light" ? (isVi ? "Sáng" : "Light") : isVi ? "Tối" : "Dark"}
             </button>
+
+            <span aria-hidden="true" className="text-[var(--folio-rule)]">
+              ·
+            </span>
 
             <button
               type="button"
               aria-pressed={previewGrain}
               onClick={() => setPreviewGrain((g) => !g)}
-              className="folio-focus folio-touch-target folio-font-mono text-[11px] px-2.5 py-1 border border-[var(--folio-rule)] rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface)] text-[var(--folio-muted)] hover:text-[var(--folio-fg)] cursor-pointer"
+              className={`folio-focus folio-touch-target bg-transparent border-0 p-0 cursor-pointer ${
+                previewGrain ? "text-[var(--folio-fg)]" : "text-[var(--folio-muted)]"
+              }`}
             >
-              {isVi ? (previewGrain ? "Hạt: Bật" : "Hạt: Tắt") : previewGrain ? "Grain: On" : "Grain: Off"}
+              {isVi ? (previewGrain ? "Thớ giấy: Bật" : "Thớ giấy: Tắt") : previewGrain ? "Grain: On" : "Grain: Off"}
             </button>
+
+            <span aria-hidden="true" className="text-[var(--folio-rule)]">
+              ·
+            </span>
 
             <button
               type="button"
               aria-pressed={previewReducedMotion}
               onClick={() => setPreviewReducedMotion((r) => !r)}
-              className="folio-focus folio-touch-target folio-font-mono text-[11px] px-2.5 py-1 border border-[var(--folio-rule)] rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface)] text-[var(--folio-muted)] hover:text-[var(--folio-fg)] cursor-pointer"
+              className={`folio-focus folio-touch-target bg-transparent border-0 p-0 cursor-pointer ${
+                previewReducedMotion ? "text-[var(--folio-accent)] font-semibold" : "text-[var(--folio-muted)] hover:text-[var(--folio-fg)]"
+              }`}
             >
               {isVi
                 ? previewReducedMotion
-                  ? "Giảm chuyển động: Bật"
-                  : "Chuyển động: Chuẩn"
+                  ? "Giảm chuyển động"
+                  : "Chuyển động chuẩn"
                 : previewReducedMotion
-                  ? "Reduced Motion"
-                  : "Motion: Normal"}
+                  ? "Reduced motion"
+                  : "Standard motion"}
             </button>
+
+            <span aria-hidden="true" className="hidden sm:inline text-[var(--folio-rule)]">
+              ·
+            </span>
 
             <button
               type="button"
               aria-pressed={previewViewport === "narrow"}
               onClick={() => setPreviewViewport((v) => (v === "full" ? "narrow" : "full"))}
-              className="folio-focus folio-touch-target hidden sm:inline-flex folio-font-mono text-[11px] px-2.5 py-1 border border-[var(--folio-rule)] rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface)] text-[var(--folio-muted)] hover:text-[var(--folio-fg)] cursor-pointer"
+              className={`folio-focus folio-touch-target hidden sm:inline bg-transparent border-0 p-0 cursor-pointer ${
+                previewViewport === "narrow"
+                  ? "text-[var(--folio-accent)] font-semibold"
+                  : "text-[var(--folio-muted)] hover:text-[var(--folio-fg)]"
+              }`}
             >
               {previewViewport === "full"
                 ? isVi
-                  ? "Khung: Rộng"
-                  : "Width: Full"
+                  ? "Khung rộng"
+                  : "Full width"
                 : isVi
-                  ? "Khung: 360px"
-                  : "Width: 360px"}
+                  ? "Khung 360px"
+                  : "360px frame"}
             </button>
           </div>
         </div>
@@ -260,12 +292,12 @@ export function ComponentDetailPage({
           defaultPaperGrain={previewGrain}
           defaultReducedMotion={previewReducedMotion}
           defaultSound={false}
-          className="folio-paper border border-[var(--folio-border)] rounded-[var(--folio-radius)] p-5 sm:p-8 overflow-x-auto"
+          className="folio-paper border-x border-b border-[var(--folio-rule)] p-6 sm:p-10 overflow-x-auto"
         >
           <div
             className={`relative z-10 mx-auto ${
               previewViewport === "narrow"
-                ? "max-w-[360px] border border-dashed border-[var(--folio-rule)] p-3 bg-[var(--folio-surface)]/80"
+                ? "max-w-[360px] border border-dashed border-[var(--folio-rule)] p-3 bg-[var(--folio-surface)]/85"
                 : "w-full"
             }`}
           >
@@ -274,14 +306,75 @@ export function ComponentDetailPage({
         </FolioProvider>
       </section>
 
-      {/* 2. Install & Usage + Clean Colophon Aside */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-7 min-w-0 space-y-6">
+      {/* 2. Two-Column Editorial Documentation Sheet (Usage, Props, Install + Hairline Colophon Rail) */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 items-start">
+        <div className="lg:col-span-8 lg:pr-8 min-w-0 space-y-8">
+          {/* Usage Example */}
           <div className="space-y-3">
+            <h2 className="folio-font-display text-xl font-bold text-[var(--folio-fg)]">
+              {isVi ? "Ví dụ sử dụng (JSX)" : "Usage Example (JSX)"}
+            </h2>
+            <CodeBlock
+              filename={`${item.slug}.tsx`}
+              copyLabel={copyLabel}
+              copiedLabel={copiedLabel}
+              wrapLabel={wrapLabel}
+              code={item.code}
+            />
+          </div>
+
+          {/* TypeScript Props API Table (clean hairline editorial table) */}
+          <div className="space-y-3 pt-6 border-t border-[var(--folio-rule)]">
+            <h2 className="folio-font-display text-xl font-bold text-[var(--folio-fg)]">
+              {isVi ? "Thuộc tính TypeScript (Props API)" : "TypeScript Props API"}
+            </h2>
+
+            {meta.props.length > 0 ? (
+              <div className="border-t border-b border-[var(--folio-border)] overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="border-b border-[var(--folio-border)] folio-font-mono text-[11px] uppercase tracking-wider text-[var(--folio-muted)]">
+                      <th className="py-2.5 pr-4 font-semibold">{isVi ? "Thuộc tính" : "Prop"}</th>
+                      <th className="py-2.5 px-3 font-semibold">{isVi ? "Kiểu (TS)" : "Type"}</th>
+                      <th className="py-2.5 px-3 font-semibold">{isVi ? "Bắt buộc" : "Required"}</th>
+                      <th className="py-2.5 pl-3 font-semibold">Interface</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--folio-rule)]">
+                    {meta.props.map((row) => (
+                      <tr key={`${row.interfaceName}.${row.name}`}>
+                        <td className="py-2.5 pr-4 folio-font-mono font-semibold text-[var(--folio-accent)] whitespace-nowrap">
+                          {row.name}
+                        </td>
+                        <td className="py-2.5 px-3 folio-font-mono text-[var(--folio-fg)]">
+                          <code>{row.type}</code>
+                        </td>
+                        <td className="py-2.5 px-3 folio-font-mono text-[var(--folio-muted)]">
+                          {row.required ? (isVi ? "Có" : "Yes") : isVi ? "Tùy chọn" : "Optional"}
+                        </td>
+                        <td className="py-2.5 pl-3 folio-font-mono text-[var(--folio-muted)]">
+                          {row.interfaceName}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p className="text-sm text-[var(--folio-muted)] leading-relaxed m-0">
+                {isVi
+                  ? "Thành phần này chuyển tiếp toàn bộ thuộc tính chuẩn của phần tử HTML / @base-ui/react gốc cùng className."
+                  : "This item forwards standard HTML / @base-ui/react primitive props plus className."}
+              </p>
+            )}
+          </div>
+
+          {/* Installation */}
+          <div className="space-y-3 pt-6 border-t border-[var(--folio-rule)]">
             <h2 className="folio-font-display text-xl font-bold text-[var(--folio-fg)]">
               {isVi ? "Cài đặt qua shadcn Registry" : "Installation via shadcn Registry"}
             </h2>
-            <p className="text-sm text-[var(--folio-muted)] leading-relaxed">
+            <p className="text-sm text-[var(--folio-muted)] leading-relaxed m-0">
               {isVi
                 ? "Tự động tải đầy đủ tệp phụ thuộc và viết import sạch @/lib/folio/* & @/components/ui/folio/*."
                 : "Automatically resolves dependencies and writes clean @/lib/folio/* & @/components/ui/folio/* imports."}
@@ -302,191 +395,130 @@ export function ComponentDetailPage({
               compact
             />
           </div>
-
-          <div className="space-y-2.5 pt-2 border-t border-[var(--folio-rule)]">
-            <h2 className="folio-font-display text-xl font-bold text-[var(--folio-fg)]">
-              {isVi ? "Ví dụ sử dụng (JSX)" : "Usage Example (JSX)"}
-            </h2>
-            <CodeBlock
-              filename={`${item.slug}.tsx`}
-              copyLabel={copyLabel}
-              copiedLabel={copiedLabel}
-              wrapLabel={wrapLabel}
-              code={item.code}
-            />
-          </div>
         </div>
 
-        {/* Clean Hairline Specification Panel (no heavy risograph drop-shadow box) */}
-        <aside className="lg:col-span-5 min-w-0">
-          <div className="folio-well p-5 space-y-5">
-            <div className="space-y-3.5">
-              <h3 className="folio-font-display text-lg font-bold text-[var(--folio-fg)]">
-                {isVi ? "Thông số Registry" : "Registry Specification"}
-              </h3>
+        {/* Hairline Editorial Colophon Rail (no heavy gray box card) */}
+        <aside className="lg:col-span-4 lg:pl-8 lg:border-l lg:border-[var(--folio-rule)] min-w-0 space-y-6">
+          <div className="space-y-3.5">
+            <h3 className="folio-font-mono text-[11px] uppercase tracking-[0.14em] font-semibold text-[var(--folio-fg)] border-b border-[var(--folio-border)] pb-1.5">
+              {isVi ? "Thông số Registry" : "Registry Colophon"}
+            </h3>
 
-              <dl className="space-y-3 text-xs folio-font-mono">
-                <div>
-                  <dt className="text-[var(--folio-muted)] uppercase tracking-wider mb-1">
-                    {isVi ? "Đường dẫn JSON" : "Registry JSON URL"}
-                  </dt>
-                  <dd>
-                    <a
-                      href={`${REGISTRY_BASE}/${item.slug}.json`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="folio-focus text-[var(--folio-accent)] hover:underline break-all"
+            <dl className="space-y-3.5 text-xs folio-font-mono m-0">
+              <div>
+                <dt className="text-[var(--folio-muted)] uppercase tracking-wider mb-1">
+                  {isVi ? "Đường dẫn JSON" : "Registry JSON URL"}
+                </dt>
+                <dd className="m-0">
+                  <a
+                    href={`${REGISTRY_BASE}/${item.slug}.json`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="folio-focus text-[var(--folio-accent)] hover:underline break-all"
+                  >
+                    {`${REGISTRY_BASE}/`}
+                    <span className="whitespace-nowrap">{`${item.slug}.json\u00A0↗`}</span>
+                  </a>
+                </dd>
+              </div>
+
+              <div>
+                <dt className="text-[var(--folio-muted)] uppercase tracking-wider mb-1">
+                  {isVi ? "Gói npm cần thiết" : "External npm Dependencies"}
+                </dt>
+                <dd className="m-0 flex flex-wrap gap-x-2.5 gap-y-1 text-[var(--folio-fg)]">
+                  {meta.dependencies.length > 0 ? (
+                    meta.dependencies.map((d) => (
+                      <code key={d} className="text-xs underline underline-offset-4 decoration-[var(--folio-rule)]">
+                        {d}
+                      </code>
+                    ))
+                  ) : (
+                    <span className="text-[var(--folio-muted)]">
+                      {isVi ? "Chỉ React 19" : "React 19 only"}
+                    </span>
+                  )}
+                </dd>
+              </div>
+
+              <div>
+                <dt className="text-[var(--folio-muted)] uppercase tracking-wider mb-1">
+                  {isVi ? "Phụ thuộc Registry" : "Registry Dependencies"}
+                </dt>
+                <dd className="m-0 flex flex-wrap gap-x-2.5 gap-y-1">
+                  {meta.registryDependencies.length > 0 ? (
+                    meta.registryDependencies.map((depUrl) => {
+                      const depSlug = slugFromDepUrl(depUrl);
+                      return (
+                        <a
+                          key={depUrl}
+                          href={hrefForPath(`/docs/${depSlug}`)}
+                          onClick={linkHandler(`/docs/${depSlug}`)}
+                          className="folio-focus text-[var(--folio-accent)] hover:underline"
+                        >
+                          {depSlug}
+                        </a>
+                      );
+                    })
+                  ) : (
+                    <span className="text-[var(--folio-muted)]">{isVi ? "Độc lập" : "Standalone"}</span>
+                  )}
+                </dd>
+              </div>
+
+              <div>
+                <dt className="text-[var(--folio-muted)] uppercase tracking-wider mb-1">
+                  {isVi ? "Tệp cài vào dự án" : "Target Files"}
+                </dt>
+                <dd className="m-0 space-y-1">
+                  {meta.targets.map((t) => (
+                    <div
+                      key={t}
+                      className="text-[11px] text-[var(--folio-fg)] break-all py-0.5 border-b border-[var(--folio-rule)] last:border-b-0"
                     >
-                      {`${REGISTRY_BASE}/`}
-                      <span className="whitespace-nowrap">{`${item.slug}.json\u00A0↗`}</span>
-                    </a>
-                  </dd>
-                </div>
+                      {t}
+                    </div>
+                  ))}
+                </dd>
+              </div>
+            </dl>
+          </div>
 
-                <div>
-                  <dt className="text-[var(--folio-muted)] uppercase tracking-wider mb-1">
-                    {isVi ? "Gói npm cần thiết" : "External npm Dependencies"}
-                  </dt>
-                  <dd className="flex flex-wrap gap-1.5">
-                    {meta.dependencies.length > 0 ? (
-                      meta.dependencies.map((d) => (
-                        <Badge key={d} variant="outline">
-                          {d}
-                        </Badge>
-                      ))
-                    ) : (
-                      <span className="text-[var(--folio-muted)]">
-                        {isVi ? "Không cần gói ngoài (chỉ React 19)" : "None (React 19 only)"}
-                      </span>
-                    )}
-                  </dd>
-                </div>
-
-                <div>
-                  <dt className="text-[var(--folio-muted)] uppercase tracking-wider mb-1">
-                    {isVi ? "Phụ thuộc Registry" : "Registry Dependencies"}
-                  </dt>
-                  <dd className="flex flex-wrap gap-1.5">
-                    {meta.registryDependencies.length > 0 ? (
-                      meta.registryDependencies.map((depUrl) => {
-                        const depSlug = slugFromDepUrl(depUrl);
-                        return (
-                          <a
-                            key={depUrl}
-                            href={hrefForPath(`/docs/${depSlug}`)}
-                            onClick={linkHandler(`/docs/${depSlug}`)}
-                            className="folio-focus inline-flex items-center px-2 py-0.5 border border-[var(--folio-rule)] rounded-[var(--folio-radius-inner)] bg-[var(--folio-surface)] text-[var(--folio-accent)] hover:border-[var(--folio-accent)] hover:underline no-underline"
-                          >
-                            {depSlug}
-                          </a>
-                        );
-                      })
-                    ) : (
-                      <span className="text-[var(--folio-muted)]">{isVi ? "Độc lập" : "Standalone"}</span>
-                    )}
-                  </dd>
-                </div>
-
-                <div>
-                  <dt className="text-[var(--folio-muted)] uppercase tracking-wider mb-1">
-                    {isVi ? "Tệp cài vào dự án" : "Target Files"}
-                  </dt>
-                  <dd className="space-y-1">
-                    {meta.targets.map((t) => (
-                      <div
-                        key={t}
-                        className="px-2.5 py-1 text-[11px] bg-[var(--folio-surface)] border border-[var(--folio-rule)] rounded-[var(--folio-radius-inner)] break-all"
-                      >
-                        {t}
-                      </div>
-                    ))}
-                  </dd>
-                </div>
-              </dl>
-            </div>
-
-            <div className="pt-4 border-t border-[var(--folio-rule)] space-y-2">
-              <h3 className="folio-font-display text-base font-bold text-[var(--folio-fg)]">
-                {isVi ? "Ghi chú truy cập (A11y)" : "Accessibility Notes"}
-              </h3>
-              <ul className="text-xs text-[var(--folio-muted)] space-y-1.5 list-disc pl-4 leading-relaxed">
-                <li>
-                  {isVi
-                    ? "Viền :focus-visible 2px tương phản rõ trên 5 chất liệu × Sáng/Tối."
-                    : "Visible 2px :focus-visible outline across all 5 materials × Light/Dark."}
-                </li>
-                <li>
-                  {isVi
-                    ? "Tôn trọng OS prefers-reduced-motion và data-folio-reduced-motion."
-                    : "Honors OS prefers-reduced-motion and data-folio-reduced-motion."}
-                </li>
-                <li>
-                  {isVi
-                    ? "Tỷ lệ tương phản cặp token nền/chữ được đo tự động trong Vitest (fg/muted ≥ 7:1, accent ≥ 4.5:1 trên 10 bảng màu)."
-                    : "Token pair contrast is programmatically verified in Vitest across 10 palettes (fg/muted ≥ 7:1, accent ≥ 4.5:1)."}
-                </li>
-              </ul>
-            </div>
+          <div className="pt-5 border-t border-[var(--folio-rule)] space-y-2">
+            <h3 className="folio-font-mono text-[11px] uppercase tracking-[0.14em] font-semibold text-[var(--folio-fg)]">
+              {isVi ? "Ghi chú truy cập (A11y)" : "Accessibility Notes"}
+            </h3>
+            <ul className="text-xs text-[var(--folio-muted)] space-y-1.5 list-disc pl-4 leading-relaxed m-0">
+              <li>
+                {isVi
+                  ? "Viền :focus-visible 2px rõ nét trên 5 chất liệu × Sáng/Tối."
+                  : "Visible 2px :focus-visible outline across all 5 stocks × Light/Dark."}
+              </li>
+              <li>
+                {isVi
+                  ? "Tôn trọng OS prefers-reduced-motion và data-folio-reduced-motion."
+                  : "Honors OS prefers-reduced-motion and data-folio-reduced-motion."}
+              </li>
+              <li>
+                {isVi
+                  ? "Tỷ lệ tương phản cặp token nền/chữ được đo tự động trong Vitest (fg/muted ≥ 7:1, accent ≥ 4.5:1 trên 10 bảng màu)."
+                  : "Token pair contrast is programmatically verified in Vitest across 10 palettes (fg/muted ≥ 7:1, accent ≥ 4.5:1)."}
+              </li>
+            </ul>
           </div>
         </aside>
-      </section>
-
-      {/* 3. TypeScript Props API Table */}
-      <section className="space-y-3 pt-4 border-t border-[var(--folio-rule)]">
-        <h2 className="folio-font-display text-xl font-bold text-[var(--folio-fg)]">
-          {isVi ? "Thuộc tính TypeScript (Props API)" : "TypeScript Props API"}
-        </h2>
-
-        {meta.props.length > 0 ? (
-          <div className="border border-[var(--folio-rule)] rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface)] overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr className="border-b border-[var(--folio-border)] bg-[var(--folio-surface-alt)] folio-font-mono text-[11px] uppercase tracking-wider text-[var(--folio-muted)]">
-                  <th className="py-2.5 px-4">{isVi ? "Thuộc tính" : "Prop"}</th>
-                  <th className="py-2.5 px-4">{isVi ? "Kiểu (TS)" : "Type"}</th>
-                  <th className="py-2.5 px-4">{isVi ? "Bắt buộc" : "Required"}</th>
-                  <th className="py-2.5 px-4">Interface</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--folio-rule)]">
-                {meta.props.map((row) => (
-                  <tr key={`${row.interfaceName}.${row.name}`}>
-                    <td className="py-2.5 px-4 folio-font-mono font-semibold text-[var(--folio-accent)] whitespace-nowrap">
-                      {row.name}
-                    </td>
-                    <td className="py-2.5 px-4 folio-font-mono text-[var(--folio-fg)]">
-                      <code>{row.type}</code>
-                    </td>
-                    <td className="py-2.5 px-4 folio-font-mono text-[var(--folio-muted)]">
-                      {row.required ? (isVi ? "Có" : "Yes") : isVi ? "Tùy chọn" : "Optional"}
-                    </td>
-                    <td className="py-2.5 px-4 folio-font-mono text-[var(--folio-muted)]">
-                      {row.interfaceName}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : (
-          <div className="folio-well p-4 text-sm text-[var(--folio-muted)]">
-            {isVi
-              ? "Thành phần này chuyển tiếp toàn bộ thuộc tính chuẩn của phần tử HTML / @base-ui/react gốc cùng className."
-              : "This item forwards standard HTML / @base-ui/react primitive props plus className."}
-          </div>
-        )}
       </section>
 
       {/* Prev / Next Navigation */}
       <nav
         aria-label={isVi ? "Điều hướng tài liệu" : "Component navigation"}
-        className="pt-4 border-t border-[var(--folio-rule)] flex flex-wrap items-center justify-between gap-3"
+        className="pt-5 border-t border-[var(--folio-rule)] flex flex-wrap items-center justify-between gap-3 text-sm"
       >
         {prev ? (
           <a
             href={hrefForPath(`/docs/${prev.slug}`)}
             onClick={linkHandler(`/docs/${prev.slug}`)}
-            className={`${buttonVariants({ variant: "outline", size: "sm" })} no-underline`}
+            className="folio-focus font-medium text-[var(--folio-fg)] hover:text-[var(--folio-accent)] no-underline"
           >
             ← {isVi ? prev.titleVi : prev.title}
           </a>
@@ -497,7 +529,7 @@ export function ComponentDetailPage({
           <a
             href={hrefForPath(`/docs/${next.slug}`)}
             onClick={linkHandler(`/docs/${next.slug}`)}
-            className={`${buttonVariants({ variant: "outline", size: "sm" })} no-underline`}
+            className="folio-focus font-medium text-[var(--folio-fg)] hover:text-[var(--folio-accent)] no-underline"
           >
             {isVi ? next.titleVi : next.title} →
           </a>

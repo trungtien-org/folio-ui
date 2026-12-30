@@ -49,7 +49,7 @@ export function FootnoteRef({
           id={`fnref-${id}`}
           href={`#fn-${id}`}
           aria-label={label ?? `Footnote ${number}`}
-          className="folio-focus folio-font-mono folio-num text-[11px] font-semibold text-[var(--folio-accent)] hover:underline no-underline px-0.5"
+          className="folio-focus folio-font-mono folio-num inline-flex items-center leading-none text-[11px] font-semibold text-[var(--folio-accent)] hover:underline no-underline px-0.5 py-0.5"
         >
           [{number}]
         </a>
@@ -67,7 +67,7 @@ export function FootnoteRef({
           aria-controls={previewId}
           aria-label={label ?? `Footnote ${number}`}
           onClick={() => setOpen((v) => !v)}
-          className="folio-focus folio-font-mono folio-num text-[11px] font-semibold text-[var(--folio-accent)] hover:underline bg-transparent border-0 p-0 px-0.5 cursor-pointer"
+          className="folio-focus folio-font-mono folio-num inline-flex items-center leading-none text-[11px] font-semibold text-[var(--folio-accent)] hover:underline bg-transparent border-0 px-0.5 py-0.5 cursor-pointer"
         >
           [{number}]
         </button>

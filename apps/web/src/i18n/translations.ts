@@ -20,7 +20,7 @@ export const NAV_ITEMS: readonly {
   vi: string;
   desktop?: boolean;
 }[] = [
-  { id: "home", path: "/", en: "Home", vi: "Trang chủ", desktop: true },
+  { id: "home", path: "/", en: "Issue", vi: "Số báo", desktop: true },
   { id: "components", path: "/components", en: "Components", vi: "Thành phần", desktop: true },
   { id: "blocks", path: "/blocks", en: "Blocks", vi: "Khối in", desktop: true },
   { id: "studios", path: "/studios", en: "Studios", vi: "Xưởng in", desktop: true },
@@ -125,43 +125,47 @@ export const PAGE_DESCRIPTIONS: Record<
 
 export const COPY = {
   en: {
-    editionTag: "5 PRINT MATERIALS · REACT 19 + TAILWIND V4",
-    heroTitle: "Print craft & editorial UI for the modern web.",
-    heroSubtitle:
-      "One React 19 + Tailwind v4 API across five tactile paper materials, calm typography, and real shadcn Registry installs.",
-    ctaCatalog: "Explore Catalog",
-    ctaDocs: "Read Docs",
-    ctaStudios: "Print Studios",
-    materialsTitle: "Five Physical Print Artifacts, Not Five Color Swaps",
-    materialsSubtitle:
-      "Each specimen runs inside an isolated <FolioProvider target=\"self\"> stage — select any material to transform the entire showcase.",
-    typographyTitle: "Bilingual Editorial Typography (EN / VI)",
-    typographySubtitle:
-      "Four-voice type stack engineered so stacked Vietnamese diacritics (ế, ắ, ộ, ử) sit effortlessly beside classical serif prose.",
-    distributionTitle: "Registry-First Install & AI-Native Tooling",
-    distributionSubtitle:
-      "Install copy-owned components directly via shadcn Registry JSON, or use the scoped @trungtien-org/folio-ui package, CLI, and stdio MCP server.",
+    publicationName: "FOLIO REVIEW",
+    editionNumber: "ISSUE NO. 07 · WINTER 2026",
+    editionLocation: "SAIGON — KYOTO · FIVE PRESS STOCKS",
+    leadSection: "LEAD ESSAY · PAPER & SOFTWARE",
+    leadHeadline: "Paper That Remembers Ink",
+    leadStandfirst:
+      "Uncoated cotton fibers, crisp hairline rules, and unhurried typographic measure turn web interfaces into publications worth reading.",
+    readEssay: "Read the spread",
+    ctaCatalog: "Browse catalog",
+    ctaDocs: "Documentation",
+    tocTitle: "In This Issue",
+    pressStocksTitle: "Press Stocks",
+    pressStocksHint: "Switch stock to re-typeset this issue live",
+    quickFindLabel: "Component index",
+    quickFindPlaceholder: "Find button, footnote, print-preview...",
+    colophonTitle: "Colophon & Developer Install",
+    colophonSubtitle:
+      "Install copy-owned components via shadcn Registry JSON, or work with the scoped @trungtien-org/folio-ui package, CLI, and stdio MCP server.",
     footerNote:
       "Folio UI · Typeset in Fraunces, Newsreader, Source Serif 4, Be Vietnam Pro & IBM Plex Mono · MIT",
     skipToContent: "Skip to main content",
   },
   vi: {
-    editionTag: "5 CHẤT LIỆU GIẤY · REACT 19 + TAILWIND V4",
-    heroTitle: "Giao diện giấy in & biên tập cho web hiện đại.",
-    heroSubtitle:
-      "Một API React 19 + Tailwind v4 trên năm chất liệu giấy, chữ Việt sắc nét và cài trực tiếp qua shadcn Registry.",
-    ctaCatalog: "Khám phá",
+    publicationName: "TẠP CHÍ FOLIO",
+    editionNumber: "SỐ 07 · ĐÔNG 2026",
+    editionLocation: "SÀI GÒN — KYOTO · NĂM CHẤT LIỆU IN",
+    leadSection: "BÀI CHỦ LỰC · GIẤY & PHẦN MỀM",
+    leadHeadline: "Giấy Giữ Mực",
+    leadStandfirst:
+      "Thớ cotton không tráng phủ, đường kẻ mảnh tiết chế và nhịp chữ chuẩn mực biến giao diện web thành một ấn phẩm thực sự đáng đọc.",
+    readEssay: "Đọc trang đôi",
+    ctaCatalog: "Danh mục",
     ctaDocs: "Tài liệu",
-    ctaStudios: "Xưởng in",
-    materialsTitle: "Năm Ấn Phẩm Vật Lý — Không Chỉ Đổi Bảng Màu",
-    materialsSubtitle:
-      "Mỗi mẫu bên dưới chạy độc lập trong <FolioProvider target=\"self\"> — nhấn để áp dụng chất liệu cho toàn bộ trang.",
-    typographyTitle: "Kiểu Chữ Biên Tập Song Ngữ (EN / VI)",
-    typographySubtitle:
-      "Bộ 4 phông chữ giúp dấu thanh xếp tầng tiếng Việt (ế, ắ, ộ, ử, ơ, ư) thoáng nét, cân đối bên cạnh phông serif cổ điển.",
-    distributionTitle: "Cài Qua shadcn Registry & Hệ Công Cụ AI-Native",
-    distributionSubtitle:
-      "Kéo mã nguồn chạy thật bằng npx shadcn@latest add, hoặc dùng gói có scope @trungtien-org/folio-ui cùng CLI và máy chủ stdio MCP.",
+    tocTitle: "Mục Lục Số 07",
+    pressStocksTitle: "Chọn Chất Liệu In",
+    pressStocksHint: "Đổi chất liệu để thấy cùng bài viết dàn trang khác ngay lập tức",
+    quickFindLabel: "Tra cứu thành phần",
+    quickFindPlaceholder: "Tìm button, footnote, print-preview...",
+    colophonTitle: "Bản Quyền In & Cài Đặt Cho Lập Trình Viên",
+    colophonSubtitle:
+      "Kéo mã nguồn chạy thật bằng npx shadcn@latest add, hoặc dùng gói @trungtien-org/folio-ui cùng CLI và máy chủ stdio MCP.",
     footerNote:
       "Folio UI · Sắp chữ bằng Fraunces, Newsreader, Source Serif 4, Be Vietnam Pro & IBM Plex Mono · MIT",
     skipToContent: "Bỏ qua tới nội dung chính",

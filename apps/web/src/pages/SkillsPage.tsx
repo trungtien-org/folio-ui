@@ -1,13 +1,4 @@
-import {
-  Badge,
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  CodeBlock,
-  CopyField,
-} from "@trungtien-org/folio-ui";
+import { CodeBlock, CopyField } from "@trungtien-org/folio-ui";
 import catalog from "../../../../skills/catalog.json";
 import { SHOWCASE_ITEMS } from "../showcase";
 import type { Locale } from "../i18n/translations";
@@ -20,21 +11,23 @@ export function SkillsPage({ locale }: { locale: Locale }) {
 
   return (
     <div className="space-y-10 min-w-0">
-      <div className="border-b-2 border-[var(--folio-border)] pb-4">
-        <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
-          {isVi ? "HỆ SINH THÁI AI AGENT · CLI ĐỘC LẬP · STDIO MCP" : "AI-NATIVE ECOSYSTEM · STANDALONE CLI · STDIO MCP"}
-        </span>
-        <h1 className="folio-font-display text-3xl sm:text-4xl font-bold text-[var(--folio-fg)] mt-1">
-          {isVi ? "Bộ Kỹ Năng AI (folio-*) & Máy Chủ MCP" : "Modular AI Skills & Standalone MCP Server"}
-        </h1>
-        <p className="text-sm text-[var(--folio-muted)] mt-2 max-w-2xl">
-          {isVi
-            ? `@trungtien-org/folio-ui-cli đóng gói sẵn toàn bộ ${SHOWCASE_ITEMS.length} mục registry JSON + ${catalog.total} kỹ năng AI vào dist/assets/ kèm fallback HTTPS từ GitHub Pages, chạy độc lập từ bất kỳ thư mục nào (kể cả /tmp). Hiện phân phối qua GitHub/tarball (chưa publish lên npmjs.org).`
-            : `@trungtien-org/folio-ui-cli bundles all ${SHOWCASE_ITEMS.length} registry items and ${catalog.total} AI skills inside dist/assets/ with GitHub Pages HTTPS fallback, running standalone from any directory (including /tmp). Currently distributed via GitHub/local tarball (not yet on npmjs.org).`}
-        </p>
-      </div>
+      <header className="border-b border-[var(--folio-border)] pb-5">
+        <div className="max-w-3xl space-y-2">
+          <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
+            {isVi ? "CLI ĐỘC LẬP · KỸ NĂNG AI · STDIO MCP" : "STANDALONE CLI · AI SKILLS · STDIO MCP"}
+          </span>
+          <h1 className="folio-font-display text-3xl sm:text-4xl font-bold text-[var(--folio-fg)] leading-tight">
+            {isVi ? "Bộ Kỹ Năng AI & Máy Chủ MCP" : "Modular AI Skills & Standalone MCP Server"}
+          </h1>
+          <p className="text-sm text-[var(--folio-muted)] leading-relaxed m-0">
+            {isVi
+              ? `@trungtien-org/folio-ui-cli đóng gói sẵn toàn bộ ${SHOWCASE_ITEMS.length} mục registry JSON + ${catalog.total} kỹ năng AI vào dist/assets/ kèm fallback HTTPS từ GitHub Pages, chạy độc lập từ bất kỳ thư mục nào (kể cả /tmp). Hiện phân phối qua GitHub/tarball.`
+              : `@trungtien-org/folio-ui-cli bundles all ${SHOWCASE_ITEMS.length} registry items and ${catalog.total} AI skills inside dist/assets/ with GitHub Pages HTTPS fallback, running standalone from any directory (including /tmp). Distributed via GitHub/local tarball.`}
+          </p>
+        </div>
+      </header>
 
-      {/* MCP Server Configuration */}
+      {/* MCP Server & CLI Configuration */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="min-w-0">
           <CodeBlock
@@ -71,23 +64,28 @@ node packages/cli/dist/index.js skill add all`}
         </div>
       </div>
 
-      {/* Skills Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {/* Hairline Editorial Skills Index (zero boxed riso shadow wall) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 border-t border-[var(--folio-border)] pt-6">
         {catalog.skills.map((skill) => (
-          <Card key={skill.name} className="min-w-0">
-            <CardHeader>
-              <div className="flex items-center justify-between gap-2">
-                <Badge variant={skill.kind === "executable" ? "accent" : "outline"}>
-                  {skill.kind === "executable" ? "EXECUTABLE SCRIPT" : "PLAYBOOK"}
-                </Badge>
-                <span className="folio-font-mono text-[11px] text-[var(--folio-muted)]">
-                  {skill.name}
-                </span>
-              </div>
-              <CardTitle className="mt-1">{isVi ? skill.titleVi : skill.title}</CardTitle>
-              <CardDescription>{isVi ? skill.summaryVi : skill.summary}</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3 min-w-0">
+          <article
+            key={skill.name}
+            className="min-w-0 pb-6 border-b border-[var(--folio-rule)] space-y-3"
+          >
+            <div className="flex items-baseline justify-between gap-2 folio-font-mono text-[11px]">
+              <span className="uppercase tracking-wider text-[var(--folio-accent)] font-semibold">
+                {skill.kind === "executable" ? "Executable Script" : "Playbook"}
+              </span>
+              <span className="text-[var(--folio-muted)]">{skill.name}</span>
+            </div>
+            <div>
+              <h2 className="folio-font-display text-xl font-bold text-[var(--folio-fg)] leading-snug">
+                {isVi ? skill.titleVi : skill.title}
+              </h2>
+              <p className="text-sm text-[var(--folio-muted)] leading-relaxed mt-1 m-0">
+                {isVi ? skill.summaryVi : skill.summary}
+              </p>
+            </div>
+            <div className="space-y-2">
               <CopyField
                 compact
                 value={skill.installCommand}
@@ -103,18 +101,13 @@ node packages/cli/dist/index.js skill add all`}
                   copiedLabel={isVi ? "Đã chép" : "Copied"}
                 />
               )}
-              <div className="flex flex-wrap gap-1.5">
-                {skill.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="folio-font-mono text-[11px] uppercase px-2 py-0.5 border border-[var(--folio-rule)] rounded-[var(--folio-radius-inner)] text-[var(--folio-muted)]"
-                  >
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
+            </div>
+            <div className="flex flex-wrap gap-x-2.5 gap-y-1 folio-font-mono text-[11px] text-[var(--folio-muted)]">
+              {skill.tags.map((tag) => (
+                <span key={tag}>#{tag}</span>
+              ))}
+            </div>
+          </article>
         ))}
       </div>
     </div>

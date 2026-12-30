@@ -118,7 +118,7 @@
 /* Calm catalog card in Zine (keep organic tilt & masking tape for explicit hero/specimen demos) */
 [data-folio-theme="zine"] .folio-catalog-card {
   border: 1px solid var(--folio-border);
-  box-shadow: 2px 2px 0 var(--folio-border);
+  box-shadow: none;
   background-image: none;
 }
 

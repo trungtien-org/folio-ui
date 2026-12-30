@@ -48,18 +48,20 @@ export function DocsPage({
 
   return (
     <div className="space-y-8 min-w-0">
-      <header className="border-b border-[var(--folio-border)] pb-5 max-w-3xl space-y-2">
-        <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
-          {isVi ? "TÀI LIỆU KỸ THUẬT & TRIẾT LÝ IN ẤN" : "DOCUMENTATION & PRINT MANIFESTO"}
-        </span>
-        <h1 className="folio-font-display text-3xl sm:text-4xl font-bold text-[var(--folio-fg)] leading-tight">
-          {isVi ? "Cài đặt, Tailwind v4, Token, SSR & Truy cập" : "Installation, Tailwind v4, Tokens, SSR & A11y"}
-        </h1>
-        <p className="text-base text-[var(--folio-muted)] leading-relaxed">
-          {isVi
-            ? "Hướng dẫn đọc gọn gàng, tách bạch hoàn toàn khỏi họa tiết halftone trang trí để bạn cài đặt và tùy biến nhanh."
-            : "Calm, readable documentation separated from decorative halftone patterns so you can install, theme, and ship cleanly."}
-        </p>
+      <header className="border-b border-[var(--folio-border)] pb-5">
+        <div className="max-w-3xl space-y-2">
+          <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
+            {isVi ? "TÀI LIỆU KỸ THUẬT & TRIẾT LÝ IN ẤN" : "DOCUMENTATION & PRINT MANIFESTO"}
+          </span>
+          <h1 className="folio-font-display text-3xl sm:text-4xl font-bold text-[var(--folio-fg)] leading-tight">
+            {isVi ? "Cài đặt, Tailwind v4, Token, SSR & Truy cập" : "Installation, Tailwind v4, Tokens, SSR & A11y"}
+          </h1>
+          <p className="text-base text-[var(--folio-muted)] leading-relaxed m-0">
+            {isVi
+              ? "Hướng dẫn đọc gọn gàng, tách bạch hoàn toàn khỏi họa tiết halftone trang trí để bạn cài đặt và tùy biến nhanh."
+              : "Calm, readable documentation separated from decorative halftone patterns so you can install, theme, and ship cleanly."}
+          </p>
+        </div>
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -100,48 +102,48 @@ export function DocsPage({
                 ? `Thay vì gọi gộp mọi mục là "component", registry.json hiện chứa đúng ${breakdown.total} mục phân tách minh bạch theo vai trò:`
                 : `Rather than calling every entry a generic "component", registry.json exposes ${breakdown.total} distinct items organized by role:`}
             </p>
-            <div className="border border-[var(--folio-rule)] rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface)] overflow-x-auto">
+            <div className="border-t border-b border-[var(--folio-border)] overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-[var(--folio-border)] bg-[var(--folio-surface-alt)] folio-font-mono text-[11px] uppercase tracking-wider text-[var(--folio-muted)]">
-                    <th className="py-2.5 px-4 whitespace-nowrap">{isVi ? "Nhóm" : "Layer"}</th>
-                    <th className="py-2.5 px-4 whitespace-nowrap">{isVi ? "Số lượng" : "Count"}</th>
-                    <th className="py-2.5 px-4 whitespace-nowrap">{isVi ? "Mô tả" : "Scope"}</th>
+                  <tr className="border-b border-[var(--folio-border)] folio-font-mono text-[11px] uppercase tracking-wider text-[var(--folio-muted)]">
+                    <th className="py-2.5 pr-4 whitespace-nowrap font-semibold">{isVi ? "Nhóm" : "Layer"}</th>
+                    <th className="py-2.5 px-3 whitespace-nowrap font-semibold">{isVi ? "Số lượng" : "Count"}</th>
+                    <th className="py-2.5 pl-3 whitespace-nowrap font-semibold">{isVi ? "Mô tả" : "Scope"}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--folio-rule)]">
                   <tr>
-                    <td className="py-2.5 px-4 font-semibold text-[var(--folio-fg)]">Foundation</td>
-                    <td className="py-2.5 px-4 folio-font-mono folio-num font-semibold text-[var(--folio-accent)]">{breakdown.foundation}</td>
-                    <td className="py-2.5 px-4 text-[var(--folio-muted)]">
+                    <td className="py-2.5 pr-4 font-semibold text-[var(--folio-fg)]">Foundation</td>
+                    <td className="py-2.5 px-3 folio-font-mono folio-num font-semibold text-[var(--folio-accent)]">{breakdown.foundation}</td>
+                    <td className="py-2.5 pl-3 text-[var(--folio-muted)]">
                       {isVi ? "folio-styles (CSS tokens + 5 chất liệu), folio-provider, folio-icons" : "folio-styles (CSS tokens + 5 materials), folio-provider, folio-icons"}
                     </td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-4 font-semibold text-[var(--folio-fg)]">{isVi ? "Thành phần UI" : "UI Components"}</td>
-                    <td className="py-2.5 px-4 folio-font-mono folio-num font-semibold text-[var(--folio-accent)]">{breakdown.ui}</td>
-                    <td className="py-2.5 px-4 text-[var(--folio-muted)]">
+                    <td className="py-2.5 pr-4 font-semibold text-[var(--folio-fg)]">{isVi ? "Thành phần UI" : "UI Components"}</td>
+                    <td className="py-2.5 px-3 folio-font-mono folio-num font-semibold text-[var(--folio-accent)]">{breakdown.ui}</td>
+                    <td className="py-2.5 pl-3 text-[var(--folio-muted)]">
                       {isVi ? "Base UI primitives, Micro-Craft & biên tập (Byline, Footnote, ReadingProgress)" : "Base UI primitives, Micro-Craft & editorial primitives (Byline, Footnote, ReadingProgress)"}
                     </td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-4 font-semibold text-[var(--folio-fg)]">{isVi ? "Khối biên tập & in ấn" : "Editorial & Print Blocks"}</td>
-                    <td className="py-2.5 px-4 folio-font-mono folio-num font-semibold text-[var(--folio-accent)]">{breakdown.blocks}</td>
-                    <td className="py-2.5 px-4 text-[var(--folio-muted)]">
+                    <td className="py-2.5 pr-4 font-semibold text-[var(--folio-fg)]">{isVi ? "Khối biên tập & in ấn" : "Editorial & Print Blocks"}</td>
+                    <td className="py-2.5 px-3 folio-font-mono folio-num font-semibold text-[var(--folio-accent)]">{breakdown.blocks}</td>
+                    <td className="py-2.5 pl-3 text-[var(--folio-muted)]">
                       {isVi ? "ArticleHeader, PageSpread, IssueCover, PrintPreview, StampButton, MarginNote, Data/Workspace" : "ArticleHeader, PageSpread, IssueCover, PrintPreview, StampButton, MarginNote, Data/Workspace"}
                     </td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-4 font-semibold text-[var(--folio-fg)]">{isVi ? "Xưởng & Mẫu App" : "Studios & Templates"}</td>
-                    <td className="py-2.5 px-4 folio-font-mono folio-num font-semibold text-[var(--folio-accent)]">{breakdown.studiosTemplates}</td>
-                    <td className="py-2.5 px-4 text-[var(--folio-muted)]">
+                    <td className="py-2.5 pr-4 font-semibold text-[var(--folio-fg)]">{isVi ? "Xưởng & Mẫu App" : "Studios & Templates"}</td>
+                    <td className="py-2.5 px-3 folio-font-mono folio-num font-semibold text-[var(--folio-accent)]">{breakdown.studiosTemplates}</td>
+                    <td className="py-2.5 pl-3 text-[var(--folio-muted)]">
                       {isVi ? "3 xưởng tương tác + 4 mẫu ứng dụng hoàn chỉnh" : "3 interactive print studios + 4 complete full-app templates"}
                     </td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-4 font-semibold text-[var(--folio-fg)]">{isVi ? "Biểu tượng nét mực" : "Editorial Ink Icons"}</td>
-                    <td className="py-2.5 px-4 folio-font-mono folio-num text-[var(--folio-muted)]">{FOLIO_ICON_NAMES.length} SVG</td>
-                    <td className="py-2.5 px-4 text-[var(--folio-muted)]">
+                    <td className="py-2.5 pr-4 font-semibold text-[var(--folio-fg)]">{isVi ? "Biểu tượng nét mực" : "Editorial Ink Icons"}</td>
+                    <td className="py-2.5 px-3 folio-font-mono folio-num text-[var(--folio-muted)]">{FOLIO_ICON_NAMES.length} SVG</td>
+                    <td className="py-2.5 pl-3 text-[var(--folio-muted)]">
                       {isVi ? "Đóng gói trong mục nền tảng folio-icons (không đếm trùng vào tổng registry)" : "Bundled inside the folio-icons foundation item (not double-counted in registry total)"}
                     </td>
                   </tr>
@@ -212,83 +214,81 @@ export function DocsPage({
           </section>
         </div>
 
-        {/* Calm Right Rail */}
-        <aside className="lg:col-span-4 min-w-0">
-          <div className="folio-well p-5 space-y-6">
-            <div className="space-y-3">
-              <h3 className="folio-font-display text-base font-bold text-[var(--folio-fg)]">
-                {isVi ? "Trang chi tiết tiêu biểu" : "Featured /docs/:slug Pages"}
-              </h3>
-              <div className="flex flex-wrap gap-1.5">
-                {FEATURED_SLUGS.map((slug) => (
-                  <a
-                    key={slug}
-                    href={hrefForPath(`/docs/${slug}`)}
-                    onClick={go(`/docs/${slug}`)}
-                    className="folio-focus folio-font-mono text-xs px-2 py-1 border border-[var(--folio-rule)] rounded-[var(--folio-radius-inner)] bg-[var(--folio-surface)] text-[var(--folio-accent)] hover:border-[var(--folio-accent)] hover:underline no-underline"
-                  >
-                    {slug}
-                  </a>
-                ))}
-              </div>
+        {/* Hairline Right Rail */}
+        <aside className="lg:col-span-4 lg:pl-8 lg:border-l lg:border-[var(--folio-rule)] min-w-0 space-y-6">
+          <div className="space-y-3">
+            <h3 className="folio-font-mono text-[11px] uppercase tracking-[0.14em] font-semibold text-[var(--folio-fg)] border-b border-[var(--folio-border)] pb-1.5">
+              {isVi ? "Trang chi tiết tiêu biểu" : "Featured /docs/:slug Pages"}
+            </h3>
+            <div className="flex flex-wrap gap-x-3 gap-y-1.5">
+              {FEATURED_SLUGS.map((slug) => (
+                <a
+                  key={slug}
+                  href={hrefForPath(`/docs/${slug}`)}
+                  onClick={go(`/docs/${slug}`)}
+                  className="folio-focus folio-font-mono text-xs text-[var(--folio-accent)] hover:underline underline-offset-4"
+                >
+                  {slug}
+                </a>
+              ))}
             </div>
+          </div>
 
-            <div className="pt-4 border-t border-[var(--folio-rule)] space-y-2 text-xs folio-font-mono">
-              <h3 className="folio-font-display text-base font-bold text-[var(--folio-fg)] mb-2">
-                {isVi ? "Endpoints AI & Registry" : "Machine-Readable Endpoints"}
-              </h3>
-              <a
-                href={`${baseUrl}r/registry.json`}
-                target="_blank"
-                rel="noreferrer"
-                className="folio-focus folio-num block py-1.5 border-b border-[var(--folio-rule)] text-[var(--folio-accent)] hover:underline"
-              >
-                /r/registry.json ({breakdown.total} items) →
-              </a>
-              <a
-                href={`${baseUrl}llms.txt`}
-                target="_blank"
-                rel="noreferrer"
-                className="folio-focus block py-1.5 border-b border-[var(--folio-rule)] text-[var(--folio-accent)] hover:underline"
-              >
-                /llms.txt →
-              </a>
-              <a
-                href={`${baseUrl}llms-full.txt`}
-                target="_blank"
-                rel="noreferrer"
-                className="folio-focus block py-1.5 border-b border-[var(--folio-rule)] text-[var(--folio-accent)] hover:underline"
-              >
-                /llms-full.txt →
-              </a>
-              <a
-                href={`${baseUrl}skills/catalog.json`}
-                target="_blank"
-                rel="noreferrer"
-                className="folio-focus block py-1.5 border-b border-[var(--folio-rule)] text-[var(--folio-accent)] hover:underline"
-              >
-                /skills/catalog.json →
-              </a>
-              <a
-                href={`${baseUrl}sitemap.xml`}
-                target="_blank"
-                rel="noreferrer"
-                className="folio-focus block py-1.5 text-[var(--folio-accent)] hover:underline"
-              >
-                /sitemap.xml →
-              </a>
-            </div>
+          <div className="pt-5 border-t border-[var(--folio-rule)] space-y-2 text-xs folio-font-mono">
+            <h3 className="folio-font-mono text-[11px] uppercase tracking-[0.14em] font-semibold text-[var(--folio-fg)] mb-2">
+              {isVi ? "Endpoints AI & Registry" : "Machine-Readable Endpoints"}
+            </h3>
+            <a
+              href={`${baseUrl}r/registry.json`}
+              target="_blank"
+              rel="noreferrer"
+              className="folio-focus folio-num block py-1.5 border-b border-[var(--folio-rule)] text-[var(--folio-accent)] hover:underline"
+            >
+              /r/registry.json ({breakdown.total} items) →
+            </a>
+            <a
+              href={`${baseUrl}llms.txt`}
+              target="_blank"
+              rel="noreferrer"
+              className="folio-focus block py-1.5 border-b border-[var(--folio-rule)] text-[var(--folio-accent)] hover:underline"
+            >
+              /llms.txt →
+            </a>
+            <a
+              href={`${baseUrl}llms-full.txt`}
+              target="_blank"
+              rel="noreferrer"
+              className="folio-focus block py-1.5 border-b border-[var(--folio-rule)] text-[var(--folio-accent)] hover:underline"
+            >
+              /llms-full.txt →
+            </a>
+            <a
+              href={`${baseUrl}skills/catalog.json`}
+              target="_blank"
+              rel="noreferrer"
+              className="folio-focus block py-1.5 border-b border-[var(--folio-rule)] text-[var(--folio-accent)] hover:underline"
+            >
+              /skills/catalog.json →
+            </a>
+            <a
+              href={`${baseUrl}sitemap.xml`}
+              target="_blank"
+              rel="noreferrer"
+              className="folio-focus block py-1.5 text-[var(--folio-accent)] hover:underline"
+            >
+              /sitemap.xml →
+            </a>
+          </div>
 
-            <div className="pt-4 border-t border-[var(--folio-rule)] space-y-1.5 text-xs folio-font-mono text-[var(--folio-muted)]">
-              <h3 className="folio-font-display text-base font-bold text-[var(--folio-fg)] mb-2">
-                {isVi ? "Thuộc tính HTML" : "HTML Data Attributes"}
-              </h3>
-              <div><code className="text-[var(--folio-fg)]">data-folio-theme</code> · 5 materials</div>
-              <div><code className="text-[var(--folio-fg)]">data-folio-mode</code> · light | dark</div>
-              <div><code className="text-[var(--folio-fg)]">data-folio-grain</code> · true | false</div>
-              <div><code className="text-[var(--folio-fg)]">data-folio-bleed</code> · true | false</div>
-              <div><code className="text-[var(--folio-fg)]">data-folio-reduced-motion</code> · true | false</div>
-            </div>
+          <div className="pt-5 border-t border-[var(--folio-rule)] space-y-1.5 text-xs folio-font-mono text-[var(--folio-muted)]">
+            <h3 className="folio-font-mono text-[11px] uppercase tracking-[0.14em] font-semibold text-[var(--folio-fg)] mb-2">
+              {isVi ? "Thuộc tính HTML" : "HTML Data Attributes"}
+            </h3>
+            <div><code className="text-[var(--folio-fg)]">data-folio-theme</code> · 5 stocks</div>
+            <div><code className="text-[var(--folio-fg)]">data-folio-mode</code> · light | dark</div>
+            <div><code className="text-[var(--folio-fg)]">data-folio-grain</code> · true | false</div>
+            <div><code className="text-[var(--folio-fg)]">data-folio-bleed</code> · true | false</div>
+            <div><code className="text-[var(--folio-fg)]">data-folio-reduced-motion</code> · true | false</div>
           </div>
         </aside>
       </div>

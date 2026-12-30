@@ -1,6 +1,5 @@
 import * as React from "react";
 import {
-  Badge,
   SegmentedControl,
   TemplateDigitalMagazine,
   TemplateFieldNotebook,
@@ -10,66 +9,69 @@ import {
 } from "@trungtien-org/folio-ui";
 import type { Locale } from "../i18n/translations";
 
-type TemplateId = "print-studio" | "magazine" | "notebook" | "bookstore";
+type TemplateId = "magazine" | "print-studio" | "notebook" | "bookstore";
 
 export function TemplatesPage({ locale }: { locale: Locale }) {
   const isVi = locale === "vi";
   const { playSound } = useFolio();
-  const [active, setActive] = React.useState<TemplateId>("print-studio");
+  const [active, setActive] = React.useState<TemplateId>("magazine");
 
   const tabs: readonly {
     id: TemplateId;
+    num: string;
     shortEn: string;
     shortVi: string;
     title: string;
     subtitle: string;
-    isNew?: boolean;
   }[] = [
     {
-      id: "print-studio",
-      shortEn: "01 Riso Studio",
-      shortVi: "01 Xưởng Riso",
-      title: isVi ? "01 · Xưởng In Riso & Thiệp Thủ Công" : "01 · Print Studio & Riso Portfolio",
-      subtitle: isVi
-        ? "Xem trước tách màu 2 trục trực tiếp & báo giá đặt in"
-        : "Live 2-drum halftone proof, archive & commission estimator",
-      isNew: true,
+      id: "magazine",
+      num: "01",
+      shortEn: "Magazine",
+      shortVi: "Tạp chí",
+      title: isVi ? "Tạp Chí Số Biên Tập" : "Digital Editorial Magazine",
+      subtitle: isVi ? "Chú thích lề Tufte, chữ Drop Cap & mục lục số" : "Tufte margin notes, drop caps & curated issues",
     },
     {
-      id: "magazine",
-      shortEn: "02 Magazine",
-      shortVi: "02 Tạp Chí",
-      title: isVi ? "02 · Tạp Chí Số (Broadsheet)" : "02 · Digital Magazine",
-      subtitle: isVi ? "Chú thích lề Tufte, chữ Drop Cap & Riso" : "Tufte margin notes, drop caps & issues",
+      id: "print-studio",
+      num: "02",
+      shortEn: "Print Studio",
+      shortVi: "Xưởng Riso",
+      title: isVi ? "Xưởng In Riso & Hồ Sơ Tác Phẩm" : "Print Studio & Riso Portfolio",
+      subtitle: isVi
+        ? "Tách màu 2 trục trực tiếp & ước tính đặt in"
+        : "Live 2-drum halftone proof & commission estimator",
     },
     {
       id: "notebook",
-      shortEn: "03 Notebook",
-      shortVi: "03 Sổ Tay",
-      title: isVi ? "03 · Sổ Tay Nghiên Cứu & Đọc AI" : "03 · Field Notebook & AI Reader",
-      subtitle: isVi ? "Thẻ mục lục, ghi chú thực địa & tổng hợp AI" : "Index deck, field logs & AI citation synthesis",
+      num: "03",
+      shortEn: "Notebook",
+      shortVi: "Sổ tay",
+      title: isVi ? "Sổ Tay Thực Địa & Đọc Nghiên Cứu" : "Field Notebook & Research Reader",
+      subtitle: isVi ? "Thẻ mục lục, nhật ký ghi chú & tổng hợp trích dẫn" : "Index deck, field logs & citation synthesis",
     },
     {
       id: "bookstore",
-      shortEn: "04 Bookstore",
-      shortVi: "04 Nhà Sách",
-      title: isVi ? "04 · Nhà Sách & Xưởng In Độc Lập" : "04 · Indie Bookstore & Press",
+      num: "04",
+      shortEn: "Bookstore",
+      shortVi: "Nhà sách",
+      title: isVi ? "Nhà Sách & Ấn Phẩm Độc Lập" : "Indie Bookstore & Press",
       subtitle: isVi ? "Giỏ hàng hóa đơn răng cưa & đóng dấu thanh toán" : "Live cart, serrated ReceiptSlip & stamp checkout",
     },
   ];
 
   return (
     <div className="space-y-6 sm:space-y-8 min-w-0">
-      <div className="border-b-2 border-[var(--folio-border)] pb-4">
+      <header className="border-b border-[var(--folio-border)] pb-4 space-y-1.5">
         <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
-          {isVi ? "BỐN MẪU ỨNG DỤNG IN ẤN HOÀN CHỈNH (V2.4)" : "FOUR INTERACTIVE FULL-APP PRINT TEMPLATES (V2.4)"}
+          {isVi ? "MẪU ỨNG DỤNG XUẤT BẢN" : "FULL-APP EDITORIAL TEMPLATES"}
         </span>
-        <h1 className="folio-font-display text-3xl sm:text-4xl font-bold text-[var(--folio-fg)] mt-1">
-          {isVi ? "Mẫu Ứng Dụng Tương Tác Đầy Đủ" : "Full-App Editorial & Print Templates"}
+        <h1 className="folio-font-display text-3xl sm:text-4xl font-bold text-[var(--folio-fg)] leading-tight">
+          {isVi ? "Bốn Ứng Dụng Tương Tác Đầy Đủ" : "Four Complete Interactive Applications"}
         </h1>
-      </div>
+      </header>
 
-      {/* Compact single-row switcher on mobile so template appears immediately above the fold */}
+      {/* Compact single-row switcher on mobile */}
       <div className="md:hidden">
         <SegmentedControl<TemplateId>
           size="sm"
@@ -83,8 +85,8 @@ export function TemplatesPage({ locale }: { locale: Locale }) {
         />
       </div>
 
-      {/* Clean hairline selector grid on desktop/tablet */}
-      <div className="hidden md:grid grid-cols-2 xl:grid-cols-4 gap-3">
+      {/* Hairline Editorial Index Strip on desktop/tablet (zero noisy badges/card clutter) */}
+      <div className="hidden md:grid grid-cols-2 xl:grid-cols-4 border-t border-b border-[var(--folio-rule)] divide-x divide-[var(--folio-rule)]">
         {tabs.map((tab) => {
           const selected = active === tab.id;
           return (
@@ -96,21 +98,25 @@ export function TemplatesPage({ locale }: { locale: Locale }) {
                 playSound("page-turn", 0.25);
               }}
               aria-pressed={selected}
-              className={`folio-focus text-left p-4 border rounded-[var(--folio-radius-sm)] cursor-pointer transition-colors ${
+              className={`folio-focus text-left p-4 cursor-pointer transition-colors border-0 border-b-2 ${
                 selected
-                  ? "bg-[var(--folio-surface-alt)] text-[var(--folio-fg)] border-2 border-[var(--folio-accent)]"
-                  : "bg-[var(--folio-surface)] text-[var(--folio-fg)] border-[var(--folio-rule)] hover:border-[var(--folio-border)]"
+                  ? "bg-[var(--folio-surface-alt)]/70 border-[var(--folio-accent)] text-[var(--folio-fg)]"
+                  : "bg-transparent border-transparent text-[var(--folio-fg)] hover:bg-[var(--folio-surface-alt)]/35"
               }`}
             >
-              <div className="flex items-center justify-between gap-2">
-                <div className="folio-font-display font-bold text-base leading-snug">{tab.title}</div>
-                {tab.isNew && (
-                  <Badge variant="accent" className="shrink-0">
-                    {isVi ? "MỚI" : "NEW"}
-                  </Badge>
-                )}
+              <div className="flex items-baseline gap-2">
+                <span
+                  className={`folio-font-mono folio-num text-xs ${
+                    selected ? "text-[var(--folio-accent)] font-bold" : "text-[var(--folio-muted)]"
+                  }`}
+                >
+                  {tab.num}
+                </span>
+                <span className="folio-font-display font-bold text-base leading-snug">
+                  {tab.title}
+                </span>
               </div>
-              <div className="text-xs mt-1 text-[var(--folio-muted)]">
+              <div className="text-xs mt-1.5 text-[var(--folio-muted)] leading-snug">
                 {tab.subtitle}
               </div>
             </button>
@@ -118,8 +124,8 @@ export function TemplatesPage({ locale }: { locale: Locale }) {
         })}
       </div>
 
-      {active === "print-studio" && <TemplatePrintStudioPortfolio locale={locale} />}
       {active === "magazine" && <TemplateDigitalMagazine locale={locale} />}
+      {active === "print-studio" && <TemplatePrintStudioPortfolio locale={locale} />}
       {active === "notebook" && <TemplateFieldNotebook locale={locale} />}
       {active === "bookstore" && <TemplateIndieBookstore locale={locale} />}
     </div>

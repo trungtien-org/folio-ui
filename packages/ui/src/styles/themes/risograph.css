@@ -128,7 +128,6 @@
 
 [data-folio-theme="risograph"] .folio-catalog-card {
   border: 1px solid var(--folio-rule);
-  border-top: 2px solid var(--folio-riso-pink);
   box-shadow: none;
   background-image: none;
 }
@@ -136,7 +135,6 @@
 @media (hover: hover) and (pointer: fine) {
   [data-folio-theme="risograph"] .folio-catalog-card:hover {
     border-color: var(--folio-riso-blue);
-    border-top-color: var(--folio-riso-pink);
   }
 }
 
@@ -232,6 +230,6 @@
 }
 
 [data-folio-theme="risograph"] .folio-navbar {
-  border-bottom: 2px solid var(--folio-riso-blue);
-  box-shadow: 0 3px 0 rgba(255, 72, 176, 0.3);
+  border-bottom: 1px solid var(--folio-rule);
+  box-shadow: none;
 }

@@ -1,6 +1,5 @@
 import * as React from "react";
 import {
-  Badge,
   Button,
   EmptyState,
   FOLIO_ICONS,
@@ -55,22 +54,22 @@ export function IconsPage({ locale }: { locale: Locale }) {
 
   return (
     <div className="space-y-6 min-w-0">
-      <div className="border-b border-[var(--folio-border)] pb-4">
+      <header className="border-b border-[var(--folio-border)] pb-4 space-y-1.5">
         <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
-          {isVi ? "BỘ BIỂU TƯỢNG NÉT MỰC IN ẤN" : "CUSTOM EDITORIAL INK SVG ICON PACK"}
+          {isVi ? "BỘ BIỂU TƯỢNG NÉT MỰC" : "EDITORIAL INK SVG SPECIMENS"}
         </span>
-        <h1 className="folio-font-display text-3xl sm:text-4xl font-bold text-[var(--folio-fg)] mt-1">
+        <h1 className="folio-font-display text-3xl sm:text-4xl font-bold text-[var(--folio-fg)] leading-tight">
           <span className="folio-num">{FOLIO_ICON_NAMES.length}</span>{" "}
-          {isVi ? "Biểu Tượng In Ấn & Văn Phòng Phẩm" : "Print, Paper & Editorial Icons"}
+          {isVi ? "Biểu Tượng In Ấn & Biên Tập" : "Print, Paper & Editorial Icons"}
         </h1>
-        <p className="text-sm text-[var(--folio-muted)] mt-1.5">
+        <p className="text-sm text-[var(--folio-muted)] m-0">
           {isVi
-            ? "Nhấn vào bất kỳ biểu tượng nào để sao chép thẻ JSX (import từ folio-ui/icons)."
-            : "Hand-crafted 24×24 crisp ink-line vector SVGs. Click any icon to copy its JSX snippet."}
+            ? "Nhấn vào biểu tượng bất kỳ để sao chép thẻ JSX (import từ folio-ui/icons)."
+            : "Hand-crafted 24×24 ink-line vector SVGs. Click any glyph to copy its JSX snippet."}
         </p>
-      </div>
+      </header>
 
-      <div className="folio-well p-4 flex flex-wrap items-center justify-between gap-4">
+      <div className="py-3 border-b border-[var(--folio-rule)] flex flex-wrap items-center justify-between gap-4">
         <Input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -146,16 +145,16 @@ export function IconsPage({ locale }: { locale: Locale }) {
                 type="button"
                 onClick={() => copyIcon(name)}
                 aria-label={isVi ? `Sao chép ${name}` : `Copy ${name}`}
-                className="folio-icon-tile folio-focus p-4 flex flex-col items-center justify-center gap-3 text-center border border-[var(--folio-rule)] rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface)] hover:border-[var(--folio-accent)] cursor-pointer"
+                className="folio-icon-tile folio-focus p-4 flex flex-col items-center justify-center gap-2.5 text-center border border-[var(--folio-rule)] rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface)] hover:border-[var(--folio-border)] cursor-pointer transition-colors"
               >
                 <Icon size={size} className="folio-icon-glyph text-[var(--folio-fg)]" />
-                <div className="space-y-1">
-                  <div className="folio-font-mono text-[11px] text-[var(--folio-fg)] break-all">
+                <div className="space-y-0.5">
+                  <div className="folio-font-mono text-xs text-[var(--folio-fg)] break-all">
                     {isCopied ? (isVi ? "Đã chép ✓" : "Copied ✓") : name.replace(/Icon$/, "")}
                   </div>
-                  <Badge variant="outline" className="text-[11px] py-0.5 px-1.5">
+                  <div className="text-[11px] text-[var(--folio-muted)]">
                     {FOLIO_ICON_CATEGORIES[name]}
-                  </Badge>
+                  </div>
                 </div>
               </button>
             );

@@ -253,7 +253,7 @@ export default function App() {
 
             <main
               id="main-content"
-              className="flex-1 min-w-0 mx-auto w-full max-w-7xl px-3 sm:px-6 py-4 sm:py-10"
+              className="flex-1 min-w-0 mx-auto w-full max-w-7xl px-3 sm:px-6 py-3 sm:py-6"
             >
               {parsed.id === "home" && (
                 <HomePage locale={locale} onNavigate={navigateRoute} />
@@ -298,7 +298,7 @@ export default function App() {
               )}
             </main>
 
-            <footer className="border-t border-[var(--folio-rule)] bg-[var(--folio-surface)]/90 mt-12">
+            <footer className="border-t border-[var(--folio-rule)] mt-14">
               <div className="mx-auto max-w-7xl px-4 sm:px-6 py-6 flex flex-wrap items-center justify-between gap-3 text-xs folio-font-mono text-[var(--folio-muted)]">
                 <span>{COPY[locale].footerNote}</span>
                 <div className="flex flex-wrap items-center gap-4">
