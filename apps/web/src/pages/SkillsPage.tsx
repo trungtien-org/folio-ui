@@ -9,6 +9,7 @@ import {
   CopyField,
 } from "@trungtien-org/folio-ui";
 import catalog from "../../../../skills/catalog.json";
+import { SHOWCASE_ITEMS } from "../showcase";
 import type { Locale } from "../i18n/translations";
 
 export function SkillsPage({ locale }: { locale: Locale }) {
@@ -28,8 +29,8 @@ export function SkillsPage({ locale }: { locale: Locale }) {
         </h1>
         <p className="text-sm text-[var(--folio-muted)] mt-2 max-w-2xl">
           {isVi
-            ? "@trungtien-org/folio-ui-cli đóng gói sẵn toàn bộ 118 registry JSON + 8 kỹ năng AI vào dist/assets/ kèm fallback HTTPS từ GitHub Pages, chạy độc lập từ bất kỳ thư mục nào (kể cả /tmp). Hiện phân phối qua GitHub/tarball (chưa publish lên npmjs.org)."
-            : "@trungtien-org/folio-ui-cli bundles all 118 registry items and 8 AI skills inside dist/assets/ with GitHub Pages HTTPS fallback, running standalone from any directory (including /tmp). Currently distributed via GitHub/local tarball (not yet on npmjs.org)."}
+            ? `@trungtien-org/folio-ui-cli đóng gói sẵn toàn bộ ${SHOWCASE_ITEMS.length} mục registry JSON + ${catalog.total} kỹ năng AI vào dist/assets/ kèm fallback HTTPS từ GitHub Pages, chạy độc lập từ bất kỳ thư mục nào (kể cả /tmp). Hiện phân phối qua GitHub/tarball (chưa publish lên npmjs.org).`
+            : `@trungtien-org/folio-ui-cli bundles all ${SHOWCASE_ITEMS.length} registry items and ${catalog.total} AI skills inside dist/assets/ with GitHub Pages HTTPS fallback, running standalone from any directory (including /tmp). Currently distributed via GitHub/local tarball (not yet on npmjs.org).`}
         </p>
       </div>
 

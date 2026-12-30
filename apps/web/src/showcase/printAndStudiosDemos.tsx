@@ -69,8 +69,9 @@ export const PRINT_AND_STUDIOS_DEMOS: ShowcaseEntry[] = [
     title: "Drop Cap Article",
     titleVi: "Bài Viết Chữ Hoa Đầu Dòng",
     category: "print",
-    description: "Literary editorial article container with illuminated serif drop cap and byline.",
-    descriptionVi: "Khung bài báo in với chữ hoa đầu dòng lớn và nhịp dòng thoáng mắt.",
+    aliases: ["pullquote", "pull-quote", "colophon", "article", "editorial"],
+    description: "Literary editorial article container with illuminated serif drop cap, PullQuote, and Colophon.",
+    descriptionVi: "Khung bài báo in với chữ hoa đầu dòng lớn, trích dẫn PullQuote và bảng ghi chú Colophon.",
     code: `<DropCapArticle kicker="ESSAY" headline="The Quiet Tactility of Paper"><p>Uncoated stock...</p></DropCapArticle>`,
     render: () => (
       <DropCapArticle
@@ -90,6 +91,7 @@ export const PRINT_AND_STUDIOS_DEMOS: ShowcaseEntry[] = [
     title: "Editorial Grid",
     titleVi: "Lưới Báo In & Măng-Sét",
     category: "print",
+    aliases: ["masthead", "newspaper-grid", "columns", "broadsheet"],
     description: "Broadsheet masthead & multi-column editorial grid with hairline vertical dividers.",
     descriptionVi: "Khung măng-sét báo chí kèm hệ lưới cột chia đường kẻ mảnh.",
     wide: true,
@@ -185,6 +187,7 @@ export const PRINT_AND_STUDIOS_DEMOS: ShowcaseEntry[] = [
     title: "Margin Note",
     titleVi: "Chú Thích Lề Kiểu Tufte",
     category: "print",
+    aliases: ["sidenote", "tufte", "annotation", "footnote"],
     description: "Edward Tufte-style inline numbered sidenotes that expand gracefully on compact screens.",
     descriptionVi: "Chú thích lề đánh số kiểu Edward Tufte nằm ngay bên cạnh câu văn.",
     code: `<MarginNoteContainer><p>Prose<MarginNote number={1}>Sidenote detail.</MarginNote></p></MarginNoteContainer>`,

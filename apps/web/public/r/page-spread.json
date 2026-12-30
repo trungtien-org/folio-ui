@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-spread",
+  "type": "registry:block",
+  "title": "Page Spread",
+  "description": "Two-page open magazine and book spread with verso/recto running headers, center binding gutter, and folio page numbers.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/folio/page-spread.tsx",
+      "type": "registry:ui",
+      "target": "src/components/ui/folio/page-spread.tsx",
+      "content": "/**\n * @registry\n * name=\"page-spread\"\n * type=\"block\"\n * title=\"Page Spread\"\n * description=\"Two-page open magazine and book spread with verso/recto running headers, center binding gutter, and folio page numbers.\"\n */\nimport * as React from \"react\";\nimport { cn } from \"@/lib/folio/cn\";\n\nexport interface PageSpreadProps extends React.HTMLAttributes<HTMLDivElement> {\n  versoHeader?: string;\n  rectoHeader?: string;\n  versoPage?: string | number;\n  rectoPage?: string | number;\n  verso: React.ReactNode;\n  recto: React.ReactNode;\n  gutter?: \"hairline\" | \"binding\";\n}\n\nexport function PageSpread({\n  versoHeader,\n  rectoHeader,\n  versoPage = \"04\",\n  rectoPage = \"05\",\n  verso,\n  recto,\n  gutter = \"binding\",\n  className,\n  ...props\n}: PageSpreadProps) {\n  return (\n    <div\n      className={cn(\n        \"folio-sheet overflow-hidden grid grid-cols-1 md:grid-cols-2 min-w-0\",\n        className,\n      )}\n      {...props}\n    >\n      {/* Left Page (Verso) */}\n      <section\n        aria-label={versoHeader ? `Verso: ${versoHeader}` : \"Left page\"}\n        className={cn(\n          \"p-5 sm:p-7 flex flex-col justify-between gap-5 min-w-0 relative border-b md:border-b-0 md:border-r border-[var(--folio-rule)]\",\n          gutter === \"binding\" &&\n            \"md:bg-[linear-gradient(to_left,rgba(0,0,0,0.06)_0%,transparent_24px)]\",\n        )}\n      >\n        {versoHeader && (\n          <div className=\"flex items-center justify-between pb-2 border-b border-[var(--folio-rule)] folio-font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--folio-muted)]\">\n            <span className=\"folio-num\">{versoPage}</span>\n            <span className=\"truncate\">{versoHeader}</span>\n          </div>\n        )}\n        <div className=\"flex-1 min-w-0\">{verso}</div>\n        <div className=\"pt-2 border-t border-[var(--folio-rule)] flex items-center justify-between folio-font-mono text-[11px] text-[var(--folio-muted)]\">\n          <span className=\"folio-num font-semibold\">{versoPage}</span>\n          <span className=\"uppercase tracking-[0.1em]\">VERSO</span>\n        </div>\n      </section>\n\n      {/* Right Page (Recto) */}\n      <section\n        aria-label={rectoHeader ? `Recto: ${rectoHeader}` : \"Right page\"}\n        className={cn(\n          \"p-5 sm:p-7 flex flex-col justify-between gap-5 min-w-0 relative\",\n          gutter === \"binding\" &&\n            \"md:bg-[linear-gradient(to_right,rgba(0,0,0,0.06)_0%,transparent_24px)]\",\n        )}\n      >\n        {rectoHeader && (\n          <div className=\"flex items-center justify-between pb-2 border-b border-[var(--folio-rule)] folio-font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--folio-muted)]\">\n            <span className=\"truncate\">{rectoHeader}</span>\n            <span className=\"folio-num\">{rectoPage}</span>\n          </div>\n        )}\n        <div className=\"flex-1 min-w-0\">{recto}</div>\n        <div className=\"pt-2 border-t border-[var(--folio-rule)] flex items-center justify-between folio-font-mono text-[11px] text-[var(--folio-muted)]\">\n          <span className=\"uppercase tracking-[0.1em]\">RECTO</span>\n          <span className=\"folio-num font-semibold\">{rectoPage}</span>\n        </div>\n      </section>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

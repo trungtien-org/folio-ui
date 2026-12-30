@@ -304,6 +304,23 @@
       ]
     },
     {
+      "name": "byline",
+      "type": "registry:ui",
+      "title": "Byline",
+      "description": "Editorial author byline and contributor strip with monogram avatar, beat/role, dateline, date, and reading time.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/folio/byline.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/byline.tsx"
+        }
+      ]
+    },
+    {
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
@@ -638,6 +655,23 @@
       ]
     },
     {
+      "name": "footnote",
+      "type": "registry:ui",
+      "title": "Footnote",
+      "description": "Accessible editorial footnote reference markers with inline disclosure preview and bidirectional endnote list.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/folio/footnote.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/footnote.tsx"
+        }
+      ]
+    },
+    {
       "name": "form-field",
       "type": "registry:ui",
       "title": "Form Field",
@@ -897,6 +931,23 @@
           "path": "components/ui/folio/rating.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/folio/rating.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reading-progress",
+      "type": "registry:ui",
+      "title": "Reading Progress",
+      "description": "Editorial reading progress hairline and folio page counter with controlled or scroll-linked tracking.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/folio/reading-progress.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/reading-progress.tsx"
         }
       ]
     },
@@ -1293,6 +1344,24 @@
       ]
     },
     {
+      "name": "article-header",
+      "type": "registry:block",
+      "title": "Article Header",
+      "description": "Editorial magazine article opener with section kicker, headline, standfirst deck, byline, and optional plate slot.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/byline.json",
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/folio/article-header.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/article-header.tsx"
+        }
+      ]
+    },
+    {
       "name": "audio-article-player",
       "type": "registry:block",
       "title": "Audio Article Player",
@@ -1633,6 +1702,23 @@
       ]
     },
     {
+      "name": "issue-cover",
+      "type": "registry:block",
+      "title": "Issue Cover",
+      "description": "Print magazine and journal cover frame with masthead nameplate, issue metadata, artwork plate, and featured cover lines.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/folio/issue-cover.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/issue-cover.tsx"
+        }
+      ]
+    },
+    {
       "name": "kanban-board",
       "type": "registry:block",
       "title": "Kanban Board",
@@ -1718,6 +1804,23 @@
       ]
     },
     {
+      "name": "page-spread",
+      "type": "registry:block",
+      "title": "Page Spread",
+      "description": "Two-page open magazine and book spread with verso/recto running headers, center binding gutter, and folio page numbers.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/folio/page-spread.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/page-spread.tsx"
+        }
+      ]
+    },
+    {
       "name": "palette-picker",
       "type": "registry:block",
       "title": "Palette Picker",
@@ -1782,6 +1885,23 @@
           "path": "components/ui/folio/pricing-table.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/folio/pricing-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "print-preview",
+      "type": "registry:block",
+      "title": "Print Preview",
+      "description": "Interactive press proof and print-sheet previewer with paper stock format selector, crop marks, bleed guides, grayscale proof toggle, and print trigger.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/folio/print-preview.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/folio/print-preview.tsx"
         }
       ]
     },

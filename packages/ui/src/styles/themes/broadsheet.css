@@ -103,6 +103,8 @@
 
 [data-folio-theme="broadsheet"] .folio-catalog-card {
   background-color: var(--folio-surface);
+  border: 1px solid var(--folio-rule);
+  border-top: 2px solid var(--folio-border);
 }
 
 [data-folio-theme="broadsheet"] .folio-catalog-card > :first-child {

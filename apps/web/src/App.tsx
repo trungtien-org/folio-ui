@@ -17,7 +17,13 @@ import { SkillsPage } from "./pages/SkillsPage";
 import { DocsPage } from "./pages/DocsPage";
 import { ReleasesPage } from "./pages/ReleasesPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
-import { COPY, PAGE_TITLES, type Locale, type RouteId } from "./i18n/translations";
+import {
+  COPY,
+  PAGE_DESCRIPTIONS,
+  PAGE_TITLES,
+  type Locale,
+  type RouteId,
+} from "./i18n/translations";
 import {
   hrefForPath,
   isModifiedClick,
@@ -36,11 +42,13 @@ const VALID_THEMES = new Set<FolioTheme>([
 ]);
 
 const LOCALE_STORAGE_KEY = "folio-ui:locale";
+const SITE_ORIGIN = "https://trungtien-org.github.io/folio-ui";
 
 function readInitialParams(): {
   theme: FolioTheme;
   mode: FolioMode;
   locale: Locale;
+  hasExplicitQueryTheme: boolean;
   parsed: ParsedRoute;
 } {
   if (typeof window === "undefined") {
@@ -48,6 +56,7 @@ function readInitialParams(): {
       theme: "risograph",
       mode: "light",
       locale: "en",
+      hasExplicitQueryTheme: false,
       parsed: { id: "home", rawPath: "/" },
     };
   }
@@ -57,11 +66,37 @@ function readInitialParams(): {
   const rawLang = params.get("lang") as Locale | null;
 
   let savedLang: Locale | null = null;
+  let savedTheme: FolioTheme | null = null;
+  let savedMode: FolioMode | null = null;
   try {
-    const stored = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-    if (stored === "en" || stored === "vi") savedLang = stored;
+    const storedLang = window.localStorage.getItem(LOCALE_STORAGE_KEY);
+    if (storedLang === "en" || storedLang === "vi") savedLang = storedLang;
+    const storedTheme = window.localStorage.getItem("folio-ui:theme") as FolioTheme | null;
+    if (storedTheme && VALID_THEMES.has(storedTheme)) savedTheme = storedTheme;
+    const storedMode = window.localStorage.getItem("folio-ui:mode");
+    if (storedMode === "light" || storedMode === "dark") savedMode = storedMode;
   } catch {
     // ignore storage access issues
+  }
+
+  const hasExplicitQueryTheme = Boolean(
+    (rawTheme && VALID_THEMES.has(rawTheme)) || rawMode === "light" || rawMode === "dark",
+  );
+
+  // Sync explicit query params to localStorage so storageKey honors URL deep-links
+  if (rawTheme && VALID_THEMES.has(rawTheme)) {
+    try {
+      window.localStorage.setItem("folio-ui:theme", rawTheme);
+    } catch {
+      // ignore
+    }
+  }
+  if (rawMode === "light" || rawMode === "dark") {
+    try {
+      window.localStorage.setItem("folio-ui:mode", rawMode);
+    } catch {
+      // ignore
+    }
   }
 
   const locale: Locale =
@@ -73,12 +108,27 @@ function readInitialParams(): {
     window.location.search,
   );
 
+  const resolvedTheme =
+    rawTheme && VALID_THEMES.has(rawTheme)
+      ? rawTheme
+      : savedTheme ?? "risograph";
+  const resolvedMode: FolioMode =
+    rawMode === "light" || rawMode === "dark"
+      ? rawMode
+      : savedMode ?? "light";
+
   return {
-    theme: rawTheme && VALID_THEMES.has(rawTheme) ? rawTheme : "risograph",
-    mode: rawMode === "dark" ? "dark" : "light",
+    theme: resolvedTheme,
+    mode: resolvedMode,
     locale,
+    hasExplicitQueryTheme,
     parsed,
   };
+}
+
+function updateMetaTag(selector: string, attr: string, value: string) {
+  const el = document.querySelector(selector);
+  if (el) el.setAttribute(attr, value);
 }
 
 export default function App() {
@@ -97,17 +147,41 @@ export default function App() {
     }
   }, []);
 
-  // Sync <html lang> and document.title dynamically with locale and active route
+  // Sync <html lang>, document.title, canonical, and OG metadata with active route & locale
   React.useEffect(() => {
     if (typeof document === "undefined") return;
     document.documentElement.lang = locale;
+
+    let title: string;
+    let description: string;
+    let canonicalPath: string;
+
     if (parsed.id === "doc-detail") {
       const found = SHOWCASE_ITEMS.find((i) => i.slug === parsed.slug);
       const itemTitle = found ? (locale === "vi" ? found.titleVi : found.title) : parsed.slug;
-      document.title = `${itemTitle} · Folio UI`;
+      title = `${itemTitle} · Folio UI`;
+      description = found
+        ? locale === "vi"
+          ? found.descriptionVi
+          : found.description
+        : PAGE_DESCRIPTIONS.docs[locale];
+      canonicalPath = `/docs/${encodeURIComponent(parsed.slug)}`;
     } else {
-      document.title = PAGE_TITLES[parsed.id][locale];
+      title = PAGE_TITLES[parsed.id][locale];
+      description = PAGE_DESCRIPTIONS[parsed.id][locale];
+      canonicalPath = parsed.id === "home" ? "/" : routeToPath(parsed.id);
     }
+
+    const canonicalUrl = canonicalPath === "/" ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${canonicalPath}`;
+
+    document.title = title;
+    updateMetaTag('meta[name="description"]', "content", description);
+    updateMetaTag('link[rel="canonical"]', "href", canonicalUrl);
+    updateMetaTag('meta[property="og:title"]', "content", title);
+    updateMetaTag('meta[property="og:description"]', "content", description);
+    updateMetaTag('meta[property="og:url"]', "content", canonicalUrl);
+    updateMetaTag('meta[name="twitter:title"]', "content", title);
+    updateMetaTag('meta[name="twitter:description"]', "content", description);
   }, [locale, parsed]);
 
   React.useEffect(() => {
@@ -134,7 +208,10 @@ export default function App() {
       const nextHref = hrefForPath(normalized);
       window.history.pushState(null, "", nextHref);
       setParsed(parseLocation(window.location.pathname, "", window.location.search));
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      const reduceMotion =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
     }
   }, []);
 
@@ -157,10 +234,11 @@ export default function App() {
       defaultMode={initial.mode}
       defaultPaperGrain
       defaultSound={false}
+      storageKey={initial.hasExplicitQueryTheme ? undefined : "folio-ui"}
     >
       <TooltipProvider>
         <FolioToastProvider>
-          <div className="folio-paper min-h-screen min-h-dvh flex flex-col">
+          <div className="folio-reading-surface min-h-screen min-h-dvh flex flex-col">
             {/* Accessible Skip Link */}
             <a href="#main-content" className="folio-skip-link">
               {COPY[locale].skipToContent}
@@ -175,7 +253,7 @@ export default function App() {
 
             <main
               id="main-content"
-              className="flex-1 min-w-0 mx-auto w-full max-w-7xl px-4 sm:px-6 py-8 sm:py-12"
+              className="flex-1 min-w-0 mx-auto w-full max-w-7xl px-4 sm:px-6 py-6 sm:py-10"
             >
               {parsed.id === "home" && (
                 <HomePage locale={locale} onNavigate={navigateRoute} />
@@ -220,7 +298,7 @@ export default function App() {
               )}
             </main>
 
-            <footer className="border-t border-[var(--folio-border)] bg-[var(--folio-surface)]/90 mt-12">
+            <footer className="border-t border-[var(--folio-rule)] bg-[var(--folio-surface)]/90 mt-12">
               <div className="mx-auto max-w-7xl px-4 sm:px-6 py-6 flex flex-wrap items-center justify-between gap-3 text-xs folio-font-mono text-[var(--folio-muted)]">
                 <span>{COPY[locale].footerNote}</span>
                 <div className="flex flex-wrap items-center gap-4">
@@ -244,14 +322,14 @@ export default function App() {
                     onClick={footerLink("/skills")}
                     className="folio-focus hover:text-[var(--folio-accent)]"
                   >
-                    MCP &amp; Skills
+                    AI &amp; MCP
                   </a>
                   <a
                     href={hrefForPath("/releases")}
                     onClick={footerLink("/releases")}
                     className="folio-focus hover:text-[var(--folio-accent)]"
                   >
-                    {locale === "vi" ? "Phát hành v2.4" : "Releases v2.4"}
+                    {locale === "vi" ? "Phát hành" : "Releases"}
                   </a>
                 </div>
               </div>

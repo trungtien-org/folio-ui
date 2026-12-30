@@ -507,6 +507,57 @@
       }
     ]
   },
+  "byline": {
+    "name": "byline",
+    "type": "registry:ui",
+    "title": "Byline",
+    "description": "Editorial author byline and contributor strip with monogram avatar, beat/role, dateline, date, and reading time.",
+    "dependencies": [],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+    ],
+    "targets": [
+      "src/components/ui/folio/byline.tsx"
+    ],
+    "props": [
+      {
+        "interfaceName": "BylineProps",
+        "name": "author",
+        "required": true,
+        "type": "BylineAuthor | string"
+      },
+      {
+        "interfaceName": "BylineProps",
+        "name": "coAuthors",
+        "required": false,
+        "type": "readonly (BylineAuthor | string)[]"
+      },
+      {
+        "interfaceName": "BylineProps",
+        "name": "date",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "BylineProps",
+        "name": "location",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "BylineProps",
+        "name": "readingTime",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "BylineProps",
+        "name": "variant",
+        "required": false,
+        "type": "\"inline\" | \"stacked\" | \"compact\""
+      }
+    ]
+  },
   "calendar": {
     "name": "calendar",
     "type": "registry:ui",
@@ -1419,6 +1470,69 @@
       }
     ]
   },
+  "footnote": {
+    "name": "footnote",
+    "type": "registry:ui",
+    "title": "Footnote",
+    "description": "Accessible editorial footnote reference markers with inline disclosure preview and bidirectional endnote list.",
+    "dependencies": [],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+    ],
+    "targets": [
+      "src/components/ui/folio/footnote.tsx"
+    ],
+    "props": [
+      {
+        "interfaceName": "FootnoteRefProps",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "interfaceName": "FootnoteRefProps",
+        "name": "number",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "interfaceName": "FootnoteRefProps",
+        "name": "preview",
+        "required": false,
+        "type": "React.ReactNode"
+      },
+      {
+        "interfaceName": "FootnoteRefProps",
+        "name": "label",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "FootnoteRefProps",
+        "name": "className",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "FootnoteListProps",
+        "name": "title",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "FootnoteListProps",
+        "name": "entries",
+        "required": true,
+        "type": "readonly FootnoteEntry[]"
+      },
+      {
+        "interfaceName": "FootnoteListProps",
+        "name": "backLabel",
+        "required": false,
+        "type": "string"
+      }
+    ]
+  },
   "form-field": {
     "name": "form-field",
     "type": "registry:ui",
@@ -2144,6 +2258,63 @@
         "name": "className",
         "required": false,
         "type": "string"
+      }
+    ]
+  },
+  "reading-progress": {
+    "name": "reading-progress",
+    "type": "registry:ui",
+    "title": "Reading Progress",
+    "description": "Editorial reading progress hairline and folio page counter with controlled or scroll-linked tracking.",
+    "dependencies": [],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+    ],
+    "targets": [
+      "src/components/ui/folio/reading-progress.tsx"
+    ],
+    "props": [
+      {
+        "interfaceName": "ReadingProgressProps",
+        "name": "value",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "interfaceName": "ReadingProgressProps",
+        "name": "targetRef",
+        "required": false,
+        "type": "React.RefObject<HTMLElement | null>"
+      },
+      {
+        "interfaceName": "ReadingProgressProps",
+        "name": "label",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "ReadingProgressProps",
+        "name": "chapter",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "ReadingProgressProps",
+        "name": "totalPages",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "interfaceName": "ReadingProgressProps",
+        "name": "variant",
+        "required": false,
+        "type": "\"hairline\" | \"bar\" | \"folio\""
+      },
+      {
+        "interfaceName": "ReadingProgressProps",
+        "name": "sticky",
+        "required": false,
+        "type": "boolean"
       }
     ]
   },
@@ -2913,6 +3084,100 @@
       {
         "interfaceName": "AppShellProps",
         "name": "className",
+        "required": false,
+        "type": "string"
+      }
+    ]
+  },
+  "article-header": {
+    "name": "article-header",
+    "type": "registry:block",
+    "title": "Article Header",
+    "description": "Editorial magazine article opener with section kicker, headline, standfirst deck, byline, and optional plate slot.",
+    "dependencies": [],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/folio-ui/r/byline.json",
+      "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+    ],
+    "targets": [
+      "src/components/ui/folio/article-header.tsx"
+    ],
+    "props": [
+      {
+        "interfaceName": "ArticleHeaderProps",
+        "name": "section",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "ArticleHeaderProps",
+        "name": "issue",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "ArticleHeaderProps",
+        "name": "headline",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "interfaceName": "ArticleHeaderProps",
+        "name": "as",
+        "required": false,
+        "type": "\"h1\" | \"h2\""
+      },
+      {
+        "interfaceName": "ArticleHeaderProps",
+        "name": "standfirst",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "ArticleHeaderProps",
+        "name": "author",
+        "required": false,
+        "type": "BylineAuthor | string"
+      },
+      {
+        "interfaceName": "ArticleHeaderProps",
+        "name": "coAuthors",
+        "required": false,
+        "type": "readonly (BylineAuthor | string)[]"
+      },
+      {
+        "interfaceName": "ArticleHeaderProps",
+        "name": "date",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "ArticleHeaderProps",
+        "name": "location",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "ArticleHeaderProps",
+        "name": "readingTime",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "ArticleHeaderProps",
+        "name": "align",
+        "required": false,
+        "type": "\"left\" | \"centered\""
+      },
+      {
+        "interfaceName": "ArticleHeaderProps",
+        "name": "cover",
+        "required": false,
+        "type": "React.ReactNode"
+      },
+      {
+        "interfaceName": "ArticleHeaderProps",
+        "name": "coverCaption",
         "required": false,
         "type": "string"
       }
@@ -3812,6 +4077,81 @@
       }
     ]
   },
+  "issue-cover": {
+    "name": "issue-cover",
+    "type": "registry:block",
+    "title": "Issue Cover",
+    "description": "Print magazine and journal cover frame with masthead nameplate, issue metadata, artwork plate, and featured cover lines.",
+    "dependencies": [],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+    ],
+    "targets": [
+      "src/components/ui/folio/issue-cover.tsx"
+    ],
+    "props": [
+      {
+        "interfaceName": "IssueCoverProps",
+        "name": "publication",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "interfaceName": "IssueCoverProps",
+        "name": "issueNumber",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "interfaceName": "IssueCoverProps",
+        "name": "date",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "IssueCoverProps",
+        "name": "title",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "interfaceName": "IssueCoverProps",
+        "name": "subtitle",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "IssueCoverProps",
+        "name": "coverLines",
+        "required": false,
+        "type": "readonly string[]"
+      },
+      {
+        "interfaceName": "IssueCoverProps",
+        "name": "price",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "IssueCoverProps",
+        "name": "issn",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "IssueCoverProps",
+        "name": "artwork",
+        "required": false,
+        "type": "React.ReactNode"
+      },
+      {
+        "interfaceName": "IssueCoverProps",
+        "name": "action",
+        "required": false,
+        "type": "React.ReactNode"
+      }
+    ]
+  },
   "kanban-board": {
     "name": "kanban-board",
     "type": "registry:block",
@@ -4007,6 +4347,63 @@
       }
     ]
   },
+  "page-spread": {
+    "name": "page-spread",
+    "type": "registry:block",
+    "title": "Page Spread",
+    "description": "Two-page open magazine and book spread with verso/recto running headers, center binding gutter, and folio page numbers.",
+    "dependencies": [],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+    ],
+    "targets": [
+      "src/components/ui/folio/page-spread.tsx"
+    ],
+    "props": [
+      {
+        "interfaceName": "PageSpreadProps",
+        "name": "versoHeader",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "PageSpreadProps",
+        "name": "rectoHeader",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "PageSpreadProps",
+        "name": "versoPage",
+        "required": false,
+        "type": "string | number"
+      },
+      {
+        "interfaceName": "PageSpreadProps",
+        "name": "rectoPage",
+        "required": false,
+        "type": "string | number"
+      },
+      {
+        "interfaceName": "PageSpreadProps",
+        "name": "verso",
+        "required": true,
+        "type": "React.ReactNode"
+      },
+      {
+        "interfaceName": "PageSpreadProps",
+        "name": "recto",
+        "required": true,
+        "type": "React.ReactNode"
+      },
+      {
+        "interfaceName": "PageSpreadProps",
+        "name": "gutter",
+        "required": false,
+        "type": "\"hairline\" | \"binding\""
+      }
+    ]
+  },
   "palette-picker": {
     "name": "palette-picker",
     "type": "registry:block",
@@ -4184,6 +4581,75 @@
         "name": "className",
         "required": false,
         "type": "string"
+      }
+    ]
+  },
+  "print-preview": {
+    "name": "print-preview",
+    "type": "registry:block",
+    "title": "Print Preview",
+    "description": "Interactive press proof and print-sheet previewer with paper stock format selector, crop marks, bleed guides, grayscale proof toggle, and print trigger.",
+    "dependencies": [],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+    ],
+    "targets": [
+      "src/components/ui/folio/print-preview.tsx"
+    ],
+    "props": [
+      {
+        "interfaceName": "PrintPreviewProps",
+        "name": "title",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "PrintPreviewProps",
+        "name": "defaultPaperSize",
+        "required": false,
+        "type": "PrintPaperSize"
+      },
+      {
+        "interfaceName": "PrintPreviewProps",
+        "name": "defaultCropMarks",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "interfaceName": "PrintPreviewProps",
+        "name": "defaultBleedGuide",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "interfaceName": "PrintPreviewProps",
+        "name": "defaultGrayscale",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "interfaceName": "PrintPreviewProps",
+        "name": "bleedMm",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "interfaceName": "PrintPreviewProps",
+        "name": "printLabel",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "PrintPreviewProps",
+        "name": "onPrint",
+        "required": false,
+        "type": "() => void"
+      },
+      {
+        "interfaceName": "PrintPreviewProps",
+        "name": "children",
+        "required": true,
+        "type": "React.ReactNode"
       }
     ]
   },

@@ -43,6 +43,7 @@ describe("10-palette WCAG contrast invariants", () => {
 
         const bg = readHex("bg");
         const surface = readHex("surface");
+        const surfaceAlt = readHex("surface-alt");
         const fg = readHex("fg");
         const muted = readHex("muted");
         const accent = readHex("accent");
@@ -50,11 +51,16 @@ describe("10-palette WCAG contrast invariants", () => {
 
         expect(contrastRatio(fg, bg), `${material}/${mode} fg/bg`).toBeGreaterThanOrEqual(7);
         expect(contrastRatio(fg, surface), `${material}/${mode} fg/surface`).toBeGreaterThanOrEqual(7);
+        expect(contrastRatio(fg, surfaceAlt), `${material}/${mode} fg/surface-alt`).toBeGreaterThanOrEqual(7);
         expect(contrastRatio(muted, bg), `${material}/${mode} muted/bg`).toBeGreaterThanOrEqual(7);
         expect(
           contrastRatio(muted, surface),
           `${material}/${mode} muted/surface`,
         ).toBeGreaterThanOrEqual(7);
+        expect(
+          contrastRatio(muted, surfaceAlt),
+          `${material}/${mode} muted/surface-alt`,
+        ).toBeGreaterThanOrEqual(4.5);
         expect(
           contrastRatio(accentFg, accent),
           `${material}/${mode} accentFg/accent`,
@@ -76,7 +82,20 @@ describe("shadcn registry & distribution integrity", () => {
 
     expect(index.name).toBe("@trungtien-org/folio-ui");
     expect(index.version).toBe("2.4.0");
-    expect(index.items.length).toBeGreaterThanOrEqual(118);
+    expect(index.items.length).toBeGreaterThanOrEqual(125);
+
+    const names = new Set(index.items.map((i) => i.name));
+    for (const expected of [
+      "article-header",
+      "byline",
+      "footnote",
+      "issue-cover",
+      "page-spread",
+      "print-preview",
+      "reading-progress",
+    ]) {
+      expect(names.has(expected), `Missing Wave 7 item ${expected}`).toBe(true);
+    }
 
     for (const meta of index.items) {
       const itemPath = path.join(REGISTRY_DIR, `${meta.name}.json`);

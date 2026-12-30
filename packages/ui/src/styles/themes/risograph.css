@@ -127,12 +127,17 @@
 }
 
 [data-folio-theme="risograph"] .folio-catalog-card {
-  box-shadow: var(--folio-shadow-sm);
+  border: 1px solid var(--folio-rule);
+  border-top: 2px solid var(--folio-riso-pink);
+  box-shadow: none;
+  background-image: none;
 }
 
-[data-folio-theme="risograph"] .folio-catalog-card > :first-child {
-  background-image: radial-gradient(rgba(255, 72, 176, 0.18) 1px, transparent 1px);
-  background-size: 7px 7px;
+@media (hover: hover) and (pointer: fine) {
+  [data-folio-theme="risograph"] .folio-catalog-card:hover {
+    border-color: var(--folio-riso-blue);
+    border-top-color: var(--folio-riso-pink);
+  }
 }
 
 /* Inner well avoids duplicating pink top-border & dual shadow */

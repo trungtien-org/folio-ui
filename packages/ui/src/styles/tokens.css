@@ -111,6 +111,46 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Calm editorial reading ground — warm stock without busy repeating dots/grids behind prose */
+.folio-reading-surface {
+  position: relative;
+  background-color: var(--folio-bg);
+  color: var(--folio-fg);
+  font-family: var(--folio-font-body);
+}
+
+[data-folio-grain="true"] .folio-reading-surface::before,
+.folio-reading-surface[data-folio-grain="true"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  background-image: var(--folio-grain-uri);
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  opacity: calc(var(--folio-grain-opacity) * 0.45);
+}
+
+/* Calm hairline catalog card: reserve dramatic halftone & offset shadows for the demo stage */
+.folio-catalog-card {
+  position: relative;
+  background-color: var(--folio-surface);
+  color: var(--folio-fg);
+  border: 1px solid var(--folio-rule);
+  border-radius: var(--folio-radius);
+  box-shadow: none;
+  content-visibility: auto;
+  contain-intrinsic-size: 0 320px;
+  transition: border-color var(--folio-dur-fast) var(--folio-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .folio-catalog-card:hover {
+    border-color: var(--folio-border);
+  }
+}
+
 /* ==========================================================================
    Tactile Paper Surface & Pattern
    ========================================================================== */
