@@ -116,6 +116,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://trungtien-org.github.io/folio-ui/docs/byline</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://trungtien-org.github.io/folio-ui/docs/calendar</loc>
     <lastmod>2026-12-30</lastmod>
     <priority>0.7</priority>
@@ -211,6 +216,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://trungtien-org.github.io/folio-ui/docs/footnote</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://trungtien-org.github.io/folio-ui/docs/form-field</loc>
     <lastmod>2026-12-30</lastmod>
     <priority>0.7</priority>
@@ -282,6 +292,11 @@
   </url>
   <url>
     <loc>https://trungtien-org.github.io/folio-ui/docs/rating</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://trungtien-org.github.io/folio-ui/docs/reading-progress</loc>
     <lastmod>2026-12-30</lastmod>
     <priority>0.7</priority>
   </url>
@@ -396,6 +411,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://trungtien-org.github.io/folio-ui/docs/article-header</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://trungtien-org.github.io/folio-ui/docs/audio-article-player</loc>
     <lastmod>2026-12-30</lastmod>
     <priority>0.7</priority>
@@ -496,6 +516,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://trungtien-org.github.io/folio-ui/docs/issue-cover</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://trungtien-org.github.io/folio-ui/docs/kanban-board</loc>
     <lastmod>2026-12-30</lastmod>
     <priority>0.7</priority>
@@ -521,6 +546,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://trungtien-org.github.io/folio-ui/docs/page-spread</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://trungtien-org.github.io/folio-ui/docs/palette-picker</loc>
     <lastmod>2026-12-30</lastmod>
     <priority>0.7</priority>
@@ -537,6 +567,11 @@
   </url>
   <url>
     <loc>https://trungtien-org.github.io/folio-ui/docs/pricing-table</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://trungtien-org.github.io/folio-ui/docs/print-preview</loc>
     <lastmod>2026-12-30</lastmod>
     <priority>0.7</priority>
   </url>

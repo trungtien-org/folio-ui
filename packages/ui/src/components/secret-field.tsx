@@ -18,9 +18,31 @@ export interface SecretFieldProps {
   className?: string;
 }
 
+function fallbackCopy(text: string): boolean {
+  if (typeof document === "undefined" || typeof document.execCommand !== "function") {
+    return false;
+  }
+  const el = document.createElement("textarea");
+  el.value = text;
+  el.setAttribute("readonly", "");
+  el.style.position = "fixed";
+  el.style.opacity = "0";
+  document.body.appendChild(el);
+  el.select();
+  let ok = false;
+  try {
+    ok = document.execCommand("copy");
+  } catch {
+    ok = false;
+  } finally {
+    document.body.removeChild(el);
+  }
+  return ok;
+}
+
 export function SecretField({
   value: controlledValue,
-  defaultValue = "folio_live_press_9f4a2c8e1d",
+  defaultValue = "folio_demo_press_9f4a2c8e1d",
   onValueChange,
   readOnly = false,
   label,
@@ -29,19 +51,50 @@ export function SecretField({
   const { playSound } = useFolio();
   const [internal, setInternal] = React.useState(defaultValue);
   const [revealed, setRevealed] = React.useState(false);
-  const [copied, setCopied] = React.useState(false);
+  const [copyStatus, setCopyStatus] = React.useState<"idle" | "copied" | "error">("idle");
+  const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const reqIdRef = React.useRef(0);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const current = controlledValue !== undefined ? controlledValue : internal;
 
   const handleCopy = async () => {
-    playSound("ink-click", 0.25);
-    try {
-      await navigator.clipboard.writeText(current);
-    } catch {
-      // Fallback for non-secure contexts
+    const reqId = ++reqIdRef.current;
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1600);
+
+    let ok = false;
+    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(current);
+        ok = true;
+      } catch {
+        ok = fallbackCopy(current);
+      }
+    } else {
+      ok = fallbackCopy(current);
+    }
+
+    if (reqIdRef.current !== reqId) return;
+
+    if (ok) {
+      playSound("ink-click", 0.25);
+      setCopyStatus("copied");
+    } else {
+      setCopyStatus("error");
+    }
+    timerRef.current = setTimeout(() => {
+      if (reqIdRef.current === reqId) {
+        setCopyStatus("idle");
+      }
+    }, 1800);
   };
 
   return (
@@ -77,12 +130,28 @@ export function SecretField({
         <button
           type="button"
           onClick={handleCopy}
-          aria-label="Copy secret"
-          className="folio-focus px-2.5 border-l border-[var(--folio-rule)] bg-[var(--folio-surface-alt)] folio-font-mono text-[11px] font-semibold text-[var(--folio-accent)] hover:bg-[var(--folio-surface)] cursor-pointer"
+          aria-label={
+            copyStatus === "copied"
+              ? "Secret copied"
+              : copyStatus === "error"
+                ? "Copy failed"
+                : "Copy secret"
+          }
+          className={cn(
+            "folio-focus px-2.5 border-l border-[var(--folio-rule)] folio-font-mono text-[11px] font-semibold cursor-pointer",
+            copyStatus === "error"
+              ? "bg-[var(--folio-danger)] text-white"
+              : "bg-[var(--folio-surface-alt)] text-[var(--folio-accent)] hover:bg-[var(--folio-surface)]",
+          )}
         >
-          {copied ? "Copied" : "Copy"}
+          {copyStatus === "copied" ? "Copied" : copyStatus === "error" ? "Copy failed" : "Copy"}
         </button>
       </div>
+      {copyStatus === "error" && (
+        <p role="status" className="m-0 folio-font-mono text-[11px] text-[var(--folio-danger)]">
+          Clipboard unavailable — click Show to select and copy manually.
+        </p>
+      )}
     </div>
   );
 }

@@ -69,8 +69,9 @@ export const PRINT_AND_STUDIOS_DEMOS: ShowcaseEntry[] = [
     title: "Drop Cap Article",
     titleVi: "Bài Viết Chữ Hoa Đầu Dòng",
     category: "print",
-    description: "Literary editorial article container with illuminated serif drop cap and byline.",
-    descriptionVi: "Khung bài báo in với chữ hoa đầu dòng lớn và nhịp dòng thoáng mắt.",
+    aliases: ["pullquote", "pull-quote", "colophon", "article", "editorial"],
+    description: "Literary editorial article container with illuminated serif drop cap, PullQuote, and Colophon.",
+    descriptionVi: "Khung bài báo in với chữ hoa đầu dòng lớn, trích dẫn PullQuote và bảng ghi chú Colophon.",
     code: `<DropCapArticle kicker="ESSAY" headline="The Quiet Tactility of Paper"><p>Uncoated stock...</p></DropCapArticle>`,
     render: () => (
       <DropCapArticle
@@ -90,6 +91,7 @@ export const PRINT_AND_STUDIOS_DEMOS: ShowcaseEntry[] = [
     title: "Editorial Grid",
     titleVi: "Lưới Báo In & Măng-Sét",
     category: "print",
+    aliases: ["masthead", "newspaper-grid", "columns", "broadsheet"],
     description: "Broadsheet masthead & multi-column editorial grid with hairline vertical dividers.",
     descriptionVi: "Khung măng-sét báo chí kèm hệ lưới cột chia đường kẻ mảnh.",
     wide: true,
@@ -185,6 +187,7 @@ export const PRINT_AND_STUDIOS_DEMOS: ShowcaseEntry[] = [
     title: "Margin Note",
     titleVi: "Chú Thích Lề Kiểu Tufte",
     category: "print",
+    aliases: ["sidenote", "tufte", "annotation", "footnote"],
     description: "Edward Tufte-style inline numbered sidenotes that expand gracefully on compact screens.",
     descriptionVi: "Chú thích lề đánh số kiểu Edward Tufte nằm ngay bên cạnh câu văn.",
     code: `<MarginNoteContainer><p>Prose<MarginNote number={1}>Sidenote detail.</MarginNote></p></MarginNoteContainer>`,
@@ -238,7 +241,7 @@ export const PRINT_AND_STUDIOS_DEMOS: ShowcaseEntry[] = [
   {
     slug: "risograph-duotone-canvas",
     title: "Risograph Duotone Canvas",
-    titleVi: "Khung In Lụa 2-3 Trục Mực",
+    titleVi: "Khung In Riso 2-3 Trục Mực",
     category: "print",
     description: "Deterministic HTML5 canvas halftone separation engine with misregistration offset and PNG export.",
     descriptionVi: "Động cơ tách chấm halftone Riso 2-3 trục mực đậu nành có nút xuất ảnh PNG.",
@@ -312,7 +315,7 @@ export const PRINT_AND_STUDIOS_DEMOS: ShowcaseEntry[] = [
   {
     slug: "studio-risograph",
     title: "Risograph Layer Studio",
-    titleVi: "Xưởng Tách Màu In Lụa Riso",
+    titleVi: "Xưởng Tách Màu In Riso",
     category: "studios-templates",
     description: "Interactive 2-to-3 drum soy-ink halftone composer with angle, offset, and PNG export.",
     descriptionVi: "Xưởng chỉnh lớp mực Riso, độ lệch bản in và tải ảnh PNG trực tiếp.",

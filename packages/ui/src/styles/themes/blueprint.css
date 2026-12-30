@@ -134,6 +134,17 @@
   border-radius: var(--folio-radius);
 }
 
+/* Calm hairline catalog card in Blueprint (reserve L-crop marks for focal .folio-sheet / .folio-frame demos) */
+[data-folio-theme="blueprint"] .folio-catalog-card {
+  border: 1px solid var(--folio-rule);
+  background-image: none;
+  box-shadow: none;
+}
+
+[data-folio-theme="blueprint"] .folio-catalog-card::after {
+  display: none;
+}
+
 /* Pure CSS 4 L-Shaped Technical Crop Marks on outer Blueprint Card/Sheet/Masthead */
 [data-folio-theme="blueprint"] .folio-sheet:not(.folio-frame)::after,
 [data-folio-theme="blueprint"] .folio-card:not(.folio-frame)::after,

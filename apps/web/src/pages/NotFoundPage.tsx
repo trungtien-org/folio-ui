@@ -1,5 +1,6 @@
 import { buttonVariants, Editorial404 } from "@trungtien-org/folio-ui";
 import { hrefForPath, isModifiedClick } from "../lib/router";
+import { SHOWCASE_ITEMS } from "../showcase";
 import type { Locale } from "../i18n/translations";
 
 export function NotFoundPage({
@@ -26,15 +27,15 @@ export function NotFoundPage({
         headline={isVi ? "Trang ấn phẩm bị thất lạc khỏi kho lưu trữ" : "Proof Sheet Missing From the Archive"}
         message={
           isVi
-            ? `Đường dẫn "${attemptedPath}" không tồn tại trong ấn bản Folio UI v2.4. Bạn có thể quay về Trang Nhất hoặc duyệt toàn bộ 118 thành phần sống.`
-            : `The path "${attemptedPath}" does not exist in Folio UI v2.4. Return to the Press Front or browse all 118 live components and blocks.`
+            ? `Đường dẫn "${attemptedPath}" không tồn tại trong Folio UI. Bạn có thể quay về Trang chủ hoặc duyệt danh mục ${SHOWCASE_ITEMS.length} mục registry.`
+            : `The path "${attemptedPath}" does not exist in Folio UI. Return to the home page or browse all ${SHOWCASE_ITEMS.length} registry items.`
         }
         clues={
           isVi
             ? [
                 "Đã kiểm tra Ngăn Đóng Sách B-12: chỉ thấy vài tờ in thử Risograph rời.",
                 "Đã kiểm tra Tủ Vi Phim #04: tờ 404 đã bị xé trước khi đóng gáy.",
-                "Đã kiểm tra Sổ Thủ Thư: hãy quay về Trang Nhất hoặc mục 118 Thành Phần.",
+                `Đã kiểm tra Sổ Thủ Thư: hãy quay về Trang chủ hoặc danh mục ${SHOWCASE_ITEMS.length} mục registry.`,
               ]
             : undefined
         }
@@ -51,7 +52,7 @@ export function NotFoundPage({
           onClick={go("/components")}
           className={`${buttonVariants({ variant: "outline", size: "sm" })} no-underline`}
         >
-          {isVi ? "Duyệt 118 Thành Phần" : "Browse 118 Components"}
+          {isVi ? `Duyệt ${SHOWCASE_ITEMS.length} mục Registry` : `Browse ${SHOWCASE_ITEMS.length} Registry Items`}
         </a>
         <a
           href={hrefForPath("/docs")}

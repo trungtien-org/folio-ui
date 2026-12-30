@@ -71,7 +71,7 @@ describe("@trungtien-org/folio-ui-cli & built-in MCP server", () => {
     assert.match(out, /editorial-typography/);
   });
 
-  it("lists >= 118 registry components via CLI including v2.4 micro-craft items", () => {
+  it("lists >= 125 registry items via CLI including Wave 7 editorial publishing items", () => {
     const out = execFileSync(process.execPath, [CLI_BIN, "list"], {
       cwd: REPO_ROOT,
       encoding: "utf8",
@@ -83,6 +83,13 @@ describe("@trungtien-org/folio-ui-cli & built-in MCP server", () => {
     assert.match(out, /segmented-control/);
     assert.match(out, /floating-action-bar/);
     assert.match(out, /editorial-404/);
+    assert.match(out, /article-header/);
+    assert.match(out, /byline/);
+    assert.match(out, /footnote/);
+    assert.match(out, /issue-cover/);
+    assert.match(out, /page-spread/);
+    assert.match(out, /print-preview/);
+    assert.match(out, /reading-progress/);
   });
 
   it("runs CLI list & skill commands standalone from outside the monorepo (/tmp)", () => {
@@ -90,8 +97,10 @@ describe("@trungtien-org/folio-ui-cli & built-in MCP server", () => {
       cwd: TMP_CWD,
       encoding: "utf8",
     });
-    assert.match(listOut, /\(11[8-9] items\)/);
+    const countMatch = listOut.match(/\((\d+) items\)/);
+    assert.ok(countMatch && Number(countMatch[1]) >= 125, `Expected >= 125 items, got: ${countMatch?.[0]}`);
     assert.match(listOut, /template-print-studio/);
+    assert.match(listOut, /article-header/);
 
     const skillListOut = execFileSync(process.execPath, [CLI_BIN, "skill", "list"], {
       cwd: TMP_CWD,
@@ -140,7 +149,7 @@ describe("@trungtien-org/folio-ui-cli & built-in MCP server", () => {
     assert.ok(responses[1].result.tools.length >= 8);
 
     const listed = JSON.parse(responses[2].result.content[0].text);
-    assert.ok(listed.total >= 118, `Expected >= 118 MCP registry items from /tmp, got ${listed.total}`);
+    assert.ok(listed.total >= 125, `Expected >= 125 MCP registry items from /tmp, got ${listed.total}`);
 
     const skills = JSON.parse(responses[3].result.content[0].text);
     assert.equal(skills.total, 8, `Expected 8 MCP skills from /tmp, got ${skills.total}`);

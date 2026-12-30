@@ -33,6 +33,11 @@ export function stripBasePath(pathname: string): string {
   if (stripped.length > 1 && stripped.endsWith("/")) {
     stripped = stripped.slice(0, -1);
   }
+  if (stripped.endsWith("/index.html")) {
+    stripped = stripped.slice(0, -"/index.html".length) || "/";
+  } else if (stripped.endsWith(".html")) {
+    stripped = stripped.slice(0, -".html".length) || "/";
+  }
   return stripped;
 }
 

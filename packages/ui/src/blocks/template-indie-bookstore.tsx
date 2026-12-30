@@ -183,7 +183,7 @@ export function TemplateIndieBookstore({
             edition={isVi ? "SỰ KIỆN RA MẮT SÁCH · FOLIO PRESS" : "BOOK LAUNCH · FOLIO PRESS"}
             title={
               isVi
-                ? "Đêm In Lụa Riso & Trò Chuyện Kiểu Chữ Việt"
+                ? "Đêm In Riso & Trò Chuyện Kiểu Chữ Việt"
                 : "Risograph Open-Press Night & Typography Salon"
             }
             subtitle={

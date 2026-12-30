@@ -29,7 +29,7 @@ export const FOLIO_THEMES: readonly FolioThemeMeta[] = [
   {
     id: "risograph",
     name: "Risograph",
-    nameVi: "In Lụa Riso",
+    nameVi: "In Riso",
     tagline: "Soy-ink overprint, halftone dot screens & micro-registration",
     taglineVi: "Mực đậu nành chồng lớp, chấm halftone & lệch bản in có chủ đích",
     paperStock: "Uncoated Warm Cotton 140gsm",
@@ -38,7 +38,7 @@ export const FOLIO_THEMES: readonly FolioThemeMeta[] = [
   {
     id: "broadsheet",
     name: "Broadsheet",
-    nameVi: "Báo In Editorial",
+    nameVi: "Báo in",
     tagline: "Hairline rules, literary serif hierarchy & Tufte margin notes",
     taglineVi: "Lưới cột đường mảnh, chữ serif báo chí & chú thích lề kiểu Tufte",
     paperStock: "Fine Archival Newsprint 90gsm",
@@ -47,7 +47,7 @@ export const FOLIO_THEMES: readonly FolioThemeMeta[] = [
   {
     id: "notebook",
     name: "Notebook",
-    nameVi: "Sổ Tay Nhật Bản",
+    nameVi: "Sổ tay",
     tagline: "Midori cream stock, subtle 5mm grid, washi tape & highlighter",
     taglineVi: "Giấy kem Midori, lưới kẻ tinh tế, băng keo washi & bút dạ quang",
     paperStock: "Midori MD Cream 80gsm",
@@ -56,7 +56,7 @@ export const FOLIO_THEMES: readonly FolioThemeMeta[] = [
   {
     id: "blueprint",
     name: "Blueprint",
-    nameVi: "Bản Vẽ Cyanotype",
+    nameVi: "Bản vẽ",
     tagline: "Prussian cyanotype drafting grid, technical scale & title blocks",
     taglineVi: "Bản vẽ kỹ thuật xanh Phổ, lưới toạ độ & khung tên kiến trúc",
     paperStock: "Diazo Cyanotype Cotton 120gsm",
@@ -65,7 +65,7 @@ export const FOLIO_THEMES: readonly FolioThemeMeta[] = [
   {
     id: "zine",
     name: "Zine",
-    nameVi: "Tạp Chí Cắt Dán",
+    nameVi: "Zine",
     tagline: "Recycled kraft stock, perforated stubs & vermilion ink stamps",
     taglineVi: "Giấy kraft tái chế, mép xé răng cưa & dấu mộc đỏ thủ công",
     paperStock: "Recycled Kraft Press 160gsm",

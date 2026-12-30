@@ -115,54 +115,35 @@
   box-shadow: var(--folio-shadow);
 }
 
-/* Subtle Organic Handmade Cut-and-Paste Tilt on fine pointers only */
+/* Calm catalog card in Zine (keep organic tilt & masking tape for explicit hero/specimen demos) */
+[data-folio-theme="zine"] .folio-catalog-card {
+  border: 1px solid var(--folio-border);
+  box-shadow: none;
+  background-image: none;
+}
+
 @media (hover: hover) and (pointer: fine) {
-  [data-folio-theme="zine"] .folio-catalog-card:nth-child(odd),
   [data-folio-theme="zine"] .folio-zine-tilt-left {
     transform: rotate(-0.5deg);
   }
 
-  [data-folio-theme="zine"] .folio-catalog-card:nth-child(even),
   [data-folio-theme="zine"] .folio-zine-tilt-right {
     transform: rotate(0.4deg);
   }
 
-  [data-folio-theme="zine"] .folio-catalog-card:hover,
-  [data-folio-theme="zine"] .folio-catalog-card:focus-within,
   [data-folio-theme="zine"] .folio-zine-tilt-left:hover,
   [data-folio-theme="zine"] .folio-zine-tilt-right:hover {
     transform: rotate(0deg);
   }
 }
 
-/* Perforated / Dashed Tear Seams on Catalog Card Header & Footer */
+/* Subtle dashed divider on Zine catalog card header/footer */
 [data-folio-theme="zine"] .folio-catalog-card > :first-child {
-  border-bottom: 2px dashed var(--folio-border);
+  border-bottom: 1px dashed var(--folio-rule);
 }
 
 [data-folio-theme="zine"] .folio-catalog-card > :last-child {
-  border-top: 2px dashed var(--folio-border);
-}
-
-/* DIY Cut-and-Paste Translucent Masking Corner Strip */
-[data-folio-theme="zine"] .folio-catalog-card::before {
-  content: "";
-  position: absolute;
-  top: -7px;
-  right: 16px;
-  width: 48px;
-  height: 13px;
-  pointer-events: none;
-  z-index: 4;
-  transform: rotate(5deg);
-  background-color: var(--folio-highlight);
-  border: 1px dashed var(--folio-border);
-  opacity: 0.9;
-}
-
-[data-folio-theme="zine"] .folio-catalog-card:nth-child(even)::before {
-  right: 24px;
-  transform: rotate(-5deg);
+  border-top: 1px dashed var(--folio-rule);
 }
 
 [data-folio-theme="zine"] .folio-btn {

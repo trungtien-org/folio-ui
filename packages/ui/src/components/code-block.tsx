@@ -16,6 +16,7 @@ export interface CodeBlockProps {
   defaultWrap?: boolean;
   copyLabel?: string;
   copiedLabel?: string;
+  errorLabel?: string;
   wrapLabel?: string;
   className?: string;
 }
@@ -27,22 +28,68 @@ export function CodeBlock({
   defaultWrap = false,
   copyLabel = "Copy",
   copiedLabel = "Copied ✓",
+  errorLabel = "Copy failed",
   wrapLabel = "Wrap",
   className,
 }: CodeBlockProps) {
-  const [copied, setCopied] = React.useState(false);
+  const [status, setStatus] = React.useState<"idle" | "copied" | "error">("idle");
   const [wrapped, setWrapped] = React.useState(defaultWrap);
+  const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const reqIdRef = React.useRef(0);
   const { playSound } = useFolio();
 
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-      playSound("ink-click");
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // clipboard unavailable
+    const reqId = ++reqIdRef.current;
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
+
+    let ok = false;
+    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(code);
+        ok = true;
+      } catch {
+        ok = false;
+      }
+    }
+    if (!ok && typeof document !== "undefined" && typeof document.execCommand === "function") {
+      const el = document.createElement("textarea");
+      el.value = code;
+      el.setAttribute("readonly", "");
+      el.style.position = "fixed";
+      el.style.opacity = "0";
+      document.body.appendChild(el);
+      el.select();
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      } finally {
+        document.body.removeChild(el);
+      }
+    }
+
+    if (reqIdRef.current !== reqId) return;
+
+    if (ok) {
+      playSound("ink-click");
+      setStatus("copied");
+    } else {
+      setStatus("error");
+    }
+    timerRef.current = setTimeout(() => {
+      if (reqIdRef.current === reqId) {
+        setStatus("idle");
+      }
+    }, 1800);
   };
 
   return (
@@ -73,16 +120,21 @@ export function CodeBlock({
           <button
             type="button"
             onClick={handleCopy}
-            className="folio-focus folio-font-mono text-[11px] px-2 py-0.5 rounded-[var(--folio-radius-sm)] border border-[var(--folio-rule)] bg-[var(--folio-surface)] text-[var(--folio-fg)] hover:border-[var(--folio-accent)] hover:text-[var(--folio-accent)] cursor-pointer transition-colors"
+            className={cn(
+              "folio-focus folio-font-mono text-[11px] px-2 py-0.5 rounded-[var(--folio-radius-sm)] border cursor-pointer transition-colors",
+              status === "error"
+                ? "border-[var(--folio-danger)] bg-[var(--folio-danger)] text-white"
+                : "border-[var(--folio-rule)] bg-[var(--folio-surface)] text-[var(--folio-fg)] hover:border-[var(--folio-accent)] hover:text-[var(--folio-accent)]",
+            )}
           >
-            {copied ? copiedLabel : copyLabel}
+            {status === "copied" ? copiedLabel : status === "error" ? errorLabel : copyLabel}
           </button>
         </div>
       </div>
       <div className="relative">
         <pre
           className={cn(
-            "p-4 text-xs leading-6 folio-font-mono bg-[var(--folio-surface)] text-[var(--folio-fg)] m-0",
+            "p-4 text-xs leading-6 folio-font-mono bg-[var(--folio-surface)] text-[var(--folio-fg)] m-0 select-all",
             wrapped ? "whitespace-pre-wrap break-all" : "overflow-x-auto whitespace-pre",
           )}
         >

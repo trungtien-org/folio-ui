@@ -1,5 +1,6 @@
 import { Badge, InkStatusDot } from "@trungtien-org/folio-ui";
 import { hrefForPath, isModifiedClick } from "../lib/router";
+import { SHOWCASE_ITEMS } from "../showcase";
 import type { Locale } from "../i18n/translations";
 
 interface ReleaseEntry {
@@ -173,8 +174,8 @@ export function ReleasesPage({
           </h1>
           <p className="text-sm text-[var(--folio-muted)] mt-1.5 max-w-2xl">
             {isVi
-              ? "Đồng bộ phiên bản v2.4.0 xuyên suốt @trungtien-org/folio-ui, @trungtien-org/folio-ui-cli, máy chủ MCP, registry.json (118 mục) và CHANGELOG.md."
-              : "Synchronized v2.4.0 versioning across @trungtien-org/folio-ui, @trungtien-org/folio-ui-cli, MCP server, registry.json (118 items), and CHANGELOG.md."}
+              ? `Đồng bộ xuyên suốt @trungtien-org/folio-ui, @trungtien-org/folio-ui-cli, máy chủ MCP, registry.json (${SHOWCASE_ITEMS.length} mục) và CHANGELOG.md.`
+              : `Synchronized versioning across @trungtien-org/folio-ui, @trungtien-org/folio-ui-cli, MCP server, registry.json (${SHOWCASE_ITEMS.length} items), and CHANGELOG.md.`}
           </p>
         </div>
         <a

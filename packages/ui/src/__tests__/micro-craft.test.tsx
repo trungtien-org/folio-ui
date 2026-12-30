@@ -129,6 +129,34 @@ describe("v2.4 editorial micro-craft components", () => {
     expect(screen.getByRole("button", { name: /Copied: ISSN/i })).toBeInTheDocument();
   });
 
+  it("CopyField reports honest Copy failed state instead of faking success when clipboard fails", async () => {
+    const onCopied = vi.fn();
+    const onCopyError = vi.fn();
+    const origExec = document.execCommand;
+    document.execCommand = () => false;
+    try {
+      renderWithProvider(
+        <CopyField
+          label="Token"
+          value="SECRET"
+          copyLabel="Copy"
+          copiedLabel="Copied"
+          errorLabel="Copy failed"
+          onCopied={onCopied}
+          onCopyError={onCopyError}
+        />,
+      );
+      fireEvent.click(screen.getByRole("button", { name: /Copy Token/i }));
+      await vi.waitFor(() => {
+        expect(screen.getByRole("button", { name: /Copy failed: Token/i })).toBeInTheDocument();
+      });
+      expect(onCopied).not.toHaveBeenCalled();
+      expect(onCopyError).toHaveBeenCalledTimes(1);
+    } finally {
+      document.execCommand = origExec;
+    }
+  });
+
   it("InlineEdit focuses programmatically on edit, saves on Enter, cancels on Escape", () => {
     const onSave = vi.fn();
     const onCancel = vi.fn();

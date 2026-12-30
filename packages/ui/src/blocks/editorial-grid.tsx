@@ -85,7 +85,7 @@ export function EditorialMasthead({
       ) : theme === "notebook" ? (
         <div className="mt-3 pt-2 border-t border-dashed border-[var(--folio-rule)] flex flex-wrap items-center justify-between gap-2 folio-font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--folio-muted)]">
           <span>MIDORI MD · 24PX DOT-GRID</span>
-          <span className="folio-highlight folio-num text-[var(--folio-fg)] font-semibold whitespace-nowrap">PAGE 01 / 118</span>
+          <span className="folio-highlight folio-num text-[var(--folio-fg)] font-semibold whitespace-nowrap">PAGE 01</span>
         </div>
       ) : (
         <div className="mt-3 h-[4px] border-t border-b border-[var(--folio-border)]" />
