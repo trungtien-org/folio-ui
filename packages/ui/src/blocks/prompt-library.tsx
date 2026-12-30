@@ -54,6 +54,28 @@ const DEFAULT_PROMPTS: PromptCardItem[] = [
   },
 ];
 
+function fallbackCopy(text: string): boolean {
+  if (typeof document === "undefined" || typeof document.execCommand !== "function") {
+    return false;
+  }
+  const el = document.createElement("textarea");
+  el.value = text;
+  el.setAttribute("readonly", "");
+  el.style.position = "fixed";
+  el.style.opacity = "0";
+  document.body.appendChild(el);
+  el.select();
+  let ok = false;
+  try {
+    ok = document.execCommand("copy");
+  } catch {
+    ok = false;
+  } finally {
+    document.body.removeChild(el);
+  }
+  return ok;
+}
+
 export function PromptLibrary({
   items = DEFAULT_PROMPTS,
   onSelectPrompt,
@@ -62,7 +84,18 @@ export function PromptLibrary({
   const { playSound } = useFolio();
   const [query, setQuery] = React.useState("");
   const [cat, setCat] = React.useState("All");
-  const [copiedId, setCopiedId] = React.useState<string | null>(null);
+  const [copyFeedback, setCopyFeedback] = React.useState<{
+    id: string;
+    status: "copied" | "error";
+  } | null>(null);
+  const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const reqIdRef = React.useRef(0);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const categories = React.useMemo(
     () => ["All", ...Array.from(new Set(items.map((i) => i.category)))],
@@ -81,15 +114,38 @@ export function PromptLibrary({
   });
 
   const handleCopy = async (item: PromptCardItem) => {
-    playSound("stamp-thud", 0.28);
-    try {
-      await navigator.clipboard.writeText(item.prompt);
-    } catch {
-      // ignore clipboard errors
+    const reqId = ++reqIdRef.current;
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
-    setCopiedId(item.id);
-    onSelectPrompt?.(item);
-    setTimeout(() => setCopiedId((prev) => (prev === item.id ? null : prev)), 1500);
+
+    let ok = false;
+    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(item.prompt);
+        ok = true;
+      } catch {
+        ok = fallbackCopy(item.prompt);
+      }
+    } else {
+      ok = fallbackCopy(item.prompt);
+    }
+
+    if (reqIdRef.current !== reqId) return;
+
+    if (ok) {
+      playSound("stamp-thud", 0.28);
+      setCopyFeedback({ id: item.id, status: "copied" });
+      onSelectPrompt?.(item);
+    } else {
+      setCopyFeedback({ id: item.id, status: "error" });
+    }
+    timerRef.current = setTimeout(() => {
+      if (reqIdRef.current === reqId) {
+        setCopyFeedback(null);
+      }
+    }, 2000);
   };
 
   return (
@@ -134,32 +190,50 @@ export function PromptLibrary({
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        {filtered.map((item) => (
-          <div
-            key={item.id}
-            className="p-3.5 bg-[var(--folio-surface-alt)]/55 border border-[var(--folio-border)]/75 rounded-[var(--folio-radius-sm)] flex flex-col justify-between gap-3"
-          >
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between folio-font-mono text-[11px]">
-                <span className="text-[var(--folio-accent)] font-semibold">{item.code}</span>
-                <span className="text-[var(--folio-muted)] uppercase">{item.category}</span>
+        {filtered.map((item) => {
+          const isCopied = copyFeedback?.id === item.id && copyFeedback.status === "copied";
+          const isError = copyFeedback?.id === item.id && copyFeedback.status === "error";
+          return (
+            <div
+              key={item.id}
+              className="p-3.5 bg-[var(--folio-surface-alt)]/55 border border-[var(--folio-border)]/75 rounded-[var(--folio-radius-sm)] flex flex-col justify-between gap-3"
+            >
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between folio-font-mono text-[11px]">
+                  <span className="text-[var(--folio-accent)] font-semibold">{item.code}</span>
+                  <span className="text-[var(--folio-muted)] uppercase">{item.category}</span>
+                </div>
+                <h4 className="folio-font-display text-sm font-bold text-[var(--folio-fg)]">
+                  {item.title}
+                </h4>
+                <p className="text-xs text-[var(--folio-muted)] leading-relaxed select-all">
+                  {item.prompt}
+                </p>
               </div>
-              <h4 className="folio-font-display text-sm font-bold text-[var(--folio-fg)]">
-                {item.title}
-              </h4>
-              <p className="text-xs text-[var(--folio-muted)] leading-relaxed">{item.prompt}</p>
+              <div className="flex items-center justify-between gap-2 pt-2 border-t border-dashed border-[var(--folio-rule)]">
+                {isError ? (
+                  <span role="status" className="folio-font-mono text-[11px] text-[var(--folio-danger)]">
+                    Select text to copy manually
+                  </span>
+                ) : (
+                  <span />
+                )}
+                <button
+                  type="button"
+                  onClick={() => handleCopy(item)}
+                  className={cn(
+                    "folio-focus folio-press px-2.5 py-1 folio-font-mono text-[11px] font-semibold border rounded-[var(--folio-radius-sm)] cursor-pointer shrink-0",
+                    isError
+                      ? "bg-[var(--folio-danger)] text-white border-[var(--folio-danger)]"
+                      : "bg-[var(--folio-surface)] text-[var(--folio-fg)] border-[var(--folio-border)] hover:border-[var(--folio-accent)] hover:text-[var(--folio-accent)]",
+                  )}
+                >
+                  {isCopied ? "✓ Copied" : isError ? "Copy failed" : "Copy Card"}
+                </button>
+              </div>
             </div>
-            <div className="flex justify-end pt-2 border-t border-dashed border-[var(--folio-rule)]">
-              <button
-                type="button"
-                onClick={() => handleCopy(item)}
-                className="folio-focus folio-press px-2.5 py-1 folio-font-mono text-[11px] font-semibold bg-[var(--folio-surface)] text-[var(--folio-fg)] border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] hover:border-[var(--folio-accent)] hover:text-[var(--folio-accent)] cursor-pointer"
-              >
-                {copiedId === item.id ? "✓ Copied" : "Copy Card"}
-              </button>
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

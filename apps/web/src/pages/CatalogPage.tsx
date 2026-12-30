@@ -54,7 +54,15 @@ function ShowcaseSpecimen({
   const isVi = locale === "vi";
   const { playSound } = useFolio();
   const [showCode, setShowCode] = React.useState(false);
-  const [copiedCli, setCopiedCli] = React.useState(false);
+  const [cliStatus, setCliStatus] = React.useState<"idle" | "copied" | "error">("idle");
+  const cliTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cliReqRef = React.useRef(0);
+
+  React.useEffect(() => {
+    return () => {
+      if (cliTimerRef.current) clearTimeout(cliTimerRef.current);
+    };
+  }, []);
 
   const shadcnCmd = `npx shadcn@latest add ${REGISTRY_BASE}/${item.slug}.json`;
   const catMeta = SHOWCASE_CATEGORIES.find((c) => c.id === item.category);
@@ -68,14 +76,48 @@ function ShowcaseSpecimen({
   };
 
   const handleCopyCli = async () => {
-    try {
-      await navigator.clipboard.writeText(shadcnCmd);
-    } catch {
-      // ignore clipboard errors in restricted contexts
+    const reqId = ++cliReqRef.current;
+    if (cliTimerRef.current) {
+      clearTimeout(cliTimerRef.current);
+      cliTimerRef.current = null;
     }
-    playSound("ink-click", 0.2);
-    setCopiedCli(true);
-    window.setTimeout(() => setCopiedCli(false), 1600);
+
+    let ok = false;
+    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(shadcnCmd);
+        ok = true;
+      } catch {
+        ok = false;
+      }
+    }
+    if (!ok && typeof document !== "undefined" && typeof document.execCommand === "function") {
+      const el = document.createElement("textarea");
+      el.value = shadcnCmd;
+      el.setAttribute("readonly", "");
+      el.style.position = "fixed";
+      el.style.opacity = "0";
+      document.body.appendChild(el);
+      el.select();
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      } finally {
+        document.body.removeChild(el);
+      }
+    }
+    if (cliReqRef.current !== reqId) return;
+
+    if (ok) {
+      playSound("ink-click", 0.2);
+      setCliStatus("copied");
+    } else {
+      setCliStatus("error");
+    }
+    cliTimerRef.current = setTimeout(() => {
+      if (cliReqRef.current === reqId) setCliStatus("idle");
+    }, 2000);
   };
 
   return (
@@ -148,15 +190,23 @@ function ShowcaseSpecimen({
                 ? `Sao chép lệnh cài ${item.slug}`
                 : `Copy install command for ${item.slug}`
             }
-            className="folio-focus folio-touch-target bg-transparent border-0 p-0 text-inherit hover:text-[var(--folio-fg)] cursor-pointer"
+            className={`folio-focus folio-touch-target bg-transparent border-0 p-0 cursor-pointer ${
+              cliStatus === "error"
+                ? "text-[var(--folio-danger)] font-semibold"
+                : "text-inherit hover:text-[var(--folio-fg)]"
+            }`}
           >
-            {copiedCli
+            {cliStatus === "copied"
               ? isVi
                 ? "✓ Đã chép CLI"
                 : "✓ CLI copied"
-              : isVi
-                ? "Chép CLI"
-                : "Copy CLI"}
+              : cliStatus === "error"
+                ? isVi
+                  ? "Lỗi chép (mở Xem nhanh)"
+                  : "Copy failed (use Inspect)"
+                : isVi
+                  ? "Chép CLI"
+                  : "Copy CLI"}
           </button>
 
           <span aria-hidden="true" className="text-[var(--folio-rule)]">

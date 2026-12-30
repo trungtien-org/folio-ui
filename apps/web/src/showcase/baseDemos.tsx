@@ -32,6 +32,7 @@ import {
   Combobox,
   CommandMenu,
   ContextMenu,
+  CopyField,
   Countdown,
   DatePicker,
   Dialog,
@@ -724,9 +725,16 @@ function DropdownMenuDemo() {
       </ul>
 
       {showCssSpec && (
-        <pre className="m-0 p-2 folio-well folio-font-mono text-[11px] overflow-x-auto">
-          {`@page { size: 216mm 303mm; margin: 0; } /* A4 + 3mm bleed */`}
-        </pre>
+        <div className="space-y-1.5">
+          <pre className="m-0 p-2 folio-well folio-font-mono text-[11px] overflow-x-auto select-all">
+            {`@page { size: 216mm 303mm; margin: 0; } /* A4 + 3mm bleed */`}
+          </pre>
+          <CopyField
+            compact
+            label="Generated @page rule"
+            value="@page { size: 216mm 303mm; margin: 0; }"
+          />
+        </div>
       )}
     </div>
   );

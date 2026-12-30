@@ -34,9 +34,23 @@ export function CodeBlock({
 }: CodeBlockProps) {
   const [status, setStatus] = React.useState<"idle" | "copied" | "error">("idle");
   const [wrapped, setWrapped] = React.useState(defaultWrap);
+  const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const reqIdRef = React.useRef(0);
   const { playSound } = useFolio();
 
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
   const handleCopy = async () => {
+    const reqId = ++reqIdRef.current;
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+
     let ok = false;
     if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
       try {
@@ -63,13 +77,19 @@ export function CodeBlock({
       }
     }
 
+    if (reqIdRef.current !== reqId) return;
+
     if (ok) {
       playSound("ink-click");
       setStatus("copied");
     } else {
       setStatus("error");
     }
-    window.setTimeout(() => setStatus("idle"), 1800);
+    timerRef.current = setTimeout(() => {
+      if (reqIdRef.current === reqId) {
+        setStatus("idle");
+      }
+    }, 1800);
   };
 
   return (
@@ -114,7 +134,7 @@ export function CodeBlock({
       <div className="relative">
         <pre
           className={cn(
-            "p-4 text-xs leading-6 folio-font-mono bg-[var(--folio-surface)] text-[var(--folio-fg)] m-0",
+            "p-4 text-xs leading-6 folio-font-mono bg-[var(--folio-surface)] text-[var(--folio-fg)] m-0 select-all",
             wrapped ? "whitespace-pre-wrap break-all" : "overflow-x-auto whitespace-pre",
           )}
         >

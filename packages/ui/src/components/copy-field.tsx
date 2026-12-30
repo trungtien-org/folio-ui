@@ -60,6 +60,7 @@ export function CopyField({
   const { playSound } = useFolio();
   const [status, setStatus] = React.useState<"idle" | "copied" | "error">("idle");
   const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const reqIdRef = React.useRef(0);
   const fieldId = React.useId();
 
   React.useEffect(() => {
@@ -68,12 +69,22 @@ export function CopyField({
     };
   }, []);
 
-  const scheduleReset = () => {
+  const scheduleReset = (reqId: number) => {
     if (timerRef.current) clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => setStatus("idle"), 1800);
+    timerRef.current = setTimeout(() => {
+      if (reqIdRef.current === reqId) {
+        setStatus("idle");
+      }
+    }, 1800);
   };
 
   const handleCopy = async () => {
+    const reqId = ++reqIdRef.current;
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+
     let ok = false;
     let lastErr: unknown = null;
     if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
@@ -88,6 +99,8 @@ export function CopyField({
       ok = fallbackExecCopy(value);
     }
 
+    if (reqIdRef.current !== reqId) return;
+
     if (ok) {
       playSound("ink-click", 0.2);
       setStatus("copied");
@@ -96,7 +109,7 @@ export function CopyField({
       setStatus("error");
       onCopyError?.(lastErr ?? new Error("Clipboard unavailable"));
     }
-    scheduleReset();
+    scheduleReset(reqId);
   };
 
   const copied = status === "copied";
@@ -135,10 +148,10 @@ export function CopyField({
           onClick={handleCopy}
           aria-label={
             copied
-              ? `${copiedLabel}: ${label ?? value}`
+              ? `${copiedLabel}: ${label ?? "field"}`
               : failed
-                ? `${errorLabel}: ${label ?? value}`
-                : `${copyLabel} ${label ?? value}`
+                ? `${errorLabel}: ${label ?? "field"}`
+                : `${copyLabel} ${label ?? "field"}`
           }
           className={cn(
             "folio-press folio-focus folio-touch-target inline-flex items-center justify-center shrink-0 min-w-[78px] px-2.5 folio-font-mono text-[11px] font-semibold uppercase tracking-wider rounded-[var(--folio-radius-inner)] border cursor-pointer",
@@ -154,7 +167,7 @@ export function CopyField({
         </button>
       </div>
       <span role="status" aria-live="polite" className="sr-only">
-        {copied ? `${copiedLabel} ${value}` : failed ? `${errorLabel}` : ""}
+        {copied ? `${copiedLabel}` : failed ? `${errorLabel}` : ""}
       </span>
     </div>
   );

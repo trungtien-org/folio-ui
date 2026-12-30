@@ -31,6 +31,28 @@ const DEFAULT_SWATCHES: SoyInkSwatch[] = [
   { id: "hunter", name: "Hunter Green", pms: "RISO 342", hex: "#407060" },
 ];
 
+function fallbackCopy(text: string): boolean {
+  if (typeof document === "undefined" || typeof document.execCommand !== "function") {
+    return false;
+  }
+  const el = document.createElement("textarea");
+  el.value = text;
+  el.setAttribute("readonly", "");
+  el.style.position = "fixed";
+  el.style.opacity = "0";
+  document.body.appendChild(el);
+  el.select();
+  let ok = false;
+  try {
+    ok = document.execCommand("copy");
+  } catch {
+    ok = false;
+  } finally {
+    document.body.removeChild(el);
+  }
+  return ok;
+}
+
 export function PalettePicker({
   swatches = DEFAULT_SWATCHES,
   onSelectPair,
@@ -39,7 +61,17 @@ export function PalettePicker({
   const { playSound } = useFolio();
   const [drumA, setDrumA] = React.useState(swatches[0]);
   const [drumB, setDrumB] = React.useState(swatches[1]);
-  const [copied, setCopied] = React.useState(false);
+  const [copyStatus, setCopyStatus] = React.useState<"idle" | "copied" | "error">("idle");
+  const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const reqIdRef = React.useRef(0);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const cssTokens = `--folio-accent: ${drumA.hex};\n--folio-accent-2: ${drumB.hex};`;
 
   const pickA = (s: SoyInkSwatch) => {
     playSound("pencil-tick", 0.2);
@@ -54,15 +86,37 @@ export function PalettePicker({
   };
 
   const copyCss = async () => {
-    playSound("ink-click", 0.25);
-    const css = `--folio-accent: ${drumA.hex};\n--folio-accent-2: ${drumB.hex};`;
-    try {
-      await navigator.clipboard.writeText(css);
-    } catch {
-      // ignore clipboard errors
+    const reqId = ++reqIdRef.current;
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+
+    let ok = false;
+    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(cssTokens);
+        ok = true;
+      } catch {
+        ok = fallbackCopy(cssTokens);
+      }
+    } else {
+      ok = fallbackCopy(cssTokens);
+    }
+
+    if (reqIdRef.current !== reqId) return;
+
+    if (ok) {
+      playSound("ink-click", 0.25);
+      setCopyStatus("copied");
+    } else {
+      setCopyStatus("error");
+    }
+    timerRef.current = setTimeout(() => {
+      if (reqIdRef.current === reqId) {
+        setCopyStatus("idle");
+      }
+    }, 2200);
   };
 
   return (
@@ -79,11 +133,31 @@ export function PalettePicker({
         <button
           type="button"
           onClick={copyCss}
-          className="folio-focus folio-press px-2.5 py-1 folio-font-mono text-[11px] font-semibold border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface-alt)] hover:text-[var(--folio-accent)] cursor-pointer"
+          className={cn(
+            "folio-focus folio-press px-2.5 py-1 folio-font-mono text-[11px] font-semibold border rounded-[var(--folio-radius-sm)] cursor-pointer",
+            copyStatus === "error"
+              ? "border-[var(--folio-danger)] bg-[var(--folio-danger)] text-white"
+              : "border-[var(--folio-border)] bg-[var(--folio-surface-alt)] hover:text-[var(--folio-accent)]",
+          )}
         >
-          {copied ? "✓ Copied CSS" : "Copy Tokens"}
+          {copyStatus === "copied"
+            ? "✓ Copied CSS"
+            : copyStatus === "error"
+              ? "Copy failed"
+              : "Copy Tokens"}
         </button>
       </div>
+
+      {copyStatus === "error" && (
+        <div role="status" className="folio-well p-2.5 space-y-1 text-xs">
+          <div className="folio-font-mono text-[11px] text-[var(--folio-danger)]">
+            Clipboard unavailable — copy CSS tokens manually:
+          </div>
+          <pre className="m-0 folio-font-mono text-[11px] select-all text-[var(--folio-fg)]">
+            {cssTokens}
+          </pre>
+        </div>
+      )}
 
       {/* Live Multiply Overprint Preview */}
       <div className="folio-inset p-4 flex flex-wrap items-center justify-between gap-4">
