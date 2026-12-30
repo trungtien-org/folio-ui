@@ -70,7 +70,26 @@ export function ComponentDetailPage({
   React.useEffect(() => {
     setPreviewTheme(globalTheme);
     setPreviewMode(globalMode);
+    setPreviewGrain(true);
+    setPreviewReducedMotion(false);
+    setPreviewViewport("full");
   }, [globalTheme, globalMode, slug]);
+
+  const isPlaygroundCustomized =
+    previewTheme !== globalTheme ||
+    previewMode !== globalMode ||
+    !previewGrain ||
+    previewReducedMotion ||
+    previewViewport !== "full";
+
+  const resetPlayground = () => {
+    setPreviewTheme(globalTheme);
+    setPreviewMode(globalMode);
+    setPreviewGrain(true);
+    setPreviewReducedMotion(false);
+    setPreviewViewport("full");
+    playSound("ink-click", 0.18);
+  };
 
   const index = SHOWCASE_ITEMS.findIndex((i) => i.slug === slug);
   const item = index >= 0 ? SHOWCASE_ITEMS[index] : undefined;
@@ -112,6 +131,34 @@ export function ComponentDetailPage({
   const copyLabel = isVi ? "Sao chép" : "Copy";
   const copiedLabel = isVi ? "Đã chép ✓" : "Copied ✓";
   const wrapLabel = isVi ? "Xuống dòng" : "Wrap";
+
+  const liveUsageCode = React.useMemo(() => {
+    if (!isPlaygroundCustomized || item.slug === "folio-provider" || item.slug === "folio-styles") {
+      return item.code;
+    }
+    const providerAttrs = [
+      `target="self"`,
+      `defaultTheme="${previewTheme}"`,
+      `defaultMode="${previewMode}"`,
+      !previewGrain ? `defaultPaperGrain={false}` : null,
+      previewReducedMotion ? `defaultReducedMotion` : null,
+    ]
+      .filter(Boolean)
+      .join(" ");
+    const indented = item.code
+      .split("\n")
+      .map((line) => `  ${line}`)
+      .join("\n");
+    return `<FolioProvider ${providerAttrs}>\n${indented}\n</FolioProvider>`;
+  }, [
+    isPlaygroundCustomized,
+    item.slug,
+    item.code,
+    previewTheme,
+    previewMode,
+    previewGrain,
+    previewReducedMotion,
+  ]);
 
   const linkHandler = (targetPath: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (isModifiedClick(e)) return;
@@ -280,6 +327,21 @@ export function ComponentDetailPage({
                   ? "Khung 360px"
                   : "360px frame"}
             </button>
+
+            {isPlaygroundCustomized && (
+              <>
+                <span aria-hidden="true" className="text-[var(--folio-rule)]">
+                  ·
+                </span>
+                <button
+                  type="button"
+                  onClick={resetPlayground}
+                  className="folio-focus folio-touch-target bg-transparent border-0 p-0 text-[var(--folio-accent)] font-semibold hover:underline cursor-pointer"
+                >
+                  {isVi ? "Đặt lại" : "Reset"}
+                </button>
+              </>
+            )}
           </div>
         </div>
 
@@ -309,17 +371,24 @@ export function ComponentDetailPage({
       {/* 2. Two-Column Editorial Documentation Sheet (Usage, Props, Install + Hairline Colophon Rail) */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 items-start">
         <div className="lg:col-span-8 lg:pr-8 min-w-0 space-y-8">
-          {/* Usage Example */}
+          {/* Usage Example (reflects active Playground theme/mode/grain/reduced-motion state) */}
           <div className="space-y-3">
-            <h2 className="folio-font-display text-xl font-bold text-[var(--folio-fg)]">
-              {isVi ? "Ví dụ sử dụng (JSX)" : "Usage Example (JSX)"}
-            </h2>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="folio-font-display text-xl font-bold text-[var(--folio-fg)]">
+                {isVi ? "Ví dụ sử dụng (JSX)" : "Usage Example (JSX)"}
+              </h2>
+              {isPlaygroundCustomized && (
+                <span className="folio-font-mono text-[11px] text-[var(--folio-accent)]">
+                  {isVi ? "Đồng bộ với Playground" : "Synced with Playground"}
+                </span>
+              )}
+            </div>
             <CodeBlock
               filename={`${item.slug}.tsx`}
               copyLabel={copyLabel}
               copiedLabel={copiedLabel}
               wrapLabel={wrapLabel}
-              code={item.code}
+              code={liveUsageCode}
             />
           </div>
 

@@ -259,9 +259,566 @@ function OtpDemo() {
   return (
     <div className="space-y-2">
       <OtpInput value={code} onValueChange={setCode} />
-      <div className="folio-font-mono text-[11px] text-[var(--folio-muted)]">
-        Value: {code || "—"}
+      <div className="flex flex-wrap items-center justify-between gap-2 folio-font-mono text-[11px] text-[var(--folio-muted)]">
+        <span role="status">
+          {code.length === 6 ? `Verified code: ${code} ✓` : `Entered: ${code || "—"} (${code.length}/6)`}
+        </span>
+        {code.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setCode("")}
+            className="folio-focus text-[var(--folio-accent)] hover:underline bg-transparent border-0 p-0 cursor-pointer"
+          >
+            Clear
+          </button>
+        )}
       </div>
+    </div>
+  );
+}
+
+function ButtonDemo() {
+  const [lastVariant, setLastVariant] = React.useState<string | null>(null);
+  const [pressCount, setPressCount] = React.useState(0);
+  const [disabled, setDisabled] = React.useState(false);
+
+  const press = (name: string) => {
+    setLastVariant(name);
+    setPressCount((c) => c + 1);
+  };
+
+  return (
+    <div className="space-y-3">
+      <div className="flex flex-wrap gap-2">
+        <Button size="sm" variant="primary" disabled={disabled} onClick={() => press("Primary")}>
+          Primary
+        </Button>
+        <Button size="sm" variant="secondary" disabled={disabled} onClick={() => press("Secondary")}>
+          Secondary
+        </Button>
+        <Button size="sm" variant="outline" disabled={disabled} onClick={() => press("Outline")}>
+          Outline
+        </Button>
+        <Button size="sm" variant="ghost" disabled={disabled} onClick={() => press("Ghost")}>
+          Ghost
+        </Button>
+        <Button size="sm" variant="editorial" disabled={disabled} onClick={() => press("Editorial")}>
+          Editorial
+        </Button>
+        <Button size="sm" variant="destructive" disabled={disabled} onClick={() => press("Destructive")}>
+          Destructive
+        </Button>
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--folio-rule)] folio-font-mono text-[11px] text-[var(--folio-muted)]">
+        <span role="status">
+          {lastVariant ? `Triggered: ${lastVariant} (${pressCount}×)` : "Press any variant to test action state"}
+        </span>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            aria-pressed={disabled}
+            onClick={() => setDisabled((d) => !d)}
+            className="folio-focus text-[var(--folio-fg)] hover:text-[var(--folio-accent)] bg-transparent border-0 p-0 cursor-pointer"
+          >
+            {disabled ? "Enable buttons" : "Test disabled"}
+          </button>
+          {pressCount > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                setLastVariant(null);
+                setPressCount(0);
+              }}
+              className="folio-focus text-[var(--folio-accent)] hover:underline bg-transparent border-0 p-0 cursor-pointer"
+            >
+              Reset
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function AlertDialogDemo() {
+  const [discarded, setDiscarded] = React.useState(false);
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      {discarded ? (
+        <div className="flex flex-wrap items-center gap-3">
+          <span role="status" className="folio-font-mono text-xs text-[var(--folio-danger)]">
+            Plate #14 discarded (local demo)
+          </span>
+          <Button size="sm" variant="outline" onClick={() => setDiscarded(false)}>
+            Restore Plate
+          </Button>
+        </div>
+      ) : (
+        <>
+          <AlertDialog>
+            <AlertDialogTrigger className="folio-focus folio-press inline-flex h-9 items-center px-3.5 text-xs font-semibold bg-[var(--folio-danger)] text-white border border-[var(--folio-border)] rounded-[var(--folio-radius)] cursor-pointer">
+              Discard Press Plate
+            </AlertDialogTrigger>
+            <AlertDialogContent
+              title="Discard Risograph Master?"
+              description="This removes the unsaved halftone separation drum configuration in this demo."
+            >
+              <AlertDialogClose className="folio-focus px-3 py-1.5 text-xs border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] cursor-pointer">
+                Cancel
+              </AlertDialogClose>
+              <AlertDialogClose
+                onClick={() => setDiscarded(true)}
+                className="folio-focus px-3 py-1.5 text-xs bg-[var(--folio-danger)] text-white border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] cursor-pointer"
+              >
+                Confirm Discard
+              </AlertDialogClose>
+            </AlertDialogContent>
+          </AlertDialog>
+          <span className="folio-font-mono text-[11px] text-[var(--folio-muted)]">
+            Status: Plate #14 active
+          </span>
+        </>
+      )}
+    </div>
+  );
+}
+
+function AnnouncementBarDemo() {
+  const [dismissed, setDismissed] = React.useState(false);
+  const [showNote, setShowNote] = React.useState(false);
+
+  if (dismissed) {
+    return (
+      <div className="flex items-center justify-between gap-3 py-1 folio-font-mono text-xs text-[var(--folio-muted)]">
+        <span role="status">Announcement ribbon torn off.</span>
+        <Button size="sm" variant="outline" onClick={() => setDismissed(false)}>
+          Restore Ribbon
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-2.5">
+      <AnnouncementBar
+        badge="ISSUE 07"
+        message="Limited Risograph print run closes soon — 125 registry items ready."
+        countdownSeconds={92420}
+        ctaLabel={showNote ? "Hide Note" : "Read Colophon"}
+        onCtaClick={() => setShowNote((v) => !v)}
+        dismissible
+        onDismiss={() => {
+          setDismissed(true);
+          setShowNote(false);
+        }}
+      />
+      {showNote && (
+        <p role="status" className="text-xs text-[var(--folio-muted)] px-1 m-0">
+          Colophon note: Printed on 140gsm warm uncoated cotton in Saigon &amp; Kyoto (local preview).
+        </p>
+      )}
+    </div>
+  );
+}
+
+function BreadcrumbDemo() {
+  const fullTrail = ["Meridian Press", "Archive", "Issue 07"] as const;
+  const [depth, setDepth] = React.useState<number>(3);
+  const visible = fullTrail.slice(0, depth).map((label, idx) => ({
+    label,
+    onClick: idx < depth - 1 ? () => setDepth(idx + 1) : undefined,
+  }));
+
+  return (
+    <div className="space-y-2">
+      <Breadcrumb items={visible} />
+      <div className="flex items-center justify-between gap-2 folio-font-mono text-[11px] text-[var(--folio-muted)]">
+        <span role="status">Viewing: {fullTrail[depth - 1]}</span>
+        {depth < fullTrail.length && (
+          <button
+            type="button"
+            onClick={() => setDepth(fullTrail.length)}
+            className="folio-focus text-[var(--folio-accent)] hover:underline bg-transparent border-0 p-0 cursor-pointer"
+          >
+            Return to Issue 07 →
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function CheckboxDemo() {
+  const [grain, setGrain] = React.useState(true);
+  const [bleed, setBleed] = React.useState(false);
+
+  return (
+    <div className="space-y-2.5">
+      <div className="flex flex-wrap gap-4">
+        <Checkbox checked={grain} onCheckedChange={setGrain} label="Paper Grain Tile" />
+        <Checkbox checked={bleed} onCheckedChange={setBleed} label="3mm Press Bleed" />
+      </div>
+      <div className="flex items-center justify-between gap-2 folio-font-mono text-[11px] text-[var(--folio-muted)]">
+        <span role="status">
+          Options: Grain {grain ? "On" : "Off"} · Bleed {bleed ? "3mm" : "0mm"}
+        </span>
+        {(!grain || bleed) && (
+          <button
+            type="button"
+            onClick={() => {
+              setGrain(true);
+              setBleed(false);
+            }}
+            className="folio-focus text-[var(--folio-accent)] hover:underline bg-transparent border-0 p-0 cursor-pointer"
+          >
+            Reset
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function DialogDemo() {
+  const [note, setNote] = React.useState("Approve 140gsm cotton proof");
+  const [dispatched, setDispatched] = React.useState<string | null>(null);
+
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <Dialog>
+        <DialogTrigger className="folio-focus folio-press inline-flex h-9 items-center px-3.5 text-xs font-medium bg-[var(--folio-surface-alt)] border border-[var(--folio-border)] rounded-[var(--folio-radius)] cursor-pointer">
+          Open Print Dialog
+        </DialogTrigger>
+        <DialogContent
+          title="Confirm Press Proof"
+          description="Accessible modal sheet inheriting active material tokens (local demo)."
+        >
+          <div className="space-y-3 mb-4">
+            <label className="block space-y-1">
+              <span className="folio-font-mono text-[11px] uppercase text-[var(--folio-muted)]">
+                Pressroom Note
+              </span>
+              <Input value={note} onChange={(e) => setNote(e.target.value)} />
+            </label>
+          </div>
+          <div className="flex justify-end gap-2">
+            <DialogClose className="folio-focus px-3 py-1.5 text-xs border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] cursor-pointer">
+              Cancel
+            </DialogClose>
+            <DialogClose
+              onClick={() => setDispatched(note.trim() || "Proof dispatched")}
+              className="folio-focus px-3 py-1.5 text-xs bg-[var(--folio-accent)] text-[var(--folio-accent-fg)] border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] font-semibold cursor-pointer"
+            >
+              Confirm Dispatch
+            </DialogClose>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <div className="flex items-center gap-2 folio-font-mono text-[11px] text-[var(--folio-muted)]">
+        <span role="status">
+          {dispatched ? `Dispatched: "${dispatched}" ✓` : "Awaiting confirmation"}
+        </span>
+        {dispatched && (
+          <button
+            type="button"
+            onClick={() => setDispatched(null)}
+            className="folio-focus text-[var(--folio-accent)] hover:underline bg-transparent border-0 p-0 cursor-pointer"
+          >
+            Reset
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function DropdownMenuDemo() {
+  const [copies, setCopies] = React.useState(1);
+  const [archived, setArchived] = React.useState(false);
+  const [lastAction, setLastAction] = React.useState("Ready");
+
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <DropdownMenu>
+        <DropdownMenuTrigger className="folio-focus folio-press inline-flex h-9 items-center px-3.5 text-xs font-medium bg-[var(--folio-surface)] border border-[var(--folio-border)] rounded-[var(--folio-radius)] cursor-pointer">
+          Edition Actions ▾
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem
+            onClick={() => {
+              setCopies((c) => c + 1);
+              setLastAction("Duplicated proof");
+            }}
+          >
+            Duplicate Proof
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => setLastAction("Prepared @page spec")}>
+            Prepare Print Spec
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem
+            onClick={() => {
+              setArchived((a) => !a);
+              setLastAction(archived ? "Restored issue" : "Archived issue");
+            }}
+          >
+            {archived ? "Restore Issue" : "Archive Issue"}
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      <div className="flex items-center gap-2 folio-font-mono text-[11px] text-[var(--folio-muted)]">
+        <span role="status">
+          {lastAction} · {copies} {copies === 1 ? "copy" : "copies"} {archived ? "(Archived)" : ""}
+        </span>
+        {(copies > 1 || archived || lastAction !== "Ready") && (
+          <button
+            type="button"
+            onClick={() => {
+              setCopies(1);
+              setArchived(false);
+              setLastAction("Ready");
+            }}
+            className="folio-focus text-[var(--folio-accent)] hover:underline bg-transparent border-0 p-0 cursor-pointer"
+          >
+            Reset
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function FormFieldDemo() {
+  const [issn, setIssn] = React.useState("2984-140X");
+  const [saved, setSaved] = React.useState("2984-140X");
+  const [touched, setTouched] = React.useState(false);
+
+  const valid = /^\d{4}-\d{3}[\dX]$/i.test(issn.trim());
+  const error = touched && !valid ? "Use 8-digit ISSN format (e.g. 2984-140X)." : undefined;
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setTouched(true);
+    if (valid) {
+      setSaved(issn.trim().toUpperCase());
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-3" noValidate>
+      <FormField
+        label="Publication ISSN"
+        catalogTag="CAT-01"
+        required
+        error={error}
+        hint="Try clearing or typing an invalid code to test validation."
+      >
+        <Input
+          value={issn}
+          aria-invalid={Boolean(error)}
+          onChange={(e) => {
+            setIssn(e.target.value);
+            if (!touched) setTouched(true);
+          }}
+        />
+      </FormField>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <Button size="sm" type="submit">
+            Save ISSN
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            type="button"
+            onClick={() => {
+              setIssn("2984-140X");
+              setSaved("2984-140X");
+              setTouched(false);
+            }}
+          >
+            Reset
+          </Button>
+        </div>
+        <span role="status" className="folio-font-mono text-[11px] text-[var(--folio-muted)]">
+          Colophon ISSN: <strong className="text-[var(--folio-fg)]">{saved}</strong>
+        </span>
+      </div>
+    </form>
+  );
+}
+
+function InputDemo() {
+  const [headline, setHeadline] = React.useState("Paper That Remembers Ink");
+  const [note, setNote] = React.useState("140gsm cotton");
+  return (
+    <div className="space-y-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <Input
+          value={headline}
+          onChange={(e) => setHeadline(e.target.value)}
+          placeholder="Standard archival input..."
+          aria-label="Standard archival input"
+        />
+        <Input
+          variant="ruled"
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+          placeholder="Ruled notebook line..."
+          aria-label="Ruled notebook input"
+        />
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-2 folio-font-mono text-[11px] text-[var(--folio-muted)]">
+        <span role="status" className="truncate">
+          Preview: “{headline || "Untitled"}” · {note || "—"} ({headline.length} ch)
+        </span>
+        {(headline !== "Paper That Remembers Ink" || note !== "140gsm cotton") && (
+          <button
+            type="button"
+            onClick={() => {
+              setHeadline("Paper That Remembers Ink");
+              setNote("140gsm cotton");
+            }}
+            className="folio-focus text-[var(--folio-accent)] hover:underline bg-transparent border-0 p-0 cursor-pointer"
+          >
+            Reset
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function ProgressDemo() {
+  const [pct, setPct] = React.useState(60);
+  return (
+    <div className="space-y-3">
+      <Progress value={pct} label="Press Run Progress" showValue />
+      <div className="flex flex-wrap gap-1.5">
+        <Button size="sm" variant="outline" onClick={() => setPct((v) => Math.max(0, v - 20))}>
+          -20%
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => setPct((v) => Math.min(100, v + 20))}>
+          +20%
+        </Button>
+        <Button size="sm" variant="secondary" onClick={() => setPct(60)}>
+          Reset
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+function RadioGroupDemo() {
+  const [edition, setEdition] = React.useState("first");
+  return (
+    <div className="space-y-2.5">
+      <RadioGroup value={edition} onValueChange={(v) => setEdition(String(v))}>
+        <RadioItem value="first" label="First Edition (Numbered)" description="Signed & wax-sealed" />
+        <RadioItem value="open" label="Open Print Run" description="Standard archival binding" />
+      </RadioGroup>
+      <div role="status" className="folio-font-mono text-[11px] text-[var(--folio-muted)]">
+        Selected: {edition === "first" ? "First Edition · 250 numbered copies" : "Open Run · Unlimited copies"}
+      </div>
+    </div>
+  );
+}
+
+function SheetDemo() {
+  const [includeColophon, setIncludeColophon] = React.useState(true);
+  const [savedLabel, setSavedLabel] = React.useState("Colophon included");
+
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <Sheet>
+        <SheetTrigger className="folio-focus folio-press inline-flex h-9 items-center px-3.5 text-xs font-medium bg-[var(--folio-surface)] border border-[var(--folio-border)] rounded-[var(--folio-radius)] cursor-pointer">
+          Open Editorial Sheet →
+        </SheetTrigger>
+        <SheetContent
+          title="Issue #07 Press Notes"
+          description="Adjust press slip options without leaving the reading spread."
+        >
+          <div className="space-y-4 mb-5">
+            <Checkbox
+              checked={includeColophon}
+              onCheckedChange={setIncludeColophon}
+              label="Attach archival colophon page"
+            />
+          </div>
+          <div className="flex items-center gap-2">
+            <SheetClose
+              onClick={() => setSavedLabel(includeColophon ? "Colophon included" : "Colophon omitted")}
+              className="folio-focus px-3 py-1.5 text-xs bg-[var(--folio-accent)] text-[var(--folio-accent-fg)] border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] font-semibold cursor-pointer"
+            >
+              Save &amp; Close
+            </SheetClose>
+            <SheetClose className="folio-focus px-3 py-1.5 text-xs border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] cursor-pointer">
+              Cancel
+            </SheetClose>
+          </div>
+        </SheetContent>
+      </Sheet>
+      <span role="status" className="folio-font-mono text-[11px] text-[var(--folio-muted)]">
+        {savedLabel}
+      </span>
+    </div>
+  );
+}
+
+function SwitchDemo() {
+  const [overprint, setOverprint] = React.useState(true);
+  const [watermark, setWatermark] = React.useState(false);
+
+  return (
+    <div className="space-y-3">
+      <div className="flex flex-wrap gap-4">
+        <Switch checked={overprint} onCheckedChange={setOverprint} label="Soy Overprint" />
+        <Switch checked={watermark} onCheckedChange={setWatermark} label="Draft Watermark" />
+      </div>
+      <div
+        role="status"
+        className={`folio-well px-3 py-2 text-xs flex items-center justify-between ${
+          watermark ? "border-dashed border-[var(--folio-accent)]" : ""
+        }`}
+      >
+        <span className={overprint ? "text-[var(--folio-accent)] font-semibold" : "text-[var(--folio-fg)]"}>
+          {overprint ? "2-Drum Multiply Active" : "Single-Ink Flat Pass"}
+        </span>
+        <span className="folio-font-mono text-[11px] text-[var(--folio-muted)]">
+          {watermark ? "DRAFT PROOF" : "FINAL CLEAN"}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function ToggleGroupDemo() {
+  const [voices, setVoices] = React.useState<string[]>(["serif"]);
+  const voice = voices[0] ?? "serif";
+  const fontClass =
+    voice === "mono"
+      ? "folio-font-mono text-xs"
+      : voice === "sans"
+        ? "folio-font-sans text-sm"
+        : "folio-font-serif text-sm";
+
+  return (
+    <div className="space-y-3">
+      <ToggleGroup
+        value={voices}
+        onValueChange={(next) => {
+          if (next.length > 0) setVoices([next[next.length - 1]]);
+        }}
+      >
+        <ToggleGroupItem value="serif">Serif</ToggleGroupItem>
+        <ToggleGroupItem value="sans">Sans</ToggleGroupItem>
+        <ToggleGroupItem value="mono">Mono</ToggleGroupItem>
+      </ToggleGroup>
+      <p role="status" className={`${fontClass} text-[var(--folio-fg)] m-0 pt-1`}>
+        Tiếng Việt &amp; English specimen — {voice.toUpperCase()} voice active.
+      </p>
     </div>
   );
 }
@@ -444,24 +1001,7 @@ export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
     description: "Accessible Base UI high-consequence confirmation modal.",
     descriptionVi: "Hộp thoại xác nhận hành động quan trọng có bẫy tiêu điểm.",
     code: `<AlertDialog>\n  <AlertDialogTrigger>Discard Galley</AlertDialogTrigger>\n  <AlertDialogContent title="Discard draft?">...</AlertDialogContent>\n</AlertDialog>`,
-    render: () => (
-      <AlertDialog>
-        <AlertDialogTrigger className="folio-focus folio-press inline-flex h-9 items-center px-3.5 text-xs font-semibold bg-[var(--folio-danger)] text-white border border-[var(--folio-border)] rounded-[var(--folio-radius)] cursor-pointer">
-          Discard Press Plate
-        </AlertDialogTrigger>
-        <AlertDialogContent
-          title="Discard Risograph Master?"
-          description="This removes the unsaved halftone separation drum configuration."
-        >
-          <AlertDialogClose className="px-3 py-1.5 text-xs border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] cursor-pointer">
-            Cancel
-          </AlertDialogClose>
-          <AlertDialogClose className="px-3 py-1.5 text-xs bg-[var(--folio-danger)] text-white border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] cursor-pointer">
-            Confirm Discard
-          </AlertDialogClose>
-        </AlertDialogContent>
-      </AlertDialog>
-    ),
+    render: () => <AlertDialogDemo />,
   },
   {
     slug: "animated-number",
@@ -481,16 +1021,8 @@ export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
     description: "Special-edition editorial ribbon with inline countdown, CTA, and tear-off dismiss.",
     descriptionVi: "Băng rôn số báo đặc biệt có đếm ngược, nút hành động và xé đóng.",
     wide: true,
-    code: `<AnnouncementBar badge="ISSUE 14" message="Folio UI v2.0 ships with 105 print items." countdownSeconds={92400} ctaLabel="Read Colophon" />`,
-    render: () => (
-      <AnnouncementBar
-        badge="EDITION 2.0"
-        message="Limited Risograph print run closes soon — 105 live components inside."
-        countdownSeconds={92420}
-        ctaLabel="View Manifesto"
-        dismissible={false}
-      />
-    ),
+    code: `<AnnouncementBar badge="ISSUE 07" message="Limited print run closes soon." countdownSeconds={92400} ctaLabel="Read Colophon" onCtaClick={handleOpen} />`,
+    render: () => <AnnouncementBarDemo />,
   },
   {
     slug: "avatar",
@@ -535,10 +1067,8 @@ export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
     category: "base",
     description: "Archival publication path navigation trail.",
     descriptionVi: "Thanh điều hướng phân cấp theo mục lục ấn phẩm.",
-    code: `<Breadcrumb items={[{ label: "Press" }, { label: "Archive" }, { label: "Issue 14" }]} />`,
-    render: () => (
-      <Breadcrumb items={[{ label: "Meridian Press" }, { label: "Archive" }, { label: "Issue 14" }]} />
-    ),
+    code: `<Breadcrumb items={[{ label: "Meridian Press", onClick }, { label: "Archive", onClick }, { label: "Issue 07" }]} />`,
+    render: () => <BreadcrumbDemo />,
   },
   {
     slug: "button",
@@ -548,17 +1078,8 @@ export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
     aliases: ["btn", "cta", "action", "submit"],
     description: "Tactile mechanical paper-press button with primary, secondary, outline, ghost, editorial, and destructive variants.",
     descriptionVi: "Nút bấm có lực nhấn cơ học và âm thanh chấm mực.",
-    code: `<Button variant="primary">Approve Proof</Button>`,
-    render: () => (
-      <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="primary">Primary</Button>
-        <Button size="sm" variant="secondary">Secondary</Button>
-        <Button size="sm" variant="outline">Outline</Button>
-        <Button size="sm" variant="ghost">Ghost</Button>
-        <Button size="sm" variant="editorial">Editorial</Button>
-        <Button size="sm" variant="destructive">Destructive</Button>
-      </div>
-    ),
+    code: `<Button variant="primary" onClick={handleApprove}>Approve Proof</Button>`,
+    render: () => <ButtonDemo />,
   },
   {
     slug: "calendar",
@@ -655,13 +1176,8 @@ export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
     category: "base",
     description: "Accessible Base UI paper checkbox with tactile check mark.",
     descriptionVi: "Ô đánh dấu bút chì có nhãn truy cập chuẩn Base UI.",
-    code: `<Checkbox defaultChecked label="Enable 180×180 Paper Grain" />`,
-    render: () => (
-      <div className="flex flex-wrap gap-4">
-        <Checkbox defaultChecked label="Paper Grain Tile" />
-        <Checkbox label="3mm Press Bleed" />
-      </div>
-    ),
+    code: `<Checkbox checked={grain} onCheckedChange={setGrain} label="Paper Grain Tile" />`,
+    render: () => <CheckboxDemo />,
   },
   {
     slug: "code-block",
@@ -770,26 +1286,7 @@ export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
     description: "Accessible Base UI editorial modal sheet with focus trap and ESC close.",
     descriptionVi: "Hộp thoại chuẩn Base UI kế thừa chất liệu giấy hiện tại.",
     code: `<Dialog><DialogTrigger>Open Dialog</DialogTrigger><DialogContent title="Press Proof">...</DialogContent></Dialog>`,
-    render: () => (
-      <Dialog>
-        <DialogTrigger className="folio-focus folio-press inline-flex h-9 items-center px-3.5 text-xs font-medium bg-[var(--folio-surface-alt)] border border-[var(--folio-border)] rounded-[var(--folio-radius)] cursor-pointer">
-          Open Print Dialog
-        </DialogTrigger>
-        <DialogContent
-          title="Confirm Press Proof"
-          description="Accessible modal sheet inheriting active material tokens."
-        >
-          <p className="text-sm text-[var(--folio-muted)] mb-4">
-            Ready to dispatch Issue #14 to the Risograph press room.
-          </p>
-          <div className="flex justify-end">
-            <DialogClose className="px-3 py-1.5 text-xs border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] cursor-pointer">
-              Close
-            </DialogClose>
-          </div>
-        </DialogContent>
-      </Dialog>
-    ),
+    render: () => <DialogDemo />,
   },
   {
     slug: "drawer",
@@ -809,19 +1306,7 @@ export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
     description: "Accessible Base UI press action dropdown menu.",
     descriptionVi: "Menu thao tác thả xuống chuẩn truy cập Base UI.",
     code: `<DropdownMenu><DropdownMenuTrigger>Actions</DropdownMenuTrigger><DropdownMenuContent>...</DropdownMenuContent></DropdownMenu>`,
-    render: () => (
-      <DropdownMenu>
-        <DropdownMenuTrigger className="folio-focus folio-press inline-flex h-9 items-center px-3.5 text-xs font-medium bg-[var(--folio-surface)] border border-[var(--folio-border)] rounded-[var(--folio-radius)] cursor-pointer">
-          Edition Actions ▾
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem>Duplicate Proof</DropdownMenuItem>
-          <DropdownMenuItem>Export PDF/X-4</DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem>Archive Issue</DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-    ),
+    render: () => <DropdownMenuDemo />,
   },
   {
     slug: "file-dropzone",
@@ -846,17 +1331,8 @@ export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
     category: "base",
     description: "Editorial field wrapper with label, catalog code, margin hint, and errata error state.",
     descriptionVi: "Khung nhãn biểu mẫu kèm mã danh mục, ghi chú và cảnh báo lỗi.",
-    code: `<FormField label="Publication ISSN" catalogTag="FIELD-01" required hint="Format: 1234-567X"><Input /></FormField>`,
-    render: () => (
-      <FormField
-        label="Publication ISSN"
-        catalogTag="CAT-01"
-        required
-        hint="Printed on the lower colophon rule of every broadsheet."
-      >
-        <Input defaultValue="2984-140X" />
-      </FormField>
-    ),
+    code: `<FormField label="Publication ISSN" catalogTag="CAT-01" required error={error}>\n  <Input value={issn} onChange={(e) => setIssn(e.target.value)} />\n</FormField>`,
+    render: () => <FormFieldDemo />,
   },
   {
     slug: "hold-button",
@@ -911,13 +1387,8 @@ export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
     aliases: ["text-field", "textfield", "form-input"],
     description: "Paper & ruled-notebook text input field.",
     descriptionVi: "Ô nhập liệu tiêu chuẩn và kiểu dòng kẻ sổ tay Midori.",
-    code: `<Input variant="ruled" placeholder="Headline..." />`,
-    render: () => (
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <Input placeholder="Standard archival input..." />
-        <Input variant="ruled" placeholder="Ruled notebook line..." />
-      </div>
-    ),
+    code: `<Input variant="ruled" value={headline} onChange={(e) => setHeadline(e.target.value)} />`,
+    render: () => <InputDemo />,
   },
   {
     slug: "input-group",
@@ -965,7 +1436,7 @@ export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
     category: "base",
     description: "Six-cell press verification & publication code input with paste and arrow navigation.",
     descriptionVi: "6 ô nhập mã xuất bản hỗ trợ dán nhanh và tự chuyển ô.",
-    code: `<OtpInput length={6} onComplete={(code) => console.log(code)} />`,
+    code: `<OtpInput length={6} value={code} onValueChange={setCode} />`,
     render: () => <OtpDemo />,
   },
   {
@@ -1011,8 +1482,8 @@ export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
     category: "base",
     description: "Editorial progress rule with optional label and tabular readout.",
     descriptionVi: "Thanh tiến trình xuất bản kèm nhãn tỷ lệ phần trăm.",
-    code: `<Progress value={76} label="Press Run Progress" showValue />`,
-    render: () => <Progress value={76} label="Press Run Progress" showValue />,
+    code: `<Progress value={pct} label="Press Run Progress" showValue />`,
+    render: () => <ProgressDemo />,
   },
   {
     slug: "radio-group",
@@ -1021,13 +1492,8 @@ export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
     category: "base",
     description: "Accessible Base UI editorial option selector.",
     descriptionVi: "Nhóm lựa chọn đơn kiểu phiếu đăng ký báo in.",
-    code: `<RadioGroup defaultValue="first"><RadioItem value="first" label="First Edition" /></RadioGroup>`,
-    render: () => (
-      <RadioGroup defaultValue="first">
-        <RadioItem value="first" label="First Edition (Numbered)" description="Signed & wax-sealed" />
-        <RadioItem value="open" label="Open Print Run" />
-      </RadioGroup>
-    ),
+    code: `<RadioGroup value={edition} onValueChange={setEdition}><RadioItem value="first" label="First Edition" /></RadioGroup>`,
+    render: () => <RadioGroupDemo />,
   },
   {
     slug: "resizable",
@@ -1134,24 +1600,7 @@ export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
     description: "Slide-out editorial folio panel powered by Base UI Dialog.",
     descriptionVi: "Bảng trượt từ cạnh màn hình dùng Base UI Dialog.",
     code: `<Sheet><SheetTrigger>Open Sheet</SheetTrigger><SheetContent title="Notes">...</SheetContent></Sheet>`,
-    render: () => (
-      <Sheet>
-        <SheetTrigger className="folio-focus folio-press inline-flex h-9 items-center px-3.5 text-xs font-medium bg-[var(--folio-surface)] border border-[var(--folio-border)] rounded-[var(--folio-radius)] cursor-pointer">
-          Open Editorial Sheet →
-        </SheetTrigger>
-        <SheetContent
-          title="Issue #14 Press Notes"
-          description="Slide-over reference sheet with accessible focus management."
-        >
-          <p className="text-sm text-[var(--folio-muted)] mb-4">
-            Inspect ink densities, paper stocks, and bibliography notes without leaving your spread.
-          </p>
-          <SheetClose className="px-3 py-1.5 text-xs border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] cursor-pointer">
-            Done
-          </SheetClose>
-        </SheetContent>
-      </Sheet>
-    ),
+    render: () => <SheetDemo />,
   },
   {
     slug: "skeleton",
@@ -1203,13 +1652,8 @@ export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
     category: "base",
     description: "Accessible Base UI binary toggle switch.",
     descriptionVi: "Công tắc bật/tắt hiệu ứng in ấn.",
-    code: `<Switch defaultChecked label="Soy Overprint" />`,
-    render: () => (
-      <div className="flex flex-wrap gap-4">
-        <Switch defaultChecked label="Soy Overprint" />
-        <Switch label="Draft Watermark" />
-      </div>
-    ),
+    code: `<Switch checked={overprint} onCheckedChange={setOverprint} label="Soy Overprint" />`,
+    render: () => <SwitchDemo />,
   },
   {
     slug: "table",
@@ -1315,14 +1759,8 @@ export const FOUNDATION_AND_BASE_DEMOS: ShowcaseEntry[] = [
     category: "base",
     description: "Accessible Base UI typography & layout toggle group.",
     descriptionVi: "Nhóm nút chọn kiểu chữ hoặc chế độ trình bày.",
-    code: `<ToggleGroup defaultValue={["serif"]}><ToggleGroupItem value="serif">Serif</ToggleGroupItem></ToggleGroup>`,
-    render: () => (
-      <ToggleGroup defaultValue={["serif"]}>
-        <ToggleGroupItem value="serif">Serif</ToggleGroupItem>
-        <ToggleGroupItem value="sans">Sans</ToggleGroupItem>
-        <ToggleGroupItem value="mono">Mono</ToggleGroupItem>
-      </ToggleGroup>
-    ),
+    code: `<ToggleGroup value={voices} onValueChange={setVoices}><ToggleGroupItem value="serif">Serif</ToggleGroupItem></ToggleGroup>`,
+    render: () => <ToggleGroupDemo />,
   },
   {
     slug: "tooltip",

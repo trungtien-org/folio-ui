@@ -54,6 +54,9 @@ describe("Wave 7 editorial publishing components", () => {
     );
 
     const refBtn = screen.getByRole("button", { name: "Footnote 1" });
+    // Regression guard: Tailwind v4 sets sup { line-height: 0 }, so FootnoteRef button must stay inline-flex with explicit line-height/padding
+    expect(refBtn.className).toContain("inline-flex");
+    expect(refBtn.className).toContain("leading-none");
     expect(refBtn.getAttribute("aria-expanded")).toBe("false");
     fireEvent.click(refBtn);
     expect(refBtn.getAttribute("aria-expanded")).toBe("true");

@@ -1,9 +1,11 @@
+import * as React from "react";
 import {
   AiAgentCard,
   AppShell,
   AudioArticlePlayer,
   AuthCard,
   Badge,
+  Button,
   ControlCenter,
   DataFlow,
   DataTable,
@@ -48,6 +50,118 @@ const SAMPLE_LEDGER: PressLedgerRow[] = [
   { id: "r5", issue: "Zine · Paper Craft", material: "Kraft 160gsm", copies: 400, status: "Binding" },
   { id: "r6", issue: "Index · Type Foundry", material: "Cotton 140gsm", copies: 650, status: "Published" },
 ];
+
+function ExportPanelDemo() {
+  const [payload, setPayload] = React.useState<{
+    filename: string;
+    mime: string;
+    content: string;
+    note?: string;
+  } | null>(null);
+
+  const handleExport = (cfg: { format: "PDF" | "PNG" | "JSX" | "JSON"; paper: string; dpi: number; cropMarks: boolean }) => {
+    const base = "meridian-issue-07";
+    if (cfg.format === "JSON") {
+      setPayload({
+        filename: `${base}.json`,
+        mime: "application/json",
+        content: JSON.stringify({ publication: base, ...cfg }, null, 2),
+      });
+    } else if (cfg.format === "JSX") {
+      setPayload({
+        filename: `${base}.tsx`,
+        mime: "text/plain",
+        content: `<PrintPreview title="${base}" bleedMm={${cfg.cropMarks ? 3 : 0}} defaultCropMarks={${cfg.cropMarks}}>\n  {/* ${cfg.paper} · ${cfg.dpi} DPI */}\n</PrintPreview>`,
+      });
+    } else {
+      setPayload({
+        filename: `${base}.${cfg.format.toLowerCase()}`,
+        mime: "text/plain",
+        content: `Local spec prepared for ${cfg.format}: ${cfg.paper} @ ${cfg.dpi} DPI (cropMarks=${cfg.cropMarks}).`,
+        note: "Use PrintPreview for browser @page PDF printing or RisographDuotoneCanvas for real PNG download.",
+      });
+    }
+  };
+
+  const downloadBlob = () => {
+    if (!payload) return;
+    const blob = new Blob([payload.content], { type: payload.mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = payload.filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div className="space-y-3">
+      <ExportPanel filename="meridian-issue-07" onExport={handleExport} />
+      {payload && (
+        <div role="status" className="folio-well p-3 space-y-2 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 folio-font-mono text-[11px]">
+            <span className="font-semibold text-[var(--folio-fg)]">Generated: {payload.filename}</span>
+            <div className="flex items-center gap-2">
+              {(payload.filename.endsWith(".json") || payload.filename.endsWith(".tsx")) && (
+                <Button size="sm" variant="outline" onClick={downloadBlob}>
+                  Download file
+                </Button>
+              )}
+              <button
+                type="button"
+                onClick={() => setPayload(null)}
+                className="folio-focus text-[var(--folio-accent)] hover:underline bg-transparent border-0 p-0 cursor-pointer"
+              >
+                Clear
+              </button>
+            </div>
+          </div>
+          <pre className="m-0 p-2 bg-[var(--folio-surface)] border border-[var(--folio-rule)] folio-font-mono text-[11px] overflow-x-auto">
+            {payload.content}
+          </pre>
+          {payload.note && <p className="m-0 text-[11px] text-[var(--folio-muted)]">{payload.note}</p>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function AuthCardDemo() {
+  const [lastAuth, setLastAuth] = React.useState<string | null>(null);
+  return (
+    <div className="flex flex-col items-center gap-2.5">
+      <AuthCard onAuthenticate={(p) => setLastAuth(`${p.mode === "signin" ? "Signed in" : "Issued card"} for ${p.email} (local demo only)`)} />
+      <p role="status" className="m-0 folio-font-mono text-[11px] text-[var(--folio-muted)] text-center">
+        {lastAuth ?? "Local UI demo only — synthetic reader state, no credentials transmitted."}
+      </p>
+    </div>
+  );
+}
+
+function PricingTableDemo() {
+  const [picked, setPicked] = React.useState<string | null>(null);
+  return (
+    <div className="space-y-3">
+      <PricingTable
+        onSelectTier={(tier, billing) =>
+          setPicked(`Selected "${tier.name}" (${billing}, $${billing === "annual" ? tier.annual : tier.monthly}/mo) — local demo only, no payment processed.`)
+        }
+      />
+      {picked && (
+        <div role="status" className="folio-well px-3 py-2 flex flex-wrap items-center justify-between gap-2 folio-font-mono text-xs text-[var(--folio-fg)]">
+          <span>{picked}</span>
+          <button
+            type="button"
+            onClick={() => setPicked(null)}
+            className="folio-focus text-[var(--folio-accent)] hover:underline bg-transparent border-0 p-0 cursor-pointer"
+          >
+            Reset
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export const APP_BLOCKS_DEMOS: ShowcaseEntry[] = [
   // ================= DATA & OPS (8) =================
@@ -271,8 +385,8 @@ export const APP_BLOCKS_DEMOS: ShowcaseEntry[] = [
     category: "workspace",
     description: "Print & source export slip supporting PDF, PNG, JSX, and JSON with stock, DPI, and crop marks.",
     descriptionVi: "Bảng tùy chọn xuất tệp PDF, PNG, JSX, JSON kèm khổ giấy và độ phân giải DPI.",
-    code: `<ExportPanel filename="meridian-issue-14" />`,
-    render: () => <ExportPanel />,
+    code: `<ExportPanel filename="meridian-issue-07" onExport={handleExport} />`,
+    render: () => <ExportPanelDemo />,
   },
   {
     slug: "palette-picker",
@@ -314,8 +428,8 @@ export const APP_BLOCKS_DEMOS: ShowcaseEntry[] = [
     description: "Subscription & SaaS pricing table with Monthly/Annual toggle and highlighted Patron tier.",
     descriptionVi: "Bảng giá gói đọc báo / SaaS chuyển đổi Tháng/Năm nổi bật gói ấn phẩm in.",
     wide: true,
-    code: `<PricingTable />`,
-    render: () => <PricingTable />,
+    code: `<PricingTable onSelectTier={handleSelect} />`,
+    render: () => <PricingTableDemo />,
   },
   {
     slug: "marketing-showcase",
@@ -346,12 +460,8 @@ export const APP_BLOCKS_DEMOS: ShowcaseEntry[] = [
     category: "saas-delight",
     description: "Archival reader borrower card with Sign In / Issue Card toggle and stamp verification.",
     descriptionVi: "Thẻ đăng nhập / cấp thẻ thư viện độc giả có số hiệu lưu trữ.",
-    code: `<AuthCard publication="MERIDIAN ARCHIVE LIBRARY" />`,
-    render: () => (
-      <div className="flex justify-center">
-        <AuthCard />
-      </div>
-    ),
+    code: `<AuthCard publication="MERIDIAN ARCHIVE LIBRARY" onAuthenticate={handleAuth} />`,
+    render: () => <AuthCardDemo />,
   },
   {
     slug: "weather-almanac",

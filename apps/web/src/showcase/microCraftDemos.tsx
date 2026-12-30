@@ -345,6 +345,55 @@ function FloatingActionBarDemo({ locale }: { locale: Locale }) {
   );
 }
 
+function EmptyStateDemo({ locale }: { locale: Locale }) {
+  const isVi = locale === "vi";
+  const [restored, setRestored] = React.useState(false);
+
+  if (restored) {
+    return (
+      <div className="space-y-2.5">
+        <div className="flex items-center justify-between gap-2 folio-font-mono text-[11px] text-[var(--folio-muted)]">
+          <span role="status">
+            {isVi ? "Đã khôi phục 2 bản in mẫu" : "Restored 2 sample proofs"}
+          </span>
+          <Button size="sm" variant="outline" onClick={() => setRestored(false)}>
+            {isVi ? "Xóa về trạng thái rỗng" : "Clear to empty"}
+          </Button>
+        </div>
+        <ul className="divide-y divide-[var(--folio-rule)] border-y border-[var(--folio-rule)] text-xs list-none p-0 m-0">
+          <li className="py-2 flex justify-between">
+            <span className="font-medium text-[var(--folio-fg)]">Issue 07 · Risograph Cover</span>
+            <span className="folio-font-mono text-[var(--folio-muted)]">140gsm</span>
+          </li>
+          <li className="py-2 flex justify-between">
+            <span className="font-medium text-[var(--folio-fg)]">Broadsheet · Type Specimen</span>
+            <span className="folio-font-mono text-[var(--folio-muted)]">90gsm</span>
+          </li>
+        </ul>
+      </div>
+    );
+  }
+
+  return (
+    <EmptyState
+      compact
+      icon={<MagnifierIcon size={20} />}
+      kicker={isVi ? "FOLIO 00 · TRANG TRẮNG" : "FOLIO 00 · BLANK PROOF"}
+      title={isVi ? "Chưa có bản in nào khớp bộ lọc" : "No print proofs match this filter"}
+      description={
+        isVi
+          ? "Thử đặt lại từ khóa hoặc chọn lại chất liệu giấy."
+          : "Reset your search terms or switch paper material."
+      }
+      action={
+        <Button size="sm" variant="outline" onClick={() => setRestored(true)}>
+          {isVi ? "Đặt lại bộ lọc" : "Reset filters"}
+        </Button>
+      }
+    />
+  );
+}
+
 export const MICRO_CRAFT_DEMOS: readonly ShowcaseEntry[] = [
   {
     slug: "segmented-control",
@@ -526,27 +575,7 @@ export const MICRO_CRAFT_DEMOS: readonly ShowcaseEntry[] = [
   title="No print proofs match this filter"
   action={<Button size="sm">Reset filters</Button>}
 />`,
-    render: (locale) => {
-      const isVi = locale === "vi";
-      return (
-        <EmptyState
-          compact
-          icon={<MagnifierIcon size={20} />}
-          kicker={isVi ? "FOLIO 00 · TRANG TRẮNG" : "FOLIO 00 · BLANK PROOF"}
-          title={isVi ? "Chưa có bản in nào khớp bộ lọc" : "No print proofs match this filter"}
-          description={
-            isVi
-              ? "Thử đặt lại từ khóa hoặc chọn lại chất liệu giấy."
-              : "Reset your search terms or switch paper material."
-          }
-          action={
-            <Button size="sm" variant="outline">
-              {isVi ? "Đặt lại bộ lọc" : "Reset filters"}
-            </Button>
-          }
-        />
-      );
-    },
+    render: (locale) => <EmptyStateDemo locale={locale} />,
   },
   {
     slug: "floating-action-bar",
