@@ -33,7 +33,7 @@
 
 <br />
 
-![Folio UI v2.3.0 — Risograph Light Press Front with Live 3-Drum Halftone Separation](./docs/screenshots/risograph-light.png)
+![Folio UI v2.4.0 — Risograph Light Press Front with Live 3-Drum Halftone Separation](./docs/screenshots/risograph-light.png)
 
 </div>
 
@@ -52,12 +52,24 @@ Digital interfaces do not have to feel like sterile glass — and tactile nostal
 
 ---
 
-## Visual Showcase (`v2.3.0`)
+## Visual Showcase (`v2.4.0`)
 
 ### Five Distinct Physical Print Artifacts (`01–05`) — One Unified API
-![Folio UI v2.3.0 — Five Physical Print Artifacts Side by Side](./docs/screenshots/five-materials-row.png)
+![Folio UI v2.4.0 — Five Physical Print Artifacts Side by Side](./docs/screenshots/five-materials-row.png)
 
-### Notebook, Blueprint & Zine Material Craft (`v2.3.0` Competitor-Study Polish)
+### 12 Tactile Editorial Micro-Components (`v2.4.0` Workbench & Catalog)
+<table>
+  <tr>
+    <td><img src="./docs/screenshots/micro-craft-workbench.png" alt="Editorial Micro-Craft Workbench showing all 12 new v2.4.0 tactile micro-components working together with FloatingActionBar" /></td>
+    <td><img src="./docs/screenshots/micro-craft-catalog.png" alt="Micro-Craft Catalog showing all 12 new print and editorial micro-components live in Vietnamese" /></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Editorial Micro-Craft Workbench (<code>v2.4.0</code>)</strong> — <code>SegmentedControl</code>, <code>InlineEdit</code>, <code>EditionStepper</code>, <code>InkStatusDot</code>, <code>AvatarGroup</code>, <code>EditorialRating</code>, <code>InkSparkline</code>, <code>InkMeter</code>, <code>CopyField</code>, <code>MarginCallout</code> &amp; <code>FloatingActionBar</code></td>
+    <td align="center"><strong>12 Micro-Craft Components (VI)</strong> — Live interactive specimens with 1-click <code>CopyField</code> shadcn install, inline JSX drawer &amp; <code>EmptyState</code></td>
+  </tr>
+</table>
+
+### Notebook, Blueprint & Zine Material Craft (`v2.4.0` Visual-Craft Overhaul)
 <table>
   <tr>
     <td><img src="./docs/screenshots/notebook-catalog.png" alt="Notebook Light VI Catalog with 24px dot-grid, red margin rule, striped washi tape, and Hobonichi right-edge index tabs" /></td>
@@ -80,11 +92,11 @@ Digital interfaces do not have to feel like sterile glass — and tactile nostal
 ### Dedicated `/docs/:slug` Reference & Interactive 2-Drum Risograph Print Studio
 <table>
   <tr>
-    <td><img src="./docs/screenshots/docs-stamp-button.png" alt="/docs/stamp-button detail documentation page with 5-material live preview, shadcn install command, and registry spec" /></td>
+    <td><img src="./docs/screenshots/docs-segmented-control.png" alt="/docs/segmented-control detail documentation page with 5-material SegmentedControl preview, CopyField install commands, and auto-extracted TS Props" /></td>
     <td><img src="./docs/screenshots/print-studio-template.png" alt="TemplatePrintStudioPortfolio with 2-drum pass inspector, LPI screen pitch selector, registration marks, 3-tile press dossier, and stamp approval" /></td>
   </tr>
   <tr>
-    <td align="center"><strong><code>/docs/stamp-button</code> (118 Detail Pages)</strong> — Live 5-material × Light/Dark preview, one-click <code>shadcn</code> install &amp; auto-extracted TS Props</td>
+    <td align="center"><strong><code>/docs/segmented-control</code> (118 Detail Pages)</strong> — Live 5-material × Light/Dark preview, one-click <code>CopyField</code> install &amp; auto-extracted TS Props</td>
     <td align="center"><strong>2-Drum Risograph Press Room (<code>template-print-studio</code>)</strong> — Peel apart Drum 1 / Drum 2 / Overprint, tune 85/65/45 LPI, price runs across 3 paper stocks</td>
   </tr>
 </table>
