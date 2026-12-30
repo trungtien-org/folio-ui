@@ -106,7 +106,7 @@ function EditorialMicroCraftWorkbench({ locale }: { locale: Locale }) {
             </div>
 
             <div className="space-y-1.5">
-              <span className="folio-font-mono text-[11px] uppercase tracking-wider text-[var(--folio-muted)]">
+              <span className="block mb-1 folio-font-mono text-[11px] uppercase tracking-wider text-[var(--folio-muted)]">
                 {isVi ? "Nhấn tiêu đề để sửa tại chỗ" : "Click headline to edit inline"}
               </span>
               <InlineEdit

@@ -260,7 +260,8 @@ export function ComponentDetailPage({
                       rel="noreferrer"
                       className="folio-focus text-[var(--folio-accent)] hover:underline break-all"
                     >
-                      {`${REGISTRY_BASE}/${item.slug}.json ↗`}
+                      {`${REGISTRY_BASE}/`}
+                      <span className="whitespace-nowrap">{`${item.slug}.json\u00A0↗`}</span>
                     </a>
                   </dd>
                 </div>

@@ -33,6 +33,15 @@ export function Navbar({ route, onNavigatePath, locale, onLocaleChange }: Navbar
   const { theme, setTheme, mode, toggleMode, paperGrain, setPaperGrain, sound, setSound, playSound } =
     useFolio();
   const [mobileOpen, setMobileOpen] = React.useState(false);
+  const materialBtnRefs = React.useRef<Partial<Record<FolioTheme, HTMLButtonElement | null>>>({});
+
+  React.useEffect(() => {
+    if (typeof window === "undefined") return;
+    const activeBtn = materialBtnRefs.current[theme];
+    if (activeBtn && typeof activeBtn.scrollIntoView === "function") {
+      activeBtn.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "instant" });
+    }
+  }, [theme]);
 
   const handleMaterial = (next: FolioTheme) => {
     setTheme(next);
@@ -217,6 +226,9 @@ export function Navbar({ route, onNavigatePath, locale, onLocaleChange }: Navbar
               return (
                 <button
                   key={item.id}
+                  ref={(el) => {
+                    materialBtnRefs.current[item.id] = el;
+                  }}
                   type="button"
                   onClick={() => handleMaterial(item.id)}
                   aria-pressed={active}
