@@ -812,6 +812,12 @@
       },
       {
         "interfaceName": "CodeBlockProps",
+        "name": "errorLabel",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "CodeBlockProps",
         "name": "wrapLabel",
         "required": false,
         "type": "string"
@@ -1028,6 +1034,12 @@
       },
       {
         "interfaceName": "CopyFieldProps",
+        "name": "errorLabel",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "CopyFieldProps",
         "name": "compact",
         "required": false,
         "type": "boolean"
@@ -1037,6 +1049,12 @@
         "name": "onCopied",
         "required": false,
         "type": "(value: string) => void"
+      },
+      {
+        "interfaceName": "CopyFieldProps",
+        "name": "onCopyError",
+        "required": false,
+        "type": "(error: unknown) => void"
       },
       {
         "interfaceName": "CopyFieldProps",

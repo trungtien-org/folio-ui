@@ -1,5 +1,14 @@
 import "@testing-library/jest-dom/vitest";
 
+// Minimal execCommand stub for jsdom copy fallback tests
+if (typeof document !== "undefined" && typeof document.execCommand !== "function") {
+  Object.defineProperty(document, "execCommand", {
+    configurable: true,
+    writable: true,
+    value: () => true,
+  });
+}
+
 // Minimal canvas mock for jsdom when RisographDuotoneCanvas mounts in tests
 if (typeof HTMLCanvasElement !== "undefined") {
   Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {

@@ -32,14 +32,255 @@ import {
   useFolio,
   type FolioTheme,
 } from "@trungtien-org/folio-ui";
-import { EditorialPrintPlate } from "../components/EditorialPrintPlate";
+import { EditorialPrintPlate, type PrintPlateVariant } from "../components/EditorialPrintPlate";
 import { COPY, type Locale, type RouteId } from "../i18n/translations";
 import { getCatalogBreakdown, rankCatalogItems } from "../lib/catalog-search";
 import { hrefForPath, isModifiedClick } from "../lib/router";
 import { SHOWCASE_ITEMS } from "../showcase";
 
 type ReadingView = "spread" | "proof" | "cover";
-type EssayChapter = 1 | 2 | 3;
+type ArticleSlug = "paper-ink" | "vietnamese-diacritics" | "prepress-proofing";
+
+interface IssueArticle {
+  slug: ArticleSlug;
+  pageStart: string;
+  pageRange: string;
+  progressPct: number;
+  plateVariant: PrintPlateVariant;
+  plateLabelEn: string;
+  plateLabelVi: string;
+  plateAriaEn: string;
+  plateAriaVi: string;
+  sectionEn: string;
+  sectionVi: string;
+  headlineEn: string;
+  headlineVi: string;
+  standfirstEn: string;
+  standfirstVi: string;
+  tocNoteEn: string;
+  tocNoteVi: string;
+  author: { name: string; roleEn: string; roleVi: string };
+  coAuthors?: string[];
+  locationEn: string;
+  locationVi: string;
+  date: string;
+  readingTimeEn: string;
+  readingTimeVi: string;
+  leadEn: string;
+  leadVi: string;
+  bodyEn: string;
+  bodyVi: string;
+  quoteEn: string;
+  quoteVi: string;
+  quoteByEn: string;
+  quoteByVi: string;
+  fn1En: string;
+  fn1Vi: string;
+  fn1Source: string;
+  fn2En: string;
+  fn2Vi: string;
+  fn2Source: string;
+}
+
+const ISSUE_ARTICLES: readonly IssueArticle[] = [
+  {
+    slug: "paper-ink",
+    pageStart: "04",
+    pageRange: "04–07",
+    progressPct: 34,
+    plateVariant: "desk",
+    plateLabelEn: "Plate I — Printmaker’s desk, open folio & botanical branch",
+    plateLabelVi: "Bản in I — Bàn chế bản, trang sách mở và cành lá khắc in",
+    plateAriaEn: "Original two-color print illustration of an open bound book, botanical branch, ceramic inkwell, and halftone sun",
+    plateAriaVi: "Minh họa in hai màu nguyên bản vẽ trang sách mở, cành lá, lọ mực gốm và mặt trời chấm halftone",
+    sectionEn: "Lead Essay · Paper & Software",
+    sectionVi: "Bài Chủ Lực · Giấy & Phần Mềm",
+    headlineEn: "Paper That Remembers Ink",
+    headlineVi: "Giấy Giữ Mực",
+    standfirstEn:
+      "Uncoated cotton fibers, crisp hairline rules, and unhurried typographic measure turn web interfaces into publications worth reading.",
+    standfirstVi:
+      "Thớ cotton không tráng phủ, đường kẻ mảnh tiết chế và nhịp chữ chuẩn mực biến giao diện web thành một ấn phẩm thực sự đáng đọc.",
+    tocNoteEn: "Uncoated stock, halftone plates & calm reading grounds",
+    tocNoteVi: "Thớ giấy không tráng phủ & bề mặt đọc yên tĩnh",
+    author: { name: "Minh Anh", roleEn: "Editorial Desk", roleVi: "Ban Biên Tập" },
+    coAuthors: ["Quốc Bảo"],
+    locationEn: "Saigon",
+    locationVi: "Sài Gòn",
+    date: "30 Dec 2026",
+    readingTimeEn: "6 min read",
+    readingTimeVi: "6 phút đọc",
+    leadEn:
+      "When ink meets uncoated cotton paper, light softens instead of glaring back. Digital interfaces rarely borrow that restraint: they stack glossy shadows, tiny counters, and decorative boxes until the text disappears behind its own chrome.",
+    leadVi:
+      "Khi mực chạm lên giấy cotton không tráng phủ, ánh sáng dịu đi thay vì hắt chói vào mắt người đọc. Phần mềm hiếm khi giữ được sự điềm tĩnh ấy: hết viền hộp, nhãn đếm rồi bóng đổ chồng lên nhau đến khi nội dung chính mờ nhạt.",
+    bodyEn:
+      "In a printed periodical, paper texture belongs to the plate and the margin, never competing with the line of type. Separating a calm reading ground from focal print plates lets a single paragraph hold the room.",
+    bodyVi:
+      "Trong một ấn phẩm in chỉn chu, kết cấu giấy và chấm halftone thuộc về bản minh họa chứ không bao giờ tranh chấp với dòng chữ. Tách nền đọc tĩnh tại khỏi khung in mẫu giúp mỗi đoạn văn tự có trọng lượng.",
+    quoteEn:
+      "Generous unprinted space is not emptiness; it is the structure that lets typography breathe.",
+    quoteVi:
+      "Khoảng trắng chưa in mực không phải chỗ thừa; đó là khung xương để con chữ có nhịp thở.",
+    quoteByEn: "Editorial Notes · Issue 07",
+    quoteByVi: "Ghi Chép Biên Tập · Số 07",
+    fn1En:
+      "Folio separates calm reading surfaces (.folio-reading-surface) from tactile material plates (.folio-paper) across all 5 stocks.",
+    fn1Vi:
+      "Folio tách nền đọc yên tĩnh (.folio-reading-surface) khỏi bề mặt chất liệu (.folio-paper) trên cả 5 loại giấy.",
+    fn1Source: "Folio Typesetting Manual, p. 12",
+    fn2En:
+      "Tiled 180×180 SVG fractalNoise paper grain avoids live viewport filters and keeps scrolling smooth.",
+    fn2Vi:
+      "Hạt giấy SVG fractalNoise 180×180 lặp tile tránh bộ lọc nặng toàn khung nhìn, giữ cuộn trang mượt.",
+    fn2Source: "Paper Surface Engineering Note",
+  },
+  {
+    slug: "vietnamese-diacritics",
+    pageStart: "08",
+    pageRange: "08–11",
+    progressPct: 68,
+    plateVariant: "type",
+    plateLabelEn: "Plate II — Diacritic stack anatomy on Fraunces & Source Serif 4",
+    plateLabelVi: "Bản in II — Giải phẫu tầng dấu tiếng Việt trên Fraunces & Source Serif 4",
+    plateAriaEn: "Original two-color typography specimen plate showing Vietnamese letter Ế with ascender and baseline drafting rules",
+    plateAriaVi: "Minh họa in hai màu giải phẫu chữ Ế tiếng Việt kèm thước đường chân chữ và vùng dấu thanh",
+    sectionEn: "Typography · Bilingual Measure",
+    sectionVi: "Nghệ Thuật Chữ · Nhịp Song Ngữ",
+    headlineEn: "Stacked Diacritics & Serif Measure",
+    headlineVi: "Tổ Hợp Dấu Tiếng Việt & Nhịp Chữ Serif",
+    standfirstEn:
+      "How ascender breathing room, open counters, and 1.80 leading let stacked Vietnamese marks read with classical calm beside Latin prose.",
+    standfirstVi:
+      "Khoảng thở phía trên chữ cái, nét mở và độ giãn dòng 1.80 giúp tổ hợp dấu xếp tầng tiếng Việt đọc lên thanh thản bên cạnh văn bản tiếng Anh.",
+    tocNoteEn: "Vietnamese diacritics (ế, ắ, ộ, ử) & bilingual type scale",
+    tocNoteVi: "Tổ hợp dấu xếp tầng (ế, ắ, ộ, ử) & thang cỡ chữ song ngữ",
+    author: { name: "Lan Chi", roleEn: "Type Director", roleVi: "Giám Đốc Chữ" },
+    locationEn: "Kyoto",
+    locationVi: "Kyoto",
+    date: "29 Dec 2026",
+    readingTimeEn: "5 min read",
+    readingTimeVi: "5 phút đọc",
+    leadEn:
+      "Vietnamese typesetting tests every serif family ruthlessly. Stacked marks such as ế, ắ, ộ, and ử demand generous ascender room, open counters, and line-height near 1.80 so adjacent lines never collide.",
+    leadVi:
+      "Tiếng Việt là phép thử khắt khe nhất của mọi bộ phông serif. Những tổ hợp dấu xếp tầng như ế, ắ, ộ, ử đòi hỏi khoảng không phía trên đủ thoáng và độ giãn dòng quanh 1.80 để các hàng chữ không bao giờ chạm nhau.",
+    bodyEn:
+      "Pairing Fraunces and Newsreader for display headlines with Source Serif 4 for long prose and Be Vietnam Pro for interface controls keeps bilingual editions balanced without slipping into cramped monospace captions.",
+    bodyVi:
+      "Kết hợp Fraunces và Newsreader cho tiêu đề lớn, Source Serif 4 cho văn bản dài và Be Vietnam Pro cho điều khiển giao diện giúp ấn bản song ngữ cân đối mà không sa vào chữ kỹ thuật nhỏ li ti.",
+    quoteEn:
+      "A bilingual type scale succeeds when Vietnamese diacritics read with the same stillness as Latin prose.",
+    quoteVi:
+      "Một bộ chữ song ngữ chỉ thành công khi dấu thanh tiếng Việt đọc lên thanh thản như chính văn bản gốc.",
+    quoteByEn: "Type Specimen Desk · Kyoto",
+    quoteByVi: "Ban Chữ & Giấy · Kyoto",
+    fn1En:
+      "Body measure stays within 60–68 characters with programmatic contrast verified across all 10 light/dark palettes.",
+    fn1Vi:
+      "Độ rộng dòng đọc giữ trong khoảng 60–68 ký tự với độ tương phản nền/chữ được đo tự động trên cả 10 bảng màu.",
+    fn1Source: "Bilingual Type Ledger, 2026",
+    fn2En:
+      "All four typefaces (Fraunces, Newsreader, Source Serif 4, Be Vietnam Pro) ship full Vietnamese Unicode diacritics.",
+    fn2Vi:
+      "Cả 4 phông chữ đều hỗ trợ đầy đủ tổ hợp dấu tiếng Việt chuẩn Unicode.",
+    fn2Source: "Foundry Specimen Sheet #08",
+  },
+  {
+    slug: "prepress-proofing",
+    pageStart: "12",
+    pageRange: "12–15",
+    progressPct: 100,
+    plateVariant: "prepress",
+    plateLabelEn: "Plate III — Trim crop marks, 3mm outer bleed & safe-area geometry",
+    plateLabelVi: "Bản in III — Dấu cắt xén trim, tràn lề ngoài 3mm và vùng an toàn",
+    plateAriaEn: "Original two-color prepress imposition plate showing trim box, corner crop marks, hatched outer bleed, and safe area",
+    plateAriaVi: "Minh họa in hai màu mô tả khung cắt xén trim, 4 dấu cắt góc, vùng tràn lề bleed và khung an toàn safe area",
+    sectionEn: "Prepress · Scoped @page Print",
+    sectionVi: "Chế Bản · In Cô Lập @page",
+    headlineEn: "Prepress Proofing in the Browser",
+    headlineVi: "Duyệt Bản In & Cắt Xén Trên Trình Duyệt",
+    standfirstEn:
+      "Real paper ratios (A5, A4, Letter, Broadsheet), outer bleed separated cleanly from inner safe margins, and isolated @page browser proofs.",
+    standfirstVi:
+      "Tỉ lệ khổ giấy thực (A5, A4, Letter, Broadsheet), tách bạch vùng bleed ngoài mép cắt với safe area bên trong và in cô lập đúng tờ duyệt.",
+    tocNoteEn: "A5–Broadsheet ratios · 0/3/6mm bleed · isolated @page PDF",
+    tocNoteVi: "Khổ A5–Báo lớn · Bleed 0/3/6mm · In cô lập @page",
+    author: { name: "Hải Đăng", roleEn: "Prepress Engineer", roleVi: "Kỹ Sư Chế Bản" },
+    coAuthors: ["Minh Anh"],
+    locationEn: "Saigon",
+    locationVi: "Sài Gòn",
+    date: "28 Dec 2026",
+    readingTimeEn: "4 min read",
+    readingTimeVi: "4 phút đọc",
+    leadEn:
+      "Most web print stylesheets accidentally dump navigation bars, sidebars, and trailing blank pages into the printer dialog. True prepress proofing isolates the proof sheet into a dedicated @page size matching paper trim plus outer bleed.",
+    leadVi:
+      "Hầu hết bảng kiểu in web vô tình kéo cả thanh điều hướng, cột phụ và trang trắng thừa vào hộp thoại in. Duyệt bản in chuẩn phải cô lập duy nhất tờ bông vào đúng khổ @page gồm kích thước cắt cộng thêm vùng tràn lề.",
+    bodyEn:
+      "Switch the press stock mid-article and open Press Proof below: only this active article enters the isolated print portal, preserving true millimeter aspect ratios and grayscale contrast checks while keeping the host web app untouched after print.",
+    bodyVi:
+      "Hãy thử đổi chất liệu giữa bài rồi mở tab Duyệt bản in phía dưới: duy nhất bài đang đọc đi vào portal in cô lập, giữ đúng tỉ lệ milimét và kiểm tra đen trắng, rồi dọn sạch hoàn toàn sau sự kiện afterprint.",
+    quoteEn:
+      "What leaves the print portal should be the manuscript alone—never the website chrome around it.",
+    quoteVi:
+      "Thứ đi ra khỏi bản in thử chỉ nên là chính bài viết—tuyệt đối không dính khung điều hướng của trang web.",
+    quoteByEn: "Prepress Bench · Saigon",
+    quoteByVi: "Xưởng Chế Bản · Sài Gòn",
+    fn1En:
+      "Outer bleed (0, 3, or 6mm) expands outside the trim crop marks while inner safe area (8mm) keeps type away from the guillotine.",
+    fn1Vi:
+      "Vùng bleed (0, 3 hoặc 6mm) mở rộng ra ngoài dấu cắt trim trong khi safe area (8mm) giữ chữ cách xa lưỡi dao xén.",
+    fn1Source: "Folio PrintPreview Specification",
+    fn2En:
+      "Browser CSS @page produces RGB or grayscale proofs—never claiming CMYK ink separation or industrial PDF/X-4 output.",
+    fn2Vi:
+      "CSS @page trên trình duyệt xuất bản duyệt RGB hoặc đen trắng, không giả danh tách màu công nghiệp CMYK / PDF/X-4.",
+    fn2Source: "Browser Print Scope Disclosure",
+  },
+];
+
+const VALID_ARTICLES = new Set<ArticleSlug>([
+  "paper-ink",
+  "vietnamese-diacritics",
+  "prepress-proofing",
+]);
+const VALID_VIEWS = new Set<ReadingView>(["spread", "proof", "cover"]);
+
+function readArticleStateFromUrl(): { article: ArticleSlug; view: ReadingView } {
+  if (typeof window === "undefined") {
+    return { article: "paper-ink", view: "spread" };
+  }
+  const params = new URLSearchParams(window.location.search);
+  const rawArticle = params.get("article") as ArticleSlug | null;
+  const rawView = params.get("view") as ReadingView | null;
+  return {
+    article: rawArticle && VALID_ARTICLES.has(rawArticle) ? rawArticle : "paper-ink",
+    view: rawView && VALID_VIEWS.has(rawView) ? rawView : "spread",
+  };
+}
+
+function pushArticleUrl(article: ArticleSlug, view: ReadingView) {
+  if (typeof window === "undefined") return;
+  const url = new URL(window.location.href);
+  if (article === "paper-ink" && view === "spread") {
+    url.searchParams.delete("article");
+    url.searchParams.delete("view");
+  } else {
+    url.searchParams.set("article", article);
+    if (view === "spread") {
+      url.searchParams.delete("view");
+    } else {
+      url.searchParams.set("view", view);
+    }
+  }
+  url.hash = "";
+  const next = `${url.pathname}${url.search}`;
+  const curr = `${window.location.pathname}${window.location.search}`;
+  if (next !== curr) {
+    window.history.pushState({ article, view }, "", next);
+  }
+}
 
 const SWATCH_COLORS: Record<FolioTheme, string> = {
   risograph: "#FF48B0",
@@ -90,169 +331,64 @@ const ESSENTIAL_LINKS = [
 
 interface IssueReadingRoomProps {
   locale: Locale;
+  article: IssueArticle;
   view: ReadingView;
+  onSelectArticle: (slug: ArticleSlug, view?: ReadingView, scroll?: boolean) => void;
   onViewChange: (v: ReadingView) => void;
-  chapter: EssayChapter;
-  onChapterChange: (c: EssayChapter) => void;
 }
 
-/**
- * The live, actually readable magazine article.
- * Switching any of the 5 materials visibly changes not only palette & type,
- * but also how this exact essay is typeset on the page:
- * - Broadsheet: 2-column hairline newspaper layout with formal standing head
- * - Risograph: open two-page magazine spread (PageSpread) with duotone plate header
- * - Notebook: field-journal page with dot-grid paper, red margin & Tufte MarginNote
- * - Blueprint: architectural monograph inside BlueprintFrame with technical typographic specs
- * - Zine: high-contrast DIY photocopy spread with stark standing title & dashed fold gutter
- */
 function IssueReadingRoom({
   locale,
+  article,
   view,
+  onSelectArticle,
   onViewChange,
-  chapter,
-  onChapterChange,
 }: IssueReadingRoomProps) {
   const isVi = locale === "vi";
   const { theme } = useFolio();
 
-  const chapters: readonly {
-    id: EssayChapter;
-    pct: number;
-    page: string;
-    labelEn: string;
-    labelVi: string;
-    headingEn: string;
-    headingVi: string;
-    leadEn: string;
-    leadVi: string;
-    bodyEn: string;
-    bodyVi: string;
-    quoteEn: string;
-    quoteVi: string;
-    quoteByEn: string;
-    quoteByVi: string;
-    footnotePreviewEn: string;
-    footnotePreviewVi: string;
-    footnoteSource: string;
-  }[] = [
-    {
-      id: 1,
-      pct: 34,
-      page: "04–05",
-      labelEn: "I. Uncoated Stock",
-      labelVi: "I. Thớ Giấy Cotton",
-      headingEn: "I. Uncoated Fibers & Quiet Surfaces",
-      headingVi: "I. Thớ Giấy Không Tráng Phủ & Bề Mặt Yên Tĩnh",
-      leadEn:
-        "When ink meets uncoated cotton paper, light softens instead of glaring back. Digital interfaces rarely borrow that restraint: they stack glossy shadows, tiny counters, and decorative boxes until the text disappears behind its own chrome.",
-      leadVi:
-        "Khi mực chạm lên giấy cotton không tráng phủ, ánh sáng dịu đi thay vì hắt chói vào mắt người đọc. Phần mềm hiếm khi giữ được sự điềm tĩnh ấy: hết viền hộp, nhãn đếm rồi bóng đổ chồng lên nhau đến khi nội dung chính mờ nhạt.",
-      bodyEn:
-        "In a printed periodical, paper texture belongs to the plate and the margin, never competing with the line of type. Separating a calm reading ground from focal print plates lets a single paragraph hold the room.",
-      bodyVi:
-        "Trong một ấn phẩm in chỉn chu, kết cấu giấy và chấm halftone thuộc về bản minh họa chứ không bao giờ tranh chấp với dòng chữ. Tách nền đọc tĩnh tại khỏi khung in mẫu giúp mỗi đoạn văn tự có trọng lượng.",
-      quoteEn:
-        "Generous unprinted space is not emptiness; it is the structure that lets typography breathe.",
-      quoteVi:
-        "Khoảng trắng chưa in mực không phải chỗ thừa; đó là khung xương để con chữ có nhịp thở.",
-      quoteByEn: "Editorial Notes · Issue 07",
-      quoteByVi: "Ghi Chép Biên Tập · Số 07",
-      footnotePreviewEn:
-        "Folio separates calm reading surfaces (.folio-reading-surface) from tactile material plates (.folio-paper) across all 5 stocks.",
-      footnotePreviewVi:
-        "Folio tách nền đọc yên tĩnh (.folio-reading-surface) khỏi bề mặt chất liệu (.folio-paper) trên cả 5 loại giấy.",
-      footnoteSource: "Folio Typesetting Manual, p. 12",
-    },
-    {
-      id: 2,
-      pct: 68,
-      page: "08–09",
-      labelEn: "II. Vietnamese Diacritics",
-      labelVi: "II. Nhịp Dấu Tiếng Việt",
-      headingEn: "II. Stacked Diacritics & Serif Measure",
-      headingVi: "II. Tổ Hợp Dấu Xếp Tầng & Nhịp Chữ Serif",
-      leadEn:
-        "Vietnamese typesetting tests every serif family ruthlessly. Stacked marks such as ế, ắ, ộ, and ử demand generous ascender room, open counters, and line-height near 1.78 so adjacent lines never collide.",
-      leadVi:
-        "Tiếng Việt là phép thử khắt khe nhất của mọi bộ phông serif. Những tổ hợp dấu xếp tầng như ế, ắ, ộ, ử đòi hỏi khoảng không phía trên đủ thoáng và độ giãn dòng quanh 1.78 để các hàng chữ không bao giờ chạm nhau.",
-      bodyEn:
-        "Pairing Fraunces and Newsreader for display headlines with Source Serif 4 for long prose and Be Vietnam Pro for interface controls keeps bilingual editions balanced without slipping into cramped monospace captions.",
-      bodyVi:
-        "Kết hợp Fraunces và Newsreader cho tiêu đề lớn, Source Serif 4 cho văn bản dài và Be Vietnam Pro cho điều khiển giao diện giúp ấn bản song ngữ cân đối mà không sa vào chữ kỹ thuật nhỏ li ti.",
-      quoteEn:
-        "A bilingual type scale succeeds when Vietnamese diacritics read with the same stillness as Latin prose.",
-      quoteVi:
-        "Một bộ chữ song ngữ chỉ thành công khi dấu thanh tiếng Việt đọc lên thanh thản như chính văn bản gốc.",
-      quoteByEn: "Type Specimen Desk · Saigon",
-      quoteByVi: "Ban Chữ & Giấy · Sài Gòn",
-      footnotePreviewEn:
-        "Body measure stays within 60–68 characters with programmatic contrast verified across all 10 light/dark palettes.",
-      footnotePreviewVi:
-        "Độ rộng dòng đọc giữ trong khoảng 60–68 ký tự với độ tương phản nền/chữ được đo tự động trên cả 10 bảng màu.",
-      footnoteSource: "Bilingual Type Ledger, 2026",
-    },
-    {
-      id: 3,
-      pct: 100,
-      page: "12–13",
-      labelEn: "III. One Article, Five Presses",
-      labelVi: "III. Một Bài, Năm Nhà In",
-      headingEn: "III. Same Manuscript, Five Physical Editions",
-      headingVi: "III. Một Bản Thảo, Năm Ấn Bản Vật Lý",
-      leadEn:
-        "Switch the press stock at the top of this page and watch the same manuscript re-typeset: Broadsheet tightens into double-ruled newspaper columns, Notebook opens stitched margins, Blueprint drafts technical specs, and Zine cuts bold photocopy blocks.",
-      leadVi:
-        "Hãy thử đổi chất liệu in ở thanh trên cùng và quan sát chính bài viết này đổi cách dàn trang: Báo in co về cột kẻ đôi nghiêm cẩn, Sổ tay mở lề ghi chú khâu chỉ, Bản vẽ hiện khung tọa độ kỹ thuật, còn Zine chuyển sang nét cắt dán mạnh tay.",
-      bodyEn:
-        "Every edition runs on the same React 19 components—ArticleHeader, Byline, PageSpread, Footnote, and PrintPreview—so teams can ship distinct publishing voices without rewriting markup.",
-      bodyVi:
-        "Mọi ấn bản đều chạy trên cùng một bộ thành phần React 19—ArticleHeader, Byline, PageSpread, Footnote và PrintPreview—để đội ngũ đổi chất liệu xuất bản mà không phải viết lại cấu trúc giao diện.",
-      quoteEn:
-        "Material switching should change rhythm, rules, and voice—not merely swap two hex colors.",
-      quoteVi:
-        "Chuyển chất liệu phải đổi cả nhịp chữ, đường kẻ và giọng điệu dàn trang—không chỉ thay hai mã màu.",
-      quoteByEn: "Press Room Notes · Kyoto",
-      quoteByVi: "Ghi Chú Xưởng In · Kyoto",
-      footnotePreviewEn:
-        "Switch to Press Proof above to inspect A5/A4/Letter/Broadsheet crop marks, 0/3/6mm outer bleed, and isolated @page printing.",
-      footnotePreviewVi:
-        "Chuyển sang tab Duyệt bản in phía trên để kiểm dấu cắt xén A5/A4/Letter/Broadsheet, vùng bleed 0/3/6mm và in cô lập @page.",
-      footnoteSource: "Prepress Verification Note",
-    },
+  const fn1Id = `${article.slug}-fn-1`;
+  const fn2Id = `${article.slug}-fn-2`;
+  const headline = isVi ? article.headlineVi : article.headlineEn;
+  const standfirst = isVi ? article.standfirstVi : article.standfirstEn;
+  const proseLead = isVi ? article.leadVi : article.leadEn;
+  const proseBody = isVi ? article.bodyVi : article.bodyEn;
+  const quoteText = isVi ? article.quoteVi : article.quoteEn;
+  const quoteBy = isVi ? article.quoteByVi : article.quoteByEn;
+  const fn1Text = isVi ? article.fn1Vi : article.fn1En;
+  const fn2Text = isVi ? article.fn2Vi : article.fn2En;
+
+  const footnoteEntries = [
+    { id: fn1Id, number: 1, text: fn1Text, source: article.fn1Source },
+    { id: fn2Id, number: 2, text: fn2Text, source: article.fn2Source },
   ];
 
-  const active = chapters.find((c) => c.id === chapter) ?? chapters[0];
-  const fnId = `issue-fn-${active.id}`;
-
   const renderSpreadByMaterial = () => {
-    const proseLead = isVi ? active.leadVi : active.leadEn;
-    const proseBody = isVi ? active.bodyVi : active.bodyEn;
-    const quoteText = isVi ? active.quoteVi : active.quoteEn;
-    const quoteBy = isVi ? active.quoteByVi : active.quoteByEn;
-    const fnText = isVi ? active.footnotePreviewVi : active.footnotePreviewEn;
-
-    // BROADSHEET: Authentic 2-column double-ruled newspaper edition (no card box!)
+    // BROADSHEET: Authentic 2-column double-ruled newspaper edition
     if (theme === "broadsheet") {
       return (
-        <article className="border-t-4 border-double border-b-2 border-[var(--folio-border)] py-6 space-y-6 bg-[var(--folio-surface)] px-5 sm:px-8">
+        <article
+          data-folio-article-slug={article.slug}
+          className="border-t-4 border-double border-b-2 border-[var(--folio-border)] py-6 space-y-6 bg-[var(--folio-surface)] px-5 sm:px-8"
+        >
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--folio-border)] folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-muted)]">
             <span>{isVi ? "BÁO IN · ẤN BẢN CỘT ĐÔI" : "BROADSHEET EDITION · TWO-COLUMN PRESS"}</span>
-            <span className="folio-num">p. {active.page} · 90GSM NEWSPRINT</span>
+            <span className="folio-num">p. {article.pageRange} · 90GSM NEWSPRINT</span>
           </div>
 
           <h3 className="folio-font-display text-2xl sm:text-3xl font-bold leading-tight text-[var(--folio-fg)]">
-            {isVi ? active.headingVi : active.headingEn}
+            {headline}
           </h3>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-0">
             <div className="md:col-span-7 md:pr-7 md:border-r md:border-[var(--folio-rule)] space-y-4">
               <p className="folio-drop-cap folio-font-serif text-[16px] leading-[1.82] text-[var(--folio-fg)]">
                 {proseLead}
-                <FootnoteRef id={fnId} number={active.id} preview={fnText} />
+                <FootnoteRef id={fn1Id} number={1} preview={fn1Text} />
               </p>
               <p className="folio-font-serif text-[15px] leading-[1.82] text-[var(--folio-fg)]">
                 {proseBody}
+                <FootnoteRef id={fn2Id} number={2} preview={fn2Text} />
               </p>
             </div>
             <div className="md:col-span-5 md:pl-7 flex flex-col justify-between gap-6">
@@ -260,9 +396,7 @@ function IssueReadingRoom({
               <FootnoteList
                 title={isVi ? "Chú thích trang" : "Page Footnotes"}
                 backLabel={isVi ? "Quay lại đoạn văn" : "Back to text"}
-                entries={[
-                  { id: fnId, number: active.id, text: fnText, source: active.footnoteSource },
-                ]}
+                entries={footnoteEntries}
               />
             </div>
           </div>
@@ -273,32 +407,37 @@ function IssueReadingRoom({
     // NOTEBOOK: Field-journal stitched sheet with 24px dot-grid & live MarginNote
     if (theme === "notebook") {
       return (
-        <article className="folio-paper border border-[var(--folio-border)] border-l-4 border-l-[var(--folio-margin-red)] rounded-[var(--folio-radius)] p-5 sm:p-8 pl-7 sm:pl-14 space-y-5">
+        <article
+          data-folio-article-slug={article.slug}
+          className="folio-paper border border-[var(--folio-border)] border-l-4 border-l-[var(--folio-margin-red)] rounded-[var(--folio-radius)] p-5 sm:p-8 pl-7 sm:pl-14 space-y-5"
+        >
           <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-dashed border-[var(--folio-rule)] folio-font-mono text-[11px] text-[var(--folio-muted)]">
             <span className="folio-highlight font-semibold text-[var(--folio-fg)]">
               {isVi ? "SỔ GHI CHÉP THỰC ĐỊA" : "FIELD JOURNAL SPREAD"}
             </span>
-            <span className="folio-num">30 DEC 2026 · p. {active.page}</span>
+            <span className="folio-num">
+              {article.date} · p. {article.pageRange}
+            </span>
           </div>
 
           <MarginNoteContainer>
             <div className="space-y-4">
               <h3 className="folio-font-display text-2xl font-bold text-[var(--folio-fg)]">
-                {isVi ? active.headingVi : active.headingEn}
+                {headline}
               </h3>
               <p className="folio-font-serif text-[15px] leading-[1.82] text-[var(--folio-fg)]">
                 {proseLead}
-                <MarginNote number={active.id}>{fnText}</MarginNote>
+                <FootnoteRef id={fn1Id} number={1} preview={fn1Text} />
+                <MarginNote number={1}>{fn1Text}</MarginNote>
               </p>
               <p className="folio-font-serif text-[15px] leading-[1.82] text-[var(--folio-fg)]">
                 <span className="folio-highlight">{quoteText}</span> — {proseBody}
+                <FootnoteRef id={fn2Id} number={2} preview={fn2Text} />
               </p>
               <FootnoteList
                 title={isVi ? "Ghi chú cuối trang" : "Journal Notes"}
                 backLabel={isVi ? "Quay lại đoạn văn" : "Back to text"}
-                entries={[
-                  { id: fnId, number: active.id, text: fnText, source: active.footnoteSource },
-                ]}
+                entries={footnoteEntries}
               />
             </div>
           </MarginNoteContainer>
@@ -309,10 +448,13 @@ function IssueReadingRoom({
     // BLUEPRINT: Architectural drafting monograph inside BlueprintFrame
     if (theme === "blueprint") {
       return (
-        <div className="folio-paper p-3 sm:p-5 border border-[var(--folio-border)]">
+        <div
+          data-folio-article-slug={article.slug}
+          className="folio-paper p-3 sm:p-5 border border-[var(--folio-border)]"
+        >
           <BlueprintFrame
-            drawingNo={`DWG-0${active.id}`}
-            title={isVi ? active.headingVi : active.headingEn}
+            drawingNo={`DWG-${article.pageStart}`}
+            title={headline}
             scale="1:1"
             revision="ISSUE 07"
             architect="FOLIO PRESS LAB"
@@ -321,15 +463,16 @@ function IssueReadingRoom({
               <div className="md:col-span-8 space-y-4">
                 <p className="text-sm leading-[1.8] text-[var(--folio-fg)]">
                   {proseLead}
-                  <FootnoteRef id={fnId} number={active.id} preview={fnText} />
+                  <FootnoteRef id={fn1Id} number={1} preview={fn1Text} />
                 </p>
-                <p className="text-sm leading-[1.8] text-[var(--folio-muted)]">{proseBody}</p>
+                <p className="text-sm leading-[1.8] text-[var(--folio-muted)]">
+                  {proseBody}
+                  <FootnoteRef id={fn2Id} number={2} preview={fn2Text} />
+                </p>
                 <FootnoteList
                   title={isVi ? "THAM CHIẾU KỸ THUẬT" : "TECHNICAL NOTES"}
                   backLabel={isVi ? "Quay lại" : "Back"}
-                  entries={[
-                    { id: fnId, number: active.id, text: fnText, source: active.footnoteSource },
-                  ]}
+                  entries={footnoteEntries}
                 />
               </div>
               <aside className="md:col-span-4 border-t md:border-t-0 md:border-l border-dashed border-[var(--folio-rule)] pt-4 md:pt-0 md:pl-5 space-y-3 text-xs folio-font-mono">
@@ -351,7 +494,7 @@ function IssueReadingRoom({
                   </div>
                   <div className="flex justify-between gap-2">
                     <dt className="text-[var(--folio-muted)]">FOLIO</dt>
-                    <dd className="m-0 text-[var(--folio-fg)]">P. {active.page}</dd>
+                    <dd className="m-0 text-[var(--folio-fg)]">P. {article.pageRange}</dd>
                   </div>
                 </dl>
                 <p className="text-[11px] leading-relaxed text-[var(--folio-muted)] pt-1">
@@ -367,20 +510,24 @@ function IssueReadingRoom({
     // ZINE: High-contrast DIY cut-paste spread with dashed fold gutter
     if (theme === "zine") {
       return (
-        <article className="border-2 border-[var(--folio-border)] bg-[var(--folio-surface)] grid grid-cols-1 md:grid-cols-12 min-w-0">
+        <article
+          data-folio-article-slug={article.slug}
+          className="border-2 border-[var(--folio-border)] bg-[var(--folio-surface)] grid grid-cols-1 md:grid-cols-12 min-w-0"
+        >
           <div className="md:col-span-7 p-5 sm:p-7 space-y-4 border-b-2 md:border-b-0 md:border-r-2 border-dashed border-[var(--folio-border)]">
             <div className="inline-block bg-[var(--folio-fg)] text-[var(--folio-surface)] px-2.5 py-0.5 folio-font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
-              {isVi ? `ZINE SỐ 07 · TRANG ${active.page}` : `DIY ZINE #07 · P. ${active.page}`}
+              {isVi ? `ZINE SỐ 07 · TRANG ${article.pageRange}` : `DIY ZINE #07 · P. ${article.pageRange}`}
             </div>
             <h3 className="folio-font-display text-2xl sm:text-3xl font-extrabold uppercase leading-tight text-[var(--folio-fg)]">
-              {isVi ? active.headingVi : active.headingEn}
+              {headline}
             </h3>
             <p className="folio-font-serif text-[15px] leading-[1.78] text-[var(--folio-fg)]">
               {proseLead}
-              <FootnoteRef id={fnId} number={active.id} preview={fnText} />
+              <FootnoteRef id={fn1Id} number={1} preview={fn1Text} />
             </p>
             <p className="folio-font-serif text-[15px] leading-[1.78] text-[var(--folio-fg)]">
               {proseBody}
+              <FootnoteRef id={fn2Id} number={2} preview={fn2Text} />
             </p>
           </div>
           <div className="md:col-span-5 p-5 sm:p-7 bg-[var(--folio-surface-alt)]/55 flex flex-col justify-between gap-6">
@@ -395,9 +542,7 @@ function IssueReadingRoom({
             <FootnoteList
               title={isVi ? "Chú thích ấn bản" : "Zine Footnotes"}
               backLabel={isVi ? "Quay lại" : "Back"}
-              entries={[
-                { id: fnId, number: active.id, text: fnText, source: active.footnoteSource },
-              ]}
+              entries={footnoteEntries}
             />
           </div>
         </article>
@@ -405,23 +550,26 @@ function IssueReadingRoom({
     }
 
     // RISOGRAPH (default): Open two-page magazine spread via PageSpread + Footnote + PullQuote
+    const [versoP, rectoP] = article.pageRange.split("–");
     return (
       <PageSpread
+        data-folio-article-slug={article.slug}
         versoHeader={isVi ? "TẠP CHÍ FOLIO · SỐ 07" : "FOLIO REVIEW · NO. 07"}
-        rectoHeader={isVi ? active.labelVi.toUpperCase() : active.labelEn.toUpperCase()}
-        versoPage={active.page.split("–")[0]}
-        rectoPage={active.page.split("–")[1]}
+        rectoHeader={isVi ? article.sectionVi.toUpperCase() : article.sectionEn.toUpperCase()}
+        versoPage={versoP}
+        rectoPage={rectoP}
         verso={
           <div className="space-y-4">
             <h3 className="folio-font-display text-xl sm:text-2xl font-bold leading-snug text-[var(--folio-fg)]">
-              {isVi ? active.headingVi : active.headingEn}
+              {headline}
             </h3>
             <p className="folio-drop-cap folio-font-serif text-[15px] leading-[1.82] text-[var(--folio-fg)]">
               {proseLead}
-              <FootnoteRef id={fnId} number={active.id} preview={fnText} />
+              <FootnoteRef id={fn1Id} number={1} preview={fn1Text} />
             </p>
             <p className="folio-font-serif text-[15px] leading-[1.82] text-[var(--folio-fg)]">
               {proseBody}
+              <FootnoteRef id={fn2Id} number={2} preview={fn2Text} />
             </p>
           </div>
         }
@@ -431,9 +579,7 @@ function IssueReadingRoom({
             <FootnoteList
               title={isVi ? "Chú thích" : "Footnotes"}
               backLabel={isVi ? "Quay lại đoạn văn" : "Back to text"}
-              entries={[
-                { id: fnId, number: active.id, text: fnText, source: active.footnoteSource },
-              ]}
+              entries={footnoteEntries}
             />
           </div>
         }
@@ -451,15 +597,15 @@ function IssueReadingRoom({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
           <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
-            {isVi ? "PHÒNG ĐỌC · SỐ 07" : "READING ROOM · ISSUE 07"}
+            {isVi
+              ? `PHÒNG ĐỌC · ĐANG ĐỌC TRANG ${article.pageRange}`
+              : `READING ROOM · NOW READING P. ${article.pageRange}`}
           </span>
           <h2
             id="reading-room-heading"
             className="folio-font-display text-2xl sm:text-3xl font-bold text-[var(--folio-fg)] leading-tight"
           >
-            {isVi
-              ? "Đọc bài chủ lực & đổi chất liệu trực tiếp"
-              : "Read the feature & switch press stock live"}
+            {headline}
           </h2>
         </div>
 
@@ -476,44 +622,47 @@ function IssueReadingRoom({
         />
       </div>
 
-      {/* Chapter Navigation + Real ReadingProgress */}
+      {/* Article Pagination & ReadingProgress */}
       {view === "spread" && (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-1">
             <div
               role="group"
-              aria-label={isVi ? "Chọn chương bài viết" : "Select essay chapter"}
+              aria-label={isVi ? "Chuyển bài trong số 07" : "Switch article in Issue 07"}
               className="flex flex-wrap items-center gap-x-4 gap-y-1.5"
             >
-              {chapters.map((ch) => {
-                const selected = ch.id === chapter;
+              {ISSUE_ARTICLES.map((entry) => {
+                const selected = entry.slug === article.slug;
                 return (
                   <button
-                    key={ch.id}
+                    key={entry.slug}
                     type="button"
                     aria-pressed={selected}
-                    onClick={() => onChapterChange(ch.id)}
+                    onClick={() => onSelectArticle(entry.slug, "spread", false)}
                     className={`folio-focus folio-touch-target text-xs sm:text-sm py-1 cursor-pointer bg-transparent border-0 border-b-2 transition-colors ${
                       selected
                         ? "border-[var(--folio-accent)] text-[var(--folio-fg)] font-semibold"
                         : "border-transparent text-[var(--folio-muted)] hover:text-[var(--folio-fg)]"
                     }`}
                   >
-                    {isVi ? ch.labelVi : ch.labelEn}
+                    <span className="folio-font-mono folio-num text-[11px] mr-1.5 opacity-75">
+                      p.{entry.pageStart}
+                    </span>
+                    {isVi ? entry.headlineVi : entry.headlineEn}
                   </button>
                 );
               })}
             </div>
 
             <span className="folio-font-mono text-[11px] text-[var(--folio-muted)]">
-              {isVi ? "Nhấn [1]/[2]/[3] để mở chú thích" : "Click [1]/[2]/[3] for inline footnotes"}
+              {isVi ? "Phím Enter mở [1]/[2], ↓ nhảy xuống, ↩ về đoạn" : "Enter opens [1]/[2], ↓ jumps to note, ↩ returns"}
             </span>
           </div>
 
           <ReadingProgress
-            value={active.pct}
-            totalPages={12}
-            chapter={isVi ? active.headingVi : active.headingEn}
+            value={article.progressPct}
+            totalPages={16}
+            chapter={headline}
             label={isVi ? "Tiến độ đọc" : "Reading progress"}
           />
 
@@ -523,28 +672,44 @@ function IssueReadingRoom({
 
       {view === "proof" && (
         <PrintPreview
-          title={isVi ? "Bản Duyệt In · Số 07" : "Press Proof · Issue 07"}
+          key={article.slug}
+          title={
+            isVi
+              ? `Bản Duyệt In · ${article.headlineVi}`
+              : `Press Proof · ${article.headlineEn}`
+          }
           defaultPaperSize="A4"
           bleedMm={3}
           safeAreaMm={8}
           printLabel={isVi ? "In bản thử" : "Print proof"}
           browserNote={
             isVi
-              ? "Bản in thử CSS @page trên trình duyệt (RGB / đen trắng). Chọn Lề: Không và bật Đồ họa nền trong hộp thoại in; không phải tách màu CMYK / PDF/X-4."
+              ? "Bản in thử CSS @page trên trình duyệt (RGB / đen trắng), chỉ in duy nhất bài đang mở. Chọn Lề: Không và bật Đồ họa nền trong hộp thoại in; không phải tách màu CMYK / PDF/X-4."
               : undefined
           }
         >
-          <ArticleHeader
-            as="h2"
-            section={isVi ? "BÀI CHỦ LỰC · SỐ 07" : "LEAD ESSAY · ISSUE 07"}
-            issue={isVi ? "140GSM COTTON" : "140GSM COTTON"}
-            headline={isVi ? active.headingVi : active.headingEn}
-            standfirst={isVi ? active.leadVi : active.leadEn}
-            author={{ name: "Minh Anh", role: isVi ? "Ban Biên Tập" : "Editorial Desk" }}
-            coAuthors={["Quốc Bảo"]}
-            location={isVi ? "Sài Gòn" : "Saigon"}
-            date="30 Dec 2026"
-          />
+          <div className="space-y-4">
+            <ArticleHeader
+              as="h2"
+              section={isVi ? article.sectionVi : article.sectionEn}
+              issue={`ISSUE 07 · P. ${article.pageRange}`}
+              headline={headline}
+              standfirst={standfirst}
+              author={{
+                name: article.author.name,
+                role: isVi ? article.author.roleVi : article.author.roleEn,
+              }}
+              coAuthors={article.coAuthors}
+              location={isVi ? article.locationVi : article.locationEn}
+              date={article.date}
+            />
+            <p className="folio-font-serif text-sm leading-relaxed text-[var(--folio-fg)] m-0">
+              {proseLead}
+            </p>
+            <p className="folio-font-serif text-xs leading-relaxed text-[var(--folio-muted)] m-0">
+              {proseBody}
+            </p>
+          </div>
         </PrintPreview>
       )}
 
@@ -554,28 +719,14 @@ function IssueReadingRoom({
             publication={isVi ? "TẠP CHÍ FOLIO" : "FOLIO REVIEW"}
             issueNumber="NO. 07"
             date={isVi ? "ĐÔNG 2026" : "WINTER 2026"}
-            title={isVi ? "Giấy Giữ Mực" : "Paper That Remembers Ink"}
-            subtitle={
-              isVi
-                ? "Ấn phẩm chuyên đề về chữ Việt serif, in hai màu và lưới biên tập hiện đại."
-                : "A special monograph on Vietnamese serif typography, two-color overprint, and modern editorial grids."
-            }
-            coverLines={
-              isVi
-                ? [
-                    "Thớ cotton & bề mặt đọc yên tĩnh",
-                    "Tổ hợp dấu tiếng Việt trong Newsreader & Source Serif 4",
-                    "Một bản thảo trên 5 chất liệu in vật lý",
-                  ]
-                : [
-                    "Uncoated cotton & calm reading surfaces",
-                    "Vietnamese diacritics in Newsreader & Source Serif 4",
-                    "One manuscript across five physical press stocks",
-                  ]
-            }
+            title={headline}
+            subtitle={standfirst}
+            coverLines={ISSUE_ARTICLES.map((a) =>
+              isVi ? `Tr. ${a.pageStart} · ${a.headlineVi}` : `p. ${a.pageStart} · ${a.headlineEn}`,
+            )}
             price="$18"
             issn="ISSN 2026-07"
-            artwork={<EditorialPrintPlate compact plateLabel="COVER PLATE · NO. 07" />}
+            artwork={<EditorialPrintPlate variant={article.plateVariant} compact />}
           />
           <IssueCover
             publication={isVi ? "LƯU TRỮ CHẾ BẢN" : "PREPRESS ARCHIVE"}
@@ -666,7 +817,6 @@ function EditorialProductionDesk({
           </h2>
         </div>
 
-        {/* Direct jumps to popular components */}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs folio-font-mono">
           {ESSENTIAL_LINKS.slice(0, 5).map((entry) => (
             <a
@@ -685,9 +835,7 @@ function EditorialProductionDesk({
         </div>
       </div>
 
-      {/* Hairline Editorial Desk — zero heavy box card */}
       <div className="border-t border-b border-[var(--folio-rule)] py-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0">
-        {/* Left Desk Column */}
         <div className="lg:col-span-7 lg:pr-8 lg:border-r lg:border-[var(--folio-rule)] min-w-0 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <SegmentedControl
@@ -795,7 +943,6 @@ function EditorialProductionDesk({
           </MarginCallout>
         </div>
 
-        {/* Right Desk Column */}
         <div className="lg:col-span-5 lg:pl-8 min-w-0 space-y-5">
           <InkSparkline
             label={isVi ? "Sản lượng ấn bản 7 ngày" : "7-day press sheets"}
@@ -868,12 +1015,12 @@ function EditorialProductionDesk({
         actions={[
           {
             id: "pdf",
-            label: isVi ? "Xuất bản duyệt" : "Export proof",
+            label: isVi ? "Đánh dấu sẵn sàng" : "Stage proofs",
             onSelect: () => {
               setActionMsg(
                 isVi
-                  ? `Đã xuất ${checkedIds.length} tờ in thử.`
-                  : `Exported ${checkedIds.length} proof sheets.`,
+                  ? `Đã đưa ${checkedIds.length} tờ vào khay duyệt.`
+                  : `Staged ${checkedIds.length} proof sheets.`,
               );
               setCheckedIds([]);
             },
@@ -909,9 +1056,24 @@ export function HomePage({
   const { theme, setTheme, playSound } = useFolio();
   const breakdown = React.useMemo(() => getCatalogBreakdown(SHOWCASE_ITEMS), []);
 
-  const [readingView, setReadingView] = React.useState<ReadingView>("spread");
-  const [chapter, setChapter] = React.useState<EssayChapter>(1);
+  const initialUrlState = React.useMemo(() => readArticleStateFromUrl(), []);
+  const [articleSlug, setArticleSlug] = React.useState<ArticleSlug>(initialUrlState.article);
+  const [readingView, setReadingView] = React.useState<ReadingView>(initialUrlState.view);
   const [quickQuery, setQuickQuery] = React.useState("");
+
+  // Sync with browser Back / Forward navigation
+  React.useEffect(() => {
+    const onPopState = () => {
+      const next = readArticleStateFromUrl();
+      setArticleSlug(next.article);
+      setReadingView(next.view);
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  const activeArticle =
+    ISSUE_ARTICLES.find((a) => a.slug === articleSlug) ?? ISSUE_ARTICLES[0];
 
   const quickResults = React.useMemo(() => {
     if (!quickQuery.trim()) return [];
@@ -922,10 +1084,7 @@ export function HomePage({
   const copiedLabel = isVi ? "Đã chép ✓" : "Copied ✓";
   const wrapLabel = isVi ? "Xuống dòng" : "Wrap";
 
-  const openReading = (nextView: ReadingView, nextChapter?: EssayChapter) => {
-    setReadingView(nextView);
-    if (nextChapter) setChapter(nextChapter);
-    playSound("page-turn", 0.25);
+  const scrollToReadingRoom = () => {
     const el = document.getElementById("reading-room");
     if (el) {
       const reduceMotion =
@@ -934,6 +1093,26 @@ export function HomePage({
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     }
+  };
+
+  const selectArticle = (
+    nextSlug: ArticleSlug,
+    nextView: ReadingView = "spread",
+    shouldScroll = false,
+  ) => {
+    setArticleSlug(nextSlug);
+    setReadingView(nextView);
+    pushArticleUrl(nextSlug, nextView);
+    playSound("page-turn", 0.25);
+    if (shouldScroll) {
+      window.requestAnimationFrame(scrollToReadingRoom);
+    }
+  };
+
+  const handleViewChange = (nextView: ReadingView) => {
+    setReadingView(nextView);
+    pushArticleUrl(articleSlug, nextView);
+    playSound("ink-click", 0.2);
   };
 
   const applyStock = (next: FolioTheme) => {
@@ -946,60 +1125,13 @@ export function HomePage({
     onNavigate("doc-detail", slug);
   };
 
-  const tocEntries: readonly {
-    page: string;
-    titleEn: string;
-    titleVi: string;
-    noteEn: string;
-    noteVi: string;
-    action: () => void;
-    active: boolean;
-  }[] = [
-    {
-      page: "04",
-      titleEn: "Uncoated Fibers & Quiet Surfaces",
-      titleVi: "Thớ Giấy Không Tráng Phủ",
-      noteEn: "Lead spread · Footnotes & drop caps",
-      noteVi: "Trang đôi chủ lực · Chú thích & chữ hoa đầu dòng",
-      action: () => openReading("spread", 1),
-      active: readingView === "spread" && chapter === 1,
-    },
-    {
-      page: "08",
-      titleEn: "Stacked Diacritics & Serif Measure",
-      titleVi: "Tổ Hợp Dấu Tiếng Việt & Nhịp Serif",
-      noteEn: "Bilingual EN / VI typographic craft",
-      noteVi: "Kỹ thuật sắp chữ song ngữ Anh / Việt",
-      action: () => openReading("spread", 2),
-      active: readingView === "spread" && chapter === 2,
-    },
-    {
-      page: "12",
-      titleEn: "Prepress Proofing in the Browser",
-      titleVi: "Duyệt Bản In & Cắt Xén Trên Web",
-      noteEn: "A5–Broadsheet · 0/3/6mm bleed · @page",
-      noteVi: "Khổ A5–Báo lớn · Bleed 0/3/6mm · In cô lập",
-      action: () => openReading("proof"),
-      active: readingView === "proof",
-    },
-    {
-      page: "16",
-      titleEn: "Collectible Covers & Archive",
-      titleVi: "Bìa Ấn Phẩm & Kho Lưu Trữ",
-      noteEn: "Two-color edition covers",
-      noteVi: "Bìa số minh họa in hai màu",
-      action: () => openReading("cover"),
-      active: readingView === "cover",
-    },
-  ];
-
   return (
     <div className="space-y-10 sm:space-y-14 min-w-0">
       {/* ====================================================================
           FRONT PAGE — AUTHENTIC LITERARY PERIODICAL COVER & ASYMMETRIC GRID
          ==================================================================== */}
       <section aria-label={c.publicationName} className="space-y-3.5 sm:space-y-5">
-        {/* Publication Masthead — Desktop: full periodical nameplate; Mobile: concise 1-line front-page header */}
+        {/* Publication Masthead */}
         <div className="border-t-2 border-b border-[var(--folio-border)] py-2 sm:py-2.5">
           <div className="flex items-baseline justify-between gap-3">
             <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold whitespace-nowrap">
@@ -1015,48 +1147,52 @@ export function HomePage({
             <span className="folio-font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--folio-muted)] whitespace-nowrap">
               <span className="sm:hidden">{c.publicationName}</span>
               <span className="hidden lg:inline">{c.editionLocation}</span>
-              <span className="hidden sm:inline lg:hidden">{isVi ? "5 CHẤT LIỆU IN" : "5 PRESS STOCKS"}</span>
+              <span className="hidden sm:inline lg:hidden">
+                {isVi ? "5 CHẤT LIỆU IN" : "5 PRESS STOCKS"}
+              </span>
             </span>
           </div>
         </div>
 
-        {/* Asymmetric Broadsheet / Periodical Front-Page Grid (ZERO SaaS card boxes) */}
+        {/* Asymmetric Broadsheet / Periodical Front-Page Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-0 items-start">
-          {/* LEFT LEAD FEATURE (Cols 1–8) */}
-          <div className="lg:col-span-8 lg:pr-8 min-w-0 space-y-3.5 sm:space-y-4">
-            {/* Original Two-Color Print Plate Illustration (compact framing keeps Lead + CTA above fold on 1440×900 & 320×568) */}
+          {/* LEFT LEAD FEATURE (Cols 1–8) — dynamically reflects the open article from TOC/URL */}
+          <div className="lg:col-span-8 lg:pr-8 min-w-0 space-y-4">
             <EditorialPrintPlate
-              compact
-              plateLabel={
-                isVi
-                  ? "BẢN IN I · MINH HỌA CHỒNG HAI MÀU MỰC"
-                  : "PLATE I · TWO-INK OVERPRINT ILLUSTRATION"
-              }
-              ariaLabel={
-                isVi
-                  ? "Minh họa in hai màu nguyên bản vẽ trang sách mở, cành lá, lọ mực và mặt trời chấm halftone"
-                  : "Original two-color print illustration of an open bound book, botanical branch, ceramic inkwell, and halftone sun"
-              }
+              variant={activeArticle.plateVariant}
+              plateLabel={isVi ? activeArticle.plateLabelVi : activeArticle.plateLabelEn}
+              ariaLabel={isVi ? activeArticle.plateAriaVi : activeArticle.plateAriaEn}
             />
 
-            {/* Real Folio ArticleHeader + Byline (no decorative demo labels) */}
             <ArticleHeader
               as="h1"
-              section={c.leadSection}
-              issue={isVi ? "TRANG 04" : "PAGE 04"}
-              headline={c.leadHeadline}
-              standfirst={c.leadStandfirst}
-              author={{ name: "Minh Anh", role: isVi ? "Ban Biên Tập" : "Editorial Desk" }}
-              coAuthors={["Quốc Bảo"]}
-              location={isVi ? "Sài Gòn" : "Saigon"}
-              date="30 Dec 2026"
-              readingTime={isVi ? "6 phút đọc" : "6 min read"}
-              className="border-b-0 pb-0 space-y-2.5 sm:space-y-3"
+              section={isVi ? activeArticle.sectionVi : activeArticle.sectionEn}
+              issue={
+                isVi
+                  ? `TRANG ${activeArticle.pageStart}`
+                  : `PAGE ${activeArticle.pageStart}`
+              }
+              headline={isVi ? activeArticle.headlineVi : activeArticle.headlineEn}
+              standfirst={isVi ? activeArticle.standfirstVi : activeArticle.standfirstEn}
+              author={{
+                name: activeArticle.author.name,
+                role: isVi ? activeArticle.author.roleVi : activeArticle.author.roleEn,
+              }}
+              coAuthors={activeArticle.coAuthors}
+              location={isVi ? activeArticle.locationVi : activeArticle.locationEn}
+              date={activeArticle.date}
+              readingTime={isVi ? activeArticle.readingTimeVi : activeArticle.readingTimeEn}
+              className="border-b-0 pb-0 pt-1 space-y-2.5 sm:space-y-3"
             />
 
-            {/* Concise Opening Lead & Direct Actions */}
             <div className="pt-0.5 flex flex-wrap items-center gap-2.5 sm:gap-3">
-              <Button size="md" onClick={() => openReading("spread", 1)}>
+              <Button
+                size="md"
+                onClick={() => {
+                  if (readingView !== "spread") handleViewChange("spread");
+                  scrollToReadingRoom();
+                }}
+              >
                 {c.readEssay} <ArrowRightIcon size={15} />
               </Button>
               <Button
@@ -1086,7 +1222,7 @@ export function HomePage({
 
           {/* RIGHT EDITORIAL RAIL (Cols 9–12, separated by crisp hairline rule) */}
           <aside className="lg:col-span-4 lg:pl-8 lg:border-l lg:border-[var(--folio-rule)] min-w-0 space-y-5">
-            {/* 1. Interactive Issue Table of Contents */}
+            {/* 1. Interactive Issue Table of Contents (real multi-article switch + deep-link + Back) */}
             <div className="space-y-2">
               <div className="flex items-baseline justify-between border-b border-[var(--folio-border)] pb-1">
                 <h2 className="folio-font-mono text-[11px] uppercase tracking-[0.14em] font-semibold text-[var(--folio-fg)]">
@@ -1098,45 +1234,92 @@ export function HomePage({
               </div>
 
               <ol className="divide-y divide-[var(--folio-rule)] list-none p-0 m-0">
-                {tocEntries.map((entry) => (
-                  <li key={entry.page} className="py-2 first:pt-1">
-                    <button
-                      type="button"
-                      onClick={entry.action}
-                      aria-current={entry.active ? "true" : undefined}
-                      className="folio-focus group w-full text-left flex items-baseline gap-3 bg-transparent border-0 p-0 cursor-pointer"
-                    >
-                      <span
-                        className={`folio-font-mono folio-num text-xs shrink-0 ${
-                          entry.active
-                            ? "text-[var(--folio-accent)] font-bold"
-                            : "text-[var(--folio-muted)]"
-                        }`}
+                {ISSUE_ARTICLES.map((entry) => {
+                  const isCurrent =
+                    entry.slug === activeArticle.slug && readingView !== "cover";
+                  const targetView: ReadingView =
+                    entry.slug === "prepress-proofing" ? "proof" : "spread";
+                  return (
+                    <li key={entry.slug} className="py-2 first:pt-1">
+                      <button
+                        type="button"
+                        onClick={() => selectArticle(entry.slug, targetView, false)}
+                        aria-current={isCurrent ? "true" : undefined}
+                        className="folio-focus group w-full text-left flex items-baseline gap-3 bg-transparent border-0 p-0 cursor-pointer"
                       >
-                        {entry.page}
-                      </span>
-                      <span className="min-w-0 space-y-0.5">
                         <span
-                          className={`block folio-font-display text-base font-bold leading-snug transition-colors ${
-                            entry.active
-                              ? "text-[var(--folio-accent)]"
-                              : "text-[var(--folio-fg)] group-hover:text-[var(--folio-accent)]"
+                          className={`folio-font-mono folio-num text-xs shrink-0 ${
+                            isCurrent
+                              ? "text-[var(--folio-accent)] font-bold"
+                              : "text-[var(--folio-muted)]"
                           }`}
                         >
-                          {isVi ? entry.titleVi : entry.titleEn}
+                          {entry.pageStart}
                         </span>
-                        <span className="block text-xs text-[var(--folio-muted)] leading-snug">
-                          {isVi ? entry.noteVi : entry.noteEn}
+                        <span className="min-w-0 flex-1 space-y-0.5">
+                          <span className="flex items-baseline justify-between gap-2">
+                            <span
+                              className={`folio-font-display text-base font-bold leading-snug transition-colors ${
+                                isCurrent
+                                  ? "text-[var(--folio-accent)]"
+                                  : "text-[var(--folio-fg)] group-hover:text-[var(--folio-accent)]"
+                              }`}
+                            >
+                              {isVi ? entry.headlineVi : entry.headlineEn}
+                            </span>
+                            {isCurrent && (
+                              <span className="folio-font-mono text-[10px] uppercase tracking-wider text-[var(--folio-accent)] shrink-0">
+                                {isVi ? "Đang đọc" : "Reading"}
+                              </span>
+                            )}
+                          </span>
+                          <span className="block text-xs text-[var(--folio-muted)] leading-snug">
+                            {isVi ? entry.tocNoteVi : entry.tocNoteEn}
+                          </span>
                         </span>
+                      </button>
+                    </li>
+                  );
+                })}
+
+                {/* Page 16: Collectible Covers & Archive */}
+                <li className="py-2">
+                  <button
+                    type="button"
+                    onClick={() => selectArticle(activeArticle.slug, "cover", true)}
+                    aria-current={readingView === "cover" ? "true" : undefined}
+                    className="folio-focus group w-full text-left flex items-baseline gap-3 bg-transparent border-0 p-0 cursor-pointer"
+                  >
+                    <span
+                      className={`folio-font-mono folio-num text-xs shrink-0 ${
+                        readingView === "cover"
+                          ? "text-[var(--folio-accent)] font-bold"
+                          : "text-[var(--folio-muted)]"
+                      }`}
+                    >
+                      16
+                    </span>
+                    <span className="min-w-0 flex-1 space-y-0.5">
+                      <span
+                        className={`block folio-font-display text-base font-bold leading-snug transition-colors ${
+                          readingView === "cover"
+                            ? "text-[var(--folio-accent)]"
+                            : "text-[var(--folio-fg)] group-hover:text-[var(--folio-accent)]"
+                        }`}
+                      >
+                        {isVi ? "Bìa Ấn Phẩm & Kho Lưu Trữ" : "Collectible Covers & Archive"}
                       </span>
-                    </button>
-                  </li>
-                ))}
+                      <span className="block text-xs text-[var(--folio-muted)] leading-snug">
+                        {isVi ? "Bìa số minh họa in hai màu" : "Two-color edition covers"}
+                      </span>
+                    </span>
+                  </button>
+                </li>
               </ol>
             </div>
 
-            {/* 2. Live Press Stock Index (re-typesets the entire issue immediately) */}
-            <div className="space-y-2.5 pt-2 border-t border-[var(--folio-rule)]">
+            {/* 2. Live Press Stock Index — Desktop lg+ only (avoids duplicating Navbar stock picker on narrow mobile/tablet) */}
+            <div className="hidden lg:block space-y-2.5 pt-2 border-t border-[var(--folio-rule)]">
               <div className="space-y-0.5">
                 <h2 className="folio-font-mono text-[11px] uppercase tracking-[0.14em] font-semibold text-[var(--folio-fg)]">
                   {c.pressStocksTitle}
@@ -1196,7 +1379,7 @@ export function HomePage({
               </div>
             </div>
 
-            {/* 3. Quiet Component Index Search (easy to find components right from front page) */}
+            {/* 3. Quiet Component Index Search */}
             <div className="space-y-2 pt-1">
               <label
                 htmlFor="folio-front-search"
@@ -1279,10 +1462,10 @@ export function HomePage({
          ==================================================================== */}
       <IssueReadingRoom
         locale={locale}
+        article={activeArticle}
         view={readingView}
-        onViewChange={setReadingView}
-        chapter={chapter}
-        onChapterChange={setChapter}
+        onSelectArticle={selectArticle}
+        onViewChange={handleViewChange}
       />
 
       {/* ====================================================================

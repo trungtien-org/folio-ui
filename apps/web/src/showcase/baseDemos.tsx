@@ -119,22 +119,88 @@ function AnimatedNumberDemo() {
 
 function CommandMenuDemo() {
   const [open, setOpen] = React.useState(false);
-  const [picked, setPicked] = React.useState<string | null>(null);
+  const [notes, setNotes] = React.useState<string[]>(["Check 3mm outer bleed"]);
+  const [showGrid, setShowGrid] = React.useState(false);
+  const [clipMsg, setClipMsg] = React.useState<string | null>(null);
+
+  const copyRegistryUrl = async () => {
+    const url = "https://trungtien-org.github.io/folio-ui/r/registry.json";
+    try {
+      await navigator.clipboard.writeText(url);
+      setClipMsg(`Copied ${url}`);
+    } catch {
+      setClipMsg("Clipboard unavailable in this context");
+    }
+  };
+
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <Button size="sm" variant="outline" onClick={() => setOpen(true)}>
-        Open Command Palette <Kbd className="ml-1">⌘K</Kbd>
-      </Button>
-      {picked && (
-        <span className="folio-font-mono text-xs text-[var(--folio-accent)]">Selected: {picked}</span>
-      )}
+    <div className="space-y-2.5">
+      <div className="flex flex-wrap items-center gap-2.5">
+        <Button size="sm" variant="outline" onClick={() => setOpen(true)}>
+          Open Command Palette <Kbd className="ml-1">⌘K</Kbd>
+        </Button>
+        {notes.length > 1 && (
+          <button
+            type="button"
+            onClick={() => {
+              setNotes(["Check 3mm outer bleed"]);
+              setShowGrid(false);
+              setClipMsg(null);
+            }}
+            className="folio-focus folio-font-mono text-[11px] text-[var(--folio-accent)] hover:underline bg-transparent border-0 p-0 cursor-pointer"
+          >
+            Reset
+          </button>
+        )}
+      </div>
+
+      <div
+        data-grid-active={showGrid ? "true" : "false"}
+        className={`folio-well p-2.5 text-xs space-y-1 ${showGrid ? "folio-halftone" : ""}`}
+      >
+        <div className="folio-font-mono text-[11px] text-[var(--folio-muted)]">
+          Proof Notes ({notes.length}) · Grid: {showGrid ? "On" : "Off"}
+        </div>
+        <ul className="list-disc pl-4 m-0 space-y-0.5 text-[var(--folio-fg)]">
+          {notes.map((n, idx) => (
+            <li key={`${n}-${idx}`}>{n}</li>
+          ))}
+        </ul>
+        {clipMsg && (
+          <div role="status" className="folio-font-mono text-[11px] text-[var(--folio-accent)]">
+            {clipMsg}
+          </div>
+        )}
+      </div>
+
       <CommandMenu
         open={open}
         onOpenChange={setOpen}
         items={[
-          { id: "1", group: "Print", label: "Run Risograph Proof", shortcut: "⌘P", onSelect: () => setPicked("Run Risograph Proof") },
-          { id: "2", group: "Theme", label: "Switch to Blueprint Dark", shortcut: "⌘B", onSelect: () => setPicked("Switch to Blueprint Dark") },
-          { id: "3", group: "Export", label: "Export PDF/X-4 Sheet", shortcut: "⌘E", onSelect: () => setPicked("Export PDF/X-4 Sheet") },
+          {
+            id: "1",
+            group: "Notes",
+            label: "Insert Margin Note",
+            shortcut: "⌘N",
+            onSelect: () =>
+              setNotes((prev) => [...prev, `Margin note #${prev.length + 1} added`]),
+          },
+          {
+            id: "2",
+            group: "Stage",
+            label: showGrid ? "Hide Halftone Grid" : "Show Halftone Grid",
+            shortcut: "⌘G",
+            onSelect: () => setShowGrid((g) => !g),
+          },
+          {
+            id: "3",
+            group: "Registry",
+            label: "Copy Registry JSON URL",
+            shortcut: "⌘C",
+            onSelect: () => {
+              void copyRegistryUrl();
+            },
+          },
         ]}
       />
     </div>
@@ -234,23 +300,74 @@ function ToastDemo() {
 }
 
 function ContextMenuDemo() {
-  const [last, setLast] = React.useState("Right-click card below");
+  const [errata, setErrata] = React.useState(false);
+  const [showProofSpec, setShowProofSpec] = React.useState(false);
+  const [clipStatus, setClipStatus] = React.useState<string | null>(null);
+
+  const copySpec = async () => {
+    const spec = "FOLIO REVIEW · ISSUE 07 · 140GSM COTTON";
+    try {
+      await navigator.clipboard.writeText(spec);
+      setClipStatus(`Copied: ${spec}`);
+    } catch {
+      setClipStatus("Clipboard blocked in this browser context");
+    }
+  };
+
   return (
-    <ContextMenu
-      items={[
-        { id: "proof", label: "Open Press Proof", shortcut: "⌘P", onSelect: () => setLast("Opened Press Proof") },
-        { id: "copy", label: "Copy Colophon Spec", shortcut: "⌘C", onSelect: () => setLast("Copied Colophon Spec") },
-        { id: "sep", separator: true },
-        { id: "archive", label: "Move to Errata", tone: "danger", onSelect: () => setLast("Moved to Errata") },
-      ]}
-    >
-      <div className="folio-inset p-4 text-center space-y-1 cursor-context-menu">
-        <div className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
-          RIGHT-CLICK ZONE
+    <div className="space-y-2">
+      <ContextMenu
+        items={[
+          {
+            id: "proof",
+            label: showProofSpec ? "Hide Proof Spec" : "Show Proof Spec",
+            shortcut: "⌘P",
+            onSelect: () => setShowProofSpec((v) => !v),
+          },
+          {
+            id: "copy",
+            label: "Copy Colophon Spec",
+            shortcut: "⌘C",
+            onSelect: () => {
+              void copySpec();
+            },
+          },
+          { id: "sep", separator: true },
+          {
+            id: "archive",
+            label: errata ? "Restore from Errata" : "Move to Errata",
+            tone: "danger",
+            onSelect: () => setErrata((v) => !v),
+          },
+        ]}
+      >
+        <div
+          data-errata={errata ? "true" : "false"}
+          className={`folio-inset p-4 text-center space-y-1 cursor-context-menu ${
+            errata ? "border-dashed border-[var(--folio-danger)]" : ""
+          }`}
+        >
+          <div className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
+            {errata ? "ERRATA · RIGHT-CLICK TO RESTORE" : "RIGHT-CLICK ZONE · ISSUE 07"}
+          </div>
+          <div className="text-xs text-[var(--folio-fg)]">
+            {errata
+              ? "Marked as Errata (local demo state)"
+              : "Active 140gsm Cotton Sheet — right-click for actions"}
+          </div>
+          {showProofSpec && (
+            <div className="pt-1 folio-font-mono text-[11px] text-[var(--folio-muted)]">
+              Trim: 210×297mm · Bleed: 3mm · Inks: Pink × Blue
+            </div>
+          )}
         </div>
-        <div className="text-xs text-[var(--folio-fg)]">{last}</div>
-      </div>
-    </ContextMenu>
+      </ContextMenu>
+      {clipStatus && (
+        <div role="status" className="folio-font-mono text-[11px] text-[var(--folio-muted)]">
+          {clipStatus}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -278,40 +395,45 @@ function OtpDemo() {
 }
 
 function ButtonDemo() {
-  const [lastVariant, setLastVariant] = React.useState<string | null>(null);
-  const [pressCount, setPressCount] = React.useState(0);
+  const [proofState, setProofState] = React.useState<"Draft" | "Approved" | "Discarded">("Draft");
+  const [copies, setCopies] = React.useState(1);
+  const [featured, setFeatured] = React.useState(false);
   const [disabled, setDisabled] = React.useState(false);
 
-  const press = (name: string) => {
-    setLastVariant(name);
-    setPressCount((c) => c + 1);
-  };
+  const isDirty = proofState !== "Draft" || copies !== 1 || featured;
 
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="primary" disabled={disabled} onClick={() => press("Primary")}>
+        <Button size="sm" variant="primary" disabled={disabled} onClick={() => setProofState("Approved")}>
           Primary
         </Button>
-        <Button size="sm" variant="secondary" disabled={disabled} onClick={() => press("Secondary")}>
+        <Button size="sm" variant="secondary" disabled={disabled} onClick={() => setProofState("Draft")}>
           Secondary
         </Button>
-        <Button size="sm" variant="outline" disabled={disabled} onClick={() => press("Outline")}>
+        <Button size="sm" variant="outline" disabled={disabled} onClick={() => setCopies((c) => c + 1)}>
           Outline
         </Button>
-        <Button size="sm" variant="ghost" disabled={disabled} onClick={() => press("Ghost")}>
+        <Button
+          size="sm"
+          variant="ghost"
+          disabled={disabled}
+          onClick={() => setCopies((c) => Math.max(1, c - 1))}
+        >
           Ghost
         </Button>
-        <Button size="sm" variant="editorial" disabled={disabled} onClick={() => press("Editorial")}>
+        <Button size="sm" variant="editorial" disabled={disabled} onClick={() => setFeatured((f) => !f)}>
           Editorial
         </Button>
-        <Button size="sm" variant="destructive" disabled={disabled} onClick={() => press("Destructive")}>
+        <Button size="sm" variant="destructive" disabled={disabled} onClick={() => setProofState("Discarded")}>
           Destructive
         </Button>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--folio-rule)] folio-font-mono text-[11px] text-[var(--folio-muted)]">
-        <span role="status">
-          {lastVariant ? `Triggered: ${lastVariant} (${pressCount}×)` : "Press any variant to test action state"}
+        <span role="status" data-proof-state={proofState} data-copies={copies}>
+          Proof: <strong className="text-[var(--folio-fg)]">{proofState}</strong> · {copies}{" "}
+          {copies === 1 ? "copy" : "copies"}
+          {featured ? " · Featured ★" : ""}
         </span>
         <div className="flex items-center gap-3">
           <button
@@ -322,12 +444,13 @@ function ButtonDemo() {
           >
             {disabled ? "Enable buttons" : "Test disabled"}
           </button>
-          {pressCount > 0 && (
+          {isDirty && (
             <button
               type="button"
               onClick={() => {
-                setLastVariant(null);
-                setPressCount(0);
+                setProofState("Draft");
+                setCopies(1);
+                setFeatured(false);
               }}
               className="folio-focus text-[var(--folio-accent)] hover:underline bg-transparent border-0 p-0 cursor-pointer"
             >
@@ -534,58 +657,77 @@ function DialogDemo() {
 }
 
 function DropdownMenuDemo() {
-  const [copies, setCopies] = React.useState(1);
-  const [archived, setArchived] = React.useState(false);
-  const [lastAction, setLastAction] = React.useState("Ready");
+  const [proofs, setProofs] = React.useState<Array<{ id: string; title: string; archived: boolean }>>([
+    { id: "p1", title: "Issue #07 · Cover Proof", archived: false },
+  ]);
+  const [showCssSpec, setShowCssSpec] = React.useState(false);
+
+  const duplicateProof = () => {
+    setProofs((prev) => [
+      ...prev,
+      { id: `p${prev.length + 1}`, title: `Issue #07 · Cover Proof (Copy ${prev.length + 1})`, archived: false },
+    ]);
+  };
+
+  const toggleArchiveFirst = () => {
+    setProofs((prev) =>
+      prev.map((p, idx) => (idx === 0 ? { ...p, archived: !p.archived } : p)),
+    );
+  };
+
+  const isDirty = proofs.length > 1 || proofs[0]?.archived || showCssSpec;
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <DropdownMenu>
-        <DropdownMenuTrigger className="folio-focus folio-press inline-flex h-9 items-center px-3.5 text-xs font-medium bg-[var(--folio-surface)] border border-[var(--folio-border)] rounded-[var(--folio-radius)] cursor-pointer">
-          Edition Actions ▾
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem
-            onClick={() => {
-              setCopies((c) => c + 1);
-              setLastAction("Duplicated proof");
-            }}
-          >
-            Duplicate Proof
-          </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => setLastAction("Prepared @page spec")}>
-            Prepare Print Spec
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem
-            onClick={() => {
-              setArchived((a) => !a);
-              setLastAction(archived ? "Restored issue" : "Archived issue");
-            }}
-          >
-            {archived ? "Restore Issue" : "Archive Issue"}
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <DropdownMenu>
+          <DropdownMenuTrigger className="folio-focus folio-press inline-flex h-9 items-center px-3.5 text-xs font-medium bg-[var(--folio-surface)] border border-[var(--folio-border)] rounded-[var(--folio-radius)] cursor-pointer">
+            Edition Actions ▾
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuItem onClick={duplicateProof}>Duplicate Proof</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setShowCssSpec((v) => !v)}>
+              {showCssSpec ? "Hide @page Spec" : "Generate @page Spec"}
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={toggleArchiveFirst}>
+              {proofs[0]?.archived ? "Restore Issue" : "Archive Issue"}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
 
-      <div className="flex items-center gap-2 folio-font-mono text-[11px] text-[var(--folio-muted)]">
-        <span role="status">
-          {lastAction} · {copies} {copies === 1 ? "copy" : "copies"} {archived ? "(Archived)" : ""}
-        </span>
-        {(copies > 1 || archived || lastAction !== "Ready") && (
+        {isDirty && (
           <button
             type="button"
             onClick={() => {
-              setCopies(1);
-              setArchived(false);
-              setLastAction("Ready");
+              setProofs([{ id: "p1", title: "Issue #07 · Cover Proof", archived: false }]);
+              setShowCssSpec(false);
             }}
-            className="folio-focus text-[var(--folio-accent)] hover:underline bg-transparent border-0 p-0 cursor-pointer"
+            className="folio-focus folio-font-mono text-[11px] text-[var(--folio-accent)] hover:underline bg-transparent border-0 p-0 cursor-pointer"
           >
             Reset
           </button>
         )}
       </div>
+
+      <ul className="divide-y divide-[var(--folio-rule)] border-y border-[var(--folio-rule)] text-xs list-none p-0 m-0">
+        {proofs.map((row) => (
+          <li key={row.id} className="py-1.5 flex items-center justify-between gap-2">
+            <span className={row.archived ? "line-through text-[var(--folio-muted)]" : "text-[var(--folio-fg)]"}>
+              {row.title}
+            </span>
+            <span className="folio-font-mono text-[11px] text-[var(--folio-muted)]">
+              {row.archived ? "Archived" : "Active"}
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      {showCssSpec && (
+        <pre className="m-0 p-2 folio-well folio-font-mono text-[11px] overflow-x-auto">
+          {`@page { size: 216mm 303mm; margin: 0; } /* A4 + 3mm bleed */`}
+        </pre>
+      )}
     </div>
   );
 }

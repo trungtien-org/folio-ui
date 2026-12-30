@@ -67,6 +67,7 @@ describe("Wave 7 editorial publishing components", () => {
 
     const backLink = screen.getByRole("link", { name: "Back to text 1" });
     expect(backLink.getAttribute("href")).toBe("#fnref-c1");
+    expect(document.getElementById("fn-c1")?.getAttribute("tabindex")).toBe("-1");
   });
 
   it("renders ReadingProgress with clamped progressbar ARIA and folio page numbers", () => {

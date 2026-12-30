@@ -16,9 +16,33 @@ export interface CopyFieldProps {
   prefix?: string;
   copyLabel?: string;
   copiedLabel?: string;
+  errorLabel?: string;
   compact?: boolean;
   onCopied?: (value: string) => void;
+  onCopyError?: (error: unknown) => void;
   className?: string;
+}
+
+function fallbackExecCopy(text: string): boolean {
+  if (typeof document === "undefined" || typeof document.execCommand !== "function") {
+    return false;
+  }
+  const el = document.createElement("textarea");
+  el.value = text;
+  el.setAttribute("readonly", "");
+  el.style.position = "fixed";
+  el.style.opacity = "0";
+  document.body.appendChild(el);
+  el.select();
+  let ok = false;
+  try {
+    ok = document.execCommand("copy");
+  } catch {
+    ok = false;
+  } finally {
+    document.body.removeChild(el);
+  }
+  return ok;
 }
 
 export function CopyField({
@@ -27,12 +51,14 @@ export function CopyField({
   prefix,
   copyLabel = "Copy",
   copiedLabel = "Copied",
+  errorLabel = "Copy failed",
   compact = false,
   onCopied,
+  onCopyError,
   className,
 }: CopyFieldProps) {
   const { playSound } = useFolio();
-  const [copied, setCopied] = React.useState(false);
+  const [status, setStatus] = React.useState<"idle" | "copied" | "error">("idle");
   const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const fieldId = React.useId();
 
@@ -42,30 +68,39 @@ export function CopyField({
     };
   }, []);
 
-  const handleCopy = async () => {
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(value);
-      } else {
-        const el = document.createElement("textarea");
-        el.value = value;
-        el.setAttribute("readonly", "");
-        el.style.position = "fixed";
-        el.style.opacity = "0";
-        document.body.appendChild(el);
-        el.select();
-        document.execCommand("copy");
-        document.body.removeChild(el);
-      }
-    } catch {
-      // gracefully still confirm user intent in restricted contexts
-    }
-    playSound("ink-click", 0.2);
-    setCopied(true);
-    onCopied?.(value);
+  const scheduleReset = () => {
     if (timerRef.current) clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => setCopied(false), 1600);
+    timerRef.current = setTimeout(() => setStatus("idle"), 1800);
   };
+
+  const handleCopy = async () => {
+    let ok = false;
+    let lastErr: unknown = null;
+    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(value);
+        ok = true;
+      } catch (err) {
+        lastErr = err;
+        ok = fallbackExecCopy(value);
+      }
+    } else {
+      ok = fallbackExecCopy(value);
+    }
+
+    if (ok) {
+      playSound("ink-click", 0.2);
+      setStatus("copied");
+      onCopied?.(value);
+    } else {
+      setStatus("error");
+      onCopyError?.(lastErr ?? new Error("Clipboard unavailable"));
+    }
+    scheduleReset();
+  };
+
+  const copied = status === "copied";
+  const failed = status === "error";
 
   return (
     <div className={cn("min-w-0 space-y-1", className)}>
@@ -101,21 +136,25 @@ export function CopyField({
           aria-label={
             copied
               ? `${copiedLabel}: ${label ?? value}`
-              : `${copyLabel} ${label ?? value}`
+              : failed
+                ? `${errorLabel}: ${label ?? value}`
+                : `${copyLabel} ${label ?? value}`
           }
           className={cn(
             "folio-press folio-focus folio-touch-target inline-flex items-center justify-center shrink-0 min-w-[78px] px-2.5 folio-font-mono text-[11px] font-semibold uppercase tracking-wider rounded-[var(--folio-radius-inner)] border cursor-pointer",
             compact ? "h-7" : "h-8",
             copied
               ? "bg-[var(--folio-success)] text-[var(--folio-accent-fg)] border-[var(--folio-success)]"
-              : "bg-[var(--folio-surface)] text-[var(--folio-fg)] border-[var(--folio-border)] hover:bg-[var(--folio-accent)] hover:text-[var(--folio-accent-fg)]",
+              : failed
+                ? "bg-[var(--folio-danger)] text-white border-[var(--folio-danger)]"
+                : "bg-[var(--folio-surface)] text-[var(--folio-fg)] border-[var(--folio-border)] hover:bg-[var(--folio-accent)] hover:text-[var(--folio-accent-fg)]",
           )}
         >
-          {copied ? `${copiedLabel} ✓` : copyLabel}
+          {copied ? `${copiedLabel} ✓` : failed ? errorLabel : copyLabel}
         </button>
       </div>
       <span role="status" aria-live="polite" className="sr-only">
-        {copied ? `${copiedLabel} ${value}` : ""}
+        {copied ? `${copiedLabel} ${value}` : failed ? `${errorLabel}` : ""}
       </span>
     </div>
   );
