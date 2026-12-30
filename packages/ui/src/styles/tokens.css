@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Folio UI — Core Tokens & Tactile Print Primitives (v2.3)
+   Folio UI — Core Tokens & Tactile Print Primitives (v2.4)
    5 Distinct Physical Paper & Print Materials × Light/Dark Modes
    ========================================================================== */
 
@@ -31,15 +31,25 @@
   /* Tactile Geometry & Shadows */
   --folio-radius: 2px;
   --folio-radius-sm: 2px;
+  --folio-radius-inner: 2px;
   --folio-radius-lg: 4px;
   --folio-border-width: 2px;
   --folio-shadow: 4px 4px 0 rgba(50, 85, 164, 0.72), -2px -2px 0 rgba(255, 72, 176, 0.6);
+  --folio-shadow-sm: 3px 3px 0 rgba(50, 85, 164, 0.56);
   --folio-shadow-elevated: 6px 6px 0 rgba(50, 85, 164, 0.8), -3px -3px 0 rgba(255, 72, 176, 0.68);
   --folio-reg-x: 3px;
   --folio-reg-y: 3px;
   --folio-reg-color: rgba(255, 72, 176, 0.34);
   --folio-grain-opacity: 0.06;
   --folio-overprint-blend: multiply;
+
+  /* Unified Motion Choreography Tokens (v2.4) */
+  --folio-dur-fast: 120ms;
+  --folio-dur: 180ms;
+  --folio-dur-slow: 280ms;
+  --folio-dur-glide: 380ms;
+  --folio-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --folio-ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Paper & Surface Pattern Layers */
   --folio-paper-pattern: none;
@@ -71,6 +81,12 @@
   --folio-overprint-blend: screen;
 }
 
+/* Instant material/mode switch guard — prevents transition storm for 1 frame */
+.folio-switching,
+.folio-switching * {
+  transition: none !important;
+}
+
 /* Base typography utilities */
 .folio-font-display {
   font-family: var(--folio-font-display);
@@ -88,6 +104,11 @@
 
 .folio-font-mono {
   font-family: var(--folio-font-mono);
+}
+
+/* Tabular numeral utility for counters, prices, steppers, sparklines & meters */
+.folio-num {
+  font-variant-numeric: tabular-nums;
 }
 
 /* ==========================================================================
@@ -143,7 +164,7 @@
 }
 
 /* ==========================================================================
-   Printed Sheet, Card, Frame, Button, Input, Badge, Masthead & Navbar Hooks
+   Printed Sheet, Card, Well, Frame, Button, Input, Badge, Masthead & Navbar
    ========================================================================== */
 .folio-sheet,
 .folio-card {
@@ -157,10 +178,13 @@
   border: var(--folio-border-width) solid var(--folio-border);
   border-radius: var(--folio-radius);
   box-shadow: var(--folio-shadow);
-  transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 170ms ease,
-    border-color 170ms ease,
-    background-color 170ms ease;
+}
+
+.folio-interactive-sheet {
+  transition: transform var(--folio-dur) var(--folio-ease-out),
+    box-shadow var(--folio-dur) var(--folio-ease-out),
+    border-color var(--folio-dur) var(--folio-ease-out),
+    background-color var(--folio-dur) var(--folio-ease-out);
 }
 
 .folio-sheet-elevated {
@@ -174,6 +198,20 @@
   border: var(--folio-border-width) solid var(--folio-border);
   border-radius: var(--folio-radius);
   box-shadow: var(--folio-shadow-elevated);
+}
+
+/* Hairline inner surface — max 2 bordered surface layers (zero nested shadow clutter) */
+.folio-well {
+  position: relative;
+  background-color: var(--folio-surface-alt);
+  color: var(--folio-fg);
+  border: 1px solid var(--folio-rule);
+  border-radius: var(--folio-radius-inner);
+}
+
+/* Editorial hairline divider replacing extra outer boxes */
+.folio-section-rule {
+  border-top: 1px solid var(--folio-rule);
 }
 
 .folio-frame,
@@ -198,8 +236,8 @@
 .folio-inset {
   background-color: var(--folio-surface-alt);
   color: var(--folio-fg);
-  border: var(--folio-border-width) solid var(--folio-rule);
-  border-radius: var(--folio-radius-sm);
+  border: 1px solid var(--folio-rule);
+  border-radius: var(--folio-radius-inner);
 }
 
 /* Hairline Editorial Rule */
@@ -207,17 +245,275 @@
   border-color: var(--folio-rule);
 }
 
-/* Interactive Mechanical Paper Press */
+/* Collapsible grid-template-rows fold (zero layout jump) */
+.folio-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--folio-dur-slow) var(--folio-ease-out);
+}
+
+.folio-fold[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.folio-fold > .folio-fold-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Skeleton slot preserves grid cell dimensions during loading handoff */
+.folio-skeleton-slot {
+  position: relative;
+  min-height: 16px;
+  overflow: hidden;
+  border-radius: var(--folio-radius-inner);
+  background-color: var(--folio-surface-alt);
+}
+
+/* Interactive Mechanical Paper Press (3-tier scale discipline) */
 .folio-press {
-  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 120ms ease,
-    background-color 120ms ease,
-    color 120ms ease,
-    border-color 120ms ease;
+  transition: transform var(--folio-dur-fast) var(--folio-ease-out),
+    box-shadow var(--folio-dur-fast) var(--folio-ease-out),
+    background-color var(--folio-dur-fast) var(--folio-ease-out),
+    color var(--folio-dur-fast) var(--folio-ease-out),
+    border-color var(--folio-dur-fast) var(--folio-ease-out);
 }
 
 .folio-press:active:not(:disabled) {
-  transform: translateY(1px);
+  transform: scale(0.97);
+}
+
+.folio-press-chip {
+  transition: transform var(--folio-dur-fast) var(--folio-ease-out),
+    background-color var(--folio-dur-fast) var(--folio-ease-out),
+    color var(--folio-dur-fast) var(--folio-ease-out),
+    border-color var(--folio-dur-fast) var(--folio-ease-out);
+}
+
+.folio-press-chip:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+/* Touch hit-area expansion (coarse pointers >= 44x44px, zero center-translate) */
+@media (pointer: coarse) {
+  .folio-touch-target {
+    position: relative;
+  }
+  .folio-touch-target::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* Switch thumb smooth glide */
+.folio-switch-thumb {
+  transition: transform var(--folio-dur-glide) var(--folio-ease-glide);
+}
+
+/* Overlay / Dialog / Popover / Drawer asymmetric open & close transitions */
+.folio-dialog-popup {
+  transform-origin: center center;
+  transition: opacity var(--folio-dur-slow) var(--folio-ease-out),
+    transform var(--folio-dur-slow) var(--folio-ease-out);
+}
+
+.folio-dialog-popup[data-starting-style],
+.folio-dialog-popup[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.folio-dialog-popup[data-ending-style] {
+  transition-duration: var(--folio-dur-fast);
+}
+
+.folio-popover-popup {
+  transform-origin: var(--transform-origin, top center);
+  transition: opacity var(--folio-dur) var(--folio-ease-out),
+    transform var(--folio-dur) var(--folio-ease-out);
+}
+
+.folio-popover-popup[data-starting-style],
+.folio-popover-popup[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.folio-popover-popup[data-ending-style] {
+  transition-duration: var(--folio-dur-fast);
+}
+
+/* ==========================================================================
+   v2.4 Micro-Craft Component Primitives (Adaptive across 5 Materials)
+   ========================================================================== */
+.folio-segmented {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background-color: var(--folio-surface-alt);
+  border: 1px solid var(--folio-rule);
+  border-radius: var(--folio-radius-sm);
+  padding: 2px;
+}
+
+.folio-segmented::-webkit-scrollbar {
+  display: none;
+}
+
+.folio-segmented-indicator {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  border-radius: var(--folio-radius-inner);
+  background-color: var(--folio-surface);
+  border: 1px solid var(--folio-border);
+  pointer-events: none;
+  will-change: transform;
+  transition: transform var(--folio-dur-glide) var(--folio-ease-glide),
+    width var(--folio-dur-glide) var(--folio-ease-glide);
+}
+
+.folio-segmented-indicator[data-mounted="false"] {
+  transition: none;
+}
+
+.folio-segmented-btn {
+  position: relative;
+  z-index: 1;
+  transition: color var(--folio-dur-fast) var(--folio-ease-out);
+}
+
+/* Number Stepper */
+.folio-stepper {
+  background-color: var(--folio-surface);
+  border: 1px solid var(--folio-border);
+  border-radius: var(--folio-radius-sm);
+}
+
+/* Status Dot Pulse */
+@keyframes folio-ink-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.folio-status-pulse {
+  animation: folio-ink-pulse 1.8s var(--folio-ease-out) infinite;
+}
+
+/* Margin Callout — editorial hairline rail, never a heavy 4-sided card */
+.folio-callout {
+  position: relative;
+  background-color: color-mix(in srgb, var(--folio-surface-alt) 55%, transparent);
+  border-top: 1px solid var(--folio-rule);
+  border-bottom: 1px solid var(--folio-rule);
+  border-left: 3px solid var(--folio-accent-2);
+  border-radius: var(--folio-radius-inner);
+}
+
+.folio-callout[data-variant="correction"] {
+  border-left-color: var(--folio-danger);
+}
+
+.folio-callout[data-variant="printer"] {
+  border-left-color: var(--folio-accent);
+}
+
+.folio-callout[data-variant="archive"] {
+  border-left-color: var(--folio-muted);
+}
+
+/* Copy Field */
+.folio-copy-field {
+  background-color: var(--folio-surface-alt);
+  border: 1px solid var(--folio-rule);
+  border-radius: var(--folio-radius-inner);
+}
+
+/* Inline Edit */
+.folio-inline-edit-trigger {
+  transition: background-color var(--folio-dur-fast) var(--folio-ease-out),
+    border-color var(--folio-dur-fast) var(--folio-ease-out),
+    color var(--folio-dur-fast) var(--folio-ease-out);
+}
+
+/* Avatar Group hover elevation without pushing siblings */
+.folio-avatar-item {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .folio-avatar-item:hover {
+    z-index: 10;
+  }
+}
+
+/* Ink Meter GPU scaleX fill */
+.folio-meter-fill {
+  transform-origin: left center;
+  transition: transform var(--folio-dur-slow) var(--folio-ease-out),
+    background-color var(--folio-dur) var(--folio-ease-out);
+}
+
+/* Empty State */
+.folio-empty-state {
+  position: relative;
+  border: 1px dashed var(--folio-rule);
+  border-radius: var(--folio-radius);
+  background-color: color-mix(in srgb, var(--folio-surface) 70%, transparent);
+}
+
+/* Floating Action Bar asymmetric open/close choreography */
+.folio-action-bar {
+  position: relative;
+  background-color: var(--folio-surface);
+  color: var(--folio-fg);
+  border: var(--folio-border-width) solid var(--folio-border);
+  border-radius: var(--folio-radius);
+  box-shadow: var(--folio-shadow-elevated);
+  transform-origin: bottom center;
+  transition: opacity var(--folio-dur-slow) var(--folio-ease-out),
+    transform var(--folio-dur-slow) var(--folio-ease-out);
+}
+
+.folio-action-bar[data-open="false"] {
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  pointer-events: none;
+  transition-duration: var(--folio-dur-fast);
+}
+
+.folio-action-bar[data-open="true"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Hover lift only for fine pointers (no sticky touch hover) */
+@media (hover: hover) and (pointer: fine) {
+  .folio-icon-tile:hover .folio-icon-glyph {
+    transform: scale(1.1);
+  }
+}
+
+.folio-icon-glyph {
+  transition: transform var(--folio-dur-fast) var(--folio-ease-out);
 }
 
 /* Ink Bleed subtle text softening when enabled */
@@ -261,7 +557,7 @@
   outline: 1px solid currentColor;
   outline-offset: -4px;
   padding: 0.22rem 0.55rem;
-  border-radius: 2px;
+  border-radius: var(--folio-radius-sm);
 }
 
 /* Editorial Drop Cap */
@@ -286,7 +582,7 @@
     transparent 94%
   );
   padding: 0 0.2em;
-  border-radius: 2px;
+  border-radius: var(--folio-radius-inner);
 }
 
 /* Perforated Horizontal Tear Line */
@@ -311,6 +607,7 @@
 [data-folio-theme] textarea:focus-visible,
 [data-folio-theme] [role="button"]:focus-visible,
 [data-folio-theme] [role="tab"]:focus-visible,
+[data-folio-theme] [role="radio"]:focus-visible,
 [data-folio-theme] [tabindex]:focus-visible {
   outline: 2px solid var(--folio-accent);
   outline-offset: 2px;

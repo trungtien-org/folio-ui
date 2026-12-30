@@ -51,7 +51,7 @@ export function Drawer({
       ? "inset-y-0 right-0 w-full max-w-md border-l"
       : side === "left"
         ? "inset-y-0 left-0 w-full max-w-md border-r"
-        : "inset-x-0 bottom-0 max-h-[82vh] border-t rounded-t-[var(--folio-radius-lg)]";
+        : "inset-x-0 bottom-0 max-h-[82vh] max-h-[82dvh] border-t rounded-t-[var(--folio-radius-lg)] pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]";
 
   return (
     <div className="fixed inset-0 z-50 flex" role="dialog" aria-modal="true" aria-label={title ?? "Archival Drawer"}>

@@ -364,6 +364,57 @@
       }
     ]
   },
+  "avatar-group": {
+    "name": "avatar-group",
+    "type": "registry:ui",
+    "title": "Avatar Group",
+    "description": "Overlapping editorial contributor monograms and avatars with surface-matched rings and tabular overflow badge.",
+    "dependencies": [],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+    ],
+    "targets": [
+      "src/components/ui/folio/avatar-group.tsx"
+    ],
+    "props": [
+      {
+        "interfaceName": "AvatarGroupProps",
+        "name": "items",
+        "required": true,
+        "type": "readonly AvatarGroupItem[]"
+      },
+      {
+        "interfaceName": "AvatarGroupProps",
+        "name": "max",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "interfaceName": "AvatarGroupProps",
+        "name": "size",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\""
+      },
+      {
+        "interfaceName": "AvatarGroupProps",
+        "name": "overflowLabel",
+        "required": false,
+        "type": "(count: number) => string"
+      },
+      {
+        "interfaceName": "AvatarGroupProps",
+        "name": "ariaLabel",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "AvatarGroupProps",
+        "name": "className",
+        "required": false,
+        "type": "string"
+      }
+    ]
+  },
   "avatar": {
     "name": "avatar",
     "type": "registry:ui",
@@ -502,6 +553,69 @@
       {
         "interfaceName": "CalendarProps",
         "name": "className",
+        "required": false,
+        "type": "string"
+      }
+    ]
+  },
+  "callout": {
+    "name": "callout",
+    "type": "registry:ui",
+    "title": "Margin Callout",
+    "description": "Hairline editorial callout note for corrections, printer's proofs, and archival remarks with smooth dismiss fold.",
+    "dependencies": [],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+    ],
+    "targets": [
+      "src/components/ui/folio/callout.tsx"
+    ],
+    "props": [
+      {
+        "interfaceName": "MarginCalloutProps",
+        "name": "variant",
+        "required": false,
+        "type": "MarginCalloutVariant"
+      },
+      {
+        "interfaceName": "MarginCalloutProps",
+        "name": "kicker",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "MarginCalloutProps",
+        "name": "title",
+        "required": false,
+        "type": "React.ReactNode"
+      },
+      {
+        "interfaceName": "MarginCalloutProps",
+        "name": "icon",
+        "required": false,
+        "type": "React.ReactNode"
+      },
+      {
+        "interfaceName": "MarginCalloutProps",
+        "name": "action",
+        "required": false,
+        "type": "React.ReactNode"
+      },
+      {
+        "interfaceName": "MarginCalloutProps",
+        "name": "dismissible",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "interfaceName": "MarginCalloutProps",
+        "name": "onDismiss",
+        "required": false,
+        "type": "() => void"
+      },
+      {
+        "interfaceName": "MarginCalloutProps",
+        "name": "dismissLabel",
         "required": false,
         "type": "string"
       }
@@ -818,6 +932,69 @@
       }
     ]
   },
+  "copy-field": {
+    "name": "copy-field",
+    "type": "registry:ui",
+    "title": "Copy Field",
+    "description": "Single-line monospace command or reference copy field with fixed-width feedback state and polite aria-live confirmation.",
+    "dependencies": [],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+    ],
+    "targets": [
+      "src/components/ui/folio/copy-field.tsx"
+    ],
+    "props": [
+      {
+        "interfaceName": "CopyFieldProps",
+        "name": "value",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "interfaceName": "CopyFieldProps",
+        "name": "label",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "CopyFieldProps",
+        "name": "prefix",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "CopyFieldProps",
+        "name": "copyLabel",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "CopyFieldProps",
+        "name": "copiedLabel",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "CopyFieldProps",
+        "name": "compact",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "interfaceName": "CopyFieldProps",
+        "name": "onCopied",
+        "required": false,
+        "type": "(value: string) => void"
+      },
+      {
+        "interfaceName": "CopyFieldProps",
+        "name": "className",
+        "required": false,
+        "type": "string"
+      }
+    ]
+  },
   "countdown": {
     "name": "countdown",
     "type": "registry:ui",
@@ -1059,6 +1236,63 @@
     ],
     "props": []
   },
+  "empty-state": {
+    "name": "empty-state",
+    "type": "registry:ui",
+    "title": "Empty State",
+    "description": "Calm blank-proof editorial empty state with hairline dashed framing, clear hierarchy, and action slots.",
+    "dependencies": [],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+    ],
+    "targets": [
+      "src/components/ui/folio/empty-state.tsx"
+    ],
+    "props": [
+      {
+        "interfaceName": "EmptyStateProps",
+        "name": "icon",
+        "required": false,
+        "type": "React.ReactNode"
+      },
+      {
+        "interfaceName": "EmptyStateProps",
+        "name": "kicker",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "EmptyStateProps",
+        "name": "title",
+        "required": true,
+        "type": "React.ReactNode"
+      },
+      {
+        "interfaceName": "EmptyStateProps",
+        "name": "description",
+        "required": false,
+        "type": "React.ReactNode"
+      },
+      {
+        "interfaceName": "EmptyStateProps",
+        "name": "action",
+        "required": false,
+        "type": "React.ReactNode"
+      },
+      {
+        "interfaceName": "EmptyStateProps",
+        "name": "secondaryAction",
+        "required": false,
+        "type": "React.ReactNode"
+      },
+      {
+        "interfaceName": "EmptyStateProps",
+        "name": "compact",
+        "required": false,
+        "type": "boolean"
+      }
+    ]
+  },
   "file-dropzone": {
     "name": "file-dropzone",
     "type": "registry:ui",
@@ -1110,6 +1344,75 @@
       },
       {
         "interfaceName": "FileDropzoneProps",
+        "name": "className",
+        "required": false,
+        "type": "string"
+      }
+    ]
+  },
+  "floating-action-bar": {
+    "name": "floating-action-bar",
+    "type": "registry:ui",
+    "title": "Floating Action Bar",
+    "description": "Contextual bulk-selection toolbar with flex centering, safe-area padding, Escape dismissal, and asymmetric open/close motion.",
+    "dependencies": [],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+    ],
+    "targets": [
+      "src/components/ui/folio/floating-action-bar.tsx"
+    ],
+    "props": [
+      {
+        "interfaceName": "FloatingActionBarProps",
+        "name": "open",
+        "required": true,
+        "type": "boolean"
+      },
+      {
+        "interfaceName": "FloatingActionBarProps",
+        "name": "count",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "interfaceName": "FloatingActionBarProps",
+        "name": "countLabel",
+        "required": false,
+        "type": "(count: number) => string"
+      },
+      {
+        "interfaceName": "FloatingActionBarProps",
+        "name": "actions",
+        "required": true,
+        "type": "readonly FloatingActionItem[]"
+      },
+      {
+        "interfaceName": "FloatingActionBarProps",
+        "name": "onClear",
+        "required": true,
+        "type": "() => void"
+      },
+      {
+        "interfaceName": "FloatingActionBarProps",
+        "name": "clearLabel",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "FloatingActionBarProps",
+        "name": "position",
+        "required": false,
+        "type": "\"fixed\" | \"sticky\" | \"inline\""
+      },
+      {
+        "interfaceName": "FloatingActionBarProps",
+        "name": "ariaLabel",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "FloatingActionBarProps",
         "name": "className",
         "required": false,
         "type": "string"
@@ -1234,6 +1537,93 @@
     ],
     "props": []
   },
+  "inline-edit": {
+    "name": "inline-edit",
+    "type": "registry:ui",
+    "title": "Inline Edit",
+    "description": "Click-to-edit editorial headline or label with zero-autoFocus programmatic focus management and Enter/Escape controls.",
+    "dependencies": [],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+    ],
+    "targets": [
+      "src/components/ui/folio/inline-edit.tsx"
+    ],
+    "props": [
+      {
+        "interfaceName": "InlineEditProps",
+        "name": "value",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "InlineEditProps",
+        "name": "defaultValue",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "InlineEditProps",
+        "name": "onSave",
+        "required": false,
+        "type": "(nextValue: string) => void"
+      },
+      {
+        "interfaceName": "InlineEditProps",
+        "name": "onCancel",
+        "required": false,
+        "type": "() => void"
+      },
+      {
+        "interfaceName": "InlineEditProps",
+        "name": "placeholder",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "InlineEditProps",
+        "name": "label",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "InlineEditProps",
+        "name": "saveLabel",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "InlineEditProps",
+        "name": "cancelLabel",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "InlineEditProps",
+        "name": "editHint",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "InlineEditProps",
+        "name": "disabled",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "interfaceName": "InlineEditProps",
+        "name": "as",
+        "required": false,
+        "type": "\"h2\" | \"h3\" | \"p\" | \"span\""
+      },
+      {
+        "interfaceName": "InlineEditProps",
+        "name": "className",
+        "required": false,
+        "type": "string"
+      }
+    ]
+  },
   "input-group": {
     "name": "input-group",
     "type": "registry:ui",
@@ -1295,6 +1685,186 @@
       "src/components/ui/folio/kbd.tsx"
     ],
     "props": []
+  },
+  "meter": {
+    "name": "meter",
+    "type": "registry:ui",
+    "title": "Ink Meter",
+    "description": "Semantic press-resource meter implementing HTML5 optimum/low/high thresholds with GPU scaleX fill and scale ticks.",
+    "dependencies": [],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+    ],
+    "targets": [
+      "src/components/ui/folio/meter.tsx"
+    ],
+    "props": [
+      {
+        "interfaceName": "InkMeterProps",
+        "name": "value",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "interfaceName": "InkMeterProps",
+        "name": "min",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "interfaceName": "InkMeterProps",
+        "name": "max",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "interfaceName": "InkMeterProps",
+        "name": "low",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "interfaceName": "InkMeterProps",
+        "name": "high",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "interfaceName": "InkMeterProps",
+        "name": "optimum",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "interfaceName": "InkMeterProps",
+        "name": "label",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "interfaceName": "InkMeterProps",
+        "name": "valueText",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "InkMeterProps",
+        "name": "showTicks",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "interfaceName": "InkMeterProps",
+        "name": "size",
+        "required": false,
+        "type": "\"sm\" | \"md\""
+      },
+      {
+        "interfaceName": "InkMeterProps",
+        "name": "className",
+        "required": false,
+        "type": "string"
+      }
+    ]
+  },
+  "number-stepper": {
+    "name": "number-stepper",
+    "type": "registry:ui",
+    "title": "Edition Stepper",
+    "description": "Tactile print-run numeric stepper with press-and-hold acceleration, tabular numerals, direct input, and spinbutton ARIA.",
+    "dependencies": [],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+    ],
+    "targets": [
+      "src/components/ui/folio/number-stepper.tsx"
+    ],
+    "props": [
+      {
+        "interfaceName": "EditionStepperProps",
+        "name": "value",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "interfaceName": "EditionStepperProps",
+        "name": "defaultValue",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "interfaceName": "EditionStepperProps",
+        "name": "onValueChange",
+        "required": false,
+        "type": "(value: number) => void"
+      },
+      {
+        "interfaceName": "EditionStepperProps",
+        "name": "min",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "interfaceName": "EditionStepperProps",
+        "name": "max",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "interfaceName": "EditionStepperProps",
+        "name": "step",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "interfaceName": "EditionStepperProps",
+        "name": "unit",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "EditionStepperProps",
+        "name": "label",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "EditionStepperProps",
+        "name": "size",
+        "required": false,
+        "type": "\"sm\" | \"md\""
+      },
+      {
+        "interfaceName": "EditionStepperProps",
+        "name": "disabled",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "interfaceName": "EditionStepperProps",
+        "name": "allowDirectInput",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "interfaceName": "EditionStepperProps",
+        "name": "decrementLabel",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "EditionStepperProps",
+        "name": "incrementLabel",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "EditionStepperProps",
+        "name": "className",
+        "required": false,
+        "type": "string"
+      }
+    ]
   },
   "otp-input": {
     "name": "otp-input",
@@ -1496,6 +2066,87 @@
       }
     ]
   },
+  "rating": {
+    "name": "rating",
+    "type": "registry:ui",
+    "title": "Editorial Rating",
+    "description": "Print-editorial rating control supporting half-step scores, star/seal/nib glyphs, and full roving keyboard navigation.",
+    "dependencies": [],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+    ],
+    "targets": [
+      "src/components/ui/folio/rating.tsx"
+    ],
+    "props": [
+      {
+        "interfaceName": "EditorialRatingProps",
+        "name": "value",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "interfaceName": "EditorialRatingProps",
+        "name": "defaultValue",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "interfaceName": "EditorialRatingProps",
+        "name": "onValueChange",
+        "required": false,
+        "type": "(value: number) => void"
+      },
+      {
+        "interfaceName": "EditorialRatingProps",
+        "name": "max",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "interfaceName": "EditorialRatingProps",
+        "name": "allowHalf",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "interfaceName": "EditorialRatingProps",
+        "name": "readOnly",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "interfaceName": "EditorialRatingProps",
+        "name": "glyph",
+        "required": false,
+        "type": "\"star\" | \"seal\" | \"nib\""
+      },
+      {
+        "interfaceName": "EditorialRatingProps",
+        "name": "size",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\""
+      },
+      {
+        "interfaceName": "EditorialRatingProps",
+        "name": "label",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "EditorialRatingProps",
+        "name": "showValue",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "interfaceName": "EditorialRatingProps",
+        "name": "className",
+        "required": false,
+        "type": "string"
+      }
+    ]
+  },
   "resizable": {
     "name": "resizable",
     "type": "registry:ui",
@@ -1614,6 +2265,69 @@
       },
       {
         "interfaceName": "SecretFieldProps",
+        "name": "className",
+        "required": false,
+        "type": "string"
+      }
+    ]
+  },
+  "segmented-control": {
+    "name": "segmented-control",
+    "type": "registry:ui",
+    "title": "Segmented Control",
+    "description": "Editorial press index segmented control with GPU transform sliding indicator and roving tabindex keyboard navigation.",
+    "dependencies": [],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+    ],
+    "targets": [
+      "src/components/ui/folio/segmented-control.tsx"
+    ],
+    "props": [
+      {
+        "interfaceName": "SegmentedControlProps",
+        "name": "options",
+        "required": true,
+        "type": "readonly SegmentedControlOption<T>[]"
+      },
+      {
+        "interfaceName": "SegmentedControlProps",
+        "name": "value",
+        "required": false,
+        "type": "T"
+      },
+      {
+        "interfaceName": "SegmentedControlProps",
+        "name": "defaultValue",
+        "required": false,
+        "type": "T"
+      },
+      {
+        "interfaceName": "SegmentedControlProps",
+        "name": "onValueChange",
+        "required": false,
+        "type": "(value: T) => void"
+      },
+      {
+        "interfaceName": "SegmentedControlProps",
+        "name": "size",
+        "required": false,
+        "type": "\"sm\" | \"md\""
+      },
+      {
+        "interfaceName": "SegmentedControlProps",
+        "name": "fullWidth",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "interfaceName": "SegmentedControlProps",
+        "name": "ariaLabel",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "SegmentedControlProps",
         "name": "className",
         "required": false,
         "type": "string"
@@ -1773,6 +2487,87 @@
       }
     ]
   },
+  "sparkline": {
+    "name": "sparkline",
+    "type": "registry:ui",
+    "title": "Ink Sparkline",
+    "description": "Zero-dependency SVG ink sparkline with line/area/step variants and keyboard + pointer scrub readout.",
+    "dependencies": [],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+    ],
+    "targets": [
+      "src/components/ui/folio/sparkline.tsx"
+    ],
+    "props": [
+      {
+        "interfaceName": "InkSparklineProps",
+        "name": "data",
+        "required": true,
+        "type": "readonly (number | InkSparklinePoint)[]"
+      },
+      {
+        "interfaceName": "InkSparklineProps",
+        "name": "width",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "interfaceName": "InkSparklineProps",
+        "name": "height",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "interfaceName": "InkSparklineProps",
+        "name": "variant",
+        "required": false,
+        "type": "\"line\" | \"area\" | \"step\""
+      },
+      {
+        "interfaceName": "InkSparklineProps",
+        "name": "tone",
+        "required": false,
+        "type": "\"accent\" | \"ink2\" | \"success\" | \"danger\""
+      },
+      {
+        "interfaceName": "InkSparklineProps",
+        "name": "unit",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "InkSparklineProps",
+        "name": "label",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "interfaceName": "InkSparklineProps",
+        "name": "showEndpoints",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "interfaceName": "InkSparklineProps",
+        "name": "interactive",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "interfaceName": "InkSparklineProps",
+        "name": "formatValue",
+        "required": false,
+        "type": "(value: number) => string"
+      },
+      {
+        "interfaceName": "InkSparklineProps",
+        "name": "className",
+        "required": false,
+        "type": "string"
+      }
+    ]
+  },
   "spinner": {
     "name": "spinner",
     "type": "registry:ui",
@@ -1786,6 +2581,45 @@
       "src/components/ui/folio/spinner.tsx"
     ],
     "props": []
+  },
+  "status-dot": {
+    "name": "status-dot",
+    "type": "registry:ui",
+    "title": "Ink Status Dot",
+    "description": "Print-press status indicator using distinct shapes and colors with optional ink pulse animation.",
+    "dependencies": [],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+    ],
+    "targets": [
+      "src/components/ui/folio/status-dot.tsx"
+    ],
+    "props": [
+      {
+        "interfaceName": "InkStatusDotProps",
+        "name": "status",
+        "required": true,
+        "type": "InkStatusKind"
+      },
+      {
+        "interfaceName": "InkStatusDotProps",
+        "name": "label",
+        "required": false,
+        "type": "React.ReactNode"
+      },
+      {
+        "interfaceName": "InkStatusDotProps",
+        "name": "appearance",
+        "required": false,
+        "type": "\"dot\" | \"ring\" | \"stamp-pulse\""
+      },
+      {
+        "interfaceName": "InkStatusDotProps",
+        "name": "size",
+        "required": false,
+        "type": "\"sm\" | \"md\""
+      }
+    ]
   },
   "switch": {
     "name": "switch",
@@ -3668,6 +4502,12 @@
       },
       {
         "interfaceName": "RisographDuotoneCanvasProps",
+        "name": "frameless",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "interfaceName": "RisographDuotoneCanvasProps",
         "name": "className",
         "required": false,
         "type": "string"
@@ -3862,10 +4702,12 @@
     "dependencies": [],
     "registryDependencies": [
       "https://trungtien-org.github.io/folio-ui/r/badge.json",
-      "https://trungtien-org.github.io/folio-ui/r/button.json",
       "https://trungtien-org.github.io/folio-ui/r/folio-provider.json",
+      "https://trungtien-org.github.io/folio-ui/r/number-stepper.json",
       "https://trungtien-org.github.io/folio-ui/r/risograph-duotone-canvas.json",
-      "https://trungtien-org.github.io/folio-ui/r/stamp-button.json"
+      "https://trungtien-org.github.io/folio-ui/r/segmented-control.json",
+      "https://trungtien-org.github.io/folio-ui/r/stamp-button.json",
+      "https://trungtien-org.github.io/folio-ui/r/status-dot.json"
     ],
     "targets": [
       "src/components/ui/folio/template-print-studio.tsx"

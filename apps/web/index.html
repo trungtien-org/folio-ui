@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Folio UI v2.3 — Tactile Print, Paper &amp; Editorial Component Library</title>
+    <title>Folio UI v2.4 — Tactile Print, Paper &amp; Editorial Component Library</title>
     <meta
       name="description"
       content="Tactile print, paper craft & editorial component library for React 19 and Tailwind CSS v4. Switch seamlessly across Risograph, Broadsheet, Notebook, Blueprint, and Zine in Light & Dark."
@@ -13,13 +13,40 @@
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf4e6" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191522" />
 
+    <!-- Zero-FOUC material & mode boot script -->
+    <script>
+      (function () {
+        try {
+          var validThemes = { risograph: 1, broadsheet: 1, notebook: 1, blueprint: 1, zine: 1 };
+          var params = new URLSearchParams(window.location.search);
+          var qTheme = params.get("theme");
+          var qMode = params.get("mode");
+          var storedTheme = window.localStorage.getItem("folio-ui:theme");
+          var storedMode = window.localStorage.getItem("folio-ui:mode");
+          var theme = validThemes[qTheme] ? qTheme : validThemes[storedTheme] ? storedTheme : "risograph";
+          var mode =
+            qMode === "light" || qMode === "dark"
+              ? qMode
+              : storedMode === "light" || storedMode === "dark"
+                ? storedMode
+                : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                  ? "dark"
+                  : "light";
+          var root = document.documentElement;
+          root.setAttribute("data-folio-theme", theme);
+          root.setAttribute("data-folio-mode", mode);
+          root.style.colorScheme = mode;
+        } catch (e) {}
+      })();
+    </script>
+
     <!-- OpenGraph & Twitter Card -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Folio UI" />
-    <meta property="og:title" content="Folio UI v2.3 — Tactile Print, Paper & Editorial UI Library" />
+    <meta property="og:title" content="Folio UI v2.4 — Tactile Print, Paper & Editorial UI Library" />
     <meta
       property="og:description"
-      content="106 live React 19 + Tailwind v4 components & print blocks across 5 physical paper materials (Risograph, Broadsheet, Notebook, Blueprint, Zine) with shadcn registry, CLI, AI Skills & stdio MCP."
+      content="118 live React 19 + Tailwind v4 components, micro-craft controls & print blocks across 5 physical paper materials (Risograph, Broadsheet, Notebook, Blueprint, Zine) with shadcn registry, CLI, AI Skills & stdio MCP."
     />
     <meta property="og:url" content="https://trungtien-org.github.io/folio-ui/" />
     <meta property="og:image" content="https://trungtien-org.github.io/folio-ui/og.png" />
@@ -27,7 +54,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Folio UI — Five tactile print & paper materials showcase" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Folio UI v2.3 — Tactile Print, Paper & Editorial UI" />
+    <meta name="twitter:title" content="Folio UI v2.4 — Tactile Print, Paper & Editorial UI" />
     <meta
       name="twitter:description"
       content="One non-pixel React 19 API transforming across Risograph, Broadsheet, Notebook, Blueprint, and Zine."

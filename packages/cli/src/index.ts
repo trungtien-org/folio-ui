@@ -7,7 +7,7 @@ import {
 } from "./commands/skill";
 import { runMcpServer } from "./commands/mcp";
 
-const VERSION = "2.3.0";
+const VERSION = "2.4.0";
 
 interface RegistryItem {
   name: string;

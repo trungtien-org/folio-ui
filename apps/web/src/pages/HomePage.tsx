@@ -1,19 +1,31 @@
+import * as React from "react";
 import {
+  AvatarGroup,
   Badge,
   BlueprintFrame,
   Button,
   CodeBlock,
+  CopyField,
   DropCapArticle,
+  EditionStepper,
   EditorialColumn,
   EditorialGrid,
   EditorialMasthead,
+  EditorialRating,
   FieldNotebookEntry,
+  FloatingActionBar,
   FolioProvider,
+  InkMeter,
+  InkSparkline,
+  InkStatusDot,
+  InlineEdit,
+  MarginCallout,
   MarginNote,
   MarginNoteContainer,
   PerforatedTicket,
   ReceiptSlip,
   RisographDuotoneCanvas,
+  SegmentedControl,
   StampButton,
   WashiNote,
   WaxSeal,
@@ -22,6 +34,261 @@ import {
   type FolioTheme,
 } from "@trungtien-org/folio-ui";
 import { COPY, type Locale, type RouteId } from "../i18n/translations";
+
+function EditorialMicroCraftWorkbench({ locale }: { locale: Locale }) {
+  const isVi = locale === "vi";
+  const [stage, setStage] = React.useState<"draft" | "proofing" | "press">("proofing");
+  const [issueTitle, setIssueTitle] = React.useState(
+    isVi ? "Số 24 — Nghệ Thuật Vi Tương Tác In Ấn" : "Issue 24 — Tactile Micro-Craft Press",
+  );
+  const [copies, setCopies] = React.useState(150);
+  const [rating, setRating] = React.useState(4.5);
+  const [checkedIds, setCheckedIds] = React.useState<string[]>([]);
+  const [actionMsg, setActionMsg] = React.useState("");
+
+  const proofRows = [
+    { id: "r1", title: isVi ? "Trang bìa Riso Hồng × Xanh" : "Cover proof — Pink × Blue" },
+    { id: "r2", title: isVi ? "Chuyên mục chữ Việt Newsreader" : "Vietnamese serif feature spread" },
+    { id: "r3", title: isVi ? "Phụ trương bản vẽ Cyanotype 1:1" : "Cyanotype drafting insert 1:1" },
+  ];
+
+  const toggleRow = (id: string) => {
+    setCheckedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+    setActionMsg("");
+  };
+
+  const tag = isVi ? "vi-VN" : "en-US";
+  const usd = new Intl.NumberFormat(tag, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+  const runEstimate = Math.round(28 + copies * 3.6);
+
+  return (
+    <section id="micro-craft-workbench" className="space-y-5">
+      <div className="border-b-2 border-[var(--folio-border)] pb-3 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
+            {isVi ? "01B · BÀN BIÊN TẬP VI TƯƠNG TÁC (V2.4)" : "01B · EDITORIAL MICRO-CRAFT WORKBENCH (V2.4)"}
+          </span>
+          <h2 className="folio-font-display text-2xl sm:text-3xl font-bold text-[var(--folio-fg)] mt-1">
+            {isVi ? "12 Micro-Components In Ấn Chạy Phối Hợp" : "12 Tactile Micro-Components Working Together"}
+          </h2>
+        </div>
+        <Badge variant="accent">{isVi ? "MỚI V2.4 · 12 MỤC" : "NEW V2.4 · 12 ITEMS"}</Badge>
+      </div>
+
+      <div className="folio-sheet p-5 sm:p-6 space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-0 lg:divide-x lg:divide-[var(--folio-rule)]">
+          {/* Left editorial desk */}
+          <div className="lg:col-span-7 lg:pr-6 min-w-0 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <SegmentedControl
+                size="sm"
+                value={stage}
+                onValueChange={setStage}
+                ariaLabel={isVi ? "Giai đoạn chế bản" : "Edition stage"}
+                options={[
+                  { value: "draft", label: isVi ? "Bản thảo" : "Draft" },
+                  { value: "proofing", label: isVi ? "Hiệu đính" : "Proofing" },
+                  { value: "press", label: isVi ? "Chế bản" : "Ready" },
+                ]}
+              />
+              <InkStatusDot
+                status={stage === "draft" ? "draft" : stage === "proofing" ? "proofing" : "approved"}
+                label={
+                  stage === "draft"
+                    ? isVi ? "Đang soạn" : "Drafting"
+                    : stage === "proofing"
+                      ? isVi ? "Đang hiệu đính" : "Proofing live"
+                      : isVi ? "Sẵn sàng lên máy" : "Ready for press"
+                }
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <span className="block mb-1 folio-font-mono text-[11px] uppercase tracking-wider text-[var(--folio-muted)]">
+                {isVi ? "Nhấn tiêu đề để sửa tại chỗ" : "Click headline to edit inline"}
+              </span>
+              <InlineEdit
+                as="h2"
+                value={issueTitle}
+                label={isVi ? "Tiêu đề số báo" : "Issue headline"}
+                editHint={isVi ? "Nhấn để sửa" : "Click to edit"}
+                saveLabel={isVi ? "Lưu" : "Save"}
+                cancelLabel={isVi ? "Hủy" : "Cancel"}
+                onSave={setIssueTitle}
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-4 py-3 border-y border-[var(--folio-rule)]">
+              <div className="space-y-1">
+                <span className="block folio-font-mono text-[11px] uppercase tracking-wider text-[var(--folio-muted)]">
+                  {isVi ? "Ban biên tập" : "Editorial desk"}
+                </span>
+                <AvatarGroup
+                  max={4}
+                  ariaLabel={isVi ? "Ban biên tập" : "Editorial desk"}
+                  items={[
+                    { id: "a", name: "Minh Anh", role: "Art Dir", tone: "accent" },
+                    { id: "b", name: "Quốc Bảo", role: "Press", tone: "ink2" },
+                    { id: "c", name: "Lan Chi", role: "Type", tone: "ink3" },
+                    { id: "d", name: "Hải Đăng", role: "Ink", tone: "neutral" },
+                    { id: "e", name: "Thu Hà", role: "Copy" },
+                    { id: "f", name: "Đức Huy", role: "Bindery" },
+                    { id: "g", name: "Khánh Vy", role: "Proof" },
+                  ]}
+                />
+              </div>
+
+              <div className="space-y-1">
+                <span className="block folio-font-mono text-[11px] uppercase tracking-wider text-[var(--folio-muted)]">
+                  {isVi ? "Điểm bản in thử" : "Proof rating"}
+                </span>
+                <EditorialRating
+                  value={rating}
+                  onValueChange={setRating}
+                  allowHalf
+                  glyph="seal"
+                  label={isVi ? "Điểm bản in thử" : "Proof rating"}
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <EditionStepper
+                value={copies}
+                min={25}
+                max={1000}
+                step={25}
+                unit={isVi ? "bản" : "pcs"}
+                label={isVi ? "Số lượng bản in" : "Print run"}
+                decrementLabel={isVi ? "Giảm số bản" : "Decrease copies"}
+                incrementLabel={isVi ? "Tăng số bản" : "Increase copies"}
+                onValueChange={setCopies}
+              />
+              <div className="folio-well px-3 py-2 text-right folio-num">
+                <div className="folio-font-mono text-[11px] uppercase tracking-wider text-[var(--folio-muted)]">
+                  {isVi ? "Ước tính lô in" : "Run estimate"}
+                </div>
+                <div className="folio-font-display text-lg font-bold text-[var(--folio-accent)]">
+                  {usd.format(runEstimate)}
+                </div>
+              </div>
+            </div>
+
+            <MarginCallout
+              variant="editorial"
+              kicker={isVi ? "GHI CHÚ HIỆU ĐÍNH" : "PROOF NOTE"}
+            >
+              {isVi
+                ? "Chọn các dòng mục lục bên phải để kích hoạt thanh thao tác hàng loạt FloatingActionBar."
+                : "Tick proof sheets on the right to summon the FloatingActionBar bulk toolbar."}
+            </MarginCallout>
+          </div>
+
+          {/* Right metrics & batch actions */}
+          <div className="lg:col-span-5 lg:pl-6 min-w-0 space-y-5">
+            <InkSparkline
+              label={isVi ? "Sản lượng 7 ngày" : "7-day press output"}
+              unit={isVi ? "bản" : "sheets"}
+              tone="accent"
+              data={[
+                { label: isVi ? "T2" : "Mon", value: 120 },
+                { label: isVi ? "T3" : "Tue", value: 148 },
+                { label: isVi ? "T4" : "Wed", value: 136 },
+                { label: isVi ? "T5" : "Thu", value: 185 },
+                { label: isVi ? "T6" : "Fri", value: 210 },
+                { label: isVi ? "T7" : "Sat", value: 242 },
+                { label: isVi ? "CN" : "Sun", value: 310 },
+              ]}
+            />
+
+            <div className="space-y-3 pt-1 border-t border-[var(--folio-rule)]">
+              <InkMeter
+                size="sm"
+                label={isVi ? "Mực Đậu Nành Hồng" : "Fluorescent Pink Ink"}
+                value={82}
+                low={25}
+                high={60}
+                optimum={90}
+              />
+              <InkMeter
+                size="sm"
+                label={isVi ? "Giấy Cotton 140gsm" : "Cotton Paper 140gsm"}
+                value={42}
+                low={25}
+                high={60}
+                optimum={90}
+              />
+            </div>
+
+            <CopyField
+              compact
+              prefix="$"
+              label={isVi ? "Lệnh cài nhanh" : "Quick add command"}
+              value="npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/segmented-control.json"
+              copyLabel={isVi ? "Chép" : "Copy"}
+              copiedLabel={isVi ? "Đã chép" : "Copied"}
+            />
+
+            <div className="pt-2 border-t border-[var(--folio-rule)] space-y-1.5">
+              <span className="block folio-font-mono text-[11px] uppercase tracking-wider text-[var(--folio-muted)]">
+                {isVi ? "Mục lục kiểm duyệt" : "Proof checklist"}
+              </span>
+              {proofRows.map((row) => (
+                <label
+                  key={row.id}
+                  className="flex items-center gap-2.5 py-1 text-sm text-[var(--folio-fg)] cursor-pointer select-none"
+                >
+                  <input
+                    type="checkbox"
+                    checked={checkedIds.includes(row.id)}
+                    onChange={() => toggleRow(row.id)}
+                    className="h-4 w-4 accent-[var(--folio-accent)]"
+                  />
+                  <span>{row.title}</span>
+                </label>
+              ))}
+              {actionMsg && (
+                <p role="status" className="folio-font-mono text-[11px] text-[var(--folio-success)] pt-1">
+                  ✓ {actionMsg}
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <FloatingActionBar
+        open={checkedIds.length > 0}
+        count={checkedIds.length}
+        position="fixed"
+        onClear={() => setCheckedIds([])}
+        clearLabel={isVi ? "Bỏ chọn" : "Clear selection"}
+        countLabel={(n) => (isVi ? `Đã chọn ${n} tờ` : `${n} sheets selected`)}
+        actions={[
+          {
+            id: "pdf",
+            label: isVi ? "Xuất PDF" : "Export PDF",
+            onSelect: () => {
+              setActionMsg(isVi ? `Đã xuất ${checkedIds.length} tờ in.` : `Exported ${checkedIds.length} sheets.`);
+              setCheckedIds([]);
+            },
+          },
+          {
+            id: "approve",
+            label: isVi ? "Đóng dấu duyệt" : "Approve",
+            variant: "accent",
+            onSelect: () => {
+              setActionMsg(isVi ? `Đã duyệt ${checkedIds.length} tờ in.` : `Approved ${checkedIds.length} sheets.`);
+              setCheckedIds([]);
+            },
+          },
+        ]}
+      />
+    </section>
+  );
+}
 
 function HeroMaterialPlate({ locale }: { locale: Locale }) {
   const isVi = locale === "vi";
@@ -98,11 +365,11 @@ function HeroMaterialPlate({ locale }: { locale: Locale }) {
         drawingNo="DWG-001"
         title={isVi ? "BẢN VẼ KỸ THUẬT FOLIO SYSTEM" : "FOLIO COMPONENT ARCHITECTURE SHEET"}
         scale="1:1"
-        revision="REV 2.3"
+        revision="REV 2.4"
         architect="CYANOTYPE LAB"
       >
         <div className="space-y-4">
-          <div className="border border-[var(--folio-border)] p-3 bg-[var(--folio-bg)]/45">
+          <div className="folio-well p-3 bg-[var(--folio-bg)]/45">
             <svg
               viewBox="0 0 360 165"
               className="w-full h-auto text-[var(--folio-fg)]"
@@ -133,7 +400,7 @@ function HeroMaterialPlate({ locale }: { locale: Locale }) {
               </text>
 
               <text x="24" y="156" fill="currentColor" fillOpacity="0.7" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">
-                PROJ: FOLIO-UI V2.3
+                PROJ: FOLIO-UI V2.4
               </text>
               <text x="336" y="156" textAnchor="end" fill="var(--folio-accent)" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">
                 PRUSSIAN CYANOTYPE #0A3666
@@ -209,6 +476,7 @@ function HeroMaterialPlate({ locale }: { locale: Locale }) {
             : "Live 3-Drum Risograph Halftone (Pink #FF48B0 × Blue #3255A4 × Sunflower)"
         }
         showExport
+        frameless
         className="w-full"
       />
       <WashiNote
@@ -278,35 +546,31 @@ export function HomePage({
           edition="MIT OPEN SOURCE"
         />
 
-        {/* Material-Specific Hero Layout Wrapper */}
+        {/* Material-Specific Hero Layout Wrapper (max 2 bordered surface layers) */}
         <div
           className={
             theme === "broadsheet"
               ? "grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 lg:divide-x lg:divide-[var(--folio-border)] items-start border-b border-[var(--folio-border)] pb-8"
-              : theme === "notebook"
-                ? "grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pl-3 sm:pl-6 border-l-4 border-dashed border-[var(--folio-accent)]/60"
-                : theme === "blueprint"
-                  ? "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start border border-[var(--folio-border)] p-4 sm:p-6 bg-[var(--folio-surface)]/55"
-                  : theme === "zine"
-                    ? "grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
-                    : "grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+              : "grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
           }
         >
           {/* Left Hero Column */}
           <div
             className={
               theme === "broadsheet"
-                ? "lg:col-span-7 lg:pr-8 space-y-6"
+                ? "lg:col-span-7 lg:pr-8 min-w-0 space-y-6"
                 : theme === "zine"
-                  ? "lg:col-span-7 lg:order-2 space-y-6"
-                  : "lg:col-span-7 space-y-6"
+                  ? "lg:col-span-7 lg:order-2 min-w-0 space-y-6"
+                  : "lg:col-span-7 min-w-0 space-y-6"
             }
           >
-            <div className="flex flex-wrap gap-2">
-              <Badge variant="accent">ZERO PIXEL ART</Badge>
-              <Badge variant="outline">106 LIVE ITEMS</Badge>
-              <Badge variant="ink2">5 DISTINCT ARTIFACTS</Badge>
-              <Badge variant="default">52 INK ICONS</Badge>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pb-3 border-b border-[var(--folio-rule)] folio-font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--folio-muted)]">
+              <span className="text-[var(--folio-accent)] font-semibold">
+                {isVi ? "KHÔNG PIXEL ART" : "ZERO PIXEL ART"}
+              </span>
+              <span className="folio-num">{isVi ? "118 MỤC CHẠY THẬT" : "118 LIVE ITEMS"}</span>
+              <span>{isVi ? "5 CHẤT LIỆU GIẤY" : "5 ARTIFACTS"}</span>
+              <span className="folio-num">{isVi ? "52 BIỂU TƯỢNG MỰC" : "52 INK ICONS"}</span>
             </div>
 
             <h1
@@ -338,8 +602,8 @@ export function HomePage({
             </div>
 
             {/* Interactive Micro-Playground Right in Hero */}
-            <div className="folio-sheet p-5 space-y-4">
-              <div className="flex items-center justify-between border-b border-[var(--folio-rule)] pb-2.5">
+            <div className="folio-well p-5 space-y-4">
+              <div className="flex items-center justify-between border-b border-[var(--folio-rule)] pb-2.5 gap-2">
                 <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
                   {isVi ? "THỬ CHẠM CHẤT LIỆU NGAY" : "LIVE TACTILE SPECIMEN"}
                 </span>
@@ -351,7 +615,7 @@ export function HomePage({
                 <StampButton stampText={isVi ? "ĐÃ DUYỆT BẢN IN" : "PRESS APPROVED"}>
                   {isVi ? "Đóng dấu mộc thử" : "Press Rubber Stamp"}
                 </StampButton>
-                <WaxSeal monogram="FP" subtitle="EDITION 2.3" pigment="vermilion" size={68} />
+                <WaxSeal monogram="FP" subtitle="EDITION 2.4" pigment="vermilion" size={68} />
               </div>
               <PerforatedTicket
                 edition={isVi ? "VÉ XƯỞNG IN · XÉ THỬ CUỐNG VÉ" : "PRESS PASS · INTERACTIVE TEAR"}
@@ -374,10 +638,10 @@ export function HomePage({
           <div
             className={
               theme === "broadsheet"
-                ? "lg:col-span-5 lg:pl-8"
+                ? "lg:col-span-5 lg:pl-8 min-w-0"
                 : theme === "zine"
-                  ? "lg:col-span-5 lg:order-1"
-                  : "lg:col-span-5"
+                  ? "lg:col-span-5 lg:order-1 min-w-0"
+                  : "lg:col-span-5 min-w-0"
             }
           >
             <HeroMaterialPlate locale={locale} />
@@ -668,7 +932,7 @@ export function HomePage({
                   </div>
                   <div className="py-1 px-1">
                     <div className="text-[var(--folio-muted)]">REV</div>
-                    <div className="font-bold text-[var(--folio-fg)]">2.3</div>
+                    <div className="font-bold text-[var(--folio-fg)]">2.4</div>
                   </div>
                 </div>
 
@@ -753,6 +1017,9 @@ export function HomePage({
           </FolioProvider>
         </div>
       </section>
+
+      {/* 01B · Editorial Micro-Craft Workbench (v2.4) */}
+      <EditorialMicroCraftWorkbench locale={locale} />
 
       {/* Bilingual Vietnamese Editorial Typography Specimen */}
       <section className="folio-sheet p-6 sm:p-8 space-y-6">

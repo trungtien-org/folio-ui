@@ -44,7 +44,7 @@ export function Select({
       <BaseSelect.Trigger
         aria-label={ariaLabel}
         className={cn(
-          "folio-focus inline-flex h-10 w-full items-center justify-between gap-2 px-3 text-sm bg-[var(--folio-surface)] text-[var(--folio-fg)] border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] cursor-pointer hover:bg-[var(--folio-surface-alt)]",
+          "folio-focus inline-flex h-10 w-full items-center justify-between gap-2 px-3 text-base sm:text-sm bg-[var(--folio-surface)] text-[var(--folio-fg)] border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] cursor-pointer hover:bg-[var(--folio-surface-alt)]",
           className,
         )}
       >

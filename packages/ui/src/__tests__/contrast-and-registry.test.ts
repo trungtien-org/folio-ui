@@ -65,7 +65,7 @@ describe("10-palette WCAG contrast invariants", () => {
 });
 
 describe("shadcn registry & distribution integrity", () => {
-  it("emits >= 106 valid registry items with full-URL deps, explicit targets, and 0 ../ relative imports", () => {
+  it("emits >= 118 valid registry items with full-URL deps, explicit targets, and 0 ../ relative imports", () => {
     const indexPath = path.join(REGISTRY_DIR, "registry.json");
     expect(fs.existsSync(indexPath)).toBe(true);
     const index = JSON.parse(fs.readFileSync(indexPath, "utf8")) as {
@@ -75,8 +75,8 @@ describe("shadcn registry & distribution integrity", () => {
     };
 
     expect(index.name).toBe("@trungtien-org/folio-ui");
-    expect(index.version).toBe("2.3.0");
-    expect(index.items.length).toBeGreaterThanOrEqual(106);
+    expect(index.version).toBe("2.4.0");
+    expect(index.items.length).toBeGreaterThanOrEqual(118);
 
     for (const meta of index.items) {
       const itemPath = path.join(REGISTRY_DIR, `${meta.name}.json`);

@@ -10,7 +10,9 @@ import { cn } from "../lib/cn";
 import { RisographDuotoneCanvas } from "./risograph-duotone-canvas";
 import { StampButton } from "./stamp-button";
 import { Badge } from "../components/badge";
-import { Button } from "../components/button";
+import { SegmentedControl } from "../components/segmented-control";
+import { EditionStepper } from "../components/number-stepper";
+import { InkStatusDot } from "../components/status-dot";
 import { useFolio } from "../provider/FolioProvider";
 import type { RisoLayerMode } from "../lib/halftone";
 
@@ -98,7 +100,6 @@ const STUDIO_WORKS: readonly PrintEditionWork[] = [
   },
 ];
 
-const QUANTITY_TIERS = [50, 100, 250, 500] as const;
 const DOT_PITCHES = [
   { px: 5, lpi: "85 LPI", labelEn: "Fine", labelVi: "Mịn" },
   { px: 7, lpi: "65 LPI", labelEn: "Classic", labelVi: "Chuẩn" },
@@ -127,6 +128,7 @@ export function TemplatePrintStudioPortfolio({
   className?: string;
 }) {
   const isVi = locale === "vi";
+  const localeTag = isVi ? "vi-VN" : "en-US";
   const { playSound } = useFolio();
   const [selectedId, setSelectedId] = React.useState<string>(STUDIO_WORKS[0].id);
   const [quantity, setQuantity] = React.useState<number>(100);
@@ -136,6 +138,26 @@ export function TemplatePrintStudioPortfolio({
   const [paperWeight, setPaperWeight] = React.useState<PaperStockId>("240gsm");
   const [proofApproved, setProofApproved] = React.useState<boolean>(false);
 
+  const usd = React.useMemo(
+    () =>
+      new Intl.NumberFormat(localeTag, {
+        style: "currency",
+        currency: "USD",
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }),
+    [localeTag],
+  );
+  const usdRound = React.useMemo(
+    () =>
+      new Intl.NumberFormat(localeTag, {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 0,
+      }),
+    [localeTag],
+  );
+
   const selected = STUDIO_WORKS.find((w) => w.id === selectedId) ?? STUDIO_WORKS[0];
   const stockSpec = PAPER_STOCKS.find((s) => s.id === paperWeight) ?? PAPER_STOCKS[1];
   const pitchSpec = DOT_PITCHES.find((p) => p.px === dotSpacing) ?? DOT_PITCHES[1];
@@ -144,13 +166,13 @@ export function TemplatePrintStudioPortfolio({
   const estimatedTotal = Math.round(
     setupFee + selected.unitPrice * quantity * stockSpec.multiplier * volumeDiscount,
   );
-  const effectiveUnit = estimatedTotal / quantity;
+  const effectiveUnit = estimatedTotal / Math.max(1, quantity);
 
   return (
-    <div className={cn("folio-sheet p-5 sm:p-7 space-y-6", className)}>
+    <div className={cn("folio-sheet p-4 sm:p-6 space-y-6", className)}>
       {/* Studio Masthead Header */}
       <div className="flex flex-wrap items-end justify-between gap-4 pb-4 border-b border-[var(--folio-rule)]">
-        <div className="space-y-1">
+        <div className="space-y-1 min-w-0">
           <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
             {isVi
               ? "MẪU ỨNG DỤNG · XƯỞNG IN RISOGRAPH & THIỆP THỦ CÔNG"
@@ -165,17 +187,22 @@ export function TemplatePrintStudioPortfolio({
               : "Inspect live 2-drum halftone passes (Drum 1 · Drum 2 · Multiply Overprint), tune screen pitch and misregistration, and price a greeting card or poster run."}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-3">
           <Badge variant="outline">RZ 390 · 2-DRUM</Badge>
-          <Badge variant="accent">{isVi ? "MỞ NHẬN IN" : "PRESS OPEN"}</Badge>
+          <InkStatusDot
+            status="approved"
+            appearance="stamp-pulse"
+            size="sm"
+            label={isVi ? "Mở nhận in" : "Press open"}
+          />
         </div>
       </div>
 
-      {/* Main Split: Live 2-Color Print Proof + Portfolio Archive & Order Desk */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      {/* Main Split — flat hairline divider inside single outer sheet (max 2 surface layers) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-0 lg:divide-x lg:divide-[var(--folio-rule)] items-start">
         {/* Left: Live Interactive 2-Color Risograph Print Proof */}
-        <div className="lg:col-span-7 space-y-4">
-          <div className="folio-sheet p-4 space-y-3">
+        <div className="lg:col-span-7 lg:pr-6 min-w-0 space-y-4">
+          <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--folio-rule)]">
               <div className="flex flex-wrap items-center gap-2 folio-font-mono text-[11px] uppercase tracking-wider text-[var(--folio-muted)]">
                 <span className="inline-flex items-center" aria-hidden="true">
@@ -192,73 +219,35 @@ export function TemplatePrintStudioPortfolio({
                 <span>×</span>
                 <span>{selected.inkBLabel}</span>
               </div>
-              <span className="folio-font-mono text-[11px] text-[var(--folio-muted)] tabular-nums">
+              <span className="folio-num folio-font-mono text-[11px] text-[var(--folio-muted)]">
                 {selected.year} · ED. {selected.runSize} · {pitchSpec.lpi}
               </span>
             </div>
 
             {/* 2-Drum Pass Inspector Controls */}
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div
-                role="group"
-                aria-label={isVi ? "Chọn trục mực hiển thị" : "Select ink drum pass"}
-                className="inline-flex flex-wrap gap-1.5"
-              >
-                {(
-                  [
-                    { id: "overprint", en: "Overprint (2-Drum)", vi: "Chồng 2 trục" },
-                    { id: "drum-a", en: `Pass 1 · ${selected.inkALabel}`, vi: `Trục 1 · ${selected.inkALabel}` },
-                    { id: "drum-b", en: `Pass 2 · ${selected.inkBLabel}`, vi: `Trục 2 · ${selected.inkBLabel}` },
-                  ] as const
-                ).map((mode) => {
-                  const active = layerMode === mode.id;
-                  return (
-                    <button
-                      key={mode.id}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => {
-                        playSound("ink-click", 0.2);
-                        setLayerMode(mode.id);
-                      }}
-                      className={cn(
-                        "folio-focus folio-font-mono text-[11px] px-2.5 py-1 border rounded-[var(--folio-radius-sm)] transition-colors cursor-pointer",
-                        active
-                          ? "bg-[var(--folio-accent)] text-[var(--folio-accent-fg)] border-[var(--folio-border)] font-semibold"
-                          : "bg-[var(--folio-surface-alt)] text-[var(--folio-fg)] border-[var(--folio-rule)] hover:border-[var(--folio-border)]",
-                      )}
-                    >
-                      {isVi ? mode.vi : mode.en}
-                    </button>
-                  );
-                })}
-              </div>
+              <SegmentedControl<RisoLayerMode>
+                size="sm"
+                value={layerMode}
+                onValueChange={(next) => setLayerMode(next)}
+                ariaLabel={isVi ? "Chọn trục mực hiển thị" : "Select ink drum pass"}
+                options={[
+                  { value: "overprint", label: isVi ? "Chồng 2 trục" : "Overprint" },
+                  { value: "drum-a", label: isVi ? "Trục 1" : "Pass 1" },
+                  { value: "drum-b", label: isVi ? "Trục 2" : "Pass 2" },
+                ]}
+              />
 
-              <div
-                role="group"
-                aria-label={isVi ? "Mật độ chấm halftone" : "Halftone dot pitch"}
-                className="inline-flex items-center gap-1"
-              >
-                {DOT_PITCHES.map((pitch) => (
-                  <button
-                    key={pitch.px}
-                    type="button"
-                    aria-pressed={dotSpacing === pitch.px}
-                    onClick={() => {
-                      playSound("ink-click", 0.18);
-                      setDotSpacing(pitch.px);
-                    }}
-                    className={cn(
-                      "folio-focus folio-font-mono text-[11px] px-2 py-1 border rounded-[var(--folio-radius-sm)] transition-colors cursor-pointer",
-                      dotSpacing === pitch.px
-                        ? "bg-[var(--folio-fg)] text-[var(--folio-surface)] border-[var(--folio-border)] font-semibold"
-                        : "bg-[var(--folio-surface)] text-[var(--folio-muted)] border-[var(--folio-rule)]",
-                    )}
-                  >
-                    {isVi ? pitch.labelVi : pitch.labelEn}
-                  </button>
-                ))}
-              </div>
+              <SegmentedControl<string>
+                size="sm"
+                value={String(dotSpacing)}
+                onValueChange={(next) => setDotSpacing(Number(next))}
+                ariaLabel={isVi ? "Mật độ chấm halftone" : "Halftone dot pitch"}
+                options={DOT_PITCHES.map((pitch) => ({
+                  value: String(pitch.px),
+                  label: isVi ? pitch.labelVi : pitch.labelEn,
+                }))}
+              />
             </div>
 
             <RisographDuotoneCanvas
@@ -272,10 +261,12 @@ export function TemplatePrintStudioPortfolio({
               offsetY={Math.max(1, Math.round(offsetX * 0.65))}
               caption={`${selected.inkALabel} × ${selected.inkBLabel} · ${pitchSpec.lpi} · REG (${offsetX}px)`}
               showExport
+              frameless
+              className="w-full"
             />
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--folio-rule)]">
-              <div className="space-y-0.5">
+              <div className="space-y-0.5 min-w-0">
                 <h4 className="folio-font-display text-lg font-bold text-[var(--folio-fg)]">
                   {isVi ? selected.titleVi : selected.titleEn}
                 </h4>
@@ -283,7 +274,7 @@ export function TemplatePrintStudioPortfolio({
                   {isVi ? selected.formatVi : selected.formatEn}
                 </p>
               </div>
-              <label className="inline-flex items-center gap-2 folio-font-mono text-[11px] text-[var(--folio-muted)] tabular-nums">
+              <label className="inline-flex items-center gap-2 folio-font-mono text-[11px] text-[var(--folio-muted)] folio-num">
                 <span>{isVi ? "Lệch trục" : "Misregister"}: {offsetX}px</span>
                 <input
                   type="range"
@@ -302,7 +293,7 @@ export function TemplatePrintStudioPortfolio({
           </div>
 
           {/* Selected Works Archive Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
             {STUDIO_WORKS.map((work) => {
               const active = work.id === selected.id;
               return (
@@ -316,7 +307,7 @@ export function TemplatePrintStudioPortfolio({
                   }}
                   aria-pressed={active}
                   className={cn(
-                    "folio-focus text-left p-3.5 border rounded-[var(--folio-radius-sm)] transition-colors cursor-pointer space-y-2",
+                    "folio-focus text-left p-3 border rounded-[var(--folio-radius-inner)] transition-colors cursor-pointer space-y-1.5",
                     active
                       ? "bg-[var(--folio-surface-alt)] border-[var(--folio-accent)]"
                       : "bg-[var(--folio-surface)] border-[var(--folio-rule)] hover:border-[var(--folio-border)]",
@@ -333,8 +324,8 @@ export function TemplatePrintStudioPortfolio({
                         style={{ backgroundColor: work.inkB }}
                       />
                     </span>
-                    <span className="folio-font-mono text-[11px] text-[var(--folio-muted)] tabular-nums">
-                      ${work.unitPrice.toFixed(2)}/{isVi ? "bản" : "ea"}
+                    <span className="folio-num folio-font-mono text-[11px] text-[var(--folio-muted)]">
+                      {usd.format(work.unitPrice)}/{isVi ? "bản" : "ea"}
                     </span>
                   </div>
                   <div className="folio-font-display text-sm font-bold text-[var(--folio-fg)] leading-snug">
@@ -350,7 +341,7 @@ export function TemplatePrintStudioPortfolio({
         </div>
 
         {/* Right: Print Run Commission Calculator & Press Dossier */}
-        <div className="lg:col-span-5 folio-sheet p-5 space-y-5">
+        <div className="lg:col-span-5 lg:pl-6 min-w-0 space-y-5">
           <div className="space-y-1 pb-3 border-b border-[var(--folio-rule)]">
             <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
               {isVi ? "ĐẶT IN ẤN PHẨM & THIỆP" : "COMMISSION & PRINT RUN DESK"}
@@ -360,9 +351,9 @@ export function TemplatePrintStudioPortfolio({
             </h4>
           </div>
 
-          {/* Paper & Ink-Inspired 3-Tile Press Dossier KPI Strip */}
-          <div className="grid grid-cols-3 gap-2 tabular-nums">
-            <div className="folio-inset p-2.5 text-center">
+          {/* 3-Tile Press Dossier KPI Strip */}
+          <div className="grid grid-cols-3 gap-2 folio-num">
+            <div className="folio-well p-3 text-center">
               <div className="folio-font-display text-lg font-bold text-[var(--folio-fg)]">
                 {quantity}
               </div>
@@ -370,48 +361,48 @@ export function TemplatePrintStudioPortfolio({
                 {isVi ? "BẢN IN" : "COPIES"}
               </div>
             </div>
-            <div className="folio-inset p-2.5 text-center">
+            <div className="folio-well p-3 text-center">
               <div className="folio-font-display text-lg font-bold text-[var(--folio-fg)]">
                 {pitchSpec.lpi.split(" ")[0]}
               </div>
               <div className="folio-font-mono text-[11px] uppercase tracking-wider text-[var(--folio-muted)]">
-                LPI SCREEN
+                LPI
               </div>
             </div>
-            <div className="folio-inset p-2.5 text-center">
+            <div className="folio-well p-3 text-center">
               <div className="folio-font-display text-lg font-bold text-[var(--folio-accent)]">
-                ${effectiveUnit.toFixed(2)}
+                {usd.format(effectiveUnit)}
               </div>
               <div className="folio-font-mono text-[11px] uppercase tracking-wider text-[var(--folio-muted)]">
-                {isVi ? "MỖI BẢN" : "PER UNIT"}
+                {isVi ? "MỖI BẢN" : "UNIT"}
               </div>
             </div>
           </div>
 
-          {/* Quantity Selector */}
+          {/* Quantity Stepper */}
           <div className="space-y-2">
             <span className="folio-font-mono text-[11px] uppercase tracking-wider text-[var(--folio-muted)] block">
               {isVi ? "Số lượng bản in" : "Edition Quantity"}
             </span>
-            <div className="grid grid-cols-4 gap-2">
-              {QUANTITY_TIERS.map((tier) => (
-                <Button
-                  key={tier}
-                  size="sm"
-                  variant={quantity === tier ? "primary" : "outline"}
-                  onClick={() => {
-                    playSound("ink-click", 0.2);
-                    setQuantity(tier);
-                    setProofApproved(false);
-                  }}
-                >
-                  {tier}
-                </Button>
-              ))}
+            <div className="flex flex-wrap items-center gap-3">
+              <EditionStepper
+                value={quantity}
+                min={25}
+                max={1000}
+                step={25}
+                unit={isVi ? "bản" : "pcs"}
+                label={isVi ? "Số lượng bản in" : "Edition quantity"}
+                decrementLabel={isVi ? "Giảm số bản" : "Decrease copies"}
+                incrementLabel={isVi ? "Tăng số bản" : "Increase copies"}
+                onValueChange={(next) => {
+                  setQuantity(next);
+                  setProofApproved(false);
+                }}
+              />
             </div>
           </div>
 
-          {/* Paper Stock Selector (Poster / Cotton Card / Kraft Folded) */}
+          {/* Paper Stock Selector */}
           <div className="space-y-2">
             <span className="folio-font-mono text-[11px] uppercase tracking-wider text-[var(--folio-muted)] block">
               {isVi ? "Định lượng & dòng giấy in" : "Uncoated Paper Stock"}
@@ -428,13 +419,13 @@ export function TemplatePrintStudioPortfolio({
                   }}
                   aria-pressed={paperWeight === stock.id}
                   className={cn(
-                    "folio-focus p-2.5 text-left border rounded-[var(--folio-radius-sm)] transition-colors cursor-pointer",
+                    "folio-focus p-2.5 text-left border rounded-[var(--folio-radius-inner)] transition-colors cursor-pointer",
                     paperWeight === stock.id
                       ? "bg-[var(--folio-accent)] text-[var(--folio-accent-fg)] border-[var(--folio-border)] font-semibold"
                       : "bg-[var(--folio-surface-alt)] text-[var(--folio-fg)] border-[var(--folio-rule)]",
                   )}
                 >
-                  <div className="folio-font-mono text-xs font-bold tabular-nums">{stock.code}</div>
+                  <div className="folio-num folio-font-mono text-xs font-bold">{stock.code}</div>
                   <div className="text-[11px] opacity-90 leading-snug mt-0.5">
                     {isVi ? stock.labelVi : stock.labelEn}
                   </div>
@@ -444,7 +435,7 @@ export function TemplatePrintStudioPortfolio({
           </div>
 
           {/* Job Ticket Summary */}
-          <dl className="folio-inset p-4 space-y-2 folio-font-mono text-xs tabular-nums">
+          <dl className="folio-well p-4 space-y-2 folio-font-mono text-xs folio-num">
             <div className="flex justify-between gap-2">
               <dt className="text-[var(--folio-muted)]">{isVi ? "Mực 2 trục" : "2-Drum Inks"}</dt>
               <dd className="text-[var(--folio-fg)] text-right">
@@ -453,7 +444,7 @@ export function TemplatePrintStudioPortfolio({
             </div>
             <div className="flex justify-between gap-2">
               <dt className="text-[var(--folio-muted)]">{isVi ? "Phí ra khuôn Master" : "Master Stencil Setup"}</dt>
-              <dd className="text-[var(--folio-fg)]">${setupFee.toFixed(2)}</dd>
+              <dd className="text-[var(--folio-fg)]">{usd.format(setupFee)}</dd>
             </div>
             <div className="flex justify-between gap-2">
               <dt className="text-[var(--folio-muted)]">{isVi ? "Số lượng × Giấy" : "Run × Paper"}</dt>
@@ -463,7 +454,7 @@ export function TemplatePrintStudioPortfolio({
             </div>
             <div className="flex justify-between gap-2 pt-2 border-t border-[var(--folio-rule)] text-sm font-bold">
               <dt className="text-[var(--folio-fg)]">{isVi ? "Ước tính xưởng in" : "Estimated Press Total"}</dt>
-              <dd className="text-[var(--folio-accent)]">${estimatedTotal.toLocaleString("en-US")}</dd>
+              <dd className="text-[var(--folio-accent)]">{usdRound.format(estimatedTotal)}</dd>
             </div>
           </dl>
 

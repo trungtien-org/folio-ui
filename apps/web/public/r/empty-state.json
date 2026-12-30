@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "type": "registry:ui",
+  "title": "Empty State",
+  "description": "Calm blank-proof editorial empty state with hairline dashed framing, clear hierarchy, and action slots.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://trungtien-org.github.io/folio-ui/r/folio-provider.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/folio/empty-state.tsx",
+      "type": "registry:ui",
+      "target": "src/components/ui/folio/empty-state.tsx",
+      "content": "/**\n * @registry\n * name=\"empty-state\"\n * type=\"ui\"\n * title=\"Empty State\"\n * description=\"Calm blank-proof editorial empty state with hairline dashed framing, clear hierarchy, and action slots.\"\n * registryDependencies=\"folio-provider\"\n */\nimport * as React from \"react\";\nimport { cn } from \"@/lib/folio/cn\";\n\nexport interface EmptyStateProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"title\"> {\n  icon?: React.ReactNode;\n  kicker?: string;\n  title: React.ReactNode;\n  description?: React.ReactNode;\n  action?: React.ReactNode;\n  secondaryAction?: React.ReactNode;\n  compact?: boolean;\n}\n\nexport function EmptyState({\n  icon,\n  kicker,\n  title,\n  description,\n  action,\n  secondaryAction,\n  compact = false,\n  className,\n  ...props\n}: EmptyStateProps) {\n  return (\n    <div\n      role=\"status\"\n      className={cn(\n        \"folio-empty-state flex flex-col items-center justify-center text-center gap-3\",\n        compact ? \"px-4 py-6\" : \"px-6 py-10\",\n        className,\n      )}\n      {...props}\n    >\n      {icon && (\n        <div\n          aria-hidden=\"true\"\n          className=\"inline-flex h-11 w-11 items-center justify-center rounded-[var(--folio-radius-sm)] border border-[var(--folio-rule)] bg-[var(--folio-surface-alt)] text-[var(--folio-muted)]\"\n        >\n          {icon}\n        </div>\n      )}\n\n      <div className=\"space-y-1.5 max-w-[44ch]\">\n        {kicker && (\n          <p className=\"folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-muted)]\">\n            {kicker}\n          </p>\n        )}\n        <h3 className=\"folio-font-display text-lg font-semibold text-[var(--folio-fg)] leading-snug\">\n          {title}\n        </h3>\n        {description && (\n          <p className=\"text-sm text-[var(--folio-muted)] leading-relaxed\">{description}</p>\n        )}\n      </div>\n\n      {(action || secondaryAction) && (\n        <div className=\"flex flex-wrap items-center justify-center gap-2 pt-1\">\n          {action}\n          {secondaryAction}\n        </div>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

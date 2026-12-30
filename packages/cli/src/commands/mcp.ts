@@ -10,7 +10,7 @@ import {
 const MCP_PROTOCOL_VERSION = "2024-11-05";
 const SERVER_INFO = {
   name: "folio-ui-mcp",
-  version: "2.3.0",
+  version: "2.4.0",
 };
 
 type FramingMode = "ndjson" | "content-length";

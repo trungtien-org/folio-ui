@@ -34,7 +34,7 @@ export function DialogContent({
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
         <BaseDialog.Popup
           className={cn(
-            "folio-sheet-elevated pointer-events-auto w-[min(92vw,520px)] p-6 outline-none focus-visible:outline-2 focus-visible:outline-[var(--folio-accent)]",
+            "folio-sheet-elevated folio-dialog-popup pointer-events-auto w-[min(92vw,520px)] max-w-full p-6 outline-none focus-visible:outline-2 focus-visible:outline-[var(--folio-accent)]",
             className,
           )}
           {...props}

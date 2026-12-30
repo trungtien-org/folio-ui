@@ -4,6 +4,7 @@ import type { Locale } from "../i18n/translations";
 export type ShowcaseCategory =
   | "foundation"
   | "base"
+  | "micro-craft"
   | "print"
   | "data-ops"
   | "ai-dev"
@@ -30,6 +31,7 @@ export const SHOWCASE_CATEGORIES: readonly {
 }[] = [
   { id: "foundation", en: "Foundation", vi: "Nền Tảng" },
   { id: "base", en: "Base UI", vi: "Base UI" },
+  { id: "micro-craft", en: "Micro-Craft", vi: "Vi Tương Tác" },
   { id: "print", en: "Signature Print", vi: "In Ấn Đặc Trưng" },
   { id: "data-ops", en: "Data & Ops", vi: "Dữ Liệu & Vận Hành" },
   { id: "ai-dev", en: "AI & Developer", vi: "AI & Lập Trình" },

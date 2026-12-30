@@ -163,7 +163,7 @@ ${
       </div>
 
       {/* Live Preview Spread */}
-      <div className="folio-sheet p-5 sm:p-7 bg-[var(--folio-bg)] space-y-6">
+      <div className="folio-well p-5 sm:p-6 bg-[var(--folio-bg)] space-y-6">
         <EditorialMasthead
           publication={publication}
           issue="ISSUE № 09 · WINTER 2026"

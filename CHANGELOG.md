@@ -4,6 +4,20 @@ All notable changes to **Folio UI** (`@trungtien-org/folio-ui` & `@trungtien-org
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.0] — 2026-12-30
+
+### Added
+- **12 Editorial Micro-Craft Components (`106 → 118` registry items, category: `micro-craft`)**:
+  - `SegmentedControl` (`segmented-control`), `EditionStepper` (`number-stepper`), `InkStatusDot` (`status-dot`), `MarginCallout` (`callout`), `CopyField` (`copy-field`), `InlineEdit` (`inline-edit`), `AvatarGroup` (`avatar-group`), `EditorialRating` (`rating`), `InkSparkline` (`sparkline`), `InkMeter` (`meter`), `EmptyState` (`empty-state`), and `FloatingActionBar` (`floating-action-bar`).
+- **Editorial Micro-Craft Workbench**: New interactive section (`01B`) on `HomePage` showcasing all 12 new micro-components working together across all 5 print materials × Light/Dark modes.
+- **Full Showcase Coverage & Vitest Suites**: Added live EN/VI interactive demos (`apps/web/src/showcase/microCraftDemos.tsx`) covering 118/118 registry items and comprehensive unit tests (`packages/ui/src/__tests__/micro-craft.test.tsx`).
+
+### Changed
+- **Unified Motion Choreography & Surface Hierarchy**: Added `--folio-dur-fast` / `--folio-dur` / `--folio-dur-slow` / `--folio-dur-glide` tokens, zero-FOUC boot script in `apps/web/index.html`, `.folio-switching` 1-frame transition guard in `FolioProvider`, `.folio-fold` (`grid-template-rows`) collapsible disclosures, `.folio-well` hairline inner surfaces, `.folio-num` (`tabular-nums`), and asymmetric open/close animations for dialogs/popovers/floating bars.
+- **Flattened Nested Boxes (Max 2 Bordered Surface Layers)**: Removed redundant outer border in Blueprint Hero, duplicate left red margin line in Notebook cards, and nested `.folio-sheet` frames across Risograph Specimen, `TemplatePrintStudioPortfolio`, `RisographStudio`, `EditorialLayoutComposer`, `StampAndSealStudio`, `DocsPage`, and `ComponentDetailPage`.
+- **Mobile & Touch Ergonomics**: Switched `body` to `overflow-x: clip`, added `min-h-dvh` & `max-h-[82dvh]`, bumped all `<input>`/`<textarea>`/`<select>` controls to `text-base sm:text-sm` (prevents iOS focus zoom), added `.folio-touch-target` (≥ 44×44px on coarse pointers), and converted mobile filter strips on Catalog & Templates into single-row horizontal scrollbars.
+- **Strict Visual-Craft Audit**: Verified 0 issues across all 6/6 strict checkers (`accessibility`, `alignment`, `data-presentation`, `motion-choreography`, `responsive`, `surface-theming`) on both `packages/ui/src` and `apps/web/src`.
+
 ## [2.3.0] — 2026-12-29
 
 ### Added

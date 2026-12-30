@@ -160,7 +160,7 @@ export default function App() {
     >
       <TooltipProvider>
         <FolioToastProvider>
-          <div className="folio-paper min-h-screen flex flex-col">
+          <div className="folio-paper min-h-screen min-h-dvh flex flex-col">
             {/* Accessible Skip Link */}
             <a href="#main-content" className="folio-skip-link">
               {COPY[locale].skipToContent}
@@ -175,7 +175,7 @@ export default function App() {
 
             <main
               id="main-content"
-              className="flex-1 mx-auto w-full max-w-7xl px-4 sm:px-6 py-8 sm:py-12"
+              className="flex-1 min-w-0 mx-auto w-full max-w-7xl px-4 sm:px-6 py-8 sm:py-12"
             >
               {parsed.id === "home" && (
                 <HomePage locale={locale} onNavigate={navigateRoute} />
@@ -251,7 +251,7 @@ export default function App() {
                     onClick={footerLink("/releases")}
                     className="folio-focus hover:text-[var(--folio-accent)]"
                   >
-                    {locale === "vi" ? "Phát hành v2.3" : "Releases v2.3"}
+                    {locale === "vi" ? "Phát hành v2.4" : "Releases v2.4"}
                   </a>
                 </div>
               </div>

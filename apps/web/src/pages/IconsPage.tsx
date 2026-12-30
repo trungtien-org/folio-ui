@@ -1,23 +1,27 @@
 import * as React from "react";
 import {
+  Badge,
+  Button,
+  EmptyState,
   FOLIO_ICONS,
   FOLIO_ICON_CATEGORIES,
   FOLIO_ICON_NAMES,
   Input,
-  Badge,
+  MagnifierIcon,
+  SegmentedControl,
   useFolio,
   type FolioIconCategory,
   type FolioIconName,
 } from "@trungtien-org/folio-ui";
 import type { Locale } from "../i18n/translations";
 
-const CATEGORIES: readonly { id: "all" | FolioIconCategory; label: string }[] = [
-  { id: "all", label: "All (52)" },
-  { id: "printmaking", label: "Printmaking" },
-  { id: "stationery", label: "Stationery" },
-  { id: "editorial", label: "Editorial" },
-  { id: "drafting", label: "Drafting" },
-  { id: "interface", label: "Interface" },
+const CATEGORIES: readonly { id: "all" | FolioIconCategory; en: string; vi: string }[] = [
+  { id: "all", en: "All", vi: "Tất cả" },
+  { id: "printmaking", en: "Print", vi: "In ấn" },
+  { id: "stationery", en: "Stationery", vi: "Văn phòng" },
+  { id: "editorial", en: "Editorial", vi: "Biên tập" },
+  { id: "drafting", en: "Drafting", vi: "Kỹ thuật" },
+  { id: "interface", en: "Interface", vi: "Giao diện" },
 ];
 
 export function IconsPage({ locale }: { locale: Locale }) {
@@ -41,22 +45,23 @@ export function IconsPage({ locale }: { locale: Locale }) {
     const snippet = `<${name} size={${size}} />`;
     try {
       await navigator.clipboard.writeText(snippet);
-      playSound("ink-click", 0.2);
-      setCopied(name);
-      window.setTimeout(() => setCopied(null), 1500);
     } catch {
       // ignore
     }
+    playSound("ink-click", 0.2);
+    setCopied(name);
+    window.setTimeout(() => setCopied(null), 1500);
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 min-w-0">
       <div className="border-b border-[var(--folio-border)] pb-4">
         <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
           {isVi ? "BỘ BIỂU TƯỢNG NÉT MỰC IN ẤN" : "CUSTOM EDITORIAL INK SVG ICON PACK"}
         </span>
         <h1 className="folio-font-display text-3xl sm:text-4xl font-bold text-[var(--folio-fg)] mt-1">
-          {FOLIO_ICON_NAMES.length} {isVi ? "Biểu Tượng In Ấn & Văn Phòng Phẩm" : "Print, Paper & Editorial Icons"}
+          <span className="folio-num">{FOLIO_ICON_NAMES.length}</span>{" "}
+          {isVi ? "Biểu Tượng In Ấn & Văn Phòng Phẩm" : "Print, Paper & Editorial Icons"}
         </h1>
         <p className="text-sm text-[var(--folio-muted)] mt-1.5">
           {isVi
@@ -65,68 +70,98 @@ export function IconsPage({ locale }: { locale: Locale }) {
         </p>
       </div>
 
-      <div className="folio-sheet p-4 flex flex-wrap items-center justify-between gap-4">
+      <div className="folio-well p-4 flex flex-wrap items-center justify-between gap-4">
         <Input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder={isVi ? "Tìm biểu tượng (vd: Stamp, Riso, Wax, Washi)..." : "Search icons (e.g. Stamp, Riso, Wax, Washi)..."}
-          className="max-w-xs"
+          aria-label={isVi ? "Tìm biểu tượng" : "Search icons"}
+          placeholder={isVi ? "Tìm biểu tượng (vd: Stamp, Riso, Wax)..." : "Search icons (e.g. Stamp, Riso, Wax)..."}
+          className="w-full sm:max-w-xs"
         />
 
-        <div className="flex flex-wrap gap-1.5">
-          {CATEGORIES.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              onClick={() => setCategory(c.id)}
-              className={`folio-focus folio-font-mono text-[11px] px-2.5 py-1 border rounded-[var(--folio-radius-sm)] cursor-pointer ${
-                category === c.id
-                  ? "bg-[var(--folio-accent)] text-[var(--folio-accent-fg)] border-[var(--folio-border)] font-semibold"
-                  : "bg-[var(--folio-surface-alt)] text-[var(--folio-fg)] border-[var(--folio-rule)]"
-              }`}
-            >
-              {c.label}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl<"all" | FolioIconCategory>
+          size="sm"
+          value={category}
+          onValueChange={setCategory}
+          ariaLabel={isVi ? "Nhóm biểu tượng" : "Icon category"}
+          options={CATEGORIES.map((c) => ({
+            value: c.id,
+            label: isVi ? c.vi : c.en,
+            count:
+              c.id === "all"
+                ? FOLIO_ICON_NAMES.length
+                : FOLIO_ICON_NAMES.filter((n) => FOLIO_ICON_CATEGORIES[n] === c.id).length,
+          }))}
+        />
 
-        <label className="inline-flex items-center gap-2 folio-font-mono text-xs text-[var(--folio-muted)]">
-          <span>{size}px</span>
+        <label className="inline-flex items-center gap-2 folio-num folio-font-mono text-xs text-[var(--folio-muted)]">
+          <span className="min-w-[4ch]">{size}px</span>
           <input
             type="range"
             min={16}
             max={40}
             value={size}
             onChange={(e) => setSize(Number(e.target.value))}
-            className="accent-[var(--folio-accent)]"
+            aria-label={isVi ? "Cỡ biểu tượng" : "Icon size"}
+            className="accent-[var(--folio-accent)] cursor-pointer"
           />
         </label>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-        {visible.map((name) => {
-          const Icon = FOLIO_ICONS[name];
-          const isCopied = copied === name;
-          return (
-            <button
-              key={name}
-              type="button"
-              onClick={() => copyIcon(name)}
-              className="folio-sheet folio-press p-4 flex flex-col items-center justify-center gap-3 text-center cursor-pointer hover:border-[var(--folio-accent)]"
+      <span role="status" aria-live="polite" className="sr-only">
+        {copied ? (isVi ? `Đã sao chép <${copied} size={${size}} />` : `Copied <${copied} size={${size}} />`) : ""}
+      </span>
+
+      {visible.length === 0 ? (
+        <EmptyState
+          icon={<MagnifierIcon size={22} />}
+          kicker={isVi ? "KHÔNG TÌM THẤY" : "NO ICONS FOUND"}
+          title={isVi ? "Không có biểu tượng khớp từ khóa" : "No matching ink icons"}
+          description={
+            isVi
+              ? `Không có biểu tượng nào khớp "${query}".`
+              : `No icons matched "${query}".`
+          }
+          action={
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => {
+                setQuery("");
+                setCategory("all");
+              }}
             >
-              <Icon size={size} className="text-[var(--folio-fg)]" />
-              <div className="space-y-1">
-                <div className="folio-font-mono text-[11px] text-[var(--folio-fg)] break-all">
-                  {isCopied ? "Copied ✓" : name.replace(/Icon$/, "")}
+              {isVi ? "Đặt lại" : "Reset"}
+            </Button>
+          }
+        />
+      ) : (
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+          {visible.map((name) => {
+            const Icon = FOLIO_ICONS[name];
+            const isCopied = copied === name;
+            return (
+              <button
+                key={name}
+                type="button"
+                onClick={() => copyIcon(name)}
+                aria-label={isVi ? `Sao chép ${name}` : `Copy ${name}`}
+                className="folio-icon-tile folio-focus p-4 flex flex-col items-center justify-center gap-3 text-center border border-[var(--folio-rule)] rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface)] hover:border-[var(--folio-accent)] cursor-pointer"
+              >
+                <Icon size={size} className="folio-icon-glyph text-[var(--folio-fg)]" />
+                <div className="space-y-1">
+                  <div className="folio-font-mono text-[11px] text-[var(--folio-fg)] break-all">
+                    {isCopied ? (isVi ? "Đã chép ✓" : "Copied ✓") : name.replace(/Icon$/, "")}
+                  </div>
+                  <Badge variant="outline" className="text-[11px] py-0.5 px-1.5">
+                    {FOLIO_ICON_CATEGORIES[name]}
+                  </Badge>
                 </div>
-                <Badge variant="outline" className="text-[11px] py-0.5 px-1.5">
-                  {FOLIO_ICON_CATEGORIES[name]}
-                </Badge>
-              </div>
-            </button>
-          );
-        })}
-      </div>
+              </button>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

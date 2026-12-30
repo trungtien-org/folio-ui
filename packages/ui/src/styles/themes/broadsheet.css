@@ -27,11 +27,17 @@
 
   --folio-radius: 0px;
   --folio-radius-sm: 0px;
+  --folio-radius-inner: 0px;
   --folio-radius-lg: 0px;
   --folio-border-width: 1px;
   --folio-shadow: none;
+  --folio-shadow-sm: none;
   --folio-shadow-elevated: none;
   --folio-grain-opacity: 0.045;
+  --folio-dur-fast: 90ms;
+  --folio-dur: 140ms;
+  --folio-dur-slow: 220ms;
+  --folio-dur-glide: 320ms;
   --folio-font-display: "Newsreader", "Source Serif 4", Georgia, serif;
   --folio-font-body: var(--folio-font-serif);
 
@@ -62,11 +68,17 @@
 
   --folio-radius: 0px;
   --folio-radius-sm: 0px;
+  --folio-radius-inner: 0px;
   --folio-radius-lg: 0px;
   --folio-border-width: 1px;
   --folio-shadow: none;
+  --folio-shadow-sm: none;
   --folio-shadow-elevated: none;
   --folio-grain-opacity: 0.04;
+  --folio-dur-fast: 90ms;
+  --folio-dur: 140ms;
+  --folio-dur-slow: 220ms;
+  --folio-dur-glide: 320ms;
   --folio-font-display: "Newsreader", "Source Serif 4", Georgia, serif;
   --folio-font-body: var(--folio-font-serif);
 
@@ -114,10 +126,10 @@
   border-right: 0;
   border-top: 1px solid var(--folio-border);
   border-bottom: 1px solid var(--folio-border);
-  letter-spacing: 0.15em;
+  letter-spacing: 0.14em;
   font-family: var(--folio-font-serif);
   font-weight: 600;
-  padding-inline: 0.45rem;
+  padding-inline: 0.5rem;
 }
 
 [data-folio-theme="broadsheet"] .folio-input {
@@ -129,6 +141,50 @@
   border-bottom: 2px solid var(--folio-border);
   background-color: transparent;
   font-family: var(--folio-font-serif);
+}
+
+[data-folio-theme="broadsheet"] .folio-segmented {
+  background-color: transparent;
+  border: 0;
+  border-top: 1px solid var(--folio-rule);
+  border-bottom: 1px solid var(--folio-border);
+  border-radius: var(--folio-radius);
+  padding: 2px 0;
+}
+
+[data-folio-theme="broadsheet"] .folio-segmented-indicator {
+  top: 2px;
+  bottom: 2px;
+  border: 0;
+  background-color: var(--folio-fg);
+  border-radius: var(--folio-radius);
+}
+
+[data-folio-theme="broadsheet"] .folio-segmented-btn[aria-checked="true"] {
+  color: var(--folio-surface);
+}
+
+[data-folio-theme="broadsheet"] .folio-callout {
+  background-color: transparent;
+  border-left-width: 2px;
+  border-radius: var(--folio-radius);
+}
+
+[data-folio-theme="broadsheet"] .folio-empty-state {
+  border-left: 0;
+  border-right: 0;
+  border-top: 4px double var(--folio-border);
+  border-bottom: 1px solid var(--folio-border);
+  border-radius: var(--folio-radius);
+  background-color: transparent;
+}
+
+[data-folio-theme="broadsheet"] .folio-action-bar {
+  background-color: var(--folio-fg);
+  color: var(--folio-surface);
+  border: 1px solid var(--folio-border);
+  border-radius: var(--folio-radius);
+  box-shadow: none;
 }
 
 [data-folio-theme="broadsheet"] .folio-masthead {

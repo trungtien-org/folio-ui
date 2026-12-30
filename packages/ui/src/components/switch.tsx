@@ -36,7 +36,7 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
         )}
         {...props}
       >
-        <BaseSwitch.Thumb className="block h-4 w-4 rounded-full bg-[var(--folio-surface)] border border-[var(--folio-border)] shadow-xs transition-transform translate-x-0 data-[checked]:translate-x-5" />
+        <BaseSwitch.Thumb className="folio-switch-thumb block h-4 w-4 rounded-full bg-[var(--folio-surface)] border border-[var(--folio-border)] translate-x-0 data-[checked]:translate-x-5" />
       </BaseSwitch.Root>
     );
 

@@ -1,4 +1,4 @@
-import { Button, Editorial404 } from "@trungtien-org/folio-ui";
+import { buttonVariants, Editorial404 } from "@trungtien-org/folio-ui";
 import { hrefForPath, isModifiedClick } from "../lib/router";
 import type { Locale } from "../i18n/translations";
 
@@ -26,15 +26,15 @@ export function NotFoundPage({
         headline={isVi ? "Trang ấn phẩm bị thất lạc khỏi kho lưu trữ" : "Proof Sheet Missing From the Archive"}
         message={
           isVi
-            ? `Đường dẫn "${attemptedPath}" không tồn tại trong ấn bản Folio UI v2.3. Bạn có thể quay về Trang Nhất hoặc duyệt toàn bộ 106 thành phần sống.`
-            : `The path "${attemptedPath}" does not exist in Folio UI v2.3. Return to the Press Front or browse all 106 live components and blocks.`
+            ? `Đường dẫn "${attemptedPath}" không tồn tại trong ấn bản Folio UI v2.4. Bạn có thể quay về Trang Nhất hoặc duyệt toàn bộ 118 thành phần sống.`
+            : `The path "${attemptedPath}" does not exist in Folio UI v2.4. Return to the Press Front or browse all 118 live components and blocks.`
         }
         clues={
           isVi
             ? [
                 "Đã kiểm tra Ngăn Đóng Sách B-12: chỉ thấy vài tờ in thử Risograph rời.",
                 "Đã kiểm tra Tủ Vi Phim #04: tờ 404 đã bị xé trước khi đóng gáy.",
-                "Đã kiểm tra Sổ Thủ Thư: hãy quay về Trang Nhất hoặc mục 106 Thành Phần.",
+                "Đã kiểm tra Sổ Thủ Thư: hãy quay về Trang Nhất hoặc mục 118 Thành Phần.",
               ]
             : undefined
         }
@@ -46,20 +46,26 @@ export function NotFoundPage({
       />
 
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <a href={hrefForPath("/components")} onClick={go("/components")} className="folio-focus">
-          <Button variant="outline" size="sm" type="button" tabIndex={-1}>
-            {isVi ? "Duyệt 106 Thành Phần" : "Browse 106 Components"}
-          </Button>
+        <a
+          href={hrefForPath("/components")}
+          onClick={go("/components")}
+          className={`${buttonVariants({ variant: "outline", size: "sm" })} no-underline`}
+        >
+          {isVi ? "Duyệt 118 Thành Phần" : "Browse 118 Components"}
         </a>
-        <a href={hrefForPath("/docs")} onClick={go("/docs")} className="folio-focus">
-          <Button variant="outline" size="sm" type="button" tabIndex={-1}>
-            {isVi ? "Mở Tài Liệu" : "Read Documentation"}
-          </Button>
+        <a
+          href={hrefForPath("/docs")}
+          onClick={go("/docs")}
+          className={`${buttonVariants({ variant: "outline", size: "sm" })} no-underline`}
+        >
+          {isVi ? "Mở Tài Liệu" : "Read Documentation"}
         </a>
-        <a href={hrefForPath("/releases")} onClick={go("/releases")} className="folio-focus">
-          <Button variant="outline" size="sm" type="button" tabIndex={-1}>
-            {isVi ? "Xem Phát Hành v2.3" : "View v2.3 Releases"}
-          </Button>
+        <a
+          href={hrefForPath("/releases")}
+          onClick={go("/releases")}
+          className={`${buttonVariants({ variant: "outline", size: "sm" })} no-underline`}
+        >
+          {isVi ? "Xem Phát Hành v2.4" : "View v2.4 Releases"}
         </a>
       </div>
     </div>

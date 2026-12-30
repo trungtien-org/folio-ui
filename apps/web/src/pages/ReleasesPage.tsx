@@ -1,4 +1,4 @@
-import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@trungtien-org/folio-ui";
+import { Badge, InkStatusDot } from "@trungtien-org/folio-ui";
 import { hrefForPath, isModifiedClick } from "../lib/router";
 import type { Locale } from "../i18n/translations";
 
@@ -17,26 +17,63 @@ interface ReleaseEntry {
 
 const RELEASES: readonly ReleaseEntry[] = [
   {
+    version: "v2.4.0",
+    date: "2026-12-30",
+    tag: "LATEST",
+    titleEn: "12 Tactile Micro-Craft Components, Motion Tokens & Full Strict UI Audit",
+    titleVi: "12 Micro-Components In Ấn, Hệ Token Chuyển Động & Đại Tu Thẩm Mỹ Toàn Diện",
+    summaryEn:
+      "Wave 6 milestone: added 12 new editorial micro-components (106 → 118 registry items), unified motion choreography tokens, flattened nested card frames across hero/studios/templates, fixed mobile touch targets & iOS input zoom, and passed 6/6 strict visual-craft checks with 0 issues.",
+    summaryVi:
+      "Cột mốc Wave 6: bổ sung 12 micro-components vi tương tác (106 → 118 registry items), chuẩn hóa motion tokens, phá vỡ tình trạng lồng hộp 3–4 lớp ở Hero/Studios/Templates, nâng vùng chạm mobile ≥ 44px và đạt 0 lỗi trên cả 6/6 checker strict.",
+    highlightsEn: [
+      "12 new micro-craft components (category: micro-craft): SegmentedControl, EditionStepper, InkStatusDot, MarginCallout, CopyField, InlineEdit, AvatarGroup, EditorialRating, InkSparkline, InkMeter, EmptyState, and FloatingActionBar.",
+      "Editorial Micro-Craft Workbench on HomePage demonstrating all 12 new components working together across all 5 print materials × Light/Dark.",
+      "Unified motion choreography tokens (--folio-dur-fast / --folio-dur / --folio-dur-slow / --folio-dur-glide), zero-FOUC boot script, .folio-switching transition guard, .folio-fold height reveals, and asymmetric overlay animations.",
+      "Flattened nested surface frames (max 2 bordered layers) in Blueprint Hero, Notebook (removed duplicate red margin line), Risograph Specimen, Print Studio, Docs, and Component Detail pages.",
+      "Mobile polish: body overflow-x: clip, min-h-dvh, text-base sm:text-sm inputs (prevents iOS zoom), single-row horizontal filter strips on Catalog & Templates, and .folio-touch-target (≥ 44px) on coarse pointers.",
+    ],
+    highlightsVi: [
+      "12 micro-components mới (danh mục Vi Tương Tác): SegmentedControl, EditionStepper, InkStatusDot, MarginCallout, CopyField, InlineEdit, AvatarGroup, EditorialRating, InkSparkline, InkMeter, EmptyState và FloatingActionBar.",
+      "Bàn Biên Tập Vi Tương Tác (Editorial Micro-Craft Workbench) ngay trên Trang Nhất cho phép bấm thử phối hợp cả 12 component mới trên 5 chất liệu × Sáng/Tối.",
+      "Chuẩn hóa hệ motion tokens (--folio-dur-fast / --folio-dur / --folio-dur-slow / --folio-dur-glide), Zero-FOUC boot script, guard .folio-switching, hiệu ứng mở .folio-fold và đóng/mở bất đối xứng.",
+      "Tinh gọn tối đa 2 lớp bề mặt có viền: gỡ khung dư Blueprint Hero, bỏ đường đỏ trùng trên Notebook, làm phẳng Print Studio / Docs / Component Detail.",
+      "Tối ưu mobile: body overflow-x: clip, min-h-dvh, mọi input text-base sm:text-sm chống tự zoom iOS, dải lọc cuộn ngang 1 hàng trên Catalog & Templates và vùng chạm ≥ 44px.",
+    ],
+    featuredSlugs: [
+      "segmented-control",
+      "number-stepper",
+      "status-dot",
+      "callout",
+      "copy-field",
+      "inline-edit",
+      "avatar-group",
+      "rating",
+      "sparkline",
+      "meter",
+      "empty-state",
+      "floating-action-bar",
+    ],
+  },
+  {
     version: "v2.3.0",
     date: "2026-12-29",
-    tag: "LATEST",
+    tag: "CRAFT",
     titleEn: "Live Competitor Field Study, Stationery/Blueprint/Risograph Craft Polish & Flagship README",
     titleVi: "Khảo Sát Đối Thủ Trực Tiếp, Tinh Chỉnh Chất Liệu Giấy/In & Viết Lại README Đẳng Cấp",
     summaryEn:
-      "Wave 5 craft & documentation milestone: direct visual study of Looseleaf, Fabricator Blueprint, Paper & Ink, and Dotdrum (docs/competitor-study.md), distilled into tactile stationery, CAD reticle, and 2-drum Risograph overprint upgrades plus a complete flagship README overhaul.",
+      "Wave 5 craft & documentation milestone: direct visual study distilled into tactile stationery, CAD reticle, and 2-drum Risograph overprint upgrades plus a complete flagship README overhaul.",
     summaryVi:
-      "Cột mốc Wave 5: khảo sát trực tiếp bằng ảnh chụp thật các web đối thủ (Looseleaf, Fabricator Blueprint, Paper & Ink, Dotdrum) tại docs/competitor-study.md, chắt lọc tinh chỉnh chất liệu Sổ Tay / Zine / Blueprint / Xưởng In Riso 2 trục và viết lại toàn diện README.md chuẩn mực.",
+      "Cột mốc Wave 5: khảo sát trực tiếp bằng ảnh chụp thật, chắt lọc tinh chỉnh chất liệu Sổ Tay / Zine / Blueprint / Xưởng In Riso 2 trục và viết lại toàn diện README.md chuẩn mực.",
     highlightsEn: [
-      "Notebook & Zine craft (from Looseleaf study): added flush Hobonichi-style right-edge color index tabs on Notebook cards, optional metallic paperclip & folio page numbering (pageNo) on FieldNotebookEntry / WashiNote, and photocopy corner tape strips on Zine cards.",
-      "Blueprint drafting precision (from Fabricator Blueprint study): upgraded BlueprintFrame with inner dotted datum guide, axis coordinate ticks (A · B · C · D), datum reticle marker (⊕), and dimensions/datumLabel props.",
-      "Risograph 2-drum overprint craft (from Dotdrum & Paper & Ink study): added layerMode (overprint | drum-a | drum-b) and corner registration crosshair marks to the Canvas 2D halftone engine; upgraded TemplatePrintStudioPortfolio with live Drum Pass Inspector, screen pitch (85/65/45 LPI), 3-tile Press Dossier strip, and 300gsm Kraft Folded Card stock.",
-      "Flagship README overhaul: new v2.3.0 showcase screenshots, categorized 106-item catalog with direct /docs/<slug> links, AI-Native CLI/MCP/Skills guide, WCAG AAA 10/10 benchmarks, and Sister Libraries table across all 7 trungtien-org libraries.",
+      "Notebook & Zine craft: flush Hobonichi-style right-edge color index tabs, metallic paperclip & pageNo on FieldNotebookEntry / WashiNote, and photocopy corner tape strips on Zine cards.",
+      "Blueprint drafting precision: inner dotted datum guide, axis coordinate ticks (A · B · C · D), datum reticle marker, and dimensions/datumLabel props.",
+      "Risograph 2-drum overprint craft: layerMode (overprint | drum-a | drum-b) and corner registration crosshair marks in Canvas 2D halftone engine.",
     ],
     highlightsVi: [
-      "Chất liệu Notebook & Zine (chắt lọc từ Looseleaf): bổ sung nhãn lề màu kiểu sổ Hobonichi gọn mép phải trên thẻ Notebook, ghim giấy kim loại & đánh số trang (pageNo) cho FieldNotebookEntry / WashiNote, và miếng băng keo cắt dán góc trên thẻ Zine.",
-      "Độ sắc kỹ thuật Blueprint (chắt lọc từ Fabricator Blueprint): nâng cấp BlueprintFrame với khung datum nét đứt, trục tọa độ A · B · C · D, dấu tâm ngắm ⊕ và thuộc tính dimensions/datumLabel.",
-      "Độ đắt xưởng in Riso 2 trục (chắt lọc từ Dotdrum & Paper & Ink): bổ sung layerMode (overprint | drum-a | drum-b) và dấu đăng ký góc ⊕ trong bộ dựng halftone Canvas; nâng cấp TemplatePrintStudioPortfolio với bộ tách trục mực trực tiếp, chọn mật độ chấm (85/65/45 LPI), cụm 3 ô thông số xưởng và giấy Kraft 300gsm.",
-      "Viết lại toàn diện README.md và packages/*/README.md với ảnh chụp v2.3.0 thật, danh mục đủ 106 thành phần có link /docs/<slug>, hướng dẫn AI-Native (CLI/MCP/Skills) và bảng 7 thư viện trong hệ sinh thái trungtien-org.",
+      "Chất liệu Notebook & Zine: nhãn lề màu kiểu sổ Hobonichi gọn mép phải, ghim giấy kim loại & đánh số trang (pageNo), miếng băng keo cắt dán góc trên thẻ Zine.",
+      "Độ sắc kỹ thuật Blueprint: khung datum nét đứt, trục tọa độ A · B · C · D, dấu tâm ngắm và thuộc tính dimensions/datumLabel.",
+      "Độ đắt xưởng in Riso 2 trục: layerMode (overprint | drum-a | drum-b) và dấu đăng ký góc trong bộ dựng halftone Canvas.",
     ],
     featuredSlugs: ["template-print-studio", "risograph-duotone-canvas", "blueprint-frame", "field-notebook-entry"],
   },
@@ -44,27 +81,21 @@ const RELEASES: readonly ReleaseEntry[] = [
     version: "v2.2.0",
     date: "2026-12-29",
     tag: "OVERHAUL",
-    titleEn: "Production Distribution, 106 Detail Docs, Print Studio Template & Knowns UI Strict Audit",
-    titleVi: "Chuẩn Hóa Phân Phối, 106 Trang Chi Tiết, Mẫu Xưởng In Riso & Đạt Chuẩn Knowns UI",
+    titleEn: "Production Distribution, 106 Detail Docs, Print Studio Template & Strict Audit",
+    titleVi: "Chuẩn Hóa Phân Phối, 106 Trang Chi Tiết, Mẫu Xưởng In Riso & Đạt Chuẩn Strict",
     summaryEn:
-      "Complete Wave 4 production overhaul: scoped @trungtien-org/* packages, 100% working shadcn registry installs with rewritten @/ imports, standalone CLI/MCP outside the monorepo, dedicated /docs/:slug pages, Print Studio template, SEO/OG, and 0 issues across all 5 knu-* checkers.",
+      "Wave 4 production overhaul: scoped @trungtien-org/* packages, 100% working shadcn registry installs with rewritten @/ imports, standalone CLI/MCP outside the monorepo, dedicated /docs/:slug pages, Print Studio template, and SEO/OG.",
     summaryVi:
-      "Nâng cấp toàn diện Wave 4: chuyển gói sang scope @trungtien-org/*, sửa registry shadcn chạy thật 100% với import @/ sạch, đóng gói sẵn CLI/MCP chạy ngoài repo, bổ sung 106 trang /docs/:slug, mẫu Xưởng In Riso, SEO/OG và kéo sạch 5 bộ kiểm tra knu-* về 0 lỗi.",
+      "Nâng cấp toàn diện Wave 4: chuyển gói sang scope @trungtien-org/*, sửa registry shadcn chạy thật 100% với import @/ sạch, đóng gói sẵn CLI/MCP chạy ngoài repo, bổ sung 106 trang /docs/:slug, mẫu Xưởng In Riso và SEO/OG.",
     highlightsEn: [
       "Added TemplatePrintStudioPortfolio (template-print-studio) with live 2-drum Risograph print proof & commission calculator.",
-      "Switched to path-based SPA routing with 106 dedicated /docs/:slug pages (live 5-material preview + TS Props table), /blocks, /releases, and custom Editorial404.",
-      "Promoted npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/<slug>.json as primary install; removed unscoped npm install folio-ui.",
-      "Bundled registry + skills inside @trungtien-org/folio-ui-cli dist/assets/ + HTTPS fallback so CLI & MCP run from /tmp.",
-      "Passed all 5 Knowns UI checks (surface-theming, alignment, accessibility, data-presentation, motion-choreography) with 0 issues.",
-      "Upgraded all 10 material palettes so primary & muted text pass WCAG AAA (>= 7.9:1), lifted all text to >= 11px, synced <html lang> & prefers-reduced-motion.",
+      "Switched to path-based SPA routing with dedicated /docs/:slug pages, /blocks, /releases, and custom Editorial404.",
+      "Upgraded all 10 material palettes so primary & muted text pass WCAG AAA.",
     ],
     highlightsVi: [
       "Thêm mẫu ứng dụng TemplatePrintStudioPortfolio (template-print-studio) có xem trước tách màu Riso 2 trục trực tiếp & báo giá đặt in.",
-      "Chuyển sang SPA router theo đường dẫn thật với 106 trang /docs/:slug (xem trước 5 chất liệu + bảng Props TS), /blocks, /releases và trang 404 riêng Editorial404.",
-      "Đưa lệnh npx shadcn@latest add https://trungtien-org.github.io/folio-ui/r/<slug>.json lên số 1; gỡ bỏ hoàn toàn npm install folio-ui gây cài nhầm gói lạ.",
-      "Đóng gói sẵn registry + skills vào packages/cli/dist/assets/ kèm fallback HTTPS để CLI và MCP chạy độc lập ngoài repo.",
-      "Đạt 0 lỗi trên cả 5 bộ kiểm tra Knowns UI (surface-theming, alignment, accessibility, data-presentation, motion-choreography).",
-      "Nâng tương phản cả 10 bảng màu lên WCAG AAA (>= 7.9:1 cho chữ phụ), nâng cỡ chữ tối thiểu 11px, đồng bộ <html lang> và prefers-reduced-motion.",
+      "Chuyển sang SPA router theo đường dẫn thật với các trang /docs/:slug, /blocks, /releases và trang 404 riêng Editorial404.",
+      "Nâng tương phản cả 10 bảng màu lên WCAG AAA cho chữ chính và chữ phụ.",
     ],
     featuredSlugs: ["template-print-studio", "stamp-button", "perforated-ticket", "folio-provider"],
   },
@@ -75,22 +106,14 @@ const RELEASES: readonly ReleaseEntry[] = [
     titleEn: "Five Distinct Physical Print Materials Overhaul",
     titleVi: "Đại Tu 5 Ấn Phẩm Vật Lý Tách Biệt Toàn Diện",
     summaryEn:
-      "Elevated Risograph, Broadsheet, Notebook, Blueprint, and Zine from color palettes into distinct tactile artifacts with dedicated borders, shadows, paper patterns, and press ornaments.",
+      "Elevated Risograph, Broadsheet, Notebook, Blueprint, and Zine from color palettes into distinct tactile artifacts.",
     summaryVi:
       "Nâng cấp Risograph, Broadsheet, Notebook, Blueprint và Zine thành 5 ấn phẩm vật lý khác biệt rõ về đường viền, bóng đổ, họa tiết giấy và trang trí nhà in.",
     highlightsEn: [
-      "Risograph: dual-drum soy-ink registration shadow & halftone strips.",
-      "Broadsheet: zero-shadow archival newsprint with 4px double editorial rules.",
-      "Notebook: 24px dot-grid, red vertical margin rule, stitched spine & translucent washi tape.",
-      "Blueprint: Prussian cyanotype #0A3666 with 2-tier 16px/80px grid & 4 L-shaped corner crop marks.",
-      "Zine: coarse recycled kraft paper, hard collage offset shadow, perforated tear seams & rubber stamps.",
+      "Risograph soy-ink registration shadow, Broadsheet zero-shadow double rules, Notebook 24px dot-grid & washi tape, Blueprint #0A3666 cyanotype, and Zine recycled kraft collage.",
     ],
     highlightsVi: [
-      "Risograph: bóng lệch trục 2 lớp mực đậu nành & dải chấm halftone.",
-      "Broadsheet: giấy báo không bóng đổ, góc sắc nét & đường kẻ đôi 4px.",
-      "Notebook: lưới chấm 24px, lề đỏ dọc, gáy chỉ khâu & băng keo washi bán trong suốt.",
-      "Blueprint: lam ấn xanh Phổ #0A3666 với lưới 2 tầng 16px/80px & 4 dấu cắt góc L-mark.",
-      "Zine: giấy kraft tái chế, bóng cắt dán cứng, mép xé răng cưa & dấu mộc đỏ.",
+      "Risograph lệch bản in 2 lớp mực, Broadsheet kẻ đôi không bóng đổ, Notebook lưới chấm 24px & băng keo washi, Blueprint xanh Phổ #0A3666 và Zine kraft cắt dán.",
     ],
   },
   {
@@ -104,12 +127,10 @@ const RELEASES: readonly ReleaseEntry[] = [
     summaryVi:
       "Mở rộng thư viện lên 53 primitive nền tảng và 49 khối in ấn / ứng dụng kèm kịch bản kiểm chứng phủ 100% showcase.",
     highlightsEn: [
-      "Added 18 new accessible primitives (Calendar, DatePicker, Combobox, CommandMenu, Carousel, Drawer, FileDropzone, OTPInput, Resizable, TagInput, etc.).",
-      "Added 29 interactive blocks (DataTable, KanbanBoard, EditorialChart, UptimeHeatmap, FullChat, PressTerminal, WeatherAlmanac, etc.).",
+      "Added 18 new accessible primitives and 29 interactive app blocks.",
     ],
     highlightsVi: [
-      "Thêm 18 thành phần nền tảng mới (Calendar, DatePicker, Combobox, CommandMenu, Carousel, Drawer, FileDropzone, OTPInput, Resizable, TagInput...).",
-      "Thêm 29 khối tương tác (DataTable, KanbanBoard, EditorialChart, UptimeHeatmap, FullChat, PressTerminal, WeatherAlmanac...).",
+      "Thêm 18 thành phần nền tảng mới và 29 khối tương tác.",
     ],
   },
   {
@@ -124,11 +145,9 @@ const RELEASES: readonly ReleaseEntry[] = [
       "Phiên bản nền tảng với 5 chất liệu in × Sáng/Tối, 52 biểu tượng nét mực, 3 xưởng in tương tác, 3 mẫu ứng dụng, CLI, máy chủ MCP và 8 kỹ năng AI.",
     highlightsEn: [
       "GPU-safe 180×180 tiled SVG feTurbulence paper grain and zero-asset Web Audio paper/stamp synthesizer.",
-      "Bilingual EN/VI editorial showcase with Vietnamese-verified Fraunces, Source Serif 4, Be Vietnam Pro & IBM Plex Mono stack.",
     ],
     highlightsVi: [
       "Hạt giấy SVG 180×180 lặp tile mượt 60fps và bộ tổng hợp âm thanh giấy/mộc Web Audio không cần tệp âm thanh ngoài.",
-      "Trang trưng bày song ngữ EN/VI với bộ 4 phông chữ tối ưu dấu tiếng Việt.",
     ],
   },
 ];
@@ -143,7 +162,7 @@ export function ReleasesPage({
   const isVi = locale === "vi";
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 min-w-0">
       <div className="border-b-2 border-[var(--folio-border)] pb-4 flex flex-wrap items-end justify-between gap-4">
         <div>
           <span className="folio-font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--folio-accent)] font-semibold">
@@ -154,8 +173,8 @@ export function ReleasesPage({
           </h1>
           <p className="text-sm text-[var(--folio-muted)] mt-1.5 max-w-2xl">
             {isVi
-              ? "Đồng bộ phiên bản v2.3.0 xuyên suốt @trungtien-org/folio-ui, @trungtien-org/folio-ui-cli, máy chủ MCP, registry.json và CHANGELOG.md."
-              : "Synchronized v2.3.0 versioning across @trungtien-org/folio-ui, @trungtien-org/folio-ui-cli, MCP server, registry.json, and CHANGELOG.md."}
+              ? "Đồng bộ phiên bản v2.4.0 xuyên suốt @trungtien-org/folio-ui, @trungtien-org/folio-ui-cli, máy chủ MCP, registry.json (118 mục) và CHANGELOG.md."
+              : "Synchronized v2.4.0 versioning across @trungtien-org/folio-ui, @trungtien-org/folio-ui-cli, MCP server, registry.json (118 items), and CHANGELOG.md."}
           </p>
         </div>
         <a
@@ -168,52 +187,61 @@ export function ReleasesPage({
         </a>
       </div>
 
-      <div className="space-y-6">
+      {/* Editorial hairline timeline */}
+      <div className="border-l-2 border-[var(--folio-rule)] pl-5 sm:pl-7 space-y-10">
         {RELEASES.map((rel) => (
-          <Card key={rel.version}>
-            <CardHeader>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <Badge variant={rel.tag === "LATEST" ? "accent" : "outline"}>{rel.version}</Badge>
-                  <Badge variant="outline">{rel.tag}</Badge>
-                </div>
-                <span className="folio-font-mono text-xs text-[var(--folio-muted)] tabular-nums">
-                  {rel.date}
-                </span>
+          <article key={rel.version} className="relative space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2.5">
+                {rel.tag === "LATEST" ? (
+                  <InkStatusDot status="published" appearance="stamp-pulse" label={rel.version} className="folio-font-mono font-bold text-[var(--folio-accent)]" />
+                ) : (
+                  <Badge variant="outline">{rel.version}</Badge>
+                )}
+                <Badge variant={rel.tag === "LATEST" ? "accent" : "outline"}>{rel.tag}</Badge>
               </div>
-              <CardTitle className="mt-1">{isVi ? rel.titleVi : rel.titleEn}</CardTitle>
-              <CardDescription>{isVi ? rel.summaryVi : rel.summaryEn}</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <ul className="space-y-1.5 text-sm text-[var(--folio-fg)] list-disc pl-5 leading-relaxed">
-                {(isVi ? rel.highlightsVi : rel.highlightsEn).map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ul>
+              <span className="folio-num folio-font-mono text-xs text-[var(--folio-muted)]">
+                {rel.date}
+              </span>
+            </div>
 
-              {rel.featuredSlugs && (
-                <div className="pt-3 border-t border-[var(--folio-rule)] flex flex-wrap items-center gap-2">
-                  <span className="folio-font-mono text-[11px] uppercase tracking-wider text-[var(--folio-muted)]">
-                    {isVi ? "Mục nổi bật:" : "Featured docs:"}
-                  </span>
-                  {rel.featuredSlugs.map((slug) => (
-                    <a
-                      key={slug}
-                      href={hrefForPath(`/docs/${slug}`)}
-                      onClick={(e) => {
-                        if (isModifiedClick(e)) return;
-                        e.preventDefault();
-                        onNavigatePath(`/docs/${slug}`);
-                      }}
-                      className="folio-focus folio-font-mono text-[11px] px-2.5 py-1 border border-[var(--folio-border)] rounded-[var(--folio-radius-sm)] bg-[var(--folio-surface-alt)] text-[var(--folio-accent)] hover:underline"
-                    >
-                      /docs/{slug}
-                    </a>
-                  ))}
-                </div>
-              )}
-            </CardContent>
-          </Card>
+            <h2 className="folio-font-display text-2xl font-bold text-[var(--folio-fg)] leading-snug">
+              {isVi ? rel.titleVi : rel.titleEn}
+            </h2>
+            <p className="text-sm text-[var(--folio-muted)] leading-relaxed max-w-3xl">
+              {isVi ? rel.summaryVi : rel.summaryEn}
+            </p>
+
+            <ul className="space-y-1.5 text-sm text-[var(--folio-fg)] list-disc pl-5 leading-relaxed">
+              {(isVi ? rel.highlightsVi : rel.highlightsEn).map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+
+            {rel.featuredSlugs && (
+              <div className="pt-2 flex flex-wrap items-center gap-1.5">
+                <span className="folio-font-mono text-[11px] uppercase tracking-wider text-[var(--folio-muted)] mr-1">
+                  {isVi ? "Mục nổi bật:" : "Featured:"}
+                </span>
+                {rel.featuredSlugs.map((slug) => (
+                  <a
+                    key={slug}
+                    href={hrefForPath(`/docs/${slug}`)}
+                    onClick={(e) => {
+                      if (isModifiedClick(e)) return;
+                      e.preventDefault();
+                      onNavigatePath(`/docs/${slug}`);
+                    }}
+                    className="folio-focus folio-font-mono text-[11px] px-2 py-0.5 border border-[var(--folio-rule)] rounded-[var(--folio-radius-inner)] bg-[var(--folio-surface)] text-[var(--folio-accent)] hover:border-[var(--folio-accent)] hover:underline no-underline"
+                  >
+                    /docs/{slug}
+                  </a>
+                ))}
+              </div>
+            )}
+
+            <div className="pt-3 border-b border-[var(--folio-rule)]" />
+          </article>
         ))}
       </div>
     </div>
